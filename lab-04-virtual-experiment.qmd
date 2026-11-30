@@ -20,7 +20,7 @@ sum(m == 1, na.rm=TRUE)
 sum(m == 0, na.rm=TRUE)
 sum(is.na(m))
 heatmap(m, Rowv=NA, Colv=NA, scale="none", labRow=x$host_id)
-</code></pre><a target="_blank" href="figures/lab04/lab04_interaction_heatmap.svg"><img src="figures/lab04/lab04_interaction_heatmap.svg" alt="Observed host–phage interactions / Interazioni osservate"></a><pre><code>round(100 * sum(m == 1, na.rm=TRUE) / sum(!is.na(m)), 2)
+</code></pre><p class="lesson-guide"><a class="lang-it" href="intro-r.html#r-rstudio-console-e-script-r-rstudio-the-console-and-scripts" target="_blank" rel="noopener">Guida RStudio · usare la Console</a><a class="lang-en" href="intro-r.html#r-rstudio-console-e-script-r-rstudio-the-console-and-scripts" target="_blank" rel="noopener">RStudio guide · using the Console</a></p><a target="_blank" href="figures/lab04/lab04_interaction_heatmap.svg"><img src="figures/lab04/lab04_interaction_heatmap.svg" alt="Observed host–phage interactions / Interazioni osservate"></a><pre><code>round(100 * sum(m == 1, na.rm=TRUE) / sum(!is.na(m)), 2)
 pairs &lt;- combn(colnames(m), 2, simplify=FALSE)
 coverage &lt;- vapply(pairs, function(p) {
   sum(rowSums(m[, p, drop=FALSE] == 1, na.rm=TRUE) &gt; 0)
@@ -39,6 +39,10 @@ head(cocktails)</code></pre><p class="mm-decision-task" data-mm-revision="1"><st
 <template data-evidence="4"><p><span class="lang-it">Proponi una coppia motivata dai test, esplicita gli isolati non coperti e due verifiche successive. Il risultato in vitro non dimostra efficacia clinica.</span><span class="lang-en">Propose a pair supported by the assays, identify uncovered hosts and two follow-up checks. In vitro results do not establish clinical efficacy.</span></p><p class="mm-decision-task" data-mm-revision="1"><strong><span class="lang-it">Da verificare:</span><span class="lang-en">Your task:</span></strong> <span class="lang-it">Presenta due opzioni: una coppia con copertura massima e una combinazione che copre tutto il subset. Confronta numero di fagi, isolati scoperti e limiti dei test in vitro.</span><span class="lang-en">Present two options: a maximum-coverage pair and a combination covering the full subset. Compare phage count, uncovered isolates and limitations of in-vitro testing.</span></p></template>
 
 <details><summary><span class="lang-it">Metodi e provenienza</span><span class="lang-en">Methods and provenance</span></summary><p><span class="lang-it">Matrice PhageHostLearn, Zenodo 11061100 v2, CC BY 4.0. Il subset verificato è completo; nella fonte estesa le celle vuote sono non testate. Le funzioni genomiche non sono state inferite da nomi simili.</span><span class="lang-en">PhageHostLearn matrix, Zenodo 11061100 v2, CC BY 4.0. The verified subset is complete; blanks in the larger source are untested. Genome functions were not inferred from similar names.</span></p></details>
+
+<nav class="lesson-nav" aria-label="Lezioni / Classes">
+<a href="index.html"><span class="lang-it">Tutte le lezioni</span><span class="lang-en">All classes</span></a>
+</nav>
 
 <script src="lab-investigation.js"></script>
 

@@ -23,6 +23,14 @@ async function answer(form, value) {
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
 
+    await page.goto('http://127.0.0.1:8765/index.html');
+    const start = page.locator('.course-start:visible');
+    assert.match(await start.innerText(), /Inizia dalla lezione 1/);
+    const classLinks = await page.locator('.course-home .lang-block:visible ol li a')
+      .evaluateAll(nodes => nodes.map(node => new URL(node.href).pathname.slice(1)));
+    assert.deepEqual(classLinks, Object.values(lessons).map(([file]) => `${file}.html`));
+    assert.equal(await page.locator('.navbar a[href$="bash.html"], .navbar a[href$="ampwrap.html"]').count(), 0);
+
     for (const [lab, [file, englishTitle, answers]] of Object.entries(lessons)) {
       await page.goto(`http://127.0.0.1:8765/${file}.html`);
       const lesson = page.locator('[data-investigation]');
@@ -41,6 +49,28 @@ async function answer(form, value) {
         await buttons.nth(Math.floor(index / 2)).click();
         await answer(forms.nth(index), value);
         assert.match(await forms.nth(index).locator('[role=status]').innerText(), /Corretto/);
+      }
+
+      const nextClass = Object.entries(lessons)[Number(lab)];
+      if (nextClass) {
+        const [, [nextFile]] = nextClass;
+        const nextHref = await page.locator('.lesson-nav .next-class').evaluate(node => node.href);
+        assert.equal(new URL(nextHref).pathname, `/${nextFile}.html`);
+      }
+      if (lab === '01') {
+        const guides = lesson.locator('.lesson-guide a:visible');
+        assert.deepEqual(
+          await guides.evaluateAll(nodes => nodes.map(node => new URL(node.href).pathname)),
+          ['/bash.html', '/ampwrap.html'],
+        );
+        for (const href of await guides.evaluateAll(nodes => nodes.map(node => node.href))) {
+          const url = new URL(href);
+          const response = await page.request.get(href);
+          assert.equal(response.ok(), true, href);
+          const html = await response.text();
+          assert.ok(html.includes(`id="${url.hash.slice(1)}"`), href);
+          assert.match(html, /class="lesson-parent">\s*<a href="(?:\.\/)?lab-01-fastq-asv\.html"/);
+        }
       }
 
       await page.locator('.lang-toggle[data-lang=en]').click();

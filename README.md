@@ -4,13 +4,13 @@
 
 [Italiano](#italiano) | [English](#english)
 
-This repository contains the software environment and teaching material for **Molecular Microbiology, University of Genoa, academic year 2026/2027**. The course introduces basic use of the Linux command line, processing of amplicon-sequencing data with [AmpWrap](https://github.com/LDoni/AmpWrap), and downstream analysis in R/RStudio.
+This repository contains the software environment and teaching material for **Molecular Microbiology, academic year 2026/2027**. The course introduces basic use of the Linux command line, processing of amplicon-sequencing data with [AmpWrap](https://github.com/LDoni/AmpWrap), and downstream analysis in R/RStudio.
 
 It is adapted from [EBosi/phd-microbiome-2026](https://github.com/EBosi/phd-microbiome-2026); its Git history and the original teaching materials are retained.
 
 **Course website:** <https://ldoni.github.io/Microbiologia_Molecolare_2026_2027/>
 
-**SEA4BLUE biostatistics material:** [download `Sea4Blue.zip`](https://ldoni.github.io/Microbiologia_Molecolare_2026_2027/downloads/Sea4Blue.zip)
+**SEA4BLUE biostatistics material:** [download `Sea4Blue.zip`](https://ldoni.github.io/Microbiologia_Molecolare_2026_2027/downloads/Sea4Blue-student.zip)
 
 The website is published from the `gh-pages` branch. If GitHub Pages is not yet enabled in the repository settings, set the source to `Deploy from a branch` and choose `gh-pages`.
 

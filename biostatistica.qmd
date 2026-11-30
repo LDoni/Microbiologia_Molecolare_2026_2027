@@ -4,6 +4,8 @@ toc: true
 page-layout: full
 ---
 
+<p class="lesson-parent"><a href="lab-02-atlantic-microbiome.html"><span class="lang-it">← Lezione 2 · Il microbioma atlantico</span><span class="lang-en">← Class 2 · The Atlantic Microbiome</span></a></p>
+
 ::: {.lang-it}
 # SEA4BLUE Project
 

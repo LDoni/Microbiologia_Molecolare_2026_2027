@@ -1,12 +1,14 @@
-<div class="lang-switch" aria-label="Language switch">
-  <button class="lang-toggle is-active" type="button" data-lang="it">🇮🇹 IT</button>
-  <button class="lang-toggle" type="button" data-lang="en">🇬🇧 EN</button>
+<div class="lang-switch" role="group" aria-label="Lingua / Language">
+  <button class="lang-toggle is-active" type="button" data-lang="it" aria-label="Italiano" aria-pressed="true">IT</button>
+  <button class="lang-toggle" type="button" data-lang="en" aria-label="English" aria-pressed="false">EN</button>
 </div>
 
 <script>
 document.addEventListener("DOMContentLoaded", () => {
   const root = document.documentElement;
-  const buttons = Array.from(document.querySelectorAll(".lang-toggle"));
+  const switcher = document.querySelector(".lang-switch");
+  document.querySelector(".quarto-navbar-tools")?.append(switcher);
+  const buttons = Array.from(switcher.querySelectorAll(".lang-toggle"));
   if (!buttons.length) return;
 
   const stored = localStorage.getItem("molecular-microbiology-lang");
@@ -17,7 +19,9 @@ document.addEventListener("DOMContentLoaded", () => {
     root.lang = lang;
     localStorage.setItem("molecular-microbiology-lang", lang);
     buttons.forEach((button) => {
-      button.classList.toggle("is-active", button.dataset.lang === lang);
+      const active = button.dataset.lang === lang;
+      button.classList.toggle("is-active", active);
+      button.setAttribute("aria-pressed", String(active));
     });
   }
 

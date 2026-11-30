@@ -23,5 +23,10 @@ spades.py -1 ecoli_outbreak/classroom_data/reads/CP008805_R1.fastq.gz -2 ecoli_o
 
 <details><summary><span class="lang-it">Metodi e provenienza</span><span class="lang-en">Methods and provenance</span></summary><p><span class="lang-it">Le FASTQ sono fixture sintetiche indipendenti dagli assembly. Il replay consegna risultati preparati; FastQC analizza i file sintetici e QUAST mostra il confronto preparato per il caso. I dati del caso sono didattici: gli alias delle figure identificano i campioni del registro.</span><span class="lang-en">FASTQ files are synthetic fixtures independent of the assemblies. Replay delivers prepared results; FastQC analyses the synthetic files and QUAST shows the prepared comparison for the case. Case metadata are educational; figure aliases identify samples in the register.</span></p></details>
 
+<nav class="lesson-nav" aria-label="Lezioni / Classes">
+<a href="index.html"><span class="lang-it">Tutte le lezioni</span><span class="lang-en">All classes</span></a>
+<a class="next-class" href="lab-04-virtual-experiment.html"><span class="lang-it">Lezione 4 · La sfida dei fagi</span><span class="lang-en">Class 4 · The Phage Challenge</span></a>
+</nav>
+
 <script src="lab-investigation.js"></script>
 

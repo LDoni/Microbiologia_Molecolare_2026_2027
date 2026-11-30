@@ -10,6 +10,8 @@ execute:
 toc-depth: 2
 ---
 
+<p class="lesson-parent"><a href="lab-02-atlantic-microbiome.html"><span class="lang-it">← Lezione 2 · Il microbioma atlantico</span><span class="lang-en">← Class 2 · The Atlantic Microbiome</span></a> · <a href="lab-04-virtual-experiment.html"><span class="lang-it">Lezione 4 · La sfida dei fagi</span><span class="lang-en">Class 4 · The Phage Challenge</span></a></p>
+
 ::: {.lang-block .lang-it}
 R non è soltanto una calcolatrice e RStudio non è R. **R** è il linguaggio che esegue i comandi; **RStudio** è l'ambiente nel quale scriviamo script, osserviamo oggetti, consultiamo l'help e costruiamo analisi riproducibili.
 

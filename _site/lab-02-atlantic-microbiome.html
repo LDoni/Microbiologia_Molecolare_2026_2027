@@ -30,7 +30,6 @@ ul.task-list li input[type="checkbox"] {
 
 
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
-<script src="site_libs/quarto-nav/headroom.min.js"></script>
 <script src="site_libs/clipboard/clipboard.min.js"></script>
 <script src="site_libs/quarto-search/autocomplete.umd.js"></script>
 <script src="site_libs/quarto-search/fuse.min.js"></script>
@@ -88,7 +87,7 @@ ul.task-list li input[type="checkbox"] {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
-    <span class="navbar-title">Molecular Microbiology 2026/2027</span>
+    <span class="navbar-title">Molecular Microbiology</span>
     </a>
   </div>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Attiva/disattiva la navigazione" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
@@ -96,10 +95,6 @@ ul.task-list li input[type="checkbox"] {
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
-  <li class="nav-item">
-    <a class="nav-link" href="./index.html"> 
-<span class="menu-text">Home</span></a>
-  </li>  
   <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-practical-classes" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Practical Classes</span>
@@ -115,44 +110,17 @@ ul.task-list li input[type="checkbox"] {
   </li>  
         <li>
     <a class="dropdown-item" href="./lab-03-interactive-investigation.html">
- <span class="dropdown-text">LAB 03 · Interactive Investigation</span></a>
+ <span class="dropdown-text">LAB 03 · Outbreak Investigation</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./lab-04-virtual-experiment.html">
- <span class="dropdown-text">LAB 04 · Virtual Experimental Investigation</span></a>
-  </li>  
-    </ul>
-  </li>
-  <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-resources" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Resources</span>
-    </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-resources">    
-        <li>
-    <a class="dropdown-item" href="./programma.html">
- <span class="dropdown-text">Course overview</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./bash.html">
- <span class="dropdown-text">Bash</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./ampwrap.html">
- <span class="dropdown-text">AmpWrap</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./intro-r.html">
- <span class="dropdown-text">Introduction to R</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./biostatistica.html">
- <span class="dropdown-text">Biostatistics</span></a>
+ <span class="dropdown-text">LAB 04 · The Phage Challenge</span></a>
   </li>  
     </ul>
   </li>
   <li class="nav-item">
-    <a class="nav-link" href="https://github.com/LDoni/Microbiologia_Molecolare_2026_2027/blob/main/env/README_lezioni_pratiche.md">
-<span class="menu-text">Setup</span></a>
+    <a class="nav-link" href="./programma.html">
+<span class="menu-text">Course overview</span></a>
   </li>  
 </ul>
           </div> <!-- /navcollapse -->
@@ -202,7 +170,12 @@ ps &lt;- readRDS("materials/Sea4Blue/phyloseq.rds")
 nsamples(ps)
 ntaxa(ps)
 head(data.frame(sample_data(ps)))</code></pre>
-<a href="intro-r.html">R / RStudio</a>
+<p class="lesson-guide">
+<a class="lang-it" href="intro-r.html#r-rstudio-console-e-script-r-rstudio-the-console-and-scripts" target="_blank" rel="noopener">Guida RStudio · usare la Console</a><a class="lang-en" href="intro-r.html#r-rstudio-console-e-script-r-rstudio-the-console-and-scripts" target="_blank" rel="noopener">RStudio guide · using the Console</a>
+</p>
+<p>
+<span class="lang-it">Su un PC non preparato, puoi scaricare il dataset.</span><span class="lang-en">On a computer without the course files, you can download the dataset.</span> <a href="downloads/Sea4Blue-student.zip" download="">Sea4Blue.zip</a>
+</p>
 <p class="mm-decision-task" data-mm-revision="1">
 <strong><span class="lang-it">Da verificare:</span><span class="lang-en">Your task:</span></strong> <span class="lang-it">Controlla se i metadati contengono campioni di controllo e identifica quali devono essere esclusi dalle analisi ecologiche. Registra 17 campioni prima del filtro.</span><span class="lang-en">Identify controls in the metadata and determine which samples should be excluded from the ecological analysis. Verify that the original object contains 17 samples.</span>
 </p>
@@ -266,11 +239,17 @@ adonis2(bray ~ Zone, data=meta_rel, permutations=999)
 disp &lt;- betadisper(bray, group=meta_rel$Zone)
 set.seed(42)
 permutest(disp, permutations=999)</code></pre>
-<a href="data-curation/lab02/analysis_summary.csv">Statistical summary CSV</a> · <a href="scripts/lab02/analyze_lab02.R">Verified R script</a> · <a href="biostatistica.html">Statistics / Statistica</a>
+<a href="data-curation/lab02/analysis_summary.csv">Statistical summary CSV</a> · <a href="scripts/lab02/analyze_lab02.R">Verified R script</a>
+<p class="lesson-guide">
+<a href="biostatistica.html" target="_blank" rel="noopener"><span class="lang-it">Approfondimento · analisi SEA4BLUE</span><span class="lang-en">Further reading · the SEA4BLUE analysis</span></a>
+</p>
 <p class="mm-decision-task" data-mm-revision="1">
 <strong><span class="lang-it">Da verificare:</span><span class="lang-en">Your task:</span></strong> <span class="lang-it">Interpreta R² = 0,4872 e p = 0,001 insieme al test di dispersione. Scrivi ciò che i risultati supportano e un’ipotesi alternativa legata a una covariata ambientale.</span><span class="lang-en">Interpret R² = 0.4872 and p = 0.001 alongside the dispersion test. State what the results support and one alternative explanation involving an environmental covariate.</span>
 </p>
 <p></p></template><p></p>
+<nav class="lesson-nav" aria-label="Lezioni / Classes">
+<a href="index.html"><span class="lang-it">Tutte le lezioni</span><span class="lang-en">All classes</span></a> <a class="next-class" href="lab-03-interactive-investigation.html"><span class="lang-it">Lezione 3 · Indagine del focolaio</span><span class="lang-en">Class 3 · Outbreak Investigation</span></a>
+</nav>
 <script src="lab-community-config.js"></script>
 <script src="lab-investigation.js"></script>
 
@@ -278,15 +257,17 @@ permutest(disp, permutations=999)</code></pre>
 </section>
 
 </main> <!-- /main -->
-<div class="lang-switch" aria-label="Language switch">
-  <button class="lang-toggle is-active" type="button" data-lang="it">🇮🇹 IT</button>
-  <button class="lang-toggle" type="button" data-lang="en">🇬🇧 EN</button>
+<div class="lang-switch" role="group" aria-label="Lingua / Language">
+  <button class="lang-toggle is-active" type="button" data-lang="it" aria-label="Italiano" aria-pressed="true">IT</button>
+  <button class="lang-toggle" type="button" data-lang="en" aria-label="English" aria-pressed="false">EN</button>
 </div>
 
 <script>
 document.addEventListener("DOMContentLoaded", () => {
   const root = document.documentElement;
-  const buttons = Array.from(document.querySelectorAll(".lang-toggle"));
+  const switcher = document.querySelector(".lang-switch");
+  document.querySelector(".quarto-navbar-tools")?.append(switcher);
+  const buttons = Array.from(switcher.querySelectorAll(".lang-toggle"));
   if (!buttons.length) return;
 
   const stored = localStorage.getItem("molecular-microbiology-lang");
@@ -297,7 +278,9 @@ document.addEventListener("DOMContentLoaded", () => {
     root.lang = lang;
     localStorage.setItem("molecular-microbiology-lang", lang);
     buttons.forEach((button) => {
-      button.classList.toggle("is-active", button.dataset.lang === lang);
+      const active = button.dataset.lang === lang;
+      button.classList.toggle("is-active", active);
+      button.setAttribute("aria-pressed", String(active));
     });
   }
 
@@ -314,18 +297,16 @@ document.addEventListener("DOMContentLoaded", () => {
   "use strict";
   const translations = {
     "Practical Classes": ["Lezioni pratiche", "Practical Classes"],
-    "Resources": ["Risorse", "Resources"],
     "Course overview": ["Programma del corso", "Course overview"],
-    "Introduction to R": ["Introduzione a R", "Introduction to R"],
-    "Biostatistics": ["Biostatistica", "Biostatistics"],
-    "Setup": ["Installazione", "Setup"],
-    "LAB 01 · From FASTQ to ASVs": ["LAB 01 · Dalle reads alle ASV", "LAB 01 · From FASTQ to ASVs"],
+    "LAB 01 · From FASTQ to ASVs": ["LAB 01 · Da FASTQ ad ASV", "LAB 01 · From FASTQ to ASVs"],
     "LAB 02 · The Atlantic Microbiome": ["LAB 02 · Il microbioma atlantico", "LAB 02 · The Atlantic Microbiome"],
-    "LAB 03 · Interactive Investigation": ["LAB 03 · Indagine del ristorante", "LAB 03 · Interactive Investigation"],
-    "LAB 04 · Virtual Experimental Investigation": ["LAB 04 · La sfida dei fagi", "LAB 04 · Virtual Experimental Investigation"]
+    "LAB 03 · Outbreak Investigation": ["LAB 03 · Indagine del focolaio", "LAB 03 · Outbreak Investigation"],
+    "LAB 04 · The Phage Challenge": ["LAB 04 · La sfida dei fagi", "LAB 04 · The Phage Challenge"]
   };
   function localize() {
     const index = document.documentElement.classList.contains("lang-en") ? 1 : 0;
+    const brand = document.querySelector(".navbar-title");
+    if (brand) brand.textContent = ["Microbiologia Molecolare", "Molecular Microbiology"][index];
     document.querySelectorAll(".navbar a.nav-link, .navbar .dropdown-item").forEach(function (el) {
       const labelNode = el.querySelector(".menu-text") || el;
       const label = el.dataset.mmNavKey || labelNode.textContent.trim();
@@ -832,7 +813,7 @@ document.addEventListener("DOMContentLoaded", () => {
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>Molecular Microbiology · University of Genoa · 2026/2027</p>
+<p>Molecular Microbiology · 2026/2027</p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;

@@ -3,18 +3,16 @@
   "use strict";
   const translations = {
     "Practical Classes": ["Lezioni pratiche", "Practical Classes"],
-    "Resources": ["Risorse", "Resources"],
     "Course overview": ["Programma del corso", "Course overview"],
-    "Introduction to R": ["Introduzione a R", "Introduction to R"],
-    "Biostatistics": ["Biostatistica", "Biostatistics"],
-    "Setup": ["Installazione", "Setup"],
-    "LAB 01 · From FASTQ to ASVs": ["LAB 01 · Dalle reads alle ASV", "LAB 01 · From FASTQ to ASVs"],
+    "LAB 01 · From FASTQ to ASVs": ["LAB 01 · Da FASTQ ad ASV", "LAB 01 · From FASTQ to ASVs"],
     "LAB 02 · The Atlantic Microbiome": ["LAB 02 · Il microbioma atlantico", "LAB 02 · The Atlantic Microbiome"],
-    "LAB 03 · Interactive Investigation": ["LAB 03 · Indagine del ristorante", "LAB 03 · Interactive Investigation"],
-    "LAB 04 · Virtual Experimental Investigation": ["LAB 04 · La sfida dei fagi", "LAB 04 · Virtual Experimental Investigation"]
+    "LAB 03 · Outbreak Investigation": ["LAB 03 · Indagine del focolaio", "LAB 03 · Outbreak Investigation"],
+    "LAB 04 · The Phage Challenge": ["LAB 04 · La sfida dei fagi", "LAB 04 · The Phage Challenge"]
   };
   function localize() {
     const index = document.documentElement.classList.contains("lang-en") ? 1 : 0;
+    const brand = document.querySelector(".navbar-title");
+    if (brand) brand.textContent = ["Microbiologia Molecolare", "Molecular Microbiology"][index];
     document.querySelectorAll(".navbar a.nav-link, .navbar .dropdown-item").forEach(function (el) {
       const labelNode = el.querySelector(".menu-text") || el;
       const label = el.dataset.mmNavKey || labelNode.textContent.trim();

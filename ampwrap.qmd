@@ -3,6 +3,8 @@ title: "Pretrattamento con AmpWrap"
 subtitle: "Metabarcoding 16S rRNA"
 ---
 
+<p class="lesson-parent"><a href="lab-01-fastq-asv.html"><span class="lang-it">← Lezione 1 · Da FASTQ ad ASV</span><span class="lang-en">← Class 1 · From FASTQ to ASVs</span></a></p>
+
 ::: {.lang-block .lang-it}
 ## AmpWrap nella lezione pratica
 

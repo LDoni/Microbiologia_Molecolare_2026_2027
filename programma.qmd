@@ -16,7 +16,7 @@ Alla fine della giornata sarete in grado di:
 
 ## Struttura delle 8 ore
 
-### Lezioni pratiche aggiuntivi
+### Lezioni pratiche aggiuntive
 
 Quattro sessioni autonome da 150 minuti: [LAB01](lab-01-fastq-asv.qmd) reads→ASV,
 [LAB02](lab-02-atlantic-microbiome.qmd) comunità atlantiche,

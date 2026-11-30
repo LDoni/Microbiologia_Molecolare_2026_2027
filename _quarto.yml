@@ -33,36 +33,24 @@ website:
   repo-url: "https://github.com/LDoni/Microbiologia_Molecolare_2026_2027"
   repo-actions: [source, issue]
   navbar:
+    title: "Molecular Microbiology"
+    pinned: true
     background: primary
     left:
-      - text: "Home"
-        href: index.qmd
       - text: "Practical Classes"
         menu:
           - text: "LAB 01 · From FASTQ to ASVs"
             href: lab-01-fastq-asv.qmd
           - text: "LAB 02 · The Atlantic Microbiome"
             href: lab-02-atlantic-microbiome.qmd
-          - text: "LAB 03 · Interactive Investigation"
+          - text: "LAB 03 · Outbreak Investigation"
             href: lab-03-interactive-investigation.qmd
-          - text: "LAB 04 · Virtual Experimental Investigation"
+          - text: "LAB 04 · The Phage Challenge"
             href: lab-04-virtual-experiment.qmd
-      - text: "Resources"
-        menu:
-          - text: "Course overview"
-            href: programma.qmd
-          - text: "Bash"
-            href: bash.qmd
-          - text: "AmpWrap"
-            href: ampwrap.qmd
-          - text: "Introduction to R"
-            href: intro-r.qmd
-          - text: "Biostatistics"
-            href: biostatistica.qmd
-      - text: "Setup"
-        href: "https://github.com/LDoni/Microbiologia_Molecolare_2026_2027/blob/main/env/README_lezioni_pratiche.md"
+      - text: "Course overview"
+        href: programma.qmd
   page-footer:
-    left: "Molecular Microbiology · University of Genoa · 2026/2027"
+    left: "Molecular Microbiology · 2026/2027"
     right:
       - icon: github
         href: "https://github.com/LDoni/Microbiologia_Molecolare_2026_2027"

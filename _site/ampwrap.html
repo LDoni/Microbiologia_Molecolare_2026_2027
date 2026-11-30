@@ -65,7 +65,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <script src="site_libs/quarto-nav/quarto-nav.js"></script>
-<script src="site_libs/quarto-nav/headroom.min.js"></script>
 <script src="site_libs/clipboard/clipboard.min.js"></script>
 <script src="site_libs/quarto-search/autocomplete.umd.js"></script>
 <script src="site_libs/quarto-search/fuse.min.js"></script>
@@ -126,7 +125,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
-    <span class="navbar-title">Molecular Microbiology 2026/2027</span>
+    <span class="navbar-title">Molecular Microbiology</span>
     </a>
   </div>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Attiva/disattiva la navigazione" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
@@ -134,10 +133,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </button>
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
-  <li class="nav-item">
-    <a class="nav-link" href="./index.html"> 
-<span class="menu-text">Home</span></a>
-  </li>  
   <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-practical-classes" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Practical Classes</span>
@@ -153,44 +148,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>  
         <li>
     <a class="dropdown-item" href="./lab-03-interactive-investigation.html">
- <span class="dropdown-text">LAB 03 · Interactive Investigation</span></a>
+ <span class="dropdown-text">LAB 03 · Outbreak Investigation</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./lab-04-virtual-experiment.html">
- <span class="dropdown-text">LAB 04 · Virtual Experimental Investigation</span></a>
-  </li>  
-    </ul>
-  </li>
-  <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-resources" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Resources</span>
-    </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-resources">    
-        <li>
-    <a class="dropdown-item" href="./programma.html">
- <span class="dropdown-text">Course overview</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./bash.html">
- <span class="dropdown-text">Bash</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./ampwrap.html">
- <span class="dropdown-text">AmpWrap</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./intro-r.html">
- <span class="dropdown-text">Introduction to R</span></a>
-  </li>  
-        <li>
-    <a class="dropdown-item" href="./biostatistica.html">
- <span class="dropdown-text">Biostatistics</span></a>
+ <span class="dropdown-text">LAB 04 · The Phage Challenge</span></a>
   </li>  
     </ul>
   </li>
   <li class="nav-item">
-    <a class="nav-link" href="https://github.com/LDoni/Microbiologia_Molecolare_2026_2027/blob/main/env/README_lezioni_pratiche.md">
-<span class="menu-text">Setup</span></a>
+    <a class="nav-link" href="./programma.html">
+<span class="menu-text">Course overview</span></a>
   </li>  
 </ul>
           </div> <!-- /navcollapse -->
@@ -241,6 +209,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </header>
 
 
+<p class="lesson-parent">
+<a href="lab-01-fastq-asv.html"><span class="lang-it">← Lezione 1 · Da FASTQ ad ASV</span><span class="lang-en">← Class 1 · From FASTQ to ASVs</span></a>
+</p>
 <section id="ampwrap-nella-lezione-pratica" class="level2 lang-block lang-it">
 <h2 class="anchored" data-anchor-id="ampwrap-nella-lezione-pratica">AmpWrap nella lezione pratica</h2>
 <p>In aula FastQC e MultiQC lavorano sui FASTQ del test. Il comando AmpWrap del corso mostra i percorsi degli output dello stesso test, preparati dal docente su ogni PC.</p>
@@ -287,15 +258,17 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 
 </main> <!-- /main -->
-<div class="lang-switch" aria-label="Language switch">
-  <button class="lang-toggle is-active" type="button" data-lang="it">🇮🇹 IT</button>
-  <button class="lang-toggle" type="button" data-lang="en">🇬🇧 EN</button>
+<div class="lang-switch" role="group" aria-label="Lingua / Language">
+  <button class="lang-toggle is-active" type="button" data-lang="it" aria-label="Italiano" aria-pressed="true">IT</button>
+  <button class="lang-toggle" type="button" data-lang="en" aria-label="English" aria-pressed="false">EN</button>
 </div>
 
 <script>
 document.addEventListener("DOMContentLoaded", () => {
   const root = document.documentElement;
-  const buttons = Array.from(document.querySelectorAll(".lang-toggle"));
+  const switcher = document.querySelector(".lang-switch");
+  document.querySelector(".quarto-navbar-tools")?.append(switcher);
+  const buttons = Array.from(switcher.querySelectorAll(".lang-toggle"));
   if (!buttons.length) return;
 
   const stored = localStorage.getItem("molecular-microbiology-lang");
@@ -306,7 +279,9 @@ document.addEventListener("DOMContentLoaded", () => {
     root.lang = lang;
     localStorage.setItem("molecular-microbiology-lang", lang);
     buttons.forEach((button) => {
-      button.classList.toggle("is-active", button.dataset.lang === lang);
+      const active = button.dataset.lang === lang;
+      button.classList.toggle("is-active", active);
+      button.setAttribute("aria-pressed", String(active));
     });
   }
 
@@ -323,18 +298,16 @@ document.addEventListener("DOMContentLoaded", () => {
   "use strict";
   const translations = {
     "Practical Classes": ["Lezioni pratiche", "Practical Classes"],
-    "Resources": ["Risorse", "Resources"],
     "Course overview": ["Programma del corso", "Course overview"],
-    "Introduction to R": ["Introduzione a R", "Introduction to R"],
-    "Biostatistics": ["Biostatistica", "Biostatistics"],
-    "Setup": ["Installazione", "Setup"],
-    "LAB 01 · From FASTQ to ASVs": ["LAB 01 · Dalle reads alle ASV", "LAB 01 · From FASTQ to ASVs"],
+    "LAB 01 · From FASTQ to ASVs": ["LAB 01 · Da FASTQ ad ASV", "LAB 01 · From FASTQ to ASVs"],
     "LAB 02 · The Atlantic Microbiome": ["LAB 02 · Il microbioma atlantico", "LAB 02 · The Atlantic Microbiome"],
-    "LAB 03 · Interactive Investigation": ["LAB 03 · Indagine del ristorante", "LAB 03 · Interactive Investigation"],
-    "LAB 04 · Virtual Experimental Investigation": ["LAB 04 · La sfida dei fagi", "LAB 04 · Virtual Experimental Investigation"]
+    "LAB 03 · Outbreak Investigation": ["LAB 03 · Indagine del focolaio", "LAB 03 · Outbreak Investigation"],
+    "LAB 04 · The Phage Challenge": ["LAB 04 · La sfida dei fagi", "LAB 04 · The Phage Challenge"]
   };
   function localize() {
     const index = document.documentElement.classList.contains("lang-en") ? 1 : 0;
+    const brand = document.querySelector(".navbar-title");
+    if (brand) brand.textContent = ["Microbiologia Molecolare", "Molecular Microbiology"][index];
     document.querySelectorAll(".navbar a.nav-link, .navbar .dropdown-item").forEach(function (el) {
       const labelNode = el.querySelector(".menu-text") || el;
       const label = el.dataset.mmNavKey || labelNode.textContent.trim();
@@ -841,7 +814,7 @@ document.addEventListener("DOMContentLoaded", () => {
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>Molecular Microbiology · University of Genoa · 2026/2027</p>
+<p>Molecular Microbiology · 2026/2027</p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;

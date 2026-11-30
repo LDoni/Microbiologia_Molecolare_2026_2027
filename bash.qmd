@@ -1,8 +1,11 @@
 ---
 title: "Bash essenziale per il metabarcoding"
-subtitle: "Una lezione pratica di 60 minuti per chi parte da zero"
+subtitle: "Guida al terminale e ai file per la lezione 1"
 description: "Terminale, percorsi, organizzazione dei file, controllo dei FASTQ compressi, pipe, log e ambienti Conda."
 ---
+
+<p class="lesson-parent"><a href="lab-01-fastq-asv.html"><span class="lang-it">← Lezione 1 · Da FASTQ ad ASV</span><span class="lang-en">← Class 1 · From FASTQ to ASVs</span></a></p>
+<p><span class="lang-it">Guida di consultazione. In aula segui i comandi della lezione 1.</span><span class="lang-en">Reference guide. In class, follow the commands in class 1.</span></p>
 
 ::: {.lang-it}
 Bash non è una lista di comandi da imparare a memoria. È un modo preciso e riproducibile per dire al computer **dove sono i dati**, **quale programma deve usarli** e **dove devono finire i risultati**.
