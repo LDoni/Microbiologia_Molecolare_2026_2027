@@ -138,19 +138,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <ul class="dropdown-menu" aria-labelledby="nav-menu-practical-classes">
         <li>
     <a class="dropdown-item" href="./lab-01-fastq-asv.html">
- <span class="dropdown-text">LAB 01 · From FASTQ to ASVs</span></a>
+ <span class="dropdown-text">LAB 01 · Linux and AmpWrap</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./lab-02-atlantic-microbiome.html">
- <span class="dropdown-text">LAB 02 · The Atlantic Microbiome</span></a>
+ <span class="dropdown-text">LAB 02 · R and the Atlantic Microbiome</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./lab-03-interactive-investigation.html">
- <span class="dropdown-text">LAB 03 · Outbreak Investigation</span></a>
+ <span class="dropdown-text">LAB 03 · Genomic Outbreak Investigation</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./lab-04-virtual-experiment.html">
- <span class="dropdown-text">LAB 04 · The Phage Challenge</span></a>
+ <span class="dropdown-text">LAB 04 · Phage–Host Interactions</span></a>
   </li>  
     </ul>
   </li>
@@ -226,15 +226,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <p class="lesson-parent">
-<a href="lab-02-atlantic-microbiome.html"><span class="lang-it">← Lezione 2 · Il microbioma atlantico</span><span class="lang-en">← Class 2 · The Atlantic Microbiome</span></a> · <a href="lab-04-virtual-experiment.html"><span class="lang-it">Lezione 4 · La sfida dei fagi</span><span class="lang-en">Class 4 · The Phage Challenge</span></a>
+<a href="lab-02-atlantic-microbiome.html"><span class="lang-it">← Lezione 2 · R e biostatistica del microbioma atlantico</span><span class="lang-en">← Class 2 · R and the Atlantic Microbiome</span></a> · <a href="lab-04-virtual-experiment.html"><span class="lang-it">Lezione 4 · Interazioni fago–ospite</span><span class="lang-en">Class 4 · Phage–Host Interactions</span></a>
 </p>
 <div class="lang-block lang-it">
 <p>R non è soltanto una calcolatrice e RStudio non è R. <strong>R</strong> è il linguaggio che esegue i comandi; <strong>RStudio</strong> è l’ambiente nel quale scriviamo script, osserviamo oggetti, consultiamo l’help e costruiamo analisi riproducibili.</p>
-<p>Questa lezione dura circa <strong>60 minuti</strong> ed è pensata per chi non ha mai programmato. Useremo un piccolo dataset microbiologico creato direttamente nella sessione, senza bisogno di scaricare file aggiuntivi.</p>
 </div>
 <div class="lang-block lang-en">
 <p>R is not only a calculator, and RStudio is not R. <strong>R</strong> is the language that executes commands; <strong>RStudio</strong> is the environment in which we write scripts, inspect objects, read documentation, and build reproducible analyses.</p>
-<p>This lesson takes approximately <strong>60 minutes</strong> and is designed for learners with no previous programming experience. We will use a small microbiology dataset created directly in the session, with no additional downloads required.</p>
 </div>
 <section id="obiettivi-della-lezione-learning-goals" class="level2">
 <h2 class="anchored" data-anchor-id="obiettivi-della-lezione-learning-goals">Obiettivi della lezione / Learning goals</h2>
@@ -1811,10 +1809,10 @@ document.addEventListener("DOMContentLoaded", () => {
   const translations = {
     "Practical Classes": ["Lezioni pratiche", "Practical Classes"],
     "Course overview": ["Programma del corso", "Course overview"],
-    "LAB 01 · From FASTQ to ASVs": ["LAB 01 · Da FASTQ ad ASV", "LAB 01 · From FASTQ to ASVs"],
-    "LAB 02 · The Atlantic Microbiome": ["LAB 02 · Il microbioma atlantico", "LAB 02 · The Atlantic Microbiome"],
-    "LAB 03 · Outbreak Investigation": ["LAB 03 · Indagine del focolaio", "LAB 03 · Outbreak Investigation"],
-    "LAB 04 · The Phage Challenge": ["LAB 04 · La sfida dei fagi", "LAB 04 · The Phage Challenge"]
+    "LAB 01 · Linux and AmpWrap": ["LAB 01 · Linux e AmpWrap", "LAB 01 · Linux and AmpWrap"],
+    "LAB 02 · R and the Atlantic Microbiome": ["LAB 02 · R e biostatistica del microbioma atlantico", "LAB 02 · R and the Atlantic Microbiome"],
+    "LAB 03 · Genomic Outbreak Investigation": ["LAB 03 · Indagine genomica di un focolaio", "LAB 03 · Genomic Outbreak Investigation"],
+    "LAB 04 · Phage–Host Interactions": ["LAB 04 · Interazioni fago–ospite", "LAB 04 · Phage–Host Interactions"]
   };
   function localize() {
     const index = document.documentElement.classList.contains("lang-en") ? 1 : 0;

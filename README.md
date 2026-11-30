@@ -10,7 +10,7 @@ It is adapted from [EBosi/phd-microbiome-2026](https://github.com/EBosi/phd-micr
 
 **Course website:** <https://ldoni.github.io/Microbiologia_Molecolare_2026_2027/>
 
-**SEA4BLUE biostatistics material:** [download `Sea4Blue.zip`](https://ldoni.github.io/Microbiologia_Molecolare_2026_2027/downloads/Sea4Blue-student.zip)
+**SEA4BLUE data:** [`materials/Sea4Blue/`](materials/Sea4Blue/) in the course repository.
 
 The website is published from the `gh-pages` branch. If GitHub Pages is not yet enabled in the repository settings, set the source to `Deploy from a branch` and choose `gh-pages`.
 

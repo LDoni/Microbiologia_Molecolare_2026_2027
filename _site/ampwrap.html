@@ -140,19 +140,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <ul class="dropdown-menu" aria-labelledby="nav-menu-practical-classes">
         <li>
     <a class="dropdown-item" href="./lab-01-fastq-asv.html">
- <span class="dropdown-text">LAB 01 · From FASTQ to ASVs</span></a>
+ <span class="dropdown-text">LAB 01 · Linux and AmpWrap</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./lab-02-atlantic-microbiome.html">
- <span class="dropdown-text">LAB 02 · The Atlantic Microbiome</span></a>
+ <span class="dropdown-text">LAB 02 · R and the Atlantic Microbiome</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./lab-03-interactive-investigation.html">
- <span class="dropdown-text">LAB 03 · Outbreak Investigation</span></a>
+ <span class="dropdown-text">LAB 03 · Genomic Outbreak Investigation</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./lab-04-virtual-experiment.html">
- <span class="dropdown-text">LAB 04 · The Phage Challenge</span></a>
+ <span class="dropdown-text">LAB 04 · Phage–Host Interactions</span></a>
   </li>  
     </ul>
   </li>
@@ -210,20 +210,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <p class="lesson-parent">
-<a href="lab-01-fastq-asv.html"><span class="lang-it">← Lezione 1 · Da FASTQ ad ASV</span><span class="lang-en">← Class 1 · From FASTQ to ASVs</span></a>
+<a href="lab-01-fastq-asv.html"><span class="lang-it">← Lezione 1 · Linux e AmpWrap</span><span class="lang-en">← Class 1 · Linux and AmpWrap</span></a>
 </p>
 <section id="ampwrap-nella-lezione-pratica" class="level2 lang-block lang-it">
 <h2 class="anchored" data-anchor-id="ampwrap-nella-lezione-pratica">AmpWrap nella lezione pratica</h2>
-<p>In aula FastQC e MultiQC lavorano sui FASTQ del test. Il comando AmpWrap del corso mostra i percorsi degli output dello stesso test, preparati dal docente su ogni PC.</p>
+<p>In aula FastQC e MultiQC lavorano sui FASTQ del test. Il comando AmpWrap del corso mostra i percorsi degli output dello stesso test.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">ampwrap</span> short</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Apri nel gestore file il percorso indicato accanto a <code>Report</code>. Cerca i conteggi prima e dopo filtraggio, unione delle coppie e rimozione delle chimere. Dividi il conteggio dopo un passaggio per quello prima dello stesso passaggio. Moltiplica per 100 per ottenere la percentuale trattenuta.</p>
+<p>Esegui il comando <code>cd</code> indicato nell’output e leggi il report con <code>cat final_report.txt</code>. Cerca i conteggi prima e dopo filtraggio, unione delle coppie e rimozione delle chimere. Dividi il conteggio dopo un passaggio per quello prima dello stesso passaggio. Moltiplica per 100 per ottenere la percentuale trattenuta.</p>
 <p>Apri la tabella delle ASV per contare le varianti e il file della tassonomia per vedere a quali gruppi sono state assegnate. Annota da quale file hai ricavato ogni valore.</p>
 </section>
 <section id="ampwrap-in-the-practical-class" class="level2 lang-block lang-en">
 <h2 class="anchored" data-anchor-id="ampwrap-in-the-practical-class">AmpWrap in the practical class</h2>
-<p>In class, FastQC and MultiQC run on the test FASTQ files. The classroom AmpWrap command displays the paths to the outputs of the same test, prepared by the instructor on each computer.</p>
+<p>In class, FastQC and MultiQC run on the test FASTQ files. The classroom AmpWrap command displays the paths to the outputs of the same test.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">ampwrap</span> short</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Open the path labelled <code>Report</code> in the file manager. Find the counts before and after filtering, read merging and chimera removal. Divide the count after a step by the count before that same step. Multiply by 100 to obtain the percentage retained.</p>
+<p>Run the <code>cd</code> command shown in the output and read the report with <code>cat final_report.txt</code>. Find the counts before and after filtering, read merging and chimera removal. Divide the count after a step by the count before that same step. Multiply by 100 to obtain the percentage retained.</p>
 <p>Open the ASV table to count variants and the taxonomy file to see which groups the variants were assigned to. Record which file you used for each value.</p>
 </section>
 <section id="workflow-ampwrap" class="level2">
@@ -299,10 +299,10 @@ document.addEventListener("DOMContentLoaded", () => {
   const translations = {
     "Practical Classes": ["Lezioni pratiche", "Practical Classes"],
     "Course overview": ["Programma del corso", "Course overview"],
-    "LAB 01 · From FASTQ to ASVs": ["LAB 01 · Da FASTQ ad ASV", "LAB 01 · From FASTQ to ASVs"],
-    "LAB 02 · The Atlantic Microbiome": ["LAB 02 · Il microbioma atlantico", "LAB 02 · The Atlantic Microbiome"],
-    "LAB 03 · Outbreak Investigation": ["LAB 03 · Indagine del focolaio", "LAB 03 · Outbreak Investigation"],
-    "LAB 04 · The Phage Challenge": ["LAB 04 · La sfida dei fagi", "LAB 04 · The Phage Challenge"]
+    "LAB 01 · Linux and AmpWrap": ["LAB 01 · Linux e AmpWrap", "LAB 01 · Linux and AmpWrap"],
+    "LAB 02 · R and the Atlantic Microbiome": ["LAB 02 · R e biostatistica del microbioma atlantico", "LAB 02 · R and the Atlantic Microbiome"],
+    "LAB 03 · Genomic Outbreak Investigation": ["LAB 03 · Indagine genomica di un focolaio", "LAB 03 · Genomic Outbreak Investigation"],
+    "LAB 04 · Phage–Host Interactions": ["LAB 04 · Interazioni fago–ospite", "LAB 04 · Phage–Host Interactions"]
   };
   function localize() {
     const index = document.documentElement.classList.contains("lang-en") ? 1 : 0;

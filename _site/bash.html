@@ -138,19 +138,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <ul class="dropdown-menu" aria-labelledby="nav-menu-practical-classes">
         <li>
     <a class="dropdown-item" href="./lab-01-fastq-asv.html">
- <span class="dropdown-text">LAB 01 · From FASTQ to ASVs</span></a>
+ <span class="dropdown-text">LAB 01 · Linux and AmpWrap</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./lab-02-atlantic-microbiome.html">
- <span class="dropdown-text">LAB 02 · The Atlantic Microbiome</span></a>
+ <span class="dropdown-text">LAB 02 · R and the Atlantic Microbiome</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./lab-03-interactive-investigation.html">
- <span class="dropdown-text">LAB 03 · Outbreak Investigation</span></a>
+ <span class="dropdown-text">LAB 03 · Genomic Outbreak Investigation</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./lab-04-virtual-experiment.html">
- <span class="dropdown-text">LAB 04 · The Phage Challenge</span></a>
+ <span class="dropdown-text">LAB 04 · Phage–Host Interactions</span></a>
   </li>  
     </ul>
   </li>
@@ -205,14 +205,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <p class="lesson-parent">
-<a href="lab-01-fastq-asv.html"><span class="lang-it">← Lezione 1 · Da FASTQ ad ASV</span><span class="lang-en">← Class 1 · From FASTQ to ASVs</span></a>
+<a href="lab-01-fastq-asv.html"><span class="lang-it">← Lezione 1 · Linux e AmpWrap</span><span class="lang-en">← Class 1 · Linux and AmpWrap</span></a>
 </p>
 <p>
 <span class="lang-it">Guida di consultazione. In aula segui i comandi della lezione 1.</span><span class="lang-en">Reference guide. In class, follow the commands in class 1.</span>
 </p>
 <div class="lang-it">
 <p>Bash non è una lista di comandi da imparare a memoria. È un modo preciso e riproducibile per dire al computer <strong>dove sono i dati</strong>, <strong>quale programma deve usarli</strong> e <strong>dove devono finire i risultati</strong>.</p>
-<p>Questa lezione dura circa <strong>60 minuti</strong> ed è pensata per chi non ha mai usato un terminale. Lavoreremo su un piccolo progetto di esempio con file FASTQ compressi, organizzato come un’analisi reale.</p>
+<p>Lavoreremo su un piccolo progetto di esempio con file FASTQ compressi, organizzato come un’analisi reale.</p>
 <section id="obiettivi-della-lezione" class="level2">
 <h2 class="anchored" data-anchor-id="obiettivi-della-lezione">Obiettivi della lezione</h2>
 <p>Alla fine della lezione sarai in grado di:</p>
@@ -338,7 +338,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="preparare-il-progetto-di-esercitazione" class="level2">
 <h2 class="anchored" data-anchor-id="preparare-il-progetto-di-esercitazione">0. Preparare il progetto di esercitazione</h2>
-<p>Questa preparazione richiede circa un minuto e può essere eseguita dal docente prima della lezione. Copia e incolla l’intero blocco seguente. Crea un progetto nella tua home Linux e quattro piccoli FASTQ compressi. Non è necessario comprendere ora ogni carattere del blocco: i costrutti utilizzati verranno incontrati durante la lezione.</p>
+<p>Questa preparazione richiede circa un minuto. Copia e incolla l’intero blocco seguente. Crea un progetto nella tua home Linux e quattro piccoli FASTQ compressi. Non è necessario comprendere ora ogni carattere del blocco: i costrutti utilizzati verranno incontrati durante la lezione.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> <span class="st">"</span><span class="va">$HOME</span><span class="st">/microbiome-bash-lab"</span>/<span class="dt">{input</span><span class="op">,</span><span class="dt">metadata</span><span class="op">,</span><span class="dt">output</span><span class="op">,</span><span class="dt">logs</span><span class="op">,</span><span class="dt">notes}</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="st">"</span><span class="va">$HOME</span><span class="st">/microbiome-bash-lab"</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -788,7 +788,7 @@ QUALITA</code></pre>
 </div>
 </div>
 <div class="callout-body-container callout-body">
-<p>I log permettono di ricostruire ciò che è successo, individuare errori e comunicare al docente o a un collaboratore l’esatto messaggio prodotto dal programma.</p>
+<p>I log permettono di ricostruire ciò che è successo, individuare errori e condividere l’esatto messaggio prodotto dal programma.</p>
 </div>
 </div>
 <hr>
@@ -1215,7 +1215,7 @@ QUALITA</code></pre>
 </section>
 <section id="prepare-the-practice-project" class="level2">
 <h2 class="anchored" data-anchor-id="prepare-the-practice-project">0. Prepare the practice project</h2>
-<p>This setup takes about one minute and can be done by the instructor before class. Copy and paste the whole block. It creates a project in your Linux home folder and four small compressed FASTQ files. You do not need to understand every character yet.</p>
+<p>This setup takes about one minute. Copy and paste the whole block. It creates a project in your Linux home folder and four small compressed FASTQ files. You do not need to understand every character yet.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb54"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> <span class="st">"</span><span class="va">$HOME</span><span class="st">/microbiome-bash-lab"</span>/<span class="dt">{input</span><span class="op">,</span><span class="dt">metadata</span><span class="op">,</span><span class="dt">output</span><span class="op">,</span><span class="dt">logs</span><span class="op">,</span><span class="dt">notes}</span></span>
 <span id="cb54-2"><a href="#cb54-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="st">"</span><span class="va">$HOME</span><span class="st">/microbiome-bash-lab"</span></span>
 <span id="cb54-3"><a href="#cb54-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -1628,10 +1628,10 @@ document.addEventListener("DOMContentLoaded", () => {
   const translations = {
     "Practical Classes": ["Lezioni pratiche", "Practical Classes"],
     "Course overview": ["Programma del corso", "Course overview"],
-    "LAB 01 · From FASTQ to ASVs": ["LAB 01 · Da FASTQ ad ASV", "LAB 01 · From FASTQ to ASVs"],
-    "LAB 02 · The Atlantic Microbiome": ["LAB 02 · Il microbioma atlantico", "LAB 02 · The Atlantic Microbiome"],
-    "LAB 03 · Outbreak Investigation": ["LAB 03 · Indagine del focolaio", "LAB 03 · Outbreak Investigation"],
-    "LAB 04 · The Phage Challenge": ["LAB 04 · La sfida dei fagi", "LAB 04 · The Phage Challenge"]
+    "LAB 01 · Linux and AmpWrap": ["LAB 01 · Linux e AmpWrap", "LAB 01 · Linux and AmpWrap"],
+    "LAB 02 · R and the Atlantic Microbiome": ["LAB 02 · R e biostatistica del microbioma atlantico", "LAB 02 · R and the Atlantic Microbiome"],
+    "LAB 03 · Genomic Outbreak Investigation": ["LAB 03 · Indagine genomica di un focolaio", "LAB 03 · Genomic Outbreak Investigation"],
+    "LAB 04 · Phage–Host Interactions": ["LAB 04 · Interazioni fago–ospite", "LAB 04 · Phage–Host Interactions"]
   };
   function localize() {
     const index = document.documentElement.classList.contains("lang-en") ? 1 : 0;

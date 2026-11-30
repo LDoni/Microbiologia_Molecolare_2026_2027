@@ -39,13 +39,13 @@ website:
     left:
       - text: "Practical Classes"
         menu:
-          - text: "LAB 01 · From FASTQ to ASVs"
+          - text: "LAB 01 · Linux and AmpWrap"
             href: lab-01-fastq-asv.qmd
-          - text: "LAB 02 · The Atlantic Microbiome"
+          - text: "LAB 02 · R and the Atlantic Microbiome"
             href: lab-02-atlantic-microbiome.qmd
-          - text: "LAB 03 · Outbreak Investigation"
+          - text: "LAB 03 · Genomic Outbreak Investigation"
             href: lab-03-interactive-investigation.qmd
-          - text: "LAB 04 · The Phage Challenge"
+          - text: "LAB 04 · Phage–Host Interactions"
             href: lab-04-virtual-experiment.qmd
       - text: "Course overview"
         href: programma.qmd

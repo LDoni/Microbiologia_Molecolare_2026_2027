@@ -68,11 +68,6 @@
   font-weight: 750;
 }
 
-.course-meta {
-  margin-top: 1.4rem;
-  font-size: .95rem;
-}
-
 .lesson-parent,
 .lesson-guide {
   padding: .65rem .85rem;
@@ -165,6 +160,22 @@
   background: #fff;
 }
 .mission-card { border-left: .4rem solid #087e8b; }
+.mission-card > summary {
+  cursor: pointer;
+  color: #0f172a;
+  font-size: 1.18rem;
+  font-weight: 700;
+}
+.mission-card > summary:focus-visible { outline: 2px solid #087e8b; outline-offset: .25rem; }
+.mission-duration {
+  display: inline-block;
+  margin-inline-start: .7rem;
+  color: #52616b;
+  font-size: .9rem;
+  font-weight: 600;
+}
+.mission-card[open] > .mission-body { margin-top: 1rem; }
+
 .mission-meta { color: #52616b; font-weight: 700; }
 .evidence-label { display: inline-block; margin: 0 .35rem .5rem 0; padding: .2rem .55rem; border-radius: 999px; background: #e7f4f4; color: #075985; font-size: .78rem; font-weight: 800; }
 .evidence-label.simulated { background: #fff3cd; color: #765900; }
@@ -247,3 +258,5 @@ figure img {
 [data-investigation] fieldset { margin:1rem 0; padding:1rem; border:1px solid #bccbd0; }
 [data-investigation] legend { font-size:1.1rem; }
 [hidden] { display:none !important; }
+
+.lesson-file { white-space: normal; overflow-wrap: anywhere; }

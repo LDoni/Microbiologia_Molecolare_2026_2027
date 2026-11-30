@@ -41,6 +41,8 @@ for table in ASVs_counts.tsv ASVs_taxonomy.tsv; do
 done
 
 printf '[replay] Output del test AmpWrap / Prepared AmpWrap test output\n%s\n' "$output_dir"
+printf 'Per entrare nella cartella dei risultati / To enter the results folder:\n'
+printf 'cd %q\n' "$report_dir"
 printf 'Report: %s\n' "$report"
 printf 'Conteggi ASV / ASV counts: %s\n' "$report_dir/ASVs_counts.tsv"
 printf 'Tassonomia / Taxonomy: %s\n' "$report_dir/ASVs_taxonomy.tsv"

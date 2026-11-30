@@ -1,61 +1,112 @@
 ---
-title: "LAB 02"
+pagetitle: "R e biostatistica del microbioma atlantico"
 toc: false
 title-block-style: none
 ---
 
-# LAB 02 · <span class="lang-it">Il microbioma atlantico</span><span class="lang-en">The Atlantic Microbiome</span>
+# <span class="lang-it">R e biostatistica del microbioma atlantico</span><span class="lang-en">R and the Atlantic Microbiome</span>
 
-<p><span class="lang-it">150 minuti. Apri le missioni in ordine; clicca le figure per ingrandirle.</span><span class="lang-en">150 minutes. Open missions in order; click figures to enlarge.</span></p>
+<p><span class="lang-it">Giorno 2 · 150 minuti. Parti da piccoli esercizi in R e riusa gli stessi comandi per esplorare i campioni atlantici e confrontare le comunità.</span><span class="lang-en">Day 2 · 150 minutes. Start with small R exercises, then use the same commands to explore the Atlantic samples and compare their communities.</span></p>
 
-<p><span class="lang-it">Prima volta con RStudio? Aprilo sulla cartella del corso. Seleziona la scheda <strong>Console</strong>, incolla il primo blocco di codice e premi Invio. Il simbolo <code>&gt;</code> indica che R è pronto. Se compare <code>+</code>, premi Esc e incolla il blocco completo. Esegui i blocchi in ordine nella stessa sessione: <code>&lt;-</code> salva un risultato con un nome che userai nelle missioni successive. Le figure appaiono nella scheda <strong>Plots</strong>.</span><span class="lang-en">First time with RStudio? Open it in the course folder. Select <strong>Console</strong>, paste the first code block and press Enter. The <code>&gt;</code> prompt means R is ready. If you see <code>+</code>, press Esc and paste the complete block. Run the blocks in order in the same session: <code>&lt;-</code> stores a result under a name you will use later. Figures appear in the <strong>Plots</strong> tab.</span></p>
+<div data-investigation="02">
 
-<div data-investigation="02"></div>
+<details class="mission-card" data-evidence="0" open>
+<summary><span class="lang-it">1. Primi comandi in R</span><span class="lang-en">1. First commands in R</span><span class="mission-duration">40 min</span></summary>
+<div class="mission-body">
+<p><span class="lang-it">Apri RStudio nella cartella del corso. Seleziona <strong>Console</strong> e prova <code>2 + 3</code>. Il simbolo <code>&gt;</code> dice che R è pronto. Se compare <code>+</code>, premi Esc e incolla il blocco completo.</span><span class="lang-en">Open RStudio in the course folder. Select <strong>Console</strong> and try <code>2 + 3</code>. The <code>&gt;</code> prompt means R is ready. If you see <code>+</code>, press Esc and paste the complete block.</span></p>
+<pre><code>reads_demo &lt;- c(120, 90, 150)
+reads_demo
+reads_demo[2]
+mean(reads_demo)</code></pre>
+<p><span class="lang-it"><code>&lt;-</code> dà un nome al risultato, <code>c()</code> raccoglie i valori in un vettore, <code>[2]</code> seleziona il secondo valore e <code>mean()</code> calcola la media. Prevedi il risultato, poi cambia il valore 90 e ricalcola la media.</span><span class="lang-en"><code>&lt;-</code> gives the result a name, <code>c()</code> puts values in a vector, <code>[2]</code> selects the second value, and <code>mean()</code> calculates the mean. Predict the output, then change 90 and recalculate the mean.</span></p>
+<pre><code>demo &lt;- data.frame(
+  id = c("A", "B", "C"),
+  zone = c("North", "South", "North"),
+  reads = c(120, 90, 150)
+)
+head(demo, 2)
+demo$reads
+table(demo$zone)</code></pre>
+<p><span class="lang-it">In un <em>data frame</em> ogni riga è un campione e ogni colonna è una variabile. <code>$</code> seleziona una colonna per nome. Usa <code>mean(demo$reads)</code> e spiega che cosa conta <code>table(demo$zone)</code>. Terrai aperta la stessa Console per le attività successive.</span><span class="lang-en">In a <em>data frame</em>, each row is a sample and each column is a variable. <code>$</code> selects a column by name. Try <code>mean(demo$reads)</code> and explain what <code>table(demo$zone)</code> counts. Keep the same Console open for the next activities.</span></p>
+<p><span class="lang-it">Prova a calcolare la media di una sola zona. Inserisci <code>demo$zone == "North"</code> tra le parentesi quadre per selezionare i valori da usare. Ripeti con l’altra zona.</span><span class="lang-en">Try calculating the mean for one zone only. Put <code>demo$zone == "North"</code> inside square brackets to select the values to use. Repeat for the other zone.</span></p>
+<pre><code>mean(demo$reads[demo$zone == "North"])</code></pre>
+<p class="lesson-guide"><a class="lang-it" href="intro-r.html#r-rstudio-console-e-script-r-rstudio-the-console-and-scripts" target="_blank" rel="noopener">Guida RStudio · usare la Console</a><a class="lang-en" href="intro-r.html#r-rstudio-console-e-script-r-rstudio-the-console-and-scripts" target="_blank" rel="noopener">RStudio guide · using the Console</a></p>
+</div>
+</details>
 
-<template data-evidence="0"><p><span class="lang-it">Obiettivo: aprire il dataset in RStudio e distinguere campioni e taxa. Il file è già nella copia del corso. Se R segnala che il file non esiste, digita <code>getwd()</code> nella Console e mostra il percorso al docente.</span><span class="lang-en">Objective: open the dataset in RStudio and distinguish samples and taxa. Extract the ZIP once. From the project root use materials/Sea4Blue/phyloseq.rds; for the downloaded ZIP use its extracted path.</span></p><a download href="downloads/Sea4Blue-student.zip">SEA4BLUE ZIP</a> · <a href="data-curation/lab02/analysis_summary.csv">CSV</a><pre><code>library(phyloseq)
+<details class="mission-card" data-evidence="1">
+<summary><span class="lang-it">2. Dagli esempi ai dati atlantici</span><span class="lang-en">2. From examples to Atlantic data</span><span class="mission-duration">25 min</span></summary>
+<div class="mission-body">
+<p><span class="lang-it">Passa ai dati reali. Se RStudio è in un’altra cartella, usa <strong>Session → Set Working Directory → Choose Directory</strong> e seleziona la cartella del corso. <code>library()</code> rende disponibili le funzioni di un pacchetto. <code>readRDS()</code> carica un oggetto R salvato. Le righe con <code>&lt;-</code>, <code>head()</code>, <code>$</code> e <code>table()</code> riprendono i comandi appena provati.</span><span class="lang-en">Move to the real data. If RStudio is in a different folder, go to <strong>Session → Set Working Directory → Choose Directory</strong> and select the course folder. <code>library()</code> makes package functions available. <code>readRDS()</code> loads a saved R object. The lines with <code>&lt;-</code>, <code>head()</code>, <code>$</code> and <code>table()</code> reuse the commands you just tried.</span></p>
+<pre><code>library(phyloseq)
 library(vegan)
 ps &lt;- readRDS("materials/Sea4Blue/phyloseq.rds")
 nsamples(ps)
 ntaxa(ps)
-head(data.frame(sample_data(ps)))</code></pre><p class="lesson-guide"><a class="lang-it" href="intro-r.html#r-rstudio-console-e-script-r-rstudio-the-console-and-scripts" target="_blank" rel="noopener">Guida RStudio · usare la Console</a><a class="lang-en" href="intro-r.html#r-rstudio-console-e-script-r-rstudio-the-console-and-scripts" target="_blank" rel="noopener">RStudio guide · using the Console</a></p><p><span class="lang-it">Su un PC non preparato, puoi scaricare il dataset.</span><span class="lang-en">On a computer without the course files, you can download the dataset.</span> <a href="downloads/Sea4Blue-student.zip" download>Sea4Blue.zip</a></p><p class="mm-decision-task" data-mm-revision="1"><strong><span class="lang-it">Da verificare:</span><span class="lang-en">Your task:</span></strong> <span class="lang-it">Controlla se i metadati contengono campioni di controllo e identifica quali devono essere esclusi dalle analisi ecologiche. Registra 17 campioni prima del filtro.</span><span class="lang-en">Identify controls in the metadata and determine which samples should be excluded from the ecological analysis. Verify that the original object contains 17 samples.</span></p></template>
-
-<template data-evidence="1"><p><span class="lang-it">Obiettivo: confrontare profondità e controlli. Abbina gli ID alla tabella metadati; identifica il controllo negativo prima di interpretare il transetto.</span><span class="lang-en">Objective: compare depth and controls. Match IDs to metadata; identify the negative control before interpreting the transect.</span></p><pre><code>sample_sums(ps)
 meta &lt;- data.frame(sample_data(ps))
-summary(sample_sums(ps))
-table(meta$Zone, useNA="ifany")</code></pre><a href="data-curation/lab02/sequencing_depth.csv">Depth CSV</a> · <a href="data-curation/lab02/sample_metadata.csv">Metadata CSV</a><a target="_blank" href="figures/lab02/lab02_sequencing_depth.svg"><img src="figures/lab02/lab02_sequencing_depth.svg" alt="SEA4BLUE: lab02_sequencing_depth"></a><p class="mm-decision-task" data-mm-revision="1"><strong><span class="lang-it">Da verificare:</span><span class="lang-en">Your task:</span></strong> <span class="lang-it">Confronta la profondità del controllo negativo con quella dei campioni ambientali. Spiega perché un controllo con poche reads non può essere trattato automaticamente come contaminazione irrilevante.</span><span class="lang-en">Compare sequencing depth in the negative control and environmental samples. Explain why a control with few reads cannot automatically be dismissed as irrelevant contamination.</span></p></template>
+head(meta)
+table(meta$Zone, useNA = "ifany")
+depth &lt;- sample_sums(ps)
+summary(depth)</code></pre>
+<p><span class="lang-it"><code>nsamples()</code> conta i campioni, <code>ntaxa()</code> conta le caratteristiche nella tabella e <code>sample_sums()</code> somma le reads per campione. Cerca il controllo negativo nella tabella dei metadati e confronta la sua profondità con quella di un campione del transetto. <code>NA</code> indica un valore mancante.</span><span class="lang-en"><code>nsamples()</code> counts samples, <code>ntaxa()</code> counts features in the table, and <code>sample_sums()</code> adds up reads for each sample. Find the negative control in the metadata table and compare its sequencing depth with a transect sample. <code>NA</code> marks a missing value.</span></p>
+<p><code class="lesson-file">data-curation/lab02/sequencing_depth.csv</code> · <code class="lesson-file">data-curation/lab02/sample_metadata.csv</code></p>
+<a target="_blank" href="figures/lab02/lab02_sequencing_depth.svg"><img src="figures/lab02/lab02_sequencing_depth.svg" alt="SEA4BLUE"></a>
+</div>
+</details>
 
-<template data-evidence="2"><p><span class="lang-it">Obiettivo: distinguere composizione relativa e diversità entro campione. Applica i filtri dello script verificato e confronta la figura Shannon con la composizione.</span><span class="lang-en">Objective: distinguish relative composition and within-sample diversity. Apply the verified script filters and compare Shannon with composition.</span></p><pre><code>ps_clean &lt;- subset_taxa(ps, (is.na(Family) | Family != "Mitochondria") &amp; (is.na(Order) | Order != "Chloroplast"))
+<details class="mission-card" data-evidence="2">
+<summary><span class="lang-it">3. Filtri e diversità entro campione</span><span class="lang-en">3. Filtering and within-sample diversity</span><span class="mission-duration">25 min</span></summary>
+<div class="mission-body">
+<p><span class="lang-it">Obiettivo: distinguere composizione relativa e diversità entro campione. Applica i filtri dello script verificato e confronta la figura Shannon con la composizione.</span><span class="lang-en">Objective: distinguish relative composition and within-sample diversity. Apply the verified script filters and compare Shannon with composition.</span></p><pre><code>ps_clean &lt;- subset_taxa(ps, (is.na(Family) | Family != "Mitochondria") &amp; (is.na(Order) | Order != "Chloroplast"))
 ps_clean &lt;- prune_taxa(taxa_sums(ps_clean) > 1, ps_clean)
 ps_clean &lt;- subset_samples(ps_clean, !is.na(Zone))
 ps_clean &lt;- prune_taxa(taxa_sums(ps_clean) > 0, ps_clean)
-estimate_richness(ps_clean, measures=c("Observed", "Shannon"))</code></pre><a href="data-curation/lab02/alpha_diversity.csv">Alpha CSV</a><a target="_blank" href="figures/lab02/lab02_alpha_shannon.svg"><img src="figures/lab02/lab02_alpha_shannon.svg" alt="SEA4BLUE: lab02_alpha_shannon"></a><a target="_blank" href="figures/lab02/lab02_genus_composition.svg"><img src="figures/lab02/lab02_genus_composition.svg" alt="SEA4BLUE: lab02_genus_composition"></a><p class="mm-decision-task" data-mm-revision="1"><strong><span class="lang-it">Da verificare:</span><span class="lang-en">Your task:</span></strong> <span class="lang-it">Cerca due campioni con Shannon simile e confronta la loro composizione. Una diversità alfa simile implica che ospitino gli stessi taxa?</span><span class="lang-en">Find two samples with similar Shannon values and compare their composition. Does similar alpha diversity imply identical taxonomic composition?</span></p></template>
+nsamples(ps_clean)
+ntaxa(ps_clean)
+alpha &lt;- estimate_richness(ps_clean, measures=c("Observed", "Shannon"))
+head(alpha)</code></pre><code class="lesson-file">data-curation/lab02/alpha_diversity.csv</code><a target="_blank" href="figures/lab02/lab02_alpha_shannon.svg"><img src="figures/lab02/lab02_alpha_shannon.svg" alt="SEA4BLUE: lab02_alpha_shannon"></a><a target="_blank" href="figures/lab02/lab02_genus_composition.svg"><img src="figures/lab02/lab02_genus_composition.svg" alt="SEA4BLUE: lab02_genus_composition"></a><p class="mm-decision-task" data-mm-revision="1"><strong><span class="lang-it">Da verificare:</span><span class="lang-en">Your task:</span></strong> <span class="lang-it">Cerca due campioni con Shannon simile e confronta la loro composizione. Una diversità alfa simile implica che ospitino gli stessi taxa?</span><span class="lang-en">Find two samples with similar Shannon values and compare their composition. Does similar alpha diversity imply identical taxonomic composition?</span></p>
+</div>
+</details>
 
-<template data-evidence="3"><p><span class="lang-it">Obiettivo: calcolare Bray–Curtis e PCoA con la stessa trasformazione del report. Confronta l’ordinamento con la figura preparata; la rotazione degli assi non cambia le distanze.</span><span class="lang-en">Objective: calculate Bray–Curtis and PCoA with the report transformation. Compare the ordination with the prepared figure; axis rotation does not change distances.</span></p><pre><code>ps_rel &lt;- transform_sample_counts(ps_clean, function(x) x/sum(x))
+<details class="mission-card" data-evidence="3">
+<summary><span class="lang-it">4. Confrontare i campioni con la PCoA</span><span class="lang-en">4. Compare samples with PCoA</span><span class="mission-duration">35 min</span></summary>
+<div class="mission-body">
+<p><span class="lang-it">Obiettivo: calcolare Bray–Curtis e PCoA con la stessa trasformazione del report. I valori vengono divisi per il totale del loro campione. Poi Bray–Curtis misura le differenze di composizione tra coppie di campioni; la PCoA le rappresenta su un piano.</span><span class="lang-en">Objective: calculate Bray–Curtis and PCoA with the report transformation. Counts are divided by the total for their sample. Bray–Curtis then measures differences in composition between pairs of samples; PCoA represents them in a plot.</span></p><pre><code>ps_rel &lt;- transform_sample_counts(ps_clean, function(x) x/sum(x))
 m &lt;- as(otu_table(ps_rel), "matrix")
 if (taxa_are_rows(ps_rel)) m &lt;- t(m)
 bray &lt;- vegdist(m, method="bray")
 ord &lt;- cmdscale(bray, k=2, eig=TRUE, add=TRUE)
 zone &lt;- factor(data.frame(sample_data(ps_rel))[rownames(m), "Zone"])
-cols &lt;- setNames(grDevices::hcl.colors(nlevels(zone), "Dark 3"), levels(zone))
-plot(ord$points[, 1], ord$points[, 2], pch=19,
+cols &lt;- setNames(grDevices::hcl.colors(nlevels(zone), "Dark 3"), levels(zone))</code></pre>
+<p><span class="lang-it">Il prossimo blocco usa gli oggetti che hai appena creato. Vai nella scheda <strong>Plots</strong> e usa colori ed etichette per confrontare due campioni.</span><span class="lang-en">The next block uses the objects you just created. Open the <strong>Plots</strong> tab and use colours and labels to compare two samples.</span></p>
+<pre><code>plot(ord$points[, 1], ord$points[, 2], pch=19,
      col=cols[as.character(zone)], xlab="PCoA1", ylab="PCoA2")
 text(ord$points[, 1], ord$points[, 2], labels=rownames(m),
      pos=3, cex=0.65)
 legend("topright", legend=levels(zone),
-       col=cols, pch=19, cex=0.8, bty="n")</code></pre><a href="data-curation/lab02/pcoa_bray_coordinates.csv">PCoA CSV</a><a target="_blank" href="figures/lab02/lab02_bray_pcoa.svg"><img src="figures/lab02/lab02_bray_pcoa.svg" alt="SEA4BLUE: lab02_bray_pcoa"></a><p class="mm-decision-task" data-mm-revision="1"><strong><span class="lang-it">Da verificare:</span><span class="lang-en">Your task:</span></strong> <span class="lang-it">Usa colori e identificativi per descrivere un pattern osservabile nella PCoA. Cita due campioni e verifica che la loro posizione sia coerente con una distanza Bray-Curtis maggiore o minore.</span><span class="lang-en">Use zone colours and sample labels to describe an observed PCoA pattern. Cite two samples and check whether their positions agree with a smaller or larger Bray-Curtis distance.</span></p></template>
+       col=cols, pch=19, cex=0.8, bty="n")</code></pre><code class="lesson-file">data-curation/lab02/pcoa_bray_coordinates.csv</code><a target="_blank" href="figures/lab02/lab02_bray_pcoa.svg"><img src="figures/lab02/lab02_bray_pcoa.svg" alt="SEA4BLUE: lab02_bray_pcoa"></a><p class="mm-decision-task" data-mm-revision="1"><strong><span class="lang-it">Da verificare:</span><span class="lang-en">Your task:</span></strong> <span class="lang-it">Usa colori e identificativi per descrivere un pattern osservabile nella PCoA. Cita due campioni e verifica che la loro posizione sia coerente con una distanza Bray-Curtis maggiore o minore.</span><span class="lang-en">Use zone colours and sample labels to describe an observed PCoA pattern. Cite two samples and check whether their positions agree with a smaller or larger Bray-Curtis distance.</span></p>
+</div>
+</details>
 
-<template data-evidence="4"><p><span class="lang-it">Obiettivo: interpretare effetto, dispersione e limiti ecologici. Confronta il test con il riepilogo validato; scrivi nel rapporto un pattern, due valori e una possibile covariata. Nessuna conclusione libera è valutata automaticamente.</span><span class="lang-en">Objective: interpret effect, dispersion and ecological limits. Compare your test with the verified summary; report a pattern, two values and a potential covariate. Free-text conclusions are not automatically graded.</span></p><pre><code>meta_rel &lt;- data.frame(sample_data(ps_rel))[rownames(m), , drop=FALSE]
+<details class="mission-card" data-evidence="4">
+<summary><span class="lang-it">5. Interpretare PERMANOVA e dispersione</span><span class="lang-en">5. Interpret PERMANOVA and dispersion</span><span class="mission-duration">25 min</span></summary>
+<div class="mission-body">
+<p><span class="lang-it">Obiettivo: interpretare effetto, dispersione e limiti ecologici. La PERMANOVA verifica se la composizione è associata alla zona. Il secondo test confronta la dispersione entro le zone. Leggi insieme i due risultati.</span><span class="lang-en">Objective: interpret effect, dispersion and ecological limits. PERMANOVA tests whether composition is associated with zone. The second test compares dispersion within zones. Read the two results together.</span></p><pre><code>meta_rel &lt;- data.frame(sample_data(ps_rel))[rownames(m), , drop=FALSE]
 set.seed(42)
 adonis2(bray ~ Zone, data=meta_rel, permutations=999)
 disp &lt;- betadisper(bray, group=meta_rel$Zone)
 set.seed(42)
-permutest(disp, permutations=999)</code></pre><a href="data-curation/lab02/analysis_summary.csv">Statistical summary CSV</a> · <a href="scripts/lab02/analyze_lab02.R">Verified R script</a><p class="lesson-guide"><a href="biostatistica.html" target="_blank" rel="noopener"><span class="lang-it">Approfondimento · analisi SEA4BLUE</span><span class="lang-en">Further reading · the SEA4BLUE analysis</span></a></p><p class="mm-decision-task" data-mm-revision="1"><strong><span class="lang-it">Da verificare:</span><span class="lang-en">Your task:</span></strong> <span class="lang-it">Interpreta R² = 0,4872 e p = 0,001 insieme al test di dispersione. Scrivi ciò che i risultati supportano e un’ipotesi alternativa legata a una covariata ambientale.</span><span class="lang-en">Interpret R² = 0.4872 and p = 0.001 alongside the dispersion test. State what the results support and one alternative explanation involving an environmental covariate.</span></p></template>
+permutest(disp, permutations=999)</code></pre><code class="lesson-file">data-curation/lab02/analysis_summary.csv</code> · <code class="lesson-file">scripts/lab02/analyze_lab02.R</code><p class="lesson-guide"><a href="biostatistica.html" target="_blank" rel="noopener"><span class="lang-it">Approfondimento · analisi SEA4BLUE</span><span class="lang-en">Further reading · the SEA4BLUE analysis</span></a></p><p class="mm-decision-task" data-mm-revision="1"><strong><span class="lang-it">Da verificare:</span><span class="lang-en">Your task:</span></strong> <span class="lang-it">Interpreta R² = 0,4872 e p = 0,001 insieme al test di dispersione. Scrivi ciò che i risultati supportano e un’ipotesi alternativa legata a una covariata ambientale.</span><span class="lang-en">Interpret R² = 0.4872 and p = 0.001 alongside the dispersion test. State what the results support and one alternative explanation involving an environmental covariate.</span></p>
+</div>
+</details>
+
+</div>
 
 <nav class="lesson-nav" aria-label="Lezioni / Classes">
 <a href="index.html"><span class="lang-it">Tutte le lezioni</span><span class="lang-en">All classes</span></a>
-<a class="next-class" href="lab-03-interactive-investigation.html"><span class="lang-it">Lezione 3 · Indagine del focolaio</span><span class="lang-en">Class 3 · Outbreak Investigation</span></a>
+<a class="next-class" href="lab-03-interactive-investigation.html"><span class="lang-it">Lezione 3 · Indagine genomica di un focolaio</span><span class="lang-en">Class 3 · Genomic Outbreak Investigation</span></a>
 </nav>
 
-<script src="lab-community-config.js"></script>
-<script src="lab-investigation.js"></script>
+<script src="lab-community-config.js?v=2"></script>
+<script src="lab-investigation.js?v=2"></script>
 

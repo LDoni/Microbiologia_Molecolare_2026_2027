@@ -1,18 +1,44 @@
 ---
-title: "LAB 01"
+pagetitle: "Linux e AmpWrap"
 toc: false
 title-block-style: none
 ---
 
-# LAB 01 · <span class="lang-it">Da FASTQ ad ASV</span><span class="lang-en">From FASTQ to ASVs</span>
+# <span class="lang-it">Linux e AmpWrap</span><span class="lang-en">Linux and AmpWrap</span>
 
-<p><span class="lang-it">150 minuti. Parti dal terminale, controlla le reads con FastQC e MultiQC e poi interpreta gli output AmpWrap. Le guide sono accanto ai passaggi in cui servono.</span><span class="lang-en">150 minutes. Start in the terminal, check the reads with FastQC and MultiQC, then interpret the AmpWrap output. The guides appear alongside the relevant steps.</span></p>
+<p><span class="lang-it">Giorno 1 · 150 minuti. Impara a muoverti tra cartelle e file. Usa gli stessi comandi per controllare i FASTQ, lanciare la simulazione AmpWrap e leggere i risultati.</span><span class="lang-en">Day 1 · 150 minutes. Learn to navigate folders and files. Use the same commands to check FASTQ files, run the AmpWrap simulation and read its results.</span></p>
 
-<div data-investigation="01"></div>
+<div data-investigation="01">
 
-<template data-evidence="0"><p><span class="lang-it">Apri il terminale dalla cartella del corso insieme al docente. La riga che termina con <code>$</code> è il prompt: indica che puoi digitare. Copia solo il comando, poi premi Invio. La cartella corrente è il punto da cui vengono letti i percorsi relativi.</span><span class="lang-en">Open the terminal in the course folder with the instructor. The line ending in <code>$</code> is the prompt and means you can type. Copy only the command, then press Enter. Relative paths start from the current folder.</span></p><pre><code>ampwrap short --help</code></pre><p><span class="lang-it">Leggi la risposta: il comando in aula apre gli output del test già preparati. Un percorso che comincia con <code>/</code> indica una posizione assoluta sul PC.</span><span class="lang-en">Read the response: the classroom command opens prepared test outputs. A path beginning with <code>/</code> gives an absolute location on the computer.</span></p><p class="lesson-guide"><a class="lang-it" href="bash.html#terminale-shell-e-bash" target="_blank" rel="noopener">Guida Bash · capire il terminale</a><a class="lang-en" href="bash.html#terminal-shell-and-bash" target="_blank" rel="noopener">Bash guide · getting to know the terminal</a></p></template>
+<details class="mission-card" data-evidence="0" open>
+<summary><span class="lang-it">1. Orientarsi nel terminale</span><span class="lang-en">1. Find your way in the terminal</span><span class="mission-duration">30 min</span></summary>
+<div class="mission-body">
+<p><span class="lang-it">Apri la cartella del corso nel gestore file. Fai clic destro in uno spazio vuoto e scegli <strong>Apri nel terminale</strong>. Nel terminale scrivi un comando e premi Invio. Quando ricompare il <em>prompt</em>, di solito una riga che finisce con <code>$</code>, puoi scriverne un altro. Copia i comandi una riga alla volta.</span><span class="lang-en">Open the course folder in the file manager. Right-click an empty space and choose <strong>Open in Terminal</strong>. Type a command and press Enter. When the <em>prompt</em> returns, usually a line ending in <code>$</code>, you can enter another command. Copy one line at a time.</span></p>
+<pre><code>pwd
+ls
+cd data-curation
+pwd
+ls
+cd ..
+pwd</code></pre>
+<p><span class="lang-it"><code>pwd</code> stampa la cartella corrente, <code>ls</code> elenca il suo contenuto e <code>cd</code> cambia cartella. <code>..</code> indica la cartella superiore. Prima di eseguire l’ultimo <code>pwd</code>, prevedi cosa mostrerà e confrontalo con il primo.</span><span class="lang-en"><code>pwd</code> prints the current folder, <code>ls</code> lists its contents and <code>cd</code> changes folder. <code>..</code> means the parent folder. Before running the last <code>pwd</code>, predict what it will show and compare it with the first.</span></p>
+<p><span class="lang-it">Esercizio. Entra in <code>figures</code>, osserva il percorso e torna alla cartella del corso. Ripeti con <code>downloads</code> senza copiare di nuovo il primo blocco.</span><span class="lang-en">Exercise. Enter <code>figures</code>, check the path and return to the course folder. Repeat with <code>downloads</code> without copying the first block again.</span></p>
+<p class="lesson-guide"><a class="lang-it" href="bash.html#terminale-shell-e-bash" target="_blank" rel="noopener">Guida Bash · capire il terminale</a><a class="lang-en" href="bash.html#terminal-shell-and-bash" target="_blank" rel="noopener">Bash guide · getting to know the terminal</a></p>
+</div>
+</details>
 
-<template data-evidence="1"><p><span class="lang-it">I file <code>R1</code> e <code>R2</code> contengono le due letture della stessa coppia. Ogni record FASTQ occupa quattro righe: identificativo, sequenza, separatore <code>+</code> e qualità. Questo esempio illustrativo mostra una coppia.</span><span class="lang-en"><code>R1</code> and <code>R2</code> contain the two reads from one pair. Every FASTQ record has four lines: identifier, sequence, <code>+</code> separator and quality. This illustrative example shows a pair.</span></p><pre><code>@read42/1
+<details class="mission-card" data-evidence="1">
+<summary><span class="lang-it">2. Percorsi, file e FASTQ</span><span class="lang-en">2. Paths, files and FASTQ</span><span class="mission-duration">25 min</span></summary>
+<div class="mission-body">
+<p><span class="lang-it">Un percorso assoluto inizia con <code>/</code>. Un percorso relativo parte dalla cartella corrente. Qui <code>$MICROMOL_LAB01_READS</code> è un nome che contiene il percorso dei FASTQ. Le virgolette fanno funzionare il comando anche se il percorso contiene spazi.</span><span class="lang-en">An absolute path starts with <code>/</code>. A relative path starts at the current folder. Here <code>$MICROMOL_LAB01_READS</code> is a name that holds the FASTQ path. Quotes keep the command working when the path contains spaces.</span></p>
+<pre><code>cd "$MICROMOL_LAB01_READS"
+pwd
+ls -lh *.fastq.gz
+cd -
+pwd</code></pre>
+<p><span class="lang-it"><code>-lh</code> aggiunge informazioni come la dimensione dei file. <code>*</code> corrisponde a qualsiasi parte iniziale del nome. <code>cd -</code> torna alla cartella precedente. Individua R1 e R2 per ogni campione e verifica di essere tornato nella cartella del corso.</span><span class="lang-en"><code>-lh</code> adds details such as file sizes. <code>*</code> matches any prefix in the name. <code>cd -</code> returns to the previous folder. Find R1 and R2 for each sample and check that you returned to the course folder.</span></p>
+<p><span class="lang-it">I due file contengono le letture appaiate. In questo esempio ogni record FASTQ ha quattro righe: identificativo, sequenza, separatore <code>+</code> e qualità. Individua la parte comune dei due identificativi.</span><span class="lang-en">The two files contain paired reads. Each FASTQ record in this example has four lines: identifier, sequence, <code>+</code> separator and quality. Find the shared part of the two identifiers.</span></p>
+<pre><code>@read42/1
 ACGT
 +
 IIII
@@ -20,20 +46,55 @@ IIII
 @read42/2
 TGCA
 +
-IIII</code></pre><p><span class="lang-it">Cerchia la parte comune degli identificativi e conta i caratteri della sequenza e della qualità. Nella prossima missione userai FastQC per confrontare quanti record hanno R1 e R2 nei file del test.</span><span class="lang-en">Circle the shared part of the identifiers and count the characters in each sequence and quality line. In the next mission you will use FastQC to compare the R1 and R2 record counts in the test files.</span></p></template>
+IIII</code></pre>
+</div>
+</details>
 
-<template data-evidence="2"><p><span class="lang-it">Incolla una riga alla volta. FastQC analizza i FASTQ distribuiti dal docente. MultiQC raccoglie i risultati in un unico rapporto. Aspetta che ricompaia il prompt prima di passare alla seconda riga.</span><span class="lang-en">Paste one line at a time. FastQC analyses the FASTQ files supplied by the instructor. MultiQC collects the results in one report. Wait for the prompt to return before entering the second line.</span></p><pre><code>fastqc -t 2 -o results/lab01/fastqc "$MICROMOL_LAB01_READS"/*.fastq.gz
-multiqc results/lab01/fastqc -o results/lab01/multiqc</code></pre><p><span class="lang-it">Nel gestore file del PC apri <code>results/lab01/multiqc/multiqc_report.html</code>. Confronta <em>Total Sequences</em> e <em>Per base sequence quality</em> per R1 e R2 dello stesso campione.</span><span class="lang-en">In the file manager, open <code>results/lab01/multiqc/multiqc_report.html</code>. Compare <em>Total Sequences</em> and <em>Per base sequence quality</em> for R1 and R2 from the same sample.</span></p><p class="mm-decision-task" data-mm-revision="1"><strong><span class="lang-it">Da verificare:</span><span class="lang-en">Your task:</span></strong> <span class="lang-it">Confronta R1 e R2 nello stesso campione. Identifica una differenza concreta nel report, specifica il modulo FastQC e motiva se occorre intervenire prima di DADA2.</span><span class="lang-en">Compare R1 and R2 from the same sample. Identify one observed difference, name the FastQC module and explain whether processing should change before DADA2.</span></p></template>
+<details class="mission-card" data-evidence="2">
+<summary><span class="lang-it">3. Dai FASTQ ai report di qualità</span><span class="lang-en">3. From FASTQ to quality reports</span><span class="mission-duration">25 min</span></summary>
+<div class="mission-body">
+<p><span class="lang-it">Esegui i due programmi una riga alla volta. In FastQC <code>-o</code> indica la cartella di destinazione. MultiQC usa quella cartella come ingresso e riunisce i report. Prima di premere Invio, indica quali file entrano in FastQC e dove troverai i risultati.</span><span class="lang-en">Run the two programs one line at a time. In FastQC, <code>-o</code> sets the destination folder. MultiQC takes that folder as input and combines the reports. Before pressing Enter, identify the FastQC input files and where the results will appear.</span></p>
+<pre><code>mkdir -p results/lab01/fastqc
+fastqc -t 2 -o results/lab01/fastqc "$MICROMOL_LAB01_READS"/*.fastq.gz
+multiqc results/lab01/fastqc -o results/lab01/multiqc
+ls results/lab01/multiqc</code></pre>
+<p><span class="lang-it">Apri <code>results/lab01/multiqc/multiqc_report.html</code> dal gestore file. Confronta <em>Total Sequences</em> e <em>Per base sequence quality</em> per R1 e R2 di uno stesso campione. Annota una differenza osservata.</span><span class="lang-en">Open <code>results/lab01/multiqc/multiqc_report.html</code> in the file manager. Compare <em>Total Sequences</em> and <em>Per base sequence quality</em> for R1 and R2 from the same sample. Record one difference you observe.</span></p>
+</div>
+</details>
 
-<template data-evidence="3"><p><span class="lang-it">Il comando mostra i percorsi degli output AmpWrap del test. Copia il percorso del report dal terminale e apri il file con il gestore file. Cerca le righe dedicate a filtraggio, unione delle coppie e rimozione delle chimere.</span><span class="lang-en">The command lists the paths to the AmpWrap test outputs. Copy the report path from the terminal and open the file in the file manager. Find the rows for filtering, read merging and chimera removal.</span></p><pre><code>ampwrap short</code></pre><p class="lesson-guide"><a class="lang-it" href="ampwrap.html#ampwrap-nella-lezione-pratica" target="_blank" rel="noopener">Guida AmpWrap · leggere il report</a><a class="lang-en" href="ampwrap.html#ampwrap-in-the-practical-class" target="_blank" rel="noopener">AmpWrap guide · reading the report</a></p><p class="mm-decision-task" data-mm-revision="1"><strong><span class="lang-it">Da verificare:</span><span class="lang-en">Your task:</span></strong> <span class="lang-it">Compila una tabella con reads iniziali, reads dopo filtraggio, reads unite e reads non chimeriche. Calcola due percentuali usando il denominatore appropriato. Se il report AmpWrap manca, annota il dato come non disponibile.</span><span class="lang-en">Record input, filtered, merged and non-chimeric reads. Calculate two retention percentages with explicit denominators. If the AmpWrap report is unavailable, report the result as unavailable.</span></p></template>
+<details class="mission-card" data-evidence="3">
+<summary><span class="lang-it">4. Lanciare AmpWrap e leggere il report</span><span class="lang-en">4. Run AmpWrap and read the report</span><span class="mission-duration">30 min</span></summary>
+<div class="mission-body">
+<p><span class="lang-it">Leggi l’help, poi lancia AmpWrap in modalità simulata. Il comando mostra gli output del test già disponibili, senza avviare l’analisi.</span><span class="lang-en">Read the help, then run the AmpWrap simulation. The command shows the existing test outputs without starting an analysis.</span></p>
+<pre><code>ampwrap short --help
+ampwrap short</code></pre>
+<p><span class="lang-it">Copia e lancia la riga <code>cd</code> stampata da AmpWrap. Riusa <code>pwd</code> e <code>ls</code> per verificare dove sei. <code>cat</code> stampa il contenuto di un file breve direttamente nel terminale.</span><span class="lang-en">Copy and run the <code>cd</code> line printed by AmpWrap. Reuse <code>pwd</code> and <code>ls</code> to check where you are. <code>cat</code> prints a short file directly in the terminal.</span></p>
+<pre><code>pwd
+ls
+cat final_report.txt</code></pre>
+<p><span class="lang-it">Per un campione annota <code>raw_reads</code>, <code>filtered</code>, <code>merged</code> e <code>nonchim</code>. Calcola la percentuale di reads rimaste alla fine sul totale iniziale. Poi calcola la percentuale di reads unite che rimangono dopo la rimozione delle chimere. Indica il denominatore di ogni percentuale.</span><span class="lang-en">For one sample, record <code>raw_reads</code>, <code>filtered</code>, <code>merged</code> and <code>nonchim</code>. Calculate final reads as a percentage of starting reads. Then calculate what percentage of merged reads remain after chimera removal. State both denominators.</span></p>
+<p class="lesson-guide"><a class="lang-it" href="ampwrap.html#ampwrap-nella-lezione-pratica" target="_blank" rel="noopener">Guida AmpWrap · leggere il report</a><a class="lang-en" href="ampwrap.html#ampwrap-in-the-practical-class" target="_blank" rel="noopener">AmpWrap guide · reading the report</a></p>
+</div>
+</details>
 
-<template data-evidence="4"><p><span class="lang-it">Usa i percorsi mostrati da <code>ampwrap short</code> per aprire la tabella delle ASV e la tassonomia dello stesso test. Un’ASV è una variante di sequenza; la tassonomia assegna un nome quando le informazioni sono sufficienti.</span><span class="lang-en">Use the paths displayed by <code>ampwrap short</code> to open the ASV and taxonomy tables for the same test. An ASV is a sequence variant; taxonomy assigns a name when enough information is available.</span></p><p class="mm-decision-task" data-mm-revision="1"><strong><span class="lang-it">Da verificare:</span><span class="lang-en">Your task:</span></strong> <span class="lang-it">Riporta numero di ASV, reads finali e uno dei taxa dominanti solo dopo aver letto i file. Spiega perché il numero di ASV non coincide necessariamente con il numero di taxa.</span><span class="lang-en">Report ASV count, retained reads and one dominant taxon only after inspecting the files. Explain why ASV count need not equal the number of taxa.</span></p></template>
+<details class="mission-card" data-evidence="4">
+<summary><span class="lang-it">5. Esplorare le tabelle ASV</span><span class="lang-en">5. Explore the ASV tables</span><span class="mission-duration">40 min</span></summary>
+<div class="mission-body">
+<p><span class="lang-it">Resta nella cartella dei risultati. <code>head -n 5</code> mostra le prime cinque righe di un file. <code>wc -l</code> conta le righe, inclusa l’intestazione.</span><span class="lang-en">Stay in the results folder. <code>head -n 5</code> shows the first five lines of a file. <code>wc -l</code> counts lines, including the header.</span></p>
+<pre><code>head -n 5 ASVs_counts.tsv
+head -n 5 ASVs_taxonomy.tsv
+wc -l ASVs_counts.tsv</code></pre>
+<p><span class="lang-it">Scegli un identificativo ASV e ritrovalo in entrambi i file. Annota il conteggio per un campione e un livello tassonomico disponibile. Sottrai l’intestazione per ricavare il numero di ASV. Chiudi l’attività con tre elementi: una differenza osservata in FastQC, una percentuale calcolata dal report e un esempio di ASV con la sua assegnazione. Torna alla cartella del corso con <code>cd -</code>.</span><span class="lang-en">Pick an ASV identifier and find it in both files. Record its count in one sample and one available taxonomic rank. Subtract the header to get the number of ASVs. Finish with three items: one FastQC difference, one percentage from the report and one ASV with its assignment. Return to the course folder with <code>cd -</code>.</span></p>
+</div>
+</details>
+
+</div>
 
 <nav class="lesson-nav" aria-label="Lezioni / Classes">
 <a href="index.html"><span class="lang-it">Tutte le lezioni</span><span class="lang-en">All classes</span></a>
-<a class="next-class" href="lab-02-atlantic-microbiome.html"><span class="lang-it">Lezione 2 · Il microbioma atlantico</span><span class="lang-en">Class 2 · The Atlantic Microbiome</span></a>
+<a class="next-class" href="lab-02-atlantic-microbiome.html"><span class="lang-it">Lezione 2 · R e biostatistica del microbioma atlantico</span><span class="lang-en">Class 2 · R and the Atlantic Microbiome</span></a>
 </nav>
 
-<script src="lab-community-config.js"></script>
-<script src="lab-investigation.js"></script>
+<script src="lab-community-config.js?v=2"></script>
+<script src="lab-investigation.js?v=2"></script>
 

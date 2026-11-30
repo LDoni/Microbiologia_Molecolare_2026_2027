@@ -3,18 +3,18 @@ title: "Pretrattamento con AmpWrap"
 subtitle: "Metabarcoding 16S rRNA"
 ---
 
-<p class="lesson-parent"><a href="lab-01-fastq-asv.html"><span class="lang-it">← Lezione 1 · Da FASTQ ad ASV</span><span class="lang-en">← Class 1 · From FASTQ to ASVs</span></a></p>
+<p class="lesson-parent"><a href="lab-01-fastq-asv.html"><span class="lang-it">← Lezione 1 · Linux e AmpWrap</span><span class="lang-en">← Class 1 · Linux and AmpWrap</span></a></p>
 
 ::: {.lang-block .lang-it}
 ## AmpWrap nella lezione pratica
 
-In aula FastQC e MultiQC lavorano sui FASTQ del test. Il comando AmpWrap del corso mostra i percorsi degli output dello stesso test, preparati dal docente su ogni PC.
+In aula FastQC e MultiQC lavorano sui FASTQ del test. Il comando AmpWrap del corso mostra i percorsi degli output dello stesso test.
 
 ```bash
 ampwrap short
 ```
 
-Apri nel gestore file il percorso indicato accanto a `Report`. Cerca i conteggi prima e dopo filtraggio, unione delle coppie e rimozione delle chimere. Dividi il conteggio dopo un passaggio per quello prima dello stesso passaggio. Moltiplica per 100 per ottenere la percentuale trattenuta.
+Esegui il comando `cd` indicato nell’output e leggi il report con `cat final_report.txt`. Cerca i conteggi prima e dopo filtraggio, unione delle coppie e rimozione delle chimere. Dividi il conteggio dopo un passaggio per quello prima dello stesso passaggio. Moltiplica per 100 per ottenere la percentuale trattenuta.
 
 Apri la tabella delle ASV per contare le varianti e il file della tassonomia per vedere a quali gruppi sono state assegnate. Annota da quale file hai ricavato ogni valore.
 :::
@@ -22,13 +22,13 @@ Apri la tabella delle ASV per contare le varianti e il file della tassonomia per
 ::: {.lang-block .lang-en}
 ## AmpWrap in the practical class
 
-In class, FastQC and MultiQC run on the test FASTQ files. The classroom AmpWrap command displays the paths to the outputs of the same test, prepared by the instructor on each computer.
+In class, FastQC and MultiQC run on the test FASTQ files. The classroom AmpWrap command displays the paths to the outputs of the same test.
 
 ```bash
 ampwrap short
 ```
 
-Open the path labelled `Report` in the file manager. Find the counts before and after filtering, read merging and chimera removal. Divide the count after a step by the count before that same step. Multiply by 100 to obtain the percentage retained.
+Run the `cd` command shown in the output and read the report with `cat final_report.txt`. Find the counts before and after filtering, read merging and chimera removal. Divide the count after a step by the count before that same step. Multiply by 100 to obtain the percentage retained.
 
 Open the ASV table to count variants and the taxonomy file to see which groups the variants were assigned to. Record which file you used for each value.
 :::

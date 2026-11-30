@@ -12,18 +12,18 @@ Al termine delle quattro lezioni pratiche sarete in grado di:
 - orientarvi nel terminale e negli output di AmpWrap;
 - importare e ispezionare un oggetto `phyloseq`;
 - scegliere una trasformazione coerente con la domanda;
-- interpretare diversita alfa, beta, PERMANOVA e ordinamenti vincolati.
+- interpretare diversità alfa e beta, PCoA e PERMANOVA;
+- confrontare dati genomici ed epidemiologici in un’indagine di focolaio;
+- leggere una matrice di interazioni fago–ospite.
 
 ## Le quattro lezioni pratiche
 
-Ogni lezione dura 150 minuti e comprende cinque missioni guidate. La durata complessiva è di 10 ore.
-
-| Lezione | Durata | Attività |
+| Giorno | Durata | Attività |
 |---|---:|---|
-| [1. Da FASTQ ad ASV](lab-01-fastq-asv.qmd) | 150 min | Primi comandi nel terminale, controllo qualità con FastQC e MultiQC, lettura degli output del test AmpWrap. |
-| [2. Il microbioma atlantico](lab-02-atlantic-microbiome.qmd) | 150 min | Primi passi in RStudio, confronto delle comunità microbiche, lettura della PCoA e della PERMANOVA. |
-| [3. Indagine del focolaio](lab-03-interactive-investigation.qmd) | 150 min | Confronto tra isolati e valutazione delle ipotesi usando distanze genomiche e dati epidemiologici. |
-| [4. La sfida dei fagi](lab-04-virtual-experiment.qmd) | 150 min | Lettura della matrice di interazioni fago–ospite e interpretazione dei risultati sperimentali. |
+| [1. Linux e AmpWrap](lab-01-fastq-asv.qmd) | 150 min | Comandi base del terminale, controllo qualità con FastQC e MultiQC, simulazione AmpWrap e lettura degli output. |
+| [2. R e biostatistica del microbioma atlantico](lab-02-atlantic-microbiome.qmd) | 150 min | Basi di R applicate ai dati atlantici, diversità microbica, PCoA e PERMANOVA. |
+| [3. Indagine genomica di un focolaio](lab-03-interactive-investigation.qmd) | 150 min | Confronto tra isolati e valutazione delle ipotesi usando distanze genomiche e dati epidemiologici. |
+| [4. Interazioni fago–ospite](lab-04-virtual-experiment.qmd) | 150 min | Lettura della matrice di interazioni fago–ospite e interpretazione dei risultati sperimentali. |
 :::
 
 ::: {.lang-block .lang-en}
@@ -36,16 +36,16 @@ By the end of the four practical classes you should be able to:
 - navigate the terminal and read AmpWrap outputs;
 - import and inspect a `phyloseq` object;
 - choose a transformation that matches the question;
-- interpret alpha and beta diversity, PERMANOVA, and constrained ordinations.
+- interpret alpha and beta diversity, PCoA and PERMANOVA;
+- compare genomic and epidemiological data in an outbreak investigation;
+- read a phage–host interaction matrix.
 
 ## The four practical classes
 
-Each class lasts 150 minutes and includes five guided missions. The total duration is 10 hours.
-
-| Class | Duration | Activities |
+| Day | Duration | Activities |
 |---|---:|---|
-| [1. From FASTQ to ASVs](lab-01-fastq-asv.qmd) | 150 min | First terminal commands, quality checks with FastQC and MultiQC, and reading the AmpWrap test outputs. |
-| [2. The Atlantic Microbiome](lab-02-atlantic-microbiome.qmd) | 150 min | First steps in RStudio, comparing microbial communities, and interpreting PCoA and PERMANOVA. |
-| [3. Outbreak Investigation](lab-03-interactive-investigation.qmd) | 150 min | Comparing isolates and evaluating hypotheses using genomic distances and epidemiological data. |
-| [4. The Phage Challenge](lab-04-virtual-experiment.qmd) | 150 min | Reading a phage–host interaction matrix and interpreting the experimental results. |
+| [1. Linux and AmpWrap](lab-01-fastq-asv.qmd) | 150 min | Basic terminal commands, quality checks with FastQC and MultiQC, and running the AmpWrap simulation to read its outputs. |
+| [2. R and the Atlantic Microbiome](lab-02-atlantic-microbiome.qmd) | 150 min | R basics applied to Atlantic microbiome data, microbial diversity, PCoA and PERMANOVA. |
+| [3. Genomic Outbreak Investigation](lab-03-interactive-investigation.qmd) | 150 min | Comparing isolates and evaluating hypotheses using genomic distances and epidemiological data. |
+| [4. Phage–Host Interactions](lab-04-virtual-experiment.qmd) | 150 min | Reading a phage–host interaction matrix and interpreting the experimental results. |
 :::

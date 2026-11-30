@@ -4,13 +4,13 @@ subtitle: "Guida al terminale e ai file per la lezione 1"
 description: "Terminale, percorsi, organizzazione dei file, controllo dei FASTQ compressi, pipe, log e ambienti Conda."
 ---
 
-<p class="lesson-parent"><a href="lab-01-fastq-asv.html"><span class="lang-it">← Lezione 1 · Da FASTQ ad ASV</span><span class="lang-en">← Class 1 · From FASTQ to ASVs</span></a></p>
+<p class="lesson-parent"><a href="lab-01-fastq-asv.html"><span class="lang-it">← Lezione 1 · Linux e AmpWrap</span><span class="lang-en">← Class 1 · Linux and AmpWrap</span></a></p>
 <p><span class="lang-it">Guida di consultazione. In aula segui i comandi della lezione 1.</span><span class="lang-en">Reference guide. In class, follow the commands in class 1.</span></p>
 
 ::: {.lang-it}
 Bash non è una lista di comandi da imparare a memoria. È un modo preciso e riproducibile per dire al computer **dove sono i dati**, **quale programma deve usarli** e **dove devono finire i risultati**.
 
-Questa lezione dura circa **60 minuti** ed è pensata per chi non ha mai usato un terminale. Lavoreremo su un piccolo progetto di esempio con file FASTQ compressi, organizzato come un'analisi reale.
+Lavoreremo su un piccolo progetto di esempio con file FASTQ compressi, organizzato come un'analisi reale.
 
 ## Obiettivi della lezione
 
@@ -64,7 +64,7 @@ Esegui un blocco alla volta e leggi sempre l'output prima di continuare.
 
 ## 0. Preparare il progetto di esercitazione
 
-Questa preparazione richiede circa un minuto e può essere eseguita dal docente prima della lezione. Copia e incolla l'intero blocco seguente. Crea un progetto nella tua home Linux e quattro piccoli FASTQ compressi. Non è necessario comprendere ora ogni carattere del blocco: i costrutti utilizzati verranno incontrati durante la lezione.
+Questa preparazione richiede circa un minuto. Copia e incolla l'intero blocco seguente. Crea un progetto nella tua home Linux e quattro piccoli FASTQ compressi. Non è necessario comprendere ora ogni carattere del blocco: i costrutti utilizzati verranno incontrati durante la lezione.
 
 ```bash
 mkdir -p "$HOME/microbiome-bash-lab"/{input,metadata,output,logs,notes}
@@ -540,7 +540,7 @@ tail logs/seqkit-stats.log
 ```
 
 ::: {.callout-tip title="Perché conservare i log?"}
-I log permettono di ricostruire ciò che è successo, individuare errori e comunicare al docente o a un collaboratore l'esatto messaggio prodotto dal programma.
+I log permettono di ricostruire ciò che è successo, individuare errori e condividere l'esatto messaggio prodotto dal programma.
 :::
 
 ---
@@ -811,7 +811,7 @@ Run one block at a time and always read the output before continuing.
 
 ## 0. Prepare the practice project
 
-This setup takes about one minute and can be done by the instructor before class. Copy and paste the whole block. It creates a project in your Linux home folder and four small compressed FASTQ files. You do not need to understand every character yet.
+This setup takes about one minute. Copy and paste the whole block. It creates a project in your Linux home folder and four small compressed FASTQ files. You do not need to understand every character yet.
 
 ```bash
 mkdir -p "$HOME/microbiome-bash-lab"/{input,metadata,output,logs,notes}

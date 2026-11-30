@@ -1,20 +1,28 @@
 ---
-title: "LAB 04"
+pagetitle: "Interazioni fago–ospite"
 toc: false
 title-block-style: none
 ---
 
-# LAB 04 · <span class="lang-it">La sfida dei fagi</span><span class="lang-en">The Phage Challenge</span>
+# <span class="lang-it">Interazioni fago–ospite</span><span class="lang-en">Phage–Host Interactions</span>
 
-<p><span class="lang-it">150 minuti. Apri le missioni in ordine. Clicca le figure per ingrandirle.</span><span class="lang-en">150 minutes. Open missions in order. Click figures to enlarge.</span></p>
+<p><span class="lang-it">Giorno 4 · 150 minuti. Clicca le figure per ingrandirle.</span><span class="lang-en">Day 4 · 150 minutes. Click figures to enlarge.</span></p>
 
 <p><span class="lang-it">Prima volta con RStudio? Aprilo sulla cartella del corso. Seleziona la scheda <strong>Console</strong>, incolla il primo blocco di codice e premi Invio. Il simbolo <code>&gt;</code> indica che R è pronto. Se compare <code>+</code>, premi Esc e incolla il blocco completo. Esegui i blocchi in ordine nella stessa sessione: <code>&lt;-</code> salva un risultato con un nome che userai nelle missioni successive. Le figure appaiono nella scheda <strong>Plots</strong>.</span><span class="lang-en">First time with RStudio? Open it in the course folder. Select <strong>Console</strong>, paste the first code block and press Enter. The <code>&gt;</code> prompt means R is ready. If you see <code>+</code>, press Esc and paste the complete block. Run the blocks in order in the same session: <code>&lt;-</code> stores a result under a name you will use later. Figures appear in the <strong>Plots</strong> tab.</span></p>
 
-<div data-investigation="04"></div>
+<div data-investigation="04">
 
-<template data-evidence="0"><p><span class="lang-it">Obiettivo: distinguere test positivo, negativo e non effettuato. Ispeziona righe, colonne e legenda della matrice.</span><span class="lang-en">Objective: distinguish positive, negative and untested observations. Inspect matrix rows, columns and legend.</span></p><a download href="data-curation/lab04/lab04_host_range_verified.csv">CSV: host–phage panel</a><p class="mm-decision-task" data-mm-revision="1"><strong><span class="lang-it">Da verificare:</span><span class="lang-en">Your task:</span></strong> <span class="lang-it">Distingui il subset 8×8 completo dalla matrice originale, in cui alcune coppie non sono state testate. Scrivi perché una cella non testata non può diventare uno zero.</span><span class="lang-en">Distinguish the fully observed 8×8 subset from the larger original matrix, which contains untested pairs. Explain why missing observations cannot be coded as negative.</span></p></template>
+<details class="mission-card" data-evidence="0" open>
+<summary><span class="lang-it">1. Evidenza sperimentale</span><span class="lang-en">1. Experimental evidence</span><span class="mission-duration">20 min</span></summary>
+<div class="mission-body">
+<p><span class="lang-it">Obiettivo: distinguere test positivo, negativo e non effettuato. Ispeziona righe, colonne e legenda della matrice.</span><span class="lang-en">Objective: distinguish positive, negative and untested observations. Inspect matrix rows, columns and legend.</span></p><code class="lesson-file">data-curation/lab04/lab04_host_range_verified.csv</code><p class="mm-decision-task" data-mm-revision="1"><strong><span class="lang-it">Da verificare:</span><span class="lang-en">Your task:</span></strong> <span class="lang-it">Distingui il subset 8×8 completo dalla matrice originale, in cui alcune coppie non sono state testate. Scrivi perché una cella non testata non può diventare uno zero.</span><span class="lang-en">Distinguish the fully observed 8×8 subset from the larger original matrix, which contains untested pairs. Explain why missing observations cannot be coded as negative.</span></p>
+</div>
+</details>
 
-<template data-evidence="1"><p><span class="lang-it">In RStudio, imposta la root del progetto come working directory. Esegui il codice e interpreta i conteggi; i missing non sono zeri.</span><span class="lang-en">In RStudio set the project root as working directory. Run the code and interpret counts; missing values are not zeros.</span></p><pre><code>x &lt;- read.csv("data-curation/lab04/lab04_host_range_verified.csv", check.names=FALSE)
+<details class="mission-card" data-evidence="1">
+<summary><span class="lang-it">2. Analisi in RStudio</span><span class="lang-en">2. RStudio analysis</span><span class="mission-duration">35 min</span></summary>
+<div class="mission-body">
+<p><span class="lang-it">In RStudio, imposta la root del progetto come working directory. Esegui il codice e interpreta i conteggi; i missing non sono zeri.</span><span class="lang-en">In RStudio set the project root as working directory. Run the code and interpret counts; missing values are not zeros.</span></p><pre><code>x &lt;- read.csv("data-curation/lab04/lab04_host_range_verified.csv", check.names=FALSE)
 m &lt;- as.matrix(x[-1])
 sum(m == 1, na.rm=TRUE)
 sum(m == 0, na.rm=TRUE)
@@ -26,23 +34,42 @@ coverage &lt;- vapply(pairs, function(p) {
   sum(rowSums(m[, p, drop=FALSE] == 1, na.rm=TRUE) &gt; 0)
 }, integer(1))
 max(coverage)
-paste(pairs[[which.max(coverage)]], collapse=" + ")</code></pre><p class="mm-decision-task" data-mm-revision="1"><strong><span class="lang-it">Da verificare:</span><span class="lang-en">Your task:</span></strong> <span class="lang-it">Calcola la percentuale di interazioni positive e identifica una coppia di fagi con copertura massima. Registra quanti isolati rimangono scoperti.</span><span class="lang-en">Calculate the positive-interaction percentage and identify a maximum-coverage phage pair. Record how many isolates remain uncovered.</span></p></template>
+paste(pairs[[which.max(coverage)]], collapse=" + ")</code></pre><p class="mm-decision-task" data-mm-revision="1"><strong><span class="lang-it">Da verificare:</span><span class="lang-en">Your task:</span></strong> <span class="lang-it">Calcola la percentuale di interazioni positive e identifica una coppia di fagi con copertura massima. Registra quanti isolati rimangono scoperti.</span><span class="lang-en">Calculate the positive-interaction percentage and identify a maximum-coverage phage pair. Record how many isolates remain uncovered.</span></p>
+</div>
+</details>
 
-<template data-evidence="2"><p><span class="lang-it">Confronta la copertura delle coppie e i match genomici verificati. Non associare sequenze a ID simili senza conferma.</span><span class="lang-en">Compare pair coverage and verified genome matches. Do not assign sequences to similar IDs without confirmation.</span></p><a href="data-curation/lab04/derived/two_phage_coverage.csv">Pair coverage CSV</a> · <a href="data-curation/lab04/derived/phage_genome_inventory.csv">Genome inventory CSV</a><a href="data-curation/lab04/derived/minimum_covering_cocktails.csv" download>Minimum covering combinations CSV</a><pre><code>pair_table &lt;- read.csv("data-curation/lab04/derived/two_phage_coverage.csv")
+<details class="mission-card" data-evidence="2">
+<summary><span class="lang-it">3. Copertura e genomi</span><span class="lang-en">3. Coverage and genomes</span><span class="mission-duration">30 min</span></summary>
+<div class="mission-body">
+<p><span class="lang-it">Confronta la copertura delle coppie e i match genomici verificati. Non associare sequenze a ID simili senza conferma.</span><span class="lang-en">Compare pair coverage and verified genome matches. Do not assign sequences to similar IDs without confirmation.</span></p><code class="lesson-file">data-curation/lab04/derived/two_phage_coverage.csv</code> · <code class="lesson-file">data-curation/lab04/derived/phage_genome_inventory.csv</code><code class="lesson-file">data-curation/lab04/derived/minimum_covering_cocktails.csv</code><pre><code>pair_table &lt;- read.csv("data-curation/lab04/derived/two_phage_coverage.csv")
 cocktails &lt;- read.csv("data-curation/lab04/derived/minimum_covering_cocktails.csv")
 str(pair_table)
 head(pair_table)
-head(cocktails)</code></pre><p class="mm-decision-task" data-mm-revision="1"><strong><span class="lang-it">Da verificare:</span><span class="lang-en">Your task:</span></strong> <span class="lang-it">Confronta la copertura massima di una coppia (4/8) con quella delle combinazioni minime complete (6 fagi). Spiega perché scegliere i due fagi con la maggiore copertura individuale non garantisce una copertura complementare.</span><span class="lang-en">Compare the best pair (4/8) with minimum complete combinations (six phages). Explain why selecting the two broadest individual host ranges does not guarantee complementary coverage.</span></p></template>
+head(cocktails)</code></pre><p class="mm-decision-task" data-mm-revision="1"><strong><span class="lang-it">Da verificare:</span><span class="lang-en">Your task:</span></strong> <span class="lang-it">Confronta la copertura massima di una coppia (4/8) con quella delle combinazioni minime complete (6 fagi). Spiega perché scegliere i due fagi con la maggiore copertura individuale non garantisce una copertura complementare.</span><span class="lang-en">Compare the best pair (4/8) with minimum complete combinations (six phages). Explain why selecting the two broadest individual host ranges does not guarantee complementary coverage.</span></p>
+</div>
+</details>
 
-<template data-evidence="3"><p><span class="lang-it">PA14/DMS3 è un sistema distinto da Klebsiella. Leggi lo studio primario e identifica spacer, protospacer, PAM e seed. Distingui DMS3 e DMS3vir.</span><span class="lang-en">PA14/DMS3 is separate from Klebsiella. Read the primary study and identify spacer, protospacer, PAM and seed. Distinguish DMS3 and DMS3vir.</span></p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3486085/">Cady et al. 2012 · primary study and published figures</a> · <a href="https://www.ncbi.nlm.nih.gov/nuccore/NC_008463.1">PA14</a> · <a href="https://www.ncbi.nlm.nih.gov/nuccore/NC_008717.1">DMS3</a><p class="mm-decision-task" data-mm-revision="1"><strong><span class="lang-it">Da verificare:</span><span class="lang-en">Your task:</span></strong> <span class="lang-it">Distingui il risultato sperimentale pubblicato dalle informazioni che non sono state verificate nelle sequenze. Che cosa può essere discusso senza inventare un match spacer-protospacer?</span><span class="lang-en">Distinguish published experimental results from sequence features that were not independently validated. What can you discuss without inventing a spacer-protospacer match?</span></p></template>
+<details class="mission-card" data-evidence="3">
+<summary><span class="lang-it">4. CRISPR-Cas</span><span class="lang-en">4. CRISPR-Cas</span><span class="mission-duration">40 min</span></summary>
+<div class="mission-body">
+<p><span class="lang-it">PA14/DMS3 è un sistema distinto da Klebsiella. Leggi lo studio primario e identifica spacer, protospacer, PAM e seed. Distingui DMS3 e DMS3vir.</span><span class="lang-en">PA14/DMS3 is separate from Klebsiella. Read the primary study and identify spacer, protospacer, PAM and seed. Distinguish DMS3 and DMS3vir.</span></p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3486085/">Cady et al. 2012 · primary study and published figures</a> · <a href="https://www.ncbi.nlm.nih.gov/nuccore/NC_008463.1">PA14</a> · <a href="https://www.ncbi.nlm.nih.gov/nuccore/NC_008717.1">DMS3</a><p class="mm-decision-task" data-mm-revision="1"><strong><span class="lang-it">Da verificare:</span><span class="lang-en">Your task:</span></strong> <span class="lang-it">Distingui il risultato sperimentale pubblicato dalle informazioni che non sono state verificate nelle sequenze. Che cosa può essere discusso senza inventare un match spacer-protospacer?</span><span class="lang-en">Distinguish published experimental results from sequence features that were not independently validated. What can you discuss without inventing a spacer-protospacer match?</span></p>
+</div>
+</details>
 
-<template data-evidence="4"><p><span class="lang-it">Proponi una coppia motivata dai test, esplicita gli isolati non coperti e due verifiche successive. Il risultato in vitro non dimostra efficacia clinica.</span><span class="lang-en">Propose a pair supported by the assays, identify uncovered hosts and two follow-up checks. In vitro results do not establish clinical efficacy.</span></p><p class="mm-decision-task" data-mm-revision="1"><strong><span class="lang-it">Da verificare:</span><span class="lang-en">Your task:</span></strong> <span class="lang-it">Presenta due opzioni: una coppia con copertura massima e una combinazione che copre tutto il subset. Confronta numero di fagi, isolati scoperti e limiti dei test in vitro.</span><span class="lang-en">Present two options: a maximum-coverage pair and a combination covering the full subset. Compare phage count, uncovered isolates and limitations of in-vitro testing.</span></p></template>
+<details class="mission-card" data-evidence="4">
+<summary><span class="lang-it">5. Proposta motivata</span><span class="lang-en">5. Defensible proposal</span><span class="mission-duration">25 min</span></summary>
+<div class="mission-body">
+<p><span class="lang-it">Proponi una coppia motivata dai test, esplicita gli isolati non coperti e due verifiche successive. Il risultato in vitro non dimostra efficacia clinica.</span><span class="lang-en">Propose a pair supported by the assays, identify uncovered hosts and two follow-up checks. In vitro results do not establish clinical efficacy.</span></p><p class="mm-decision-task" data-mm-revision="1"><strong><span class="lang-it">Da verificare:</span><span class="lang-en">Your task:</span></strong> <span class="lang-it">Presenta due opzioni: una coppia con copertura massima e una combinazione che copre tutto il subset. Confronta numero di fagi, isolati scoperti e limiti dei test in vitro.</span><span class="lang-en">Present two options: a maximum-coverage pair and a combination covering the full subset. Compare phage count, uncovered isolates and limitations of in-vitro testing.</span></p>
+</div>
+</details>
 
 <details><summary><span class="lang-it">Metodi e provenienza</span><span class="lang-en">Methods and provenance</span></summary><p><span class="lang-it">Matrice PhageHostLearn, Zenodo 11061100 v2, CC BY 4.0. Il subset verificato è completo; nella fonte estesa le celle vuote sono non testate. Le funzioni genomiche non sono state inferite da nomi simili.</span><span class="lang-en">PhageHostLearn matrix, Zenodo 11061100 v2, CC BY 4.0. The verified subset is complete; blanks in the larger source are untested. Genome functions were not inferred from similar names.</span></p></details>
+
+</div>
 
 <nav class="lesson-nav" aria-label="Lezioni / Classes">
 <a href="index.html"><span class="lang-it">Tutte le lezioni</span><span class="lang-en">All classes</span></a>
 </nav>
 
-<script src="lab-investigation.js"></script>
+<script src="lab-investigation.js?v=2"></script>
 

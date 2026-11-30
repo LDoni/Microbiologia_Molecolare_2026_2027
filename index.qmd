@@ -13,25 +13,20 @@ toc: false
 
 # Microbiologia Molecolare
 
-Quattro lezioni pratiche al PC, da 150 minuti ciascuna. Puoi iniziare senza aver mai usato Linux o R.
-
 [Inizia dalla lezione 1](lab-01-fastq-asv.qmd){.btn .course-start}
 :::
 
 ## Lezioni pratiche
 
-1. [**Da FASTQ ad ASV**](lab-01-fastq-asv.qmd)<br>
-   Apri il terminale, confronta i report di FastQC e MultiQC e leggi gli output del test AmpWrap.
-2. [**Il microbioma atlantico**](lab-02-atlantic-microbiome.qmd)<br>
-   Muovi i primi passi in RStudio e confronta le comunità del dataset SEA4BLUE.
-3. [**Indagine del focolaio**](lab-03-interactive-investigation.qmd)<br>
+1. [**Linux e AmpWrap**](lab-01-fastq-asv.qmd)<br>
+   Usa i comandi base del terminale per lanciare AmpWrap in simulazione e leggere i risultati.
+2. [**R e biostatistica del microbioma atlantico**](lab-02-atlantic-microbiome.qmd)<br>
+   Impara i comandi base di R e usali per analizzare le comunità del dataset SEA4BLUE.
+3. [**Indagine genomica di un focolaio**](lab-03-interactive-investigation.qmd)<br>
    Incrocia le distanze genomiche con il registro dei campioni e le testimonianze.
-4. [**La sfida dei fagi**](lab-04-virtual-experiment.qmd)<br>
+4. [**Interazioni fago–ospite**](lab-04-virtual-experiment.qmd)<br>
    Leggi una matrice di interazioni fago–ospite e discuti quali conclusioni ammettono i dati.
 
-::: {.course-meta}
-[Programma del corso](programma.qmd) · [Preparazione dei PC per il docente](https://github.com/LDoni/Microbiologia_Molecolare_2026_2027/blob/main/env/README_lezioni_pratiche.md)
-:::
 ::::
 
 :::: {.lang-block .lang-en}
@@ -40,25 +35,20 @@ Quattro lezioni pratiche al PC, da 150 minuti ciascuna. Puoi iniziare senza aver
 
 # Molecular Microbiology
 
-Four practical classes at the computer, 150 minutes each. You can start with no experience of Linux or R.
-
 [Start class 1](lab-01-fastq-asv.qmd){.btn .course-start}
 :::
 
 ## Practical classes
 
-1. [**From FASTQ to ASVs**](lab-01-fastq-asv.qmd)<br>
-   Open the terminal, compare FastQC and MultiQC reports, and read the AmpWrap test outputs.
-2. [**The Atlantic Microbiome**](lab-02-atlantic-microbiome.qmd)<br>
-   Get started in RStudio and compare communities in the SEA4BLUE dataset.
-3. [**Outbreak Investigation**](lab-03-interactive-investigation.qmd)<br>
+1. [**Linux and AmpWrap**](lab-01-fastq-asv.qmd)<br>
+   Use basic terminal commands to run the AmpWrap simulation and read its results.
+2. [**R and the Atlantic Microbiome**](lab-02-atlantic-microbiome.qmd)<br>
+   Learn basic R commands and use them to analyse the communities in the SEA4BLUE dataset.
+3. [**Genomic Outbreak Investigation**](lab-03-interactive-investigation.qmd)<br>
    Compare genomic distances with the sample register and interviews.
-4. [**The Phage Challenge**](lab-04-virtual-experiment.qmd)<br>
+4. [**Phage–Host Interactions**](lab-04-virtual-experiment.qmd)<br>
    Read a phage–host interaction matrix and discuss what the data support.
 
-::: {.course-meta}
-[Course overview](programma.qmd) · [Computer setup for instructors](https://github.com/LDoni/Microbiologia_Molecolare_2026_2027/blob/main/env/README_lezioni_pratiche.md)
-:::
 ::::
 
 :::::

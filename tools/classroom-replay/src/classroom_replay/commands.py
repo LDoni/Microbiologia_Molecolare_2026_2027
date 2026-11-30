@@ -1,8 +1,9 @@
 from __future__ import annotations
+import csv
 import shutil
 import json
 from pathlib import Path
-from .fixtures import load_manifest, project_root
+from .fixtures import load_manifest, project_root, toolkit_root
 from .progress import show
 from .validation import ValidationError, safe_output, validate_file, digest
 
@@ -31,7 +32,10 @@ def replay(activity: str, input_path: str, outdir: str, options: dict, duration:
     print(f"[replay] Completed {activity}; wrote {len(manifest['outputs'])} validated file(s) to {destination}")
 
 def _pair(r1, r2):
-    data=json.loads((project_root()/"ecoli_outbreak/classroom_data/lab03_read_manifest.json").read_text())
+    manifest = project_root() / "ecoli_outbreak/classroom_data/lab03_read_manifest.json"
+    if not manifest.is_file():
+        raise ValidationError("unsupported read pair; use the classroom E03_R1.fq and E03_R2.fq")
+    data=json.loads(manifest.read_text())
     for sample, entry in data["samples"].items():
         reads=entry["reads"]
         if Path(r1).is_file() and Path(r2).is_file() and digest(Path(r1))==reads[0]["sha256"] and digest(Path(r2))==reads[1]["sha256"]: return sample,entry
@@ -43,11 +47,59 @@ def lab03_fastqc(reads, outdir, duration):
     (d/f"{sample}_fastqc.html").write_text(f"<html><body><h1>FastQC: {sample}</h1><p>Prepared classroom replay. Synthetic FASTQ syntax fixture; not sequencing data.</p></body></html>\n")
     print(f"[replay] Completed FastQC; wrote {d}")
 
-def lab03_spades(r1,r2,outdir,duration):
-    sample,e=_pair(r1,r2); d=Path(outdir).resolve(); safe_output(d); show(["Reading paired FASTQ files","Checking library options","Preparing validated assembly","Writing contigs"],duration); d.mkdir(); src=project_root()/e["assembly_source"]
-    shutil.copy2(src,d/"contigs.fasta"); shutil.copy2(src,d/"scaffolds.fasta"); (d/"spades.log").write_text(f"Classroom replay copied validated assembly for {sample}; no computation run.\n"); print(f"[replay] Completed SPAdes; wrote {d}")
+def _lab03_demo_dir() -> Path:
+    return toolkit_root() / "fixtures" / "lab03"
 
-def lab03_quast(contigs,outdir,duration):
-    p=Path(contigs); data=json.loads((project_root()/"ecoli_outbreak/classroom_data/lab03_read_manifest.json").read_text()); valid=p.is_file() and any(digest(p)==digest(project_root()/e["assembly_source"]) for e in data["samples"].values())
-    if not valid: raise ValidationError("unsupported assembly; use classroom SPAdes contigs.fasta")
-    d=Path(outdir).resolve(); safe_output(d); show(["Reading assembly","Checking contig format","Preparing QUAST statistics","Writing report"],duration); d.mkdir(); shutil.copy2(project_root()/"ecoli_outbreak/epidemiology_extended/quast/report.tsv",d/"report.tsv"); print(f"[replay] Completed QUAST; wrote {d/'report.tsv'}")
+
+def _matches(path: Path, fixture: Path) -> bool:
+    return path.is_file() and digest(path) == digest(fixture)
+
+
+def lab03_spades(r1, r2, outdir, duration):
+    fixture = _lab03_demo_dir()
+    demo_pair = _matches(Path(r1), fixture / "E03_R1.fq") and _matches(Path(r2), fixture / "E03_R2.fq")
+    if demo_pair:
+        source = fixture / "contigs.fasta"
+        log = "Classroom replay copied a synthetic FASTA example for E03. No assembly was run.\n"
+    else:
+        sample, entry = _pair(r1, r2)
+        source = project_root() / entry["assembly_source"]
+        log = f"Classroom replay copied the prepared assembly for {sample}. No assembly was run.\n"
+    validate_file(source, None)
+    destination = Path(outdir).resolve()
+    safe_output(destination)
+    show(["Checking read pair", "Copying prepared FASTA"], duration)
+    destination.mkdir()
+    shutil.copy2(source, destination / "contigs.fasta")
+    shutil.copy2(source, destination / "scaffolds.fasta")
+    (destination / "spades.log").write_text(log)
+    print(f"[replay] Completed SPAdes; wrote {destination}")
+
+
+def lab03_quast(contigs, outdir, duration):
+    path = Path(contigs)
+    demo_contigs = _matches(path, _lab03_demo_dir() / "contigs.fasta")
+    if demo_contigs:
+        source = project_root() / "downloads/lab03/case_quast_summary.csv"
+    else:
+        manifest = project_root() / "ecoli_outbreak/classroom_data/lab03_read_manifest.json"
+        if not manifest.is_file():
+            raise ValidationError("unsupported FASTA; use the contigs.fasta from the classroom SPAdes replay")
+        samples = json.loads(manifest.read_text())["samples"].values()
+        if not any(_matches(path, project_root() / sample["assembly_source"]) for sample in samples):
+            raise ValidationError("unsupported assembly; use classroom SPAdes contigs.fasta")
+        source = project_root() / "ecoli_outbreak/epidemiology_extended/quast/report.tsv"
+
+    validate_file(source, None)
+    destination = Path(outdir).resolve()
+    safe_output(destination)
+    show(["Checking FASTA", "Writing prepared comparison"], duration)
+    destination.mkdir()
+    report = destination / "report.tsv"
+    if demo_contigs:
+        with source.open(newline="") as table, report.open("w", newline="") as handle:
+            csv.writer(handle, delimiter="\t", lineterminator="\n").writerows(csv.reader(table))
+        print("[replay] The comparison is the prepared classroom case table.")
+    else:
+        shutil.copy2(source, report)
+    print(f"[replay] Completed QUAST; wrote {report}")

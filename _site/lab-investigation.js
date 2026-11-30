@@ -4,12 +4,10 @@ document.addEventListener('DOMContentLoaded', () => {
  const lab=host.dataset.investigation;
  const en=()=>document.documentElement.classList.contains('lang-en');
  const t=(a,b)=>en()?b:a;
- let titles=lab==='03'?['Il fascicolo del caso|The case file','Dalle reads ai genomi|From reads to genomes','Qualità e identità|Genome quality and identity','Evidenza genomica|Following genomic evidence','Rapporto finale|Final investigation report']:['Evidenza sperimentale|Experimental evidence','Analisi in RStudio|RStudio analysis','Copertura e genomi|Coverage and genomes','CRISPR-Cas|CRISPR-Cas','Proposta motivata|Defensible proposal'];
- let times=lab==='03'?[15,35,30,45,25]:[20,35,30,40,25];
  let questions=lab==='03'?[
  ['La somiglianza genomica prova la fonte?|Does genomic similarity prove the source?', ['No|No','Sì|Yes'],0,'Servono dati epidemiologici indipendenti.|Independent epidemiological evidence is required.'],
  ['Prima degli SNP, quale informazione distingue le possibili fonti?|Before SNP results, what distinguishes possible sources?', ['Origine e data di raccolta dei campioni|Sample origin and collection date','Solo bootstrap filogenetico|Only phylogenetic bootstrap'],0,'Il registro permette di formulare ipotesi alternative prima dell’analisi genomica.|The sample register supports alternative hypotheses before genomic analysis.'],
- ['I FASTQ CP008805 della sessione pratica corrispondono a quale campione del registro?|In the practical, CP008805 FASTQ correspond to which case sample?', ['E03, scarico del lavello|E03, sink drain','P01, paziente A|P01, patient A'],0,'Il workflow di prova usa E03: il suo report QC non si applica automaticamente ai pazienti.|The teaching workflow uses E03, so its QC cannot be used for patient isolates.'],
+ ['I FASTQ sintetici E03 corrispondono a quale campione del registro?|In the practical, the synthetic E03 FASTQ correspond to which case sample?', ['E03, scarico del lavello|E03, sink drain','P01, paziente A|P01, patient A'],0,'Il workflow di prova usa E03: il suo report QC non si applica automaticamente ai pazienti.|The teaching workflow uses E03, so its QC cannot be used for patient isolates.'],
  ['Dopo il replay di assembly, quale file devi passare a QUAST?|After assembly replay, which file should be given to QUAST?', ['contigs.fasta|contigs.fasta','report.tsv|report.tsv'],0,'QUAST prende un assembly FASTA in input; report.tsv è un risultato di QUAST.|QUAST receives an assembly FASTA; report.tsv is QUAST output.'],
  ['Differenza di lunghezza tra P01 ed E03 (bp) nel CSV QUAST?|Difference in assembly length between P01 and E03 (bp) in QUAST CSV?',4287,4287,'5528136 - 5523849 = 4287 bp; la differenza non prova quale assembly sia più corretto.|5528136 - 5523849 = 4287 bp; the difference does not establish which assembly is more accurate.'],
  ['Entrambi gli assembly sono su 1 contig: che cosa possiamo dedurre?|Both assemblies have one contig: what can we infer?', ['Sono molto continui ma la correttezza resta da verificare|They are contiguous but accuracy still needs assessment','Sono necessariamente identici e senza errori|They are necessarily identical and error-free'],0,'Un solo contig e un N50 alto misurano continuità, non assenza di errori.|One contig and high N50 measure contiguity, not absence of errors.'],
@@ -23,52 +21,54 @@ document.addEventListener('DOMContentLoaded', () => {
  ['Massima copertura di una coppia?|Maximum hosts covered by a pair?',4,4,'La tabella delle coppie riporta massimo 4/8.|The pairs table reports a maximum of 4/8.'],['Quanti ID hanno un match genomico esatto?|How many IDs have an exact genome match?',5,5,'Solo cinque nomi sono verificati nell’archivio.|Only five names are verified in the archive.'],
  ['PA14/DMS3 e Klebsiella sono lo stesso esperimento?|Are PA14/DMS3 and Klebsiella one experiment?', ['No|No','Sì|Yes'],0,'I sistemi sperimentali sono separati.|These experimental systems are separate.'],['Una corrispondenza spacer basta a provare immunità?|Does a spacer match alone prove immunity?', ['No|No','Sì|Yes'],0,'Contano PAM, seed e contesto funzionale.|PAM, seed and functional context matter.'],
  ['Numero minimo di fagi per coprire il subset?|Minimum phages covering the subset?',6,6,'Le combinazioni minime verificate contengono sei fagi.|Verified minimum combinations contain six phages.'],['Host range dimostra efficacia clinica?|Does host range prove clinical efficacy?', ['No|No','Sì|Yes'],0,'Il saggio misura interazioni nelle condizioni osservate.|The assay records interactions under observed conditions.']];
- const config=window.MM_LABS?.[lab]; if(config){titles=config.titles;times=config.times;questions=config.questions;}
- const split=s=>s.split('|')[en()?1:0]||s.split('|')[0];
+ const config = window.MM_LABS?.[lab];
+ if (config) questions = config.questions;
+ const split = text => text.split('|')[en() ? 1 : 0] || text.split('|')[0];
  const answers = {};
- let opened = 0;
- const canOpen = mission => mission === 0 ||
-   (Object.hasOwn(answers, (mission - 1) * 2) && Object.hasOwn(answers, (mission - 1) * 2 + 1));
- function updateMissionButtons() {
-   host.querySelectorAll('.mission-card .reveal').forEach((button, mission) => {
-     button.disabled = !canOpen(mission);
-     button.title = button.disabled
-       ? t('Rispondi alle due domande della missione precedente', 'Answer both questions in the previous mission')
-       : '';
-   });
+ const missions = host.querySelectorAll('details[data-evidence]');
+
+ function drawQuestions() {
+   const title = config ? split(config.title) : lab === '03'
+     ? t('Indagine genomica di un focolaio', 'Genomic Outbreak Investigation')
+     : t('Interazioni fago–ospite', 'Phage–Host Interactions');
+   document.title = `LAB ${lab} · ${title}`;
+
+   for (const mission of missions) {
+     const body = mission.querySelector('.mission-body');
+     body.querySelector('.mission-questions')?.remove();
+     const quiz = document.createElement('div');
+     quiz.className = 'mission-questions';
+     const index = Number(mission.dataset.evidence) * 2;
+
+     for (const [offset, question] of questions.slice(index, index + 2).entries()) {
+       const questionIndex = index + offset;
+       const [label, options, correct, explanation] = question;
+       const form = document.createElement('form');
+       form.className = 'formative-question';
+       const numeric = typeof options === 'number';
+       const input = numeric
+         ? `<input type="number" step="any" required aria-label="${t('Risposta numerica', 'Numerical answer')}">`
+         : options.map((option, value) => `<label><input required type="radio" name="answer" value="${value}"> ${split(option)}</label><br>`).join('');
+       form.innerHTML = `<fieldset><legend></legend>${input}<button>${t('Verifica / riprova', 'Check / practise')}</button><p role="status"></p></fieldset>`;
+       form.querySelector('legend').textContent = split(label);
+
+       const feedback = () => {
+         if (!Object.hasOwn(answers, questionIndex)) return;
+         const prefix = answers[questionIndex] ? t('Corretto. ', 'Correct. ') : t('Rivedi le evidenze. ', 'Review the evidence. ');
+         form.querySelector('[role=status]').textContent = prefix + split(explanation);
+       };
+       feedback();
+       form.addEventListener('submit', event => {
+         event.preventDefault();
+         const selected = form.querySelector(numeric ? 'input' : 'input:checked');
+         answers[questionIndex] = Number(selected.value) === correct;
+         feedback();
+       });
+       quiz.append(form);
+     }
+     body.append(quiz);
+   }
  }
- function draw(){
- document.title=`LAB ${lab} · ${config?split(config.title):lab==='03'?t('Indagine del focolaio','Outbreak investigation'):t('La sfida dei fagi','The Phage Challenge')}`;
- host.innerHTML='<div id="missions"></div>';
- titles.forEach((title,m)=>{
- const section=document.createElement('section');
- section.className='mission-card';
- section.innerHTML=`<h2>${m+1}. ${split(title)} · ${times[m]} min</h2><button type="button" class="reveal">${t('Apri evidenze e attività','Open evidence and activity')}</button><div class="mission-body" ${m>opened?'hidden':''}></div>`;
- section.querySelector('.reveal').onclick=()=>{
-   section.querySelector('.mission-body').hidden=false;
-   opened=Math.max(opened,m);
- };
- const body=section.querySelector('.mission-body'); const evidence=document.querySelector(`[data-evidence="${m}"]`); if(evidence) body.append(evidence.content.cloneNode(true));
- if(lab==='03'&&m===4){const interview=document.createElement('p');interview.textContent=t('Nuova testimonianza: entrambi avevano mangiato F01; solo P01 aveva consumato F02. Mancano dati sistematici sugli altri clienti e i campioni ambientali sono stati raccolti giorni dopo. Scrivi 120–180 parole, includendo un’ipotesi alternativa.','New interview evidence: both people ate F01; only P01 consumed F02. Systematic data on other diners are unavailable and environmental samples were taken days later. Write 120–180 words, including an alternative hypothesis.');body.prepend(interview)}
- [m*2,m*2+1].forEach(i=>{const q=questions[i], f=document.createElement('form');f.className='formative-question';const numeric=typeof q[1]==='number'; f.innerHTML=`<fieldset><legend>${split(q[0])}</legend>${numeric?'<input type="number" step="any" required aria-label="'+t('Risposta numerica','Numerical answer')+'">':q[1].map((v,j)=>`<label><input required type="radio" name="answer" value="${j}"> ${split(v)}</label><br>`).join('')}<button>${t('Verifica / riprova','Check / practise')}</button><p role="status"></p></fieldset>`;
- const feedback=()=>{
-   if (!Object.hasOwn(answers, i)) return;
-   f.querySelector('[role=status]').textContent =
-     (answers[i] ? t('Corretto. ', 'Correct. ') : t('Rivedi le evidenze. ', 'Review the evidence. ')) + split(q[3]);
- };
- feedback();
- f.onsubmit=e=>{
-   e.preventDefault();
-   const value = numeric ? Number(f.querySelector('input').value) : Number(f.querySelector('input:checked').value);
-   answers[i] = value === q[2];
-   feedback();
-   updateMissionButtons();
- };
- body.append(f);
- });
- host.querySelector('#missions').append(section);
- });
- updateMissionButtons();
- }
- draw();new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
+ drawQuestions();
+ new MutationObserver(drawQuestions).observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
 });

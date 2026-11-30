@@ -12,7 +12,7 @@ Avvia RStudio da questo ambiente e verifica nella **Console** che `library(phylo
 ## Dati locali
 
 - **LAB 01.** Metti i FASTQ del test AmpWrap in `raw_fastqc/` e l’intera cartella di output dello stesso test in `short_test_output/`. Al suo interno deve esserci il `final_report.txt`. Conserva la struttura delle sottocartelle con tabella ASV e tassonomia. Per usare altri percorsi, imposta `MICROMOL_LAB01_READS` e `MICROMOL_AMPWRAP_OUTPUT` prima dell’attivazione. Usa percorsi assoluti per entrambi.
-- **LAB 03.** Copia il pacchetto di dati d’aula in `ecoli_outbreak/`, mantenendo le sottocartelle e il manifest originale. I due FASTQ sintetici del caso E03 servono per FastQC. Il replay legge gli output preparati di assembly e QUAST dal pacchetto locale. Nessuno di questi file viene distribuito dal sito pubblico.
+- **LAB 03.** Il repository contiene i FASTQ e il FASTA sintetici di esempio, la tabella comparativa e gli script di replay. FastQC legge i file sintetici. Il replay QUAST riporta la tabella del caso preparata in precedenza.
 - **LAB 02 e LAB 04.** Il repository contiene l’oggetto R e i CSV utilizzati nelle lezioni pratiche.
 
 Dalla cartella del repository, esegui il controllo e prepara le cartelle dei report prima dell’arrivo degli studenti.

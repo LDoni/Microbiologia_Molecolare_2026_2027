@@ -3,8 +3,8 @@ const { chromium } = require('playwright');
 const assert = require('node:assert/strict');
 
 const lessons = {
-  '01': ['lab-01-fastq-asv', /FASTQ/, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]],
-  '02': ['lab-02-atlantic-microbiome', /Atlantic/, [17, 0, 15, 43, 1219, 0, 0, 0, 0, 0]],
+  '01': ['lab-01-fastq-asv', /Linux.*AmpWrap/, [0, 0, 0, 0, 0, 0, 0, 0, 0, 0]],
+  '02': ['lab-02-atlantic-microbiome', /Atlantic/, [0, 0, 17, 43, 1219, 0, 0, 0, 0, 0]],
   '03': ['lab-03-interactive-investigation', /Outbreak/, [0, 0, 0, 0, 4287, 0, 2, 0, 0, 0]],
   '04': ['lab-04-virtual-experiment', /Phage/, [64, 0, 12, 52, 4, 5, 0, 0, 6, 0]],
 };
@@ -37,16 +37,25 @@ async function answer(form, value) {
       await lesson.locator('.mission-card').first().waitFor();
       assert.equal(await lesson.locator('.mission-card').count(), 5);
       assert.equal(await lesson.locator('#nickname, #reset, #export, #final-note').count(), 0);
-      const buttons = lesson.locator('.mission-card .reveal');
+      const cards = lesson.locator('details.mission-card');
+      const buttons = cards.locator('summary');
+      const last = cards.last();
+      assert.equal(await last.evaluate(node => node.open), false);
+      await buttons.last().focus();
+      await buttons.last().press('Enter');
+      assert.equal(await last.evaluate(node => node.open), true);
+      await buttons.last().press('Enter');
+      assert.equal(await last.evaluate(node => node.open), false);
       const forms = lesson.locator('.formative-question');
-      assert.equal(await buttons.nth(1).isDisabled(), true);
       const wrong = (await forms.first().locator('input[type=number]').count()) ? 999 : 1;
       await answer(forms.first(), wrong);
       assert.match(await forms.first().locator('[role=status]').innerText(), /Rivedi/);
-      assert.equal(await buttons.nth(1).isDisabled(), true);
 
       for (const [index, value] of answers.entries()) {
-        await buttons.nth(Math.floor(index / 2)).click();
+        const mission = Math.floor(index / 2);
+        if (index % 2 === 0 && !(await cards.nth(mission).evaluate(node => node.open))) {
+          await buttons.nth(mission).click();
+        }
         await answer(forms.nth(index), value);
         assert.match(await forms.nth(index).locator('[role=status]').innerText(), /Corretto/);
       }
@@ -88,11 +97,20 @@ async function answer(form, value) {
       await page.setViewportSize({ width: 1280, height: 900 });
 
       await page.reload();
-      assert.equal(await buttons.nth(1).isDisabled(), true);
+      assert.equal(await cards.last().evaluate(node => node.open), false);
       await page.locator('.lang-toggle[data-lang=it]').click();
-      console.log(`LAB ${lab}: feedback, progression, language, mobile and resources PASS`);
+      console.log(`LAB ${lab}: disclosures, feedback, language, mobile and resources PASS`);
     }
     assert.deepEqual(errors, []);
+
+    const offlineScripts = await browser.newContext({ javaScriptEnabled: false });
+    const staticPage = await offlineScripts.newPage();
+    await staticPage.goto('http://127.0.0.1:8765/lab-01-fastq-asv.html');
+    const fourth = staticPage.locator('.mission-card').nth(3);
+    await fourth.locator('summary').click();
+    assert.equal(await fourth.locator('.mission-body').isVisible(), true);
+    assert.match(await fourth.innerText(), /ampwrap short/);
+    await offlineScripts.close();
   } finally {
     await browser.close();
   }

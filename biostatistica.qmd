@@ -4,7 +4,7 @@ toc: true
 page-layout: full
 ---
 
-<p class="lesson-parent"><a href="lab-02-atlantic-microbiome.html"><span class="lang-it">← Lezione 2 · Il microbioma atlantico</span><span class="lang-en">← Class 2 · The Atlantic Microbiome</span></a></p>
+<p class="lesson-parent"><a href="lab-02-atlantic-microbiome.html"><span class="lang-it">← Lezione 2 · R e biostatistica del microbioma atlantico</span><span class="lang-en">← Class 2 · R and the Atlantic Microbiome</span></a></p>
 
 ::: {.lang-it}
 # SEA4BLUE Project
@@ -12,8 +12,6 @@ page-layout: full
 I campioni SEA4BLUE sono stati raccolti nell'Oceano Atlantico settentrionale, dalla Florida alle Azzorre, lungo un transetto longitudinale, tra maggio e giugno 2022. La raccolta è stata fatta con l'eDNA Citizen Scientist Sampler e il Self-preserving eDNA Filter. Ogni campione corrisponde a circa 8–10 litri di acqua filtrata. I filtri sono stati conservati a temperatura ambiente e il DNA è stato estratto con il kit DNeasy PowerWater di Qiagen.
 
 Il gene 16S rRNA, regione V4, è stato amplificato partendo da 5 ng di DNA per campione.
-
-[Scarica Sea4Blue.zip](downloads/Sea4Blue-student.zip){.btn .btn-primary download="Sea4Blue.zip"}
 
 ![](figures/intro/Sea4Blue_page-0001.jpg){fig-align="center" width="86%"}
 
@@ -56,9 +54,9 @@ Che cosa serve a `phyloseq`?
 
 Questa pagina è volutamente statica: il codice serve da guida, ma i grafici sono già pronti e mostrati nel flusso della lezione.
 
-Prima di aprire RStudio, scaricate il dataset e decomprimetelo nella vostra cartella `Downloads`.
+Il dataset è nella cartella del corso, in `materials/Sea4Blue/`.
 
-Se avete estratto lo zip in `~/Downloads/Sea4Blue`, la working directory deve puntare lì prima di leggere il file `.rds`.
+Apri RStudio nella cartella del corso prima di leggere il file `.rds`.
 
 ```r
 # Puliamo la sessione
@@ -74,15 +72,12 @@ library(ggside)
 library(metagenomeSeq)
 library(vegan)
 
-# Impostiamo la cartella di lavoro dove avete estratto Sea4Blue.zip
-setwd("~/Downloads/Sea4Blue")
-
-# Carichiamo le funzioni helper salvate nello zip del dataset
-source("biostatistics_helpers.R")
+# Carichiamo le funzioni di supporto del dataset
+source("materials/Sea4Blue/biostatistics_helpers.R")
 zone_colors <- c(ANW = "#4280fc", ANC = "#ffb452", ANE = "#f7170a")
 
 # Carichiamo l'oggetto phyloseq già pronto
-ps <- readRDS("phyloseq.rds")
+ps <- readRDS("materials/Sea4Blue/phyloseq.rds")
 
 # Controlliamo che tutto sia a posto
 ps
@@ -91,7 +86,6 @@ head(t(otu_table(ps)))
 ```
 
 ::: {.callout-tip}
-Se avete salvato il dataset in un'altra posizione, cambiate solo il percorso di `setwd()`. Per esempio: `setwd("~/Desktop/Sea4Blue")`.
 :::
 
 ### Controllo rapido dell'oggetto `phyloseq`
@@ -430,8 +424,6 @@ SEA4BLUE samples were collected in the North Atlantic, from Florida to the Azore
 
 The V4 region of the 16S rRNA gene was amplified starting from 5 ng of DNA per sample.
 
-[Download Sea4Blue.zip](downloads/Sea4Blue-student.zip){.btn .btn-primary download="Sea4Blue.zip"}
-
 ![](figures/intro/Sea4Blue_page-0001.jpg){fig-align="center" width="86%"}
 
 ::: {.callout-question title="What do you notice?"}
@@ -473,11 +465,11 @@ What are the inputs for `phyloseq`?
 
 This page is intentionally static: the code is there to guide the discussion, while the figures are already prepared and shown in sequence.
 
-Before opening RStudio, download the dataset and unzip it into your `Downloads` folder.
+The dataset is in `materials/Sea4Blue/` inside the course folder.
 
 ## Getting started in R
 
-If you extracted the zip into `~/Downloads/Sea4Blue`, your working directory must point there before reading the `.rds` file.
+Open RStudio in the course folder before reading the `.rds` file.
 
 ```r
 # Clear the workspace
@@ -493,15 +485,12 @@ library(ggside)
 library(metagenomeSeq)
 library(vegan)
 
-# Set the working directory where Sea4Blue.zip was extracted
-setwd("~/Downloads/Sea4Blue")
-
 # Load the helper functions saved inside the dataset zip
-source("biostatistics_helpers.R")
+source("materials/Sea4Blue/biostatistics_helpers.R")
 zone_colors <- c(ANW = "#4280fc", ANC = "#ffb452", ANE = "#f7170a")
 
 # Load the ready-to-use phyloseq object
-ps <- readRDS("phyloseq.rds")
+ps <- readRDS("materials/Sea4Blue/phyloseq.rds")
 
 # Quick sanity checks
 ps
@@ -510,7 +499,6 @@ head(t(otu_table(ps)))
 ```
 
 ::: {.callout-tip}
-If you stored the dataset somewhere else, change only the `setwd()` path. For example: `setwd("~/Desktop/Sea4Blue")`.
 :::
 
 ### Quick check of the `phyloseq` object
