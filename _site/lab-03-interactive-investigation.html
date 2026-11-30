@@ -192,7 +192,11 @@ ul.task-list li input[type="checkbox"] {
 <p>
 <span class="lang-it">Dopo un pasto nello stesso ristorante, due persone segnalano sintomi gastrointestinali. Sono disponibili isolati da pazienti, alimenti e superfici. Formula due ipotesi dal registro senza attribuire ancora una fonte.</span><span class="lang-en">After a meal at the same restaurant, two people report gastrointestinal symptoms. Patient, food and surface isolates are available. Form two hypotheses from the register without assigning a source yet.</span>
 </p>
-<p><a href="downloads/lab03/case_samples.csv" download=""><span class="lang-it">Registro campioni</span><span class="lang-en">Sample register</span></a></p></template><p></p>
+<a href="downloads/lab03/case_samples.csv" download=""><span class="lang-it">Registro campioni</span><span class="lang-en">Sample register</span></a>
+<p class="mm-decision-task" data-mm-revision="1">
+<strong><span class="lang-it">Da verificare:</span><span class="lang-en">Your task:</span></strong> <span class="lang-it">Quali campioni sono clinici, alimentari o ambientali? Prima di conoscere le distanze, elenca un campione candidato e una spiegazione alternativa.</span><span class="lang-en">Which samples are clinical, food or environmental? Before inspecting distances, name one candidate sample and one alternative explanation.</span>
+</p>
+<p></p></template><p></p>
 <template data-evidence="1">
 <p>
 <span class="lang-it">Ispeziona la coppia FASTQ, attiva il replay ed esegui i comandi dalla root del progetto. Apri il report QC e localizza contigs.fasta.</span><span class="lang-en">Inspect the FASTQ pair, activate replay and run commands from the project root. Open the QC report and locate contigs.fasta.</span>
@@ -203,9 +207,17 @@ gzip -cd ecoli_outbreak/classroom_data/reads/CP008805_R1.fastq.gz | head
 source tools/classroom-replay/activate.sh
 command -v spades.py
 fastqc --help
+mkdir -p results/qc
 fastqc -o results/qc ecoli_outbreak/classroom_data/reads/CP008805_R1.fastq.gz ecoli_outbreak/classroom_data/reads/CP008805_R2.fastq.gz
 spades.py -1 ecoli_outbreak/classroom_data/reads/CP008805_R1.fastq.gz -2 ecoli_outbreak/classroom_data/reads/CP008805_R2.fastq.gz -o results/spades
 ls results/spades/</code></pre>
+<p data-mm-revision="1">
+<span class="lang-it">Prerequisito: i FASTQ e il replay non sono distribuiti dal repository pubblico. Devono essere presenti nel pacchetto per i PC dell’aula. I file denominati CP008805 sono associati al campione E03 (scarico del lavello), non ai due campioni clinici.</span><span class="lang-en">Prerequisite: FASTQ files and replay tools are not distributed with the public repository. They must be installed in the classroom workspace. Files named CP008805 correspond to case sample E03 (sink drain), not either patient isolate.</span>
+</p>
+<pre><code>bash scripts/lab03/student_preflight.sh</code></pre>
+<p class="mm-decision-task" data-mm-revision="1">
+<strong><span class="lang-it">Da verificare:</span><span class="lang-en">Your task:</span></strong> <span class="lang-it">Apri il report QC di E03, verifica dove sono finiti i contig e spiega perché il report QC di E03 non descrive la qualità dei campioni P01 e P02.</span><span class="lang-en">Inspect the E03 QC report, locate its contigs and explain why the E03 QC report cannot be used to assess P01 and P02.</span>
+</p>
 <p></p></template><p></p>
 <template data-evidence="2">
 <p>
@@ -213,15 +225,26 @@ ls results/spades/</code></pre>
 </p>
 <pre><code>quast.py -o results/quast results/spades/contigs.fasta
 less results/quast/report.tsv</code></pre>
-<p><a href="downloads/lab03/case_quast_summary.csv">QUAST CSV</a> · <a href="downloads/lab03/case_mlst_summary.csv">MLST CSV</a><a href="figures/lab03/case/case_genome_lengths.svg" target="_blank"><img alt="Genome lengths / Lunghezze genomiche" src="figures/lab03/case/case_genome_lengths.svg"></a></p></template><p></p>
+<a href="downloads/lab03/case_quast_summary.csv">QUAST CSV</a> · <a href="downloads/lab03/case_mlst_summary.csv">MLST CSV</a><a href="figures/lab03/case/case_genome_lengths.svg" target="_blank"><img alt="Genome lengths / Lunghezze genomiche" src="figures/lab03/case/case_genome_lengths.svg"></a>
+<p class="mm-decision-task" data-mm-revision="1">
+<strong><span class="lang-it">Da verificare:</span><span class="lang-en">Your task:</span></strong> <span class="lang-it">Dal CSV QUAST confronta la lunghezza di P01 (5.528.136 bp) ed E03 (5.523.849 bp): calcola la differenza. Distingui continuità (1 contig per entrambi) da accuratezza, che non è verificata dal solo N50.</span><span class="lang-en">Using the QUAST CSV compare P01 length (5,528,136 bp) and E03 length (5,523,849 bp): calculate their difference. Distinguish contiguity (one contig each) from accuracy, which N50 alone does not establish.</span>
+</p>
+<p></p></template><p></p>
 <template data-evidence="3">
 <p>
 <span class="lang-it">Obiettivo: confrontare distanze e supporti. Leggi la matrice e confronta i due alberi: IQ-TREE riporta bootstrap; Gubbins ha valori di ramo, con scala e filtraggio diversi.</span><span class="lang-en">Objective: compare distances and support. Read the matrix and compare both trees: IQ-TREE reports bootstrap support; Gubbins has branch values with different filtering and scale.</span>
 </p>
-<p><a href="downloads/lab03/case_snp_distances.csv">SNP CSV</a><a target="_blank" href="figures/lab03/case/case_distance_heatmap.svg"><img src="figures/lab03/case/case_distance_heatmap.svg" alt="SNP distances / Distanze SNP"></a><a target="_blank" href="figures/lab03/case/case_tree_comparison.svg"><img src="figures/lab03/case/case_tree_comparison.svg" alt="Original and filtered trees / Alberi originale e filtrato"></a></p></template><p></p>
+<a href="downloads/lab03/case_snp_distances.csv">SNP CSV</a><a target="_blank" href="figures/lab03/case/case_distance_heatmap.svg"><img src="figures/lab03/case/case_distance_heatmap.svg" alt="SNP distances / Distanze SNP"></a><a target="_blank" href="figures/lab03/case/case_tree_comparison.svg"><img src="figures/lab03/case/case_tree_comparison.svg" alt="Original and filtered trees / Alberi originale e filtrato"></a>
+<p class="mm-decision-task" data-mm-revision="1">
+<strong><span class="lang-it">Da verificare:</span><span class="lang-en">Your task:</span></strong> <span class="lang-it">Ordina P02, F01 ed E01 in base alla distanza da P01; poi confronta P02-F01 e P01-F01. Quale limite presenta un risultato pari a zero core-SNP?</span><span class="lang-en">Rank P02, F01 and E01 by distance to P01; then compare P02-F01 and P01-F01. What limitation applies to a zero core-SNP result?</span>
+</p>
+<p></p></template><p></p>
 <template data-evidence="4">
 <p>
 <span class="lang-it">Scrivi nel rapporto: ipotesi, due evidenze quantitative, un limite e un dato epidemiologico necessario. La conclusione scientifica è discussa col docente.</span><span class="lang-en">Write a hypothesis, two quantitative observations, one limitation and a needed epidemiological observation. Discuss your scientific conclusion with the instructor.</span>
+</p>
+<p class="mm-decision-task" data-mm-revision="1">
+<strong><span class="lang-it">Da verificare:</span><span class="lang-en">Your task:</span></strong> <span class="lang-it">Integra le distanze, la filogenesi e i nuovi dati sui pasti. Indica la fonte più compatibile, una spiegazione alternativa e quali dati servirebbero per verificare la direzione della contaminazione.</span><span class="lang-en">Integrate the distances, phylogeny and new meal-exposure records. State the most compatible candidate, an alternative explanation and the information needed to investigate contamination direction.</span>
 </p>
 <p></p></template><p></p>
 <details>
@@ -277,6 +300,49 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 </script>
 <script src="lab-components.js" defer=""></script>
+<script>
+(function () {
+  "use strict";
+  const translations = {
+    "Practical Labs": ["Laboratori pratici", "Practical Labs"],
+    "Resources": ["Risorse", "Resources"],
+    "Course overview": ["Programma del corso", "Course overview"],
+    "Introduction to R": ["Introduzione a R", "Introduction to R"],
+    "Biostatistics": ["Biostatistica", "Biostatistics"],
+    "Setup": ["Installazione", "Setup"],
+    "LAB 01 — From FASTQ to ASVs": ["LAB 01 — Dalle reads alle ASV", "LAB 01 — From FASTQ to ASVs"],
+    "LAB 02 — The Atlantic Microbiome": ["LAB 02 — Il microbioma atlantico", "LAB 02 — The Atlantic Microbiome"],
+    "LAB 03 — Interactive Investigation": ["LAB 03 — Indagine del ristorante", "LAB 03 — Interactive Investigation"],
+    "LAB 04 — Virtual Experimental Investigation": ["LAB 04 — La sfida dei fagi", "LAB 04 — Virtual Experimental Investigation"]
+  };
+  function localize() {
+    const index = document.documentElement.classList.contains("lang-en") ? 1 : 0;
+    document.querySelectorAll(".navbar a.nav-link, .navbar .dropdown-item").forEach(function (el) {
+      const labelNode = el.querySelector(".menu-text") || el;
+      const label = el.dataset.mmNavKey || labelNode.textContent.trim();
+      let key = label;
+      if (!translations[key]) {
+        key = Object.keys(translations).find(k => translations[k].includes(label));
+      }
+      if (!key) return;
+      el.dataset.mmNavKey = key;
+      if (labelNode !== el) {
+        labelNode.textContent = translations[key][index];
+      } else {
+        const text = Array.from(el.childNodes).find(n => n.nodeType === Node.TEXT_NODE && n.textContent.trim());
+        if (text) text.textContent = " " + translations[key][index] + " ";
+      }
+    });
+  }
+  document.addEventListener("DOMContentLoaded", function () {
+    localize();
+    new MutationObserver(localize).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["class"]
+    });
+  });
+})();
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";

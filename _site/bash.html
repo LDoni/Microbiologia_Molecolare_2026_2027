@@ -1652,6 +1652,49 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 </script>
 <script src="lab-components.js" defer=""></script>
+<script>
+(function () {
+  "use strict";
+  const translations = {
+    "Practical Labs": ["Laboratori pratici", "Practical Labs"],
+    "Resources": ["Risorse", "Resources"],
+    "Course overview": ["Programma del corso", "Course overview"],
+    "Introduction to R": ["Introduzione a R", "Introduction to R"],
+    "Biostatistics": ["Biostatistica", "Biostatistics"],
+    "Setup": ["Installazione", "Setup"],
+    "LAB 01 — From FASTQ to ASVs": ["LAB 01 — Dalle reads alle ASV", "LAB 01 — From FASTQ to ASVs"],
+    "LAB 02 — The Atlantic Microbiome": ["LAB 02 — Il microbioma atlantico", "LAB 02 — The Atlantic Microbiome"],
+    "LAB 03 — Interactive Investigation": ["LAB 03 — Indagine del ristorante", "LAB 03 — Interactive Investigation"],
+    "LAB 04 — Virtual Experimental Investigation": ["LAB 04 — La sfida dei fagi", "LAB 04 — Virtual Experimental Investigation"]
+  };
+  function localize() {
+    const index = document.documentElement.classList.contains("lang-en") ? 1 : 0;
+    document.querySelectorAll(".navbar a.nav-link, .navbar .dropdown-item").forEach(function (el) {
+      const labelNode = el.querySelector(".menu-text") || el;
+      const label = el.dataset.mmNavKey || labelNode.textContent.trim();
+      let key = label;
+      if (!translations[key]) {
+        key = Object.keys(translations).find(k => translations[k].includes(label));
+      }
+      if (!key) return;
+      el.dataset.mmNavKey = key;
+      if (labelNode !== el) {
+        labelNode.textContent = translations[key][index];
+      } else {
+        const text = Array.from(el.childNodes).find(n => n.nodeType === Node.TEXT_NODE && n.textContent.trim());
+        if (text) text.textContent = " " + translations[key][index] + " ";
+      }
+    });
+  }
+  document.addEventListener("DOMContentLoaded", function () {
+    localize();
+    new MutationObserver(localize).observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["class"]
+    });
+  });
+})();
+</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";

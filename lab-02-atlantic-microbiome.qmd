@@ -15,32 +15,39 @@ library(vegan)
 ps &lt;- readRDS("materials/Sea4Blue/phyloseq.rds")
 nsamples(ps)
 ntaxa(ps)
-head(data.frame(sample_data(ps)))</code></pre><a href="intro-r.html">R / RStudio</a></template>
+head(data.frame(sample_data(ps)))</code></pre><a href="intro-r.html">R / RStudio</a><p class="mm-decision-task" data-mm-revision="1"><strong><span class="lang-it">Da verificare:</span><span class="lang-en">Your task:</span></strong> <span class="lang-it">Controlla se i metadati contengono campioni di controllo e identifica quali devono essere esclusi dalle analisi ecologiche. Registra 17 campioni prima del filtro.</span><span class="lang-en">Identify controls in the metadata and determine which samples should be excluded from the ecological analysis. Verify that the original object contains 17 samples.</span></p></template>
 
 <template data-evidence="1"><p><span class="lang-it">Obiettivo: confrontare profondità e controlli. Abbina gli ID alla tabella metadati; identifica il controllo negativo prima di interpretare il transetto.</span><span class="lang-en">Objective: compare depth and controls. Match IDs to metadata; identify the negative control before interpreting the transect.</span></p><pre><code>sample_sums(ps)
 meta &lt;- data.frame(sample_data(ps))
 summary(sample_sums(ps))
-table(meta$Zone, useNA="ifany")</code></pre><a href="data-curation/lab02/sequencing_depth.csv">Depth CSV</a> · <a href="data-curation/lab02/sample_metadata.csv">Metadata CSV</a><a target="_blank" href="figures/lab02/lab02_sequencing_depth.svg"><img src="figures/lab02/lab02_sequencing_depth.svg" alt="SEA4BLUE: lab02_sequencing_depth"></a></template>
+table(meta$Zone, useNA="ifany")</code></pre><a href="data-curation/lab02/sequencing_depth.csv">Depth CSV</a> · <a href="data-curation/lab02/sample_metadata.csv">Metadata CSV</a><a target="_blank" href="figures/lab02/lab02_sequencing_depth.svg"><img src="figures/lab02/lab02_sequencing_depth.svg" alt="SEA4BLUE: lab02_sequencing_depth"></a><p class="mm-decision-task" data-mm-revision="1"><strong><span class="lang-it">Da verificare:</span><span class="lang-en">Your task:</span></strong> <span class="lang-it">Confronta la profondità del controllo negativo con quella dei campioni ambientali. Spiega perché un controllo con poche reads non può essere trattato automaticamente come contaminazione irrilevante.</span><span class="lang-en">Compare sequencing depth in the negative control and environmental samples. Explain why a control with few reads cannot automatically be dismissed as irrelevant contamination.</span></p></template>
 
 <template data-evidence="2"><p><span class="lang-it">Obiettivo: distinguere composizione relativa e diversità entro campione. Applica i filtri dello script verificato e confronta la figura Shannon con la composizione.</span><span class="lang-en">Objective: distinguish relative composition and within-sample diversity. Apply the verified script filters and compare Shannon with composition.</span></p><pre><code>ps_clean &lt;- subset_taxa(ps, (is.na(Family) | Family != "Mitochondria") &amp; (is.na(Order) | Order != "Chloroplast"))
 ps_clean &lt;- prune_taxa(taxa_sums(ps_clean) > 1, ps_clean)
 ps_clean &lt;- subset_samples(ps_clean, !is.na(Zone))
 ps_clean &lt;- prune_taxa(taxa_sums(ps_clean) > 0, ps_clean)
-estimate_richness(ps_clean, measures=c("Observed", "Shannon"))</code></pre><a href="data-curation/lab02/alpha_diversity.csv">Alpha CSV</a><a target="_blank" href="figures/lab02/lab02_alpha_shannon.svg"><img src="figures/lab02/lab02_alpha_shannon.svg" alt="SEA4BLUE: lab02_alpha_shannon"></a><a target="_blank" href="figures/lab02/lab02_genus_composition.svg"><img src="figures/lab02/lab02_genus_composition.svg" alt="SEA4BLUE: lab02_genus_composition"></a></template>
+estimate_richness(ps_clean, measures=c("Observed", "Shannon"))</code></pre><a href="data-curation/lab02/alpha_diversity.csv">Alpha CSV</a><a target="_blank" href="figures/lab02/lab02_alpha_shannon.svg"><img src="figures/lab02/lab02_alpha_shannon.svg" alt="SEA4BLUE: lab02_alpha_shannon"></a><a target="_blank" href="figures/lab02/lab02_genus_composition.svg"><img src="figures/lab02/lab02_genus_composition.svg" alt="SEA4BLUE: lab02_genus_composition"></a><p class="mm-decision-task" data-mm-revision="1"><strong><span class="lang-it">Da verificare:</span><span class="lang-en">Your task:</span></strong> <span class="lang-it">Cerca due campioni con Shannon simile e confronta la loro composizione. Una diversità alfa simile implica che ospitino gli stessi taxa?</span><span class="lang-en">Find two samples with similar Shannon values and compare their composition. Does similar alpha diversity imply identical taxonomic composition?</span></p></template>
 
 <template data-evidence="3"><p><span class="lang-it">Obiettivo: calcolare Bray–Curtis e PCoA con la stessa trasformazione del report. Confronta l’ordinamento con la figura preparata; la rotazione degli assi non cambia le distanze.</span><span class="lang-en">Objective: calculate Bray–Curtis and PCoA with the report transformation. Compare the ordination with the prepared figure; axis rotation does not change distances.</span></p><pre><code>ps_rel &lt;- transform_sample_counts(ps_clean, function(x) x/sum(x))
 m &lt;- as(otu_table(ps_rel), "matrix")
 if (taxa_are_rows(ps_rel)) m &lt;- t(m)
 bray &lt;- vegdist(m, method="bray")
 ord &lt;- cmdscale(bray, k=2, eig=TRUE, add=TRUE)
-plot(ord$points)</code></pre><a href="data-curation/lab02/pcoa_bray_coordinates.csv">PCoA CSV</a><a target="_blank" href="figures/lab02/lab02_bray_pcoa.svg"><img src="figures/lab02/lab02_bray_pcoa.svg" alt="SEA4BLUE: lab02_bray_pcoa"></a></template>
+zone <- factor(data.frame(sample_data(ps_rel))[rownames(m), "Zone"])
+cols <- setNames(grDevices::hcl.colors(nlevels(zone), "Dark 3"), levels(zone))
+plot(ord$points[, 1], ord$points[, 2], pch=19,
+     col=cols[as.character(zone)], xlab="PCoA1", ylab="PCoA2")
+text(ord$points[, 1], ord$points[, 2], labels=rownames(m),
+     pos=3, cex=0.65)
+legend("topright", legend=levels(zone),
+       col=cols, pch=19, cex=0.8, bty="n")</code></pre><a href="data-curation/lab02/pcoa_bray_coordinates.csv">PCoA CSV</a><a target="_blank" href="figures/lab02/lab02_bray_pcoa.svg"><img src="figures/lab02/lab02_bray_pcoa.svg" alt="SEA4BLUE: lab02_bray_pcoa"></a><p class="mm-decision-task" data-mm-revision="1"><strong><span class="lang-it">Da verificare:</span><span class="lang-en">Your task:</span></strong> <span class="lang-it">Usa colori e identificativi per descrivere un pattern osservabile nella PCoA. Cita due campioni e verifica che la loro posizione sia coerente con una distanza Bray-Curtis maggiore o minore.</span><span class="lang-en">Use zone colours and sample labels to describe an observed PCoA pattern. Cite two samples and check whether their positions agree with a smaller or larger Bray-Curtis distance.</span></p></template>
 
 <template data-evidence="4"><p><span class="lang-it">Obiettivo: interpretare effetto, dispersione e limiti ecologici. Confronta il test con il riepilogo validato; scrivi nel rapporto un pattern, due valori e una possibile covariata. Nessuna conclusione libera è valutata automaticamente.</span><span class="lang-en">Objective: interpret effect, dispersion and ecological limits. Compare your test with the verified summary; report a pattern, two values and a potential covariate. Free-text conclusions are not automatically graded.</span></p><pre><code>meta_rel &lt;- data.frame(sample_data(ps_rel))[rownames(m), , drop=FALSE]
 set.seed(42)
 adonis2(bray ~ Zone, data=meta_rel, permutations=999)
 disp &lt;- betadisper(bray, group=meta_rel$Zone)
 set.seed(42)
-permutest(disp, permutations=999)</code></pre><a href="data-curation/lab02/analysis_summary.csv">Statistical summary CSV</a> · <a href="scripts/lab02/analyze_lab02.R">Verified R script</a> · <a href="biostatistica.html">Statistics / Statistica</a></template>
+permutest(disp, permutations=999)</code></pre><a href="data-curation/lab02/analysis_summary.csv">Statistical summary CSV</a> · <a href="scripts/lab02/analyze_lab02.R">Verified R script</a> · <a href="biostatistica.html">Statistics / Statistica</a><p class="mm-decision-task" data-mm-revision="1"><strong><span class="lang-it">Da verificare:</span><span class="lang-en">Your task:</span></strong> <span class="lang-it">Interpreta R² = 0,4872 e p = 0,001 insieme al test di dispersione. Scrivi ciò che i risultati supportano e un’ipotesi alternativa legata a una covariata ambientale.</span><span class="lang-en">Interpret R² = 0.4872 and p = 0.001 alongside the dispersion test. State what the results support and one alternative explanation involving an environmental covariate.</span></p></template>
 
 <script src="lab-community-config.js"></script>
 <script src="lab-investigation.js"></script>

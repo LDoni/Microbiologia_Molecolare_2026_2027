@@ -19,6 +19,7 @@ project:
     - data-curation/lab02/*.csv
     - figures/lab02/*.svg
     - scripts/lab02/analyze_lab02.R
+    - scripts/lab03/student_preflight.sh
     - downloads/lab03/case_*.csv
     - downloads/lab03/case_*.nwk
     - data-curation/lab04/lab04_host_range_verified.csv
@@ -73,6 +74,7 @@ format:
     include-after-body:
       - includes/lang-switch.html
       - includes/lab-components.html
+      - includes/nav-localization.html
     toc: true
     toc-location: left
     code-copy: true
