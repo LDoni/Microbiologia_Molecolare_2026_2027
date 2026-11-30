@@ -1,5 +1,7 @@
 # Molecular Microbiology 2026/2027
 
+[Preparazione dei PC per le quattro lezioni pratiche / Set up computers for the four practical classes](env/README_lezioni_pratiche.md)
+
 [Italiano](#italiano) | [English](#english)
 
 This repository contains the software environment and teaching material for **Molecular Microbiology, University of Genoa, academic year 2026/2027**. The course introduces basic use of the Linux command line, processing of amplicon-sequencing data with [AmpWrap](https://github.com/LDoni/AmpWrap), and downstream analysis in R/RStudio.

@@ -11,7 +11,7 @@ toc: false
 Piattaforma pratica per il corso di **Microbiologia Molecolare**, Università di Genova, anno accademico 2026/2027. Quattro indagini scientifiche guidate, **150 minuti ciascuna**.
 :::
 
-## Laboratori pratici
+## Lezioni pratiche
 
 :::: {.grid}
 ::: {.g-col-12 .g-col-md-6}
@@ -20,9 +20,9 @@ Piattaforma pratica per il corso di **Microbiologia Molecolare**, Università di
 
 #### From FASTQ to ASVs: Linux and AmpWrap
 
-Dal terminale Linux alle ASV: comandi Bash essenziali, AmpWrap e output precalcolati consultabili anche da casa.
+Dal primo comando nel terminale al confronto tra report FastQC, MultiQC e output AmpWrap preparati dal docente.
 
-[Apri il laboratorio](lab-01-fastq-asv.qmd){.btn .btn-primary}
+[Apri la lezione pratica](lab-01-fastq-asv.qmd){.btn .btn-primary}
 :::
 :::
 
@@ -34,7 +34,7 @@ Dal terminale Linux alle ASV: comandi Bash essenziali, AmpWrap e output precalco
 
 Esplorazione e analisi statistica in R dei dati SEA4BLUE dell'Atlantico.
 
-[Apri il laboratorio](lab-02-atlantic-microbiome.qmd){.btn .btn-primary}
+[Apri la lezione pratica](lab-02-atlantic-microbiome.qmd){.btn .btn-primary}
 :::
 :::
 
@@ -44,9 +44,9 @@ Esplorazione e analisi statistica in R dei dati SEA4BLUE dell'Atlantico.
 
 #### Interactive Microbiology Investigation
 
-Genomica batterica, virulenza, AMR e interpretazione epidemiologica prudente.
+Confronto tra isolati e interpretazione delle evidenze genomiche ed epidemiologiche.
 
-[Apri il laboratorio](lab-03-interactive-investigation.qmd){.btn .btn-primary}
+[Apri la lezione pratica](lab-03-interactive-investigation.qmd){.btn .btn-primary}
 :::
 :::
 
@@ -58,28 +58,16 @@ Genomica batterica, virulenza, AMR e interpretazione epidemiologica prudente.
 
 Host range fago-*Klebsiella* e caso CRISPR-Cas PA14/DMS3, mantenuti come sistemi distinti.
 
-[Apri il laboratorio](lab-04-virtual-experiment.qmd){.btn .btn-primary}
+[Apri la lezione pratica](lab-04-virtual-experiment.qmd){.btn .btn-primary}
 :::
 :::
 ::::
 
 ## Risorse e preparazione
 
-Tutti i laboratori usano cinque missioni e 100 punti di autovalutazione;
-nickname, tentativi e rapporto restano nel browser. Per LAB01 il docente deve
-preparare le reads autentiche della demo AmpWrap e verificare FastQC/MultiQC;
-il replay LAB03 va attivato solo nel laboratorio dedicato.
+Puoi partire da zero con Linux e R. Il docente prepara i PC, i FASTQ e gli output AmpWrap del test. In aula FastQC e MultiQC producono i report sui file forniti. Gli altri programmi bioinformatici richiamati dal terminale mostrano risultati già preparati.
 
-Le pagine di [Bash](bash.qmd), [AmpWrap](ampwrap.qmd), [Introduzione a R](intro-r.qmd) e [Biostatistica](biostatistica.qmd) restano disponibili come materiale di riferimento. L'ambiente software deve essere installato e verificato **prima del corso**; seguire le [istruzioni complete nel repository](https://github.com/LDoni/Microbiologia_Molecolare_2026_2027#readme).
-
-```bash
-conda activate metabarcoding-phd
-Rscript env/check_environment.R
-```
-
-::: {.callout-important}
-Non avviare il download e la creazione dell'ambiente la mattina del corso: richiedono tempo, spazio su disco e una connessione stabile.
-:::
+[Bash](bash.qmd), [AmpWrap](ampwrap.qmd), [Introduzione a R](intro-r.qmd) e [Biostatistica](biostatistica.qmd) sono materiali di riferimento. Per preparare i PC, consulta le [istruzioni per il docente](https://github.com/LDoni/Microbiologia_Molecolare_2026_2027/blob/main/env/README_lezioni_pratiche.md).
 
 ## Materiale per LAB 02
 
@@ -91,7 +79,7 @@ Scaricare e decomprimere il dataset **prima di aprire RStudio**.
 
 ## Come usare questo sito
 
-Ogni laboratorio raccoglie il suo percorso e collega alle risorse di supporto. I comandi brevi vengono eseguiti realmente in aula; i workflow lunghi sono riprodotti con output precalcolati e chiaramente etichettati. Avanzamento e note sono salvati solo nel browser.
+Segui le missioni nell’ordine proposto. Rispondi alle domande per aprire la missione successiva e annota le tue osservazioni in un file o sul quaderno.
 :::
 
 ::: {.lang-block .lang-en}
@@ -101,7 +89,7 @@ Ogni laboratorio raccoglie il suo percorso e collega alle risorse di supporto. I
 Practical platform for **Molecular Microbiology**, University of Genoa, academic year 2026/2027. Four guided scientific investigations, **150 minutes each**.
 :::
 
-## Practical laboratories
+## Practical classes
 
 :::: {.grid}
 ::: {.g-col-12 .g-col-md-6}
@@ -110,9 +98,9 @@ Practical platform for **Molecular Microbiology**, University of Genoa, academic
 
 #### From FASTQ to ASVs: Linux and AmpWrap
 
-From the Linux terminal to ASVs: essential Bash commands, AmpWrap, and precomputed outputs that can also be inspected from home.
+From your first terminal command to comparing FastQC and MultiQC reports with instructor-provided AmpWrap results.
 
-[Open laboratory](lab-01-fastq-asv.qmd){.btn .btn-primary}
+[Open practical class](lab-01-fastq-asv.qmd){.btn .btn-primary}
 :::
 :::
 
@@ -124,7 +112,7 @@ From the Linux terminal to ASVs: essential Bash commands, AmpWrap, and precomput
 
 Exploration and statistical analysis in R of the Atlantic SEA4BLUE data.
 
-[Open laboratory](lab-02-atlantic-microbiome.qmd){.btn .btn-primary}
+[Open practical class](lab-02-atlantic-microbiome.qmd){.btn .btn-primary}
 :::
 :::
 
@@ -136,7 +124,7 @@ Exploration and statistical analysis in R of the Atlantic SEA4BLUE data.
 
 Bacterial genomics, virulence, AMR, and careful epidemiological interpretation.
 
-[Open laboratory](lab-03-interactive-investigation.qmd){.btn .btn-primary}
+[Open practical class](lab-03-interactive-investigation.qmd){.btn .btn-primary}
 :::
 :::
 
@@ -148,28 +136,16 @@ Bacterial genomics, virulence, AMR, and careful epidemiological interpretation.
 
 Phage–*Klebsiella* host range and a separate PA14/DMS3 CRISPR-Cas case.
 
-[Open laboratory](lab-04-virtual-experiment.qmd){.btn .btn-primary}
+[Open practical class](lab-04-virtual-experiment.qmd){.btn .btn-primary}
 :::
 :::
 ::::
 
 ## Resources and setup
 
-All laboratories use five missions and 100 formative points; nickname,
-attempts and the report stay in the browser. For LAB01 the instructor must
-prepare authentic AmpWrap demonstration reads and check FastQC/MultiQC.
-Activate the LAB03 replay only for its dedicated laboratory.
+You can start with no experience of Linux or R. The instructor prepares the computers, FASTQ files and AmpWrap test outputs. FastQC and MultiQC generate reports on the supplied files in class. The other bioinformatics commands used in the terminal show prepared results.
 
-The [Bash](bash.qmd), [AmpWrap](ampwrap.qmd), [Introduction to R](intro-r.qmd), and [Biostatistics](biostatistica.qmd) pages remain available as reference resources. Install and check the software environment **before the course**; follow the [full repository instructions](https://github.com/LDoni/Microbiologia_Molecolare_2026_2027#readme).
-
-```bash
-conda activate metabarcoding-phd
-Rscript env/check_environment.R
-```
-
-::: {.callout-important}
-Do not start downloading and building the environment on the morning of the course: it takes time, disk space, and a stable connection.
-:::
+[Bash](bash.qmd), [AmpWrap](ampwrap.qmd), [Introduction to R](intro-r.qmd) and [Biostatistics](biostatistica.qmd) are reference materials. For computer setup, see the [instructor instructions](https://github.com/LDoni/Microbiologia_Molecolare_2026_2027/blob/main/env/README_lezioni_pratiche.md).
 
 ## LAB 02 material
 
@@ -181,5 +157,5 @@ Download and unzip the dataset **before opening RStudio**.
 
 ## How to use this site
 
-Each laboratory gathers its pathway and links to supporting resources. Short commands run for real in class; long workflows are transparent, labelled replays of precomputed output. Progress and notes are saved only in the browser.
+Work through the missions in order. Answer the questions to open the next mission and record your observations in a file or notebook.
 :::

@@ -1,48 +1,43 @@
 ---
 title: "Pretrattamento con AmpWrap"
-subtitle: "Metabarcoding 16S rRNA gene"
+subtitle: "Metabarcoding 16S rRNA"
 ---
 
 ::: {.lang-block .lang-it}
-## AmpWrap per il pretrattamento delle raw reads
+## AmpWrap nella lezione pratica
 
-Per il pretrattamento useremo AmpWrap, il modulo Illumina del workflow pensato per passare dalle raw reads al materiale pronto per DADA2.
+In aula FastQC e MultiQC lavorano sui FASTQ del test. Il comando AmpWrap del corso mostra i percorsi degli output dello stesso test, preparati dal docente su ogni PC.
+
+```bash
+ampwrap short
+```
+
+Apri nel gestore file il percorso indicato accanto a `Report`. Cerca i conteggi prima e dopo filtraggio, unione delle coppie e rimozione delle chimere. Dividi il conteggio dopo un passaggio per quello prima dello stesso passaggio. Moltiplica per 100 per ottenere la percentuale trattenuta.
+
+Apri la tabella delle ASV per contare le varianti e il file della tassonomia per vedere a quali gruppi sono state assegnate. Annota da quale file hai ricavato ogni valore.
 :::
 
 ::: {.lang-block .lang-en}
-## AmpWrap for preprocessing raw reads
+## AmpWrap in the practical class
 
-For preprocessing we use AmpWrap, the Illumina module of the workflow designed to move from raw reads to material ready for DADA2.
-:::
+In class, FastQC and MultiQC run on the test FASTQ files. The classroom AmpWrap command displays the paths to the outputs of the same test, prepared by the instructor on each computer.
 
 ```bash
-conda activate ampwrap
-ampwrap --help
-ampwrap short --help
+ampwrap short
 ```
 
-Il riferimento del progetto e:
+Open the path labelled `Report` in the file manager. Find the counts before and after filtering, read merging and chimera removal. Divide the count after a step by the count before that same step. Multiply by 100 to obtain the percentage retained.
 
-The project reference is:
+Open the ASV table to count variants and the taxonomy file to see which groups the variants were assigned to. Record which file you used for each value.
+:::
 
-<https://github.com/LDoni/AmpWrap>
-
-## Workflow AmpWrap (Illumina) / AmpWrap workflow (Illumina)
-
-1. Initial quality control con FastQC.
-2. Report multi-campione con MultiQC.
-3. Rimozione primer con Cutadapt (`--discard-untrimmed`).
-4. Post-cutadapt FastQC + MultiQC.
-5. Determinazione dei parametri ottimali con FIGARO.
-6. Inferenza delle ASV con DADA2.
-
-## Schema del workflow / Workflow diagram
+## Workflow AmpWrap
 
 ```{mermaid}
 flowchart LR
-  A[Raw FASTQ] --> B[FastQC]
+  A[FASTQ] --> B[FastQC]
   B --> C[MultiQC]
-  C --> D[Cutadapt<br/>--discard-untrimmed]
+  C --> D[Cutadapt]
   D --> E[FastQC]
   E --> F[MultiQC]
   F --> G[FIGARO]
@@ -52,84 +47,6 @@ flowchart LR
   H --> K[Tracking report]
 ```
 
-::: {.callout-tip}
-La figura riassuntiva del flusso AmpWrap e la stessa che useremo a lezione per seguire il passaggio da raw reads a ASV:
-:::
+![](figures/ampwrap/Fig1.jpg){fig-alt="Workflow AmpWrap"}
 
-![](figures/ampwrap/Fig1.jpg){fig-alt="Schema del workflow AmpWrap"}
-
-## Help del comando / Command help
-
-```bash
-conda activate ampwrap
-
-
-ampwrap short --help
-```
-
-## Uso di base / Basic usage
-
-```bash
-ampwrap short -i input_directory -a forward_primer -A reverse_primer -l amplicon_length
-```
-
-::: {.callout-note}
-Il comando va adattato al disegno sperimentale. Primer, lunghezza attesa e orientamento delle reads non sono parametri da copiare ciecamente tra dataset diversi.
-:::
-
-::: {.callout-note}
-The command must be adapted to the experimental design. Primers, expected length, and read orientation are not parameters to copy blindly across datasets.
-:::
-
-## Scaricare i dati di esempio / Download the example data
-
-```bash
-mkdir -p raw_fastqc
-wget --no-check-certificate 'https://drive.usercontent.google.com/download?export=download&id=16nTZKwVmxrFkrT-26-IZtlMetjqDTO3r&confirm=t' -O raw_fastqc/S2_11_L001_R2_001.fastq.gz
-wget --no-check-certificate 'https://drive.usercontent.google.com/download?export=download&id=1zHKpcZwgNRCe9_h8BqAJZJsG1OyFRW8_&confirm=t' -O raw_fastqc/S2_11_L001_R1_001.fastq.gz
-wget --no-check-certificate 'https://drive.usercontent.google.com/download?export=download&id=1oQ2yNHI1JPuu2-NOq3IMdUBq2It8U3P9&confirm=t' -O raw_fastqc/S1_10_L001_R2_001.fastq.gz
-wget --no-check-certificate 'https://drive.usercontent.google.com/download?export=download&id=1RmrDN98kDsxc40pVI2rpmP4LRNCYlvxT&confirm=t' -O raw_fastqc/S1_10_L001_R1_001.fastq.gz
-```
-
-## Esecuzione AmpWrap / Running AmpWrap
-
-```bash
-ampwrap short -i raw_fastqc -a GTGYCAGCMGCCGCGGTAA -A CCGYCAATTYMTTTRAGTTT -l 372 -o short_test_output
-```
-
-## Analisi output / Output inspection
-
-FastQC e MultiQC si aprono come report HTML e servono per controllare qualita, adattatori e distribuzione delle reads prima e dopo il trimming.
-
-FastQC and MultiQC open as HTML reports and are used to check quality, adapters, and read distribution before and after trimming.
-
-Il file finale riassume i passaggi svolti, le reads mantenute e gli output prodotti.
-
-The final report summarizes the steps performed, the reads retained, and the outputs produced.
-
-::: {.callout-exercise title="Trova e interpreta il report finale / Find and interpret the final report"}
-Non copiare un percorso da questa pagina: prima individua il file prodotto dal tuo run. Dalla cartella del progetto, cerca il report finale nell’output di AmpWrap:
-
-```bash
-find short_test_output -type f -name 'final_report.txt'
-```
-
-Poi sostituisci `PERCORSO_TROVATO` con il percorso restituito da `find` e leggi il report:
-
-```bash
-cat PERCORSO_TROVATO
-```
-
-**Domanda.** Quale passaggio del workflow ha trattenuto la quota minore di reads nel tuo run? Riporta il nome del passaggio e i numeri (o la percentuale) riportati nel `final_report.txt`.
-
-**Question.** Which workflow step retained the smallest fraction of reads in your run? Report the step name and the counts (or percentage) shown in `final_report.txt`.
-
-La risposta dipende dall’output effettivamente prodotto: non esiste un valore unico da memorizzare.
-:::
-
-## Cosa osservare / What to look for
-
-1. Il primo controllo qualita mostra campioni anomali?
-2. La rimozione dei primer elimina una quota plausibile di reads?
-3. FIGARO suggerisce tagli coerenti con la lunghezza dell'amplicone?
-4. Il report finale contiene ASV, sequenze rappresentative e tracciamento del flusso?
+[Documentazione AmpWrap / AmpWrap documentation](https://github.com/LDoni/AmpWrap)

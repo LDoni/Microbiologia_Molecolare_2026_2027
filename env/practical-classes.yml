@@ -1,0 +1,12 @@
+name: micromol-aula
+channels:
+  - conda-forge
+  - bioconda
+  - nodefaults
+dependencies:
+  - python=3.11
+  - fastqc
+  - multiqc
+  - r-base
+  - r-vegan
+  - bioconductor-phyloseq

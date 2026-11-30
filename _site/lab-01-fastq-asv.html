@@ -76,6 +76,35 @@ ul.task-list li input[type="checkbox"] {
 }</script>
 <style>html{ scroll-behavior: smooth; }</style>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -101,25 +130,25 @@ ul.task-list li input[type="checkbox"] {
 <span class="menu-text">Home</span></a>
   </li>  
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-practical-labs" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Practical Labs</span>
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-practical-classes" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Practical Classes</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-practical-labs">    
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-practical-classes">
         <li>
     <a class="dropdown-item" href="./lab-01-fastq-asv.html">
- <span class="dropdown-text">LAB 01 — From FASTQ to ASVs</span></a>
+ <span class="dropdown-text">LAB 01 · From FASTQ to ASVs</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./lab-02-atlantic-microbiome.html">
- <span class="dropdown-text">LAB 02 — The Atlantic Microbiome</span></a>
+ <span class="dropdown-text">LAB 02 · The Atlantic Microbiome</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./lab-03-interactive-investigation.html">
- <span class="dropdown-text">LAB 03 — Interactive Investigation</span></a>
+ <span class="dropdown-text">LAB 03 · Interactive Investigation</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./lab-04-virtual-experiment.html">
- <span class="dropdown-text">LAB 04 — Virtual Experimental Investigation</span></a>
+ <span class="dropdown-text">LAB 04 · Virtual Experimental Investigation</span></a>
   </li>  
     </ul>
   </li>
@@ -151,7 +180,7 @@ ul.task-list li input[type="checkbox"] {
     </ul>
   </li>
   <li class="nav-item">
-    <a class="nav-link" href="https://github.com/LDoni/Microbiologia_Molecolare_2026_2027#readme"> 
+    <a class="nav-link" href="https://github.com/LDoni/Microbiologia_Molecolare_2026_2027/blob/main/env/README_lezioni_pratiche.md">
 <span class="menu-text">Setup</span></a>
   </li>  
 </ul>
@@ -181,76 +210,66 @@ ul.task-list li input[type="checkbox"] {
 
 
 <section id="lab-01-da-fastq-ad-asvfrom-fastq-to-asvs" class="level1">
-<h1>LAB 01 — <span class="lang-it">Da FASTQ ad ASV</span><span class="lang-en">From FASTQ to ASVs</span></h1>
+<h1>LAB 01 · <span class="lang-it">Da FASTQ ad ASV</span><span class="lang-en">From FASTQ to ASVs</span></h1>
 <p>
-<span class="lang-it">150 minuti · 100 punti formativi. Apri le missioni in ordine; clicca le figure per ingrandirle.</span><span class="lang-en">150 minutes · 100 formative points. Open missions in order; click figures to enlarge.</span>
+<span class="lang-it">150 minuti. Apri le missioni in ordine; clicca le figure per ingrandirle.</span><span class="lang-en">150 minutes. Open missions in order; click figures to enlarge.</span>
 </p>
 <div data-investigation="01">
 
 </div>
 <template data-evidence="0">
 <p>
-<span class="lang-it">Obiettivo: orientarsi nel terminale. Dalla root del progetto usa pwd, ls e file; crea una directory di lavoro. Consulta Bash per pipe e percorsi.</span><span class="lang-en">Objective: navigate the terminal. From the project root use pwd, ls and file; create a working directory. Consult Bash for pipes and paths.</span>
+<span class="lang-it">Apri il terminale dalla cartella del corso insieme al docente. La riga che termina con <code><span class="math inline">\(&lt;/code&gt; è il prompt: indica che puoi digitare. Copia solo il comando, poi premi Invio. La cartella corrente è il punto da cui vengono letti i percorsi relativi.&lt;/span&gt;&lt;span class="lang-en"&gt;Open the terminal in the course folder with the instructor. The line ending in &lt;code&gt;\)</span></code> is the prompt and means you can type. Copy only the command, then press Enter. Relative paths start from the current folder.</span>
 </p>
-<pre><code>pwd
-ls -lh
-mkdir -p results/lab01
-ls data-curation/lab01/
-cat data-curation/lab01/fastq_inventory.csv</code></pre>
-<a href="bash.html">Bash</a>
-<p class="mm-decision-task" data-mm-revision="1">
-<strong><span class="lang-it">Da verificare:</span><span class="lang-en">Your task:</span></strong> <span class="lang-it">Dopo i comandi, indica il percorso assoluto della cartella di lavoro e spiega perché il percorso relativo dipende dalla directory corrente.</span><span class="lang-en">After the commands, record the absolute working-directory path and explain why a relative path depends on your current directory.</span>
+<pre><code>ampwrap short --help</code></pre>
+<p>
+<span class="lang-it">Leggi la risposta: il comando in aula apre gli output del test già preparati. Un percorso che comincia con <code>/</code> indica una posizione assoluta sul PC.</span><span class="lang-en">Read the response: the classroom command opens prepared test outputs. A path beginning with <code>/</code> gives an absolute location on the computer.</span>
 </p>
-<p></p></template><p></p>
+<p><a href="bash.html">Bash</a></p></template><p></p>
 <template data-evidence="1">
 <p>
-<span class="lang-it">Obiettivo: verificare una coppia autentica prima del processing. Il docente deve fornire le reads dimostrative AmpWrap: i link esistenti sono nel tutorial. Imposta READS sul percorso effettivo, poi confronta ID e conteggi. L’inventario locale attuale non contiene queste reads.</span><span class="lang-en">Objective: verify an authentic pair before processing. The instructor must provide AmpWrap demonstration reads: existing links are in the tutorial. Set READS to the actual path, then compare IDs and counts. The local inventory currently lacks these reads.</span>
+<span class="lang-it">I file <code>R1</code> e <code>R2</code> contengono le due letture della stessa coppia. Ogni record FASTQ occupa quattro righe: identificativo, sequenza, separatore <code>+</code> e qualità. Questo esempio illustrativo mostra una coppia.</span><span class="lang-en"><code>R1</code> and <code>R2</code> contain the two reads from one pair. Every FASTQ record has four lines: identifier, sequence, <code>+</code> separator and quality. This illustrative example shows a pair.</span>
 </p>
-<pre><code>READS=/path/to/ampwrap_demo
-ls "$READS"/*fastq.gz
-gzip -cd "$READS/S1_10_L001_R1_001.fastq.gz" | head -n 8
-gzip -cd "$READS/S1_10_L001_R2_001.fastq.gz" | head -n 8
-for fq in "$READS"/*fastq.gz; do
-  printf "%s " "$fq"
-  gzip -cd "$fq" | awk 'END { print NR/4 }'
-done</code></pre>
-<a href="ampwrap.html">AmpWrap</a>
-<p class="mm-decision-task" data-mm-revision="1">
-<strong><span class="lang-it">Da verificare:</span><span class="lang-en">Your task:</span></strong> <span class="lang-it">Per ogni campione controlla il numero di reads R1/R2 e confronta gli identificativi dei primi record. Registra un controllo che fallirebbe in presenza di file non appaiati.</span><span class="lang-en">For each sample compare R1/R2 read counts and the first record IDs. Record a check that would detect mismatched mate files.</span>
+<pre><code>@read42/1
+ACGT
++
+IIII
+
+@read42/2
+TGCA
++
+IIII</code></pre>
+<p>
+<span class="lang-it">Cerchia la parte comune degli identificativi e conta i caratteri della sequenza e della qualità. Nella prossima missione userai FastQC per confrontare quanti record hanno R1 e R2 nei file del test.</span><span class="lang-en">Circle the shared part of the identifiers and count the characters in each sequence and quality line. In the next mission you will use FastQC to compare the R1 and R2 record counts in the test files.</span>
 </p>
 <p></p></template><p></p>
 <template data-evidence="2">
 <p>
-<span class="lang-it">Obiettivo: confrontare qualità, adattatori e differenze R1/R2. Usa i programmi reali dall’ambiente del corso, senza attivare il replay LAB03. Apri i report HTML dal file manager; annota una metrica e una decisione motivata.</span><span class="lang-en">Objective: compare quality, adapters and R1/R2 differences. Use real tools in the course environment, without LAB03 replay activation. Open HTML reports in the file manager; record one metric and a justified decision.</span>
+<span class="lang-it">Incolla una riga alla volta. FastQC analizza i FASTQ distribuiti dal docente. MultiQC raccoglie i risultati in un unico rapporto. Aspetta che ricompaia il prompt prima di passare alla seconda riga.</span><span class="lang-en">Paste one line at a time. FastQC analyses the FASTQ files supplied by the instructor. MultiQC collects the results in one report. Wait for the prompt to return before entering the second line.</span>
 </p>
-<pre><code>command -v fastqc
-command -v multiqc
-mkdir -p results/lab01/fastqc
-fastqc -t 2 -o results/lab01/fastqc "$READS"/*fastq.gz
-multiqc results/lab01/fastqc -o results/lab01/multiqc
-ls results/lab01/multiqc/</code></pre>
+<pre><code>fastqc -t 2 -o results/lab01/fastqc "$MICROMOL_LAB01_READS"/*.fastq.gz
+multiqc results/lab01/fastqc -o results/lab01/multiqc</code></pre>
+<p>
+<span class="lang-it">Nel gestore file del PC apri <code>results/lab01/multiqc/multiqc_report.html</code>. Confronta <em>Total Sequences</em> e <em>Per base sequence quality</em> per R1 e R2 dello stesso campione.</span><span class="lang-en">In the file manager, open <code>results/lab01/multiqc/multiqc_report.html</code>. Compare <em>Total Sequences</em> and <em>Per base sequence quality</em> for R1 and R2 from the same sample.</span>
+</p>
 <p class="mm-decision-task" data-mm-revision="1">
 <strong><span class="lang-it">Da verificare:</span><span class="lang-en">Your task:</span></strong> <span class="lang-it">Confronta R1 e R2 nello stesso campione. Identifica una differenza concreta nel report, specifica il modulo FastQC e motiva se occorre intervenire prima di DADA2.</span><span class="lang-en">Compare R1 and R2 from the same sample. Identify one observed difference, name the FastQC module and explain whether processing should change before DADA2.</span>
 </p>
 <p></p></template><p></p>
 <template data-evidence="3">
 <p>
-<span class="lang-it">Obiettivo: seguire Cutadapt → FIGARO → DADA2. Esamina help e workflow nel tutorial; esegui l’analisi lunga solo se indicato dal docente. Primer e lunghezza sotto sono quelli dell’esempio AmpWrap. Individua il report effettivo e confronta numeratore e denominatore in ogni fase di ritenzione.</span><span class="lang-en">Objective: follow Cutadapt → FIGARO → DADA2. Inspect help and the tutorial workflow; run the long analysis only as directed by the instructor. Primers and length below belong to the AmpWrap example. Locate the actual report and compare numerator and denominator at each retention stage.</span>
+<span class="lang-it">Il comando mostra i percorsi degli output AmpWrap del test. Copia il percorso del report dal terminale e apri il file con il gestore file. Cerca le righe dedicate a filtraggio, unione delle coppie e rimozione delle chimere.</span><span class="lang-en">The command lists the paths to the AmpWrap test outputs. Copy the report path from the terminal and open the file in the file manager. Find the rows for filtering, read merging and chimera removal.</span>
 </p>
-<pre><code>ampwrap short --help
-ampwrap short -i "$READS" -a GTGYCAGCMGCCGCGGTAA -A CCGYCAATTYMTTTRAGTTT -l 372 -o results/lab01/ampwrap
-find results/lab01/ampwrap -type f -name final_report.txt</code></pre>
-<a href="ampwrap.html">AmpWrap workflow / report</a>
+<pre><code>ampwrap short</code></pre>
+<a href="ampwrap.html">AmpWrap</a>
 <p class="mm-decision-task" data-mm-revision="1">
 <strong><span class="lang-it">Da verificare:</span><span class="lang-en">Your task:</span></strong> <span class="lang-it">Compila una tabella con reads iniziali, reads dopo filtraggio, reads unite e reads non chimeriche. Calcola due percentuali usando il denominatore appropriato. Se il report AmpWrap manca, annota il dato come non disponibile.</span><span class="lang-en">Record input, filtered, merged and non-chimeric reads. Calculate two retention percentages with explicit denominators. If the AmpWrap report is unavailable, report the result as unavailable.</span>
 </p>
 <p></p></template><p></p>
 <template data-evidence="4">
 <p>
-<span class="lang-it">Obiettivo: interpretare gli output AmpWrap del dataset usato oggi, non un dataset diverso. Identifica la tabella ASV, la tassonomia e il report di ritenzione prodotti dall’esecuzione o distribuiti dal docente. Non attribuire valori numerici a un report non ancora disponibile.</span><span class="lang-en">Objective: interpret AmpWrap output from the dataset used in this practical, rather than switching to a different dataset. Locate the ASV table, taxonomic output and retention report from the run or the instructor’s prepared files. Do not assign numerical values to an unavailable report.</span>
+<span class="lang-it">Usa i percorsi mostrati da <code>ampwrap short</code> per aprire la tabella delle ASV e la tassonomia dello stesso test. Un’ASV è una variante di sequenza; la tassonomia assegna un nome quando le informazioni sono sufficienti.</span><span class="lang-en">Use the paths displayed by <code>ampwrap short</code> to open the ASV and taxonomy tables for the same test. An ASV is a sequence variant; taxonomy assigns a name when enough information is available.</span>
 </p>
-<pre><code>find results/lab01/ampwrap -type f \( -iname '*report*' -o -iname '*asv*' -o -iname '*tax*' \) | head -n 25</code></pre>
-<a href="ampwrap.html">AmpWrap workflow</a>
 <p class="mm-decision-task" data-mm-revision="1">
 <strong><span class="lang-it">Da verificare:</span><span class="lang-en">Your task:</span></strong> <span class="lang-it">Riporta numero di ASV, reads finali e uno dei taxa dominanti solo dopo aver letto i file. Spiega perché il numero di ASV non coincide necessariamente con il numero di taxa.</span><span class="lang-en">Report ASV count, retained reads and one dominant taxon only after inspecting the files. Explain why ASV count need not equal the number of taxa.</span>
 </p>
@@ -279,14 +298,6 @@ document.addEventListener("DOMContentLoaded", () => {
     root.classList.remove("lang-it", "lang-en");
     root.classList.add(`lang-${lang}`);
     root.lang = lang;
-    const translations = { 'Practical Labs': 'Laboratori', 'Resources': 'Risorse', 'Course overview': 'Programma', 'Introduction to R': 'Introduzione a R', 'Biostatistics': 'Biostatistica', 'LAB 03 — Interactive Investigation': 'LAB 03 — Indagine interattiva', 'LAB 04 — Virtual Experimental Investigation': 'LAB 04 — Esperimento virtuale' };
-    translations['LAB 01 — From FASTQ to ASVs'] = 'LAB 01 — Da FASTQ ad ASV';
-    translations['LAB 02 — The Atlantic Microbiome'] = 'LAB 02 — Il microbioma atlantico';
-    document.querySelectorAll('.navbar a .menu-text, .navbar .dropdown-text').forEach(node => {
-      if (!node.dataset.english) node.dataset.english = node.textContent.trim();
-      const original = node.dataset.english;
-      node.textContent = lang === 'it' ? (translations[original] || original) : original;
-    });
     localStorage.setItem("molecular-microbiology-lang", lang);
     buttons.forEach((button) => {
       button.classList.toggle("is-active", button.dataset.lang === lang);
@@ -305,16 +316,16 @@ document.addEventListener("DOMContentLoaded", () => {
 (function () {
   "use strict";
   const translations = {
-    "Practical Labs": ["Laboratori pratici", "Practical Labs"],
+    "Practical Classes": ["Lezioni pratiche", "Practical Classes"],
     "Resources": ["Risorse", "Resources"],
     "Course overview": ["Programma del corso", "Course overview"],
     "Introduction to R": ["Introduzione a R", "Introduction to R"],
     "Biostatistics": ["Biostatistica", "Biostatistics"],
     "Setup": ["Installazione", "Setup"],
-    "LAB 01 — From FASTQ to ASVs": ["LAB 01 — Dalle reads alle ASV", "LAB 01 — From FASTQ to ASVs"],
-    "LAB 02 — The Atlantic Microbiome": ["LAB 02 — Il microbioma atlantico", "LAB 02 — The Atlantic Microbiome"],
-    "LAB 03 — Interactive Investigation": ["LAB 03 — Indagine del ristorante", "LAB 03 — Interactive Investigation"],
-    "LAB 04 — Virtual Experimental Investigation": ["LAB 04 — La sfida dei fagi", "LAB 04 — Virtual Experimental Investigation"]
+    "LAB 01 · From FASTQ to ASVs": ["LAB 01 · Dalle reads alle ASV", "LAB 01 · From FASTQ to ASVs"],
+    "LAB 02 · The Atlantic Microbiome": ["LAB 02 · Il microbioma atlantico", "LAB 02 · The Atlantic Microbiome"],
+    "LAB 03 · Interactive Investigation": ["LAB 03 · Indagine del ristorante", "LAB 03 · Interactive Investigation"],
+    "LAB 04 · Virtual Experimental Investigation": ["LAB 04 · La sfida dei fagi", "LAB 04 · Virtual Experimental Investigation"]
   };
   function localize() {
     const index = document.documentElement.classList.contains("lang-en") ? 1 : 0;

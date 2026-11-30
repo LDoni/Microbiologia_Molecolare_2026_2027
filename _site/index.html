@@ -26,41 +26,6 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
-/* CSS for syntax highlighting */
-html { -webkit-text-size-adjust: 100%; }
-pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
-pre > code.sourceCode > span:empty { height: 1.2em; }
-.sourceCode { overflow: visible; }
-code.sourceCode > span { color: inherit; text-decoration: inherit; }
-div.sourceCode { margin: 1em 0; }
-pre.sourceCode { margin: 0; }
-@media screen {
-div.sourceCode { overflow: auto; }
-}
-@media print {
-pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
-}
-pre.numberSource code
-  { counter-reset: source-line 0; }
-pre.numberSource code > span
-  { position: relative; left: -4em; counter-increment: source-line; }
-pre.numberSource code > span > a:first-child::before
-  { content: counter(source-line);
-    position: relative; left: -1em; text-align: right; vertical-align: baseline;
-    border: none; display: inline-block;
-    -webkit-touch-callout: none; -webkit-user-select: none;
-    -khtml-user-select: none; -moz-user-select: none;
-    -ms-user-select: none; user-select: none;
-    padding: 0 4px; width: 4em;
-  }
-pre.numberSource { margin-left: 3em;  padding-left: 4px; }
-div.sourceCode
-  {   }
-@media screen {
-pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
-}
 </style>
 
 
@@ -136,25 +101,25 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span class="menu-text">Home</span></a>
   </li>  
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-practical-labs" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Practical Labs</span>
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-practical-classes" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Practical Classes</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-practical-labs">    
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-practical-classes">
         <li>
     <a class="dropdown-item" href="./lab-01-fastq-asv.html">
- <span class="dropdown-text">LAB 01 — From FASTQ to ASVs</span></a>
+ <span class="dropdown-text">LAB 01 · From FASTQ to ASVs</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./lab-02-atlantic-microbiome.html">
- <span class="dropdown-text">LAB 02 — The Atlantic Microbiome</span></a>
+ <span class="dropdown-text">LAB 02 · The Atlantic Microbiome</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./lab-03-interactive-investigation.html">
- <span class="dropdown-text">LAB 03 — Interactive Investigation</span></a>
+ <span class="dropdown-text">LAB 03 · Interactive Investigation</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./lab-04-virtual-experiment.html">
- <span class="dropdown-text">LAB 04 — Virtual Experimental Investigation</span></a>
+ <span class="dropdown-text">LAB 04 · Virtual Experimental Investigation</span></a>
   </li>  
     </ul>
   </li>
@@ -186,7 +151,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     </ul>
   </li>
   <li class="nav-item">
-    <a class="nav-link" href="https://github.com/LDoni/Microbiologia_Molecolare_2026_2027#readme"> 
+    <a class="nav-link" href="https://github.com/LDoni/Microbiologia_Molecolare_2026_2027/blob/main/env/README_lezioni_pratiche.md">
 <span class="menu-text">Setup</span></a>
   </li>  
 </ul>
@@ -231,16 +196,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h1>Microbiologia Molecolare</h1>
 <p>Piattaforma pratica per il corso di <strong>Microbiologia Molecolare</strong>, Università di Genova, anno accademico 2026/2027. Quattro indagini scientifiche guidate, <strong>150 minuti ciascuna</strong>.</p>
 </section>
-<section id="laboratori-pratici" class="level2">
-<h2 class="anchored" data-anchor-id="laboratori-pratici">Laboratori pratici</h2>
+<section id="lezioni-pratiche" class="level2">
+<h2 class="anchored" data-anchor-id="lezioni-pratiche">Lezioni pratiche</h2>
 <div class="grid">
 <div class="g-col-12 g-col-md-6">
 <section id="lab-01" class="level3 course-card lab-card">
 <h3 class="anchored" data-anchor-id="lab-01">LAB 01</h3>
 <section id="from-fastq-to-asvs-linux-and-ampwrap" class="level4">
 <h4 class="anchored" data-anchor-id="from-fastq-to-asvs-linux-and-ampwrap">From FASTQ to ASVs: Linux and AmpWrap</h4>
-<p>Dal terminale Linux alle ASV: comandi Bash essenziali, AmpWrap e output precalcolati consultabili anche da casa.</p>
-<p><a href="./lab-01-fastq-asv.html" class="btn btn-primary">Apri il laboratorio</a></p>
+<p>Dal primo comando nel terminale al confronto tra report FastQC, MultiQC e output AmpWrap preparati dal docente.</p>
+<p><a href="./lab-01-fastq-asv.html" class="btn btn-primary">Apri la lezione pratica</a></p>
 </section>
 </section>
 </div>
@@ -250,7 +215,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="the-atlantic-microbiome-r-and-statistical-analysis" class="level4">
 <h4 class="anchored" data-anchor-id="the-atlantic-microbiome-r-and-statistical-analysis">The Atlantic Microbiome: R and Statistical Analysis</h4>
 <p>Esplorazione e analisi statistica in R dei dati SEA4BLUE dell’Atlantico.</p>
-<p><a href="./lab-02-atlantic-microbiome.html" class="btn btn-primary">Apri il laboratorio</a></p>
+<p><a href="./lab-02-atlantic-microbiome.html" class="btn btn-primary">Apri la lezione pratica</a></p>
 </section>
 </section>
 </div>
@@ -259,8 +224,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h3 class="anchored" data-anchor-id="lab-03">LAB 03</h3>
 <section id="interactive-microbiology-investigation" class="level4">
 <h4 class="anchored" data-anchor-id="interactive-microbiology-investigation">Interactive Microbiology Investigation</h4>
-<p>Genomica batterica, virulenza, AMR e interpretazione epidemiologica prudente.</p>
-<p><a href="./lab-03-interactive-investigation.html" class="btn btn-primary">Apri il laboratorio</a></p>
+<p>Confronto tra isolati e interpretazione delle evidenze genomiche ed epidemiologiche.</p>
+<p><a href="./lab-03-interactive-investigation.html" class="btn btn-primary">Apri la lezione pratica</a></p>
 </section>
 </section>
 </div>
@@ -270,7 +235,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="virtual-experimental-microbiology-investigation" class="level4">
 <h4 class="anchored" data-anchor-id="virtual-experimental-microbiology-investigation">Virtual Experimental Microbiology Investigation</h4>
 <p>Host range fago-<em>Klebsiella</em> e caso CRISPR-Cas PA14/DMS3, mantenuti come sistemi distinti.</p>
-<p><a href="./lab-04-virtual-experiment.html" class="btn btn-primary">Apri il laboratorio</a></p>
+<p><a href="./lab-04-virtual-experiment.html" class="btn btn-primary">Apri la lezione pratica</a></p>
 </section>
 </section>
 </div>
@@ -278,23 +243,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="risorse-e-preparazione" class="level2">
 <h2 class="anchored" data-anchor-id="risorse-e-preparazione">Risorse e preparazione</h2>
-<p>Tutti i laboratori usano cinque missioni e 100 punti di autovalutazione; nickname, tentativi e rapporto restano nel browser. Per LAB01 il docente deve preparare le reads autentiche della demo AmpWrap e verificare FastQC/MultiQC; il replay LAB03 va attivato solo nel laboratorio dedicato.</p>
-<p>Le pagine di <a href="./bash.html">Bash</a>, <a href="./ampwrap.html">AmpWrap</a>, <a href="./intro-r.html">Introduzione a R</a> e <a href="./biostatistica.html">Biostatistica</a> restano disponibili come materiale di riferimento. L’ambiente software deve essere installato e verificato <strong>prima del corso</strong>; seguire le <a href="https://github.com/LDoni/Microbiologia_Molecolare_2026_2027#readme">istruzioni complete nel repository</a>.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> activate metabarcoding-phd</span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> env/check_environment.R</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="callout callout-style-default callout-important callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Importante
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Non avviare il download e la creazione dell’ambiente la mattina del corso: richiedono tempo, spazio su disco e una connessione stabile.</p>
-</div>
-</div>
+<p>Puoi partire da zero con Linux e R. Il docente prepara i PC, i FASTQ e gli output AmpWrap del test. In aula FastQC e MultiQC producono i report sui file forniti. Gli altri programmi bioinformatici richiamati dal terminale mostrano risultati già preparati.</p>
+<p><a href="./bash.html">Bash</a>, <a href="./ampwrap.html">AmpWrap</a>, <a href="./intro-r.html">Introduzione a R</a> e <a href="./biostatistica.html">Biostatistica</a> sono materiali di riferimento. Per preparare i PC, consulta le <a href="https://github.com/LDoni/Microbiologia_Molecolare_2026_2027/blob/main/env/README_lezioni_pratiche.md">istruzioni per il docente</a>.</p>
 </section>
 <section id="materiale-per-lab-02" class="level2">
 <h2 class="anchored" data-anchor-id="materiale-per-lab-02">Materiale per LAB 02</h2>
@@ -305,7 +255,7 @@ Importante
 </section>
 <section id="come-usare-questo-sito" class="level2">
 <h2 class="anchored" data-anchor-id="come-usare-questo-sito">Come usare questo sito</h2>
-<p>Ogni laboratorio raccoglie il suo percorso e collega alle risorse di supporto. I comandi brevi vengono eseguiti realmente in aula; i workflow lunghi sono riprodotti con output precalcolati e chiaramente etichettati. Avanzamento e note sono salvati solo nel browser.</p>
+<p>Segui le missioni nell’ordine proposto. Rispondi alle domande per aprire la missione successiva e annota le tue osservazioni in un file o sul quaderno.</p>
 </section>
 </div>
 <div class="lang-block lang-en">
@@ -313,16 +263,16 @@ Importante
 <h1>Molecular Microbiology</h1>
 <p>Practical platform for <strong>Molecular Microbiology</strong>, University of Genoa, academic year 2026/2027. Four guided scientific investigations, <strong>150 minutes each</strong>.</p>
 </section>
-<section id="practical-laboratories" class="level2">
-<h2 class="anchored" data-anchor-id="practical-laboratories">Practical laboratories</h2>
+<section id="practical-classes" class="level2">
+<h2 class="anchored" data-anchor-id="practical-classes">Practical classes</h2>
 <div class="grid">
 <div class="g-col-12 g-col-md-6">
 <section id="lab-01-1" class="level3 course-card lab-card">
 <h3 class="anchored" data-anchor-id="lab-01-1">LAB 01</h3>
 <section id="from-fastq-to-asvs-linux-and-ampwrap-1" class="level4">
 <h4 class="anchored" data-anchor-id="from-fastq-to-asvs-linux-and-ampwrap-1">From FASTQ to ASVs: Linux and AmpWrap</h4>
-<p>From the Linux terminal to ASVs: essential Bash commands, AmpWrap, and precomputed outputs that can also be inspected from home.</p>
-<p><a href="./lab-01-fastq-asv.html" class="btn btn-primary">Open laboratory</a></p>
+<p>From your first terminal command to comparing FastQC and MultiQC reports with instructor-provided AmpWrap results.</p>
+<p><a href="./lab-01-fastq-asv.html" class="btn btn-primary">Open practical class</a></p>
 </section>
 </section>
 </div>
@@ -332,7 +282,7 @@ Importante
 <section id="the-atlantic-microbiome-r-and-statistical-analysis-1" class="level4">
 <h4 class="anchored" data-anchor-id="the-atlantic-microbiome-r-and-statistical-analysis-1">The Atlantic Microbiome: R and Statistical Analysis</h4>
 <p>Exploration and statistical analysis in R of the Atlantic SEA4BLUE data.</p>
-<p><a href="./lab-02-atlantic-microbiome.html" class="btn btn-primary">Open laboratory</a></p>
+<p><a href="./lab-02-atlantic-microbiome.html" class="btn btn-primary">Open practical class</a></p>
 </section>
 </section>
 </div>
@@ -342,7 +292,7 @@ Importante
 <section id="interactive-microbiology-investigation-1" class="level4">
 <h4 class="anchored" data-anchor-id="interactive-microbiology-investigation-1">Interactive Microbiology Investigation</h4>
 <p>Bacterial genomics, virulence, AMR, and careful epidemiological interpretation.</p>
-<p><a href="./lab-03-interactive-investigation.html" class="btn btn-primary">Open laboratory</a></p>
+<p><a href="./lab-03-interactive-investigation.html" class="btn btn-primary">Open practical class</a></p>
 </section>
 </section>
 </div>
@@ -352,7 +302,7 @@ Importante
 <section id="virtual-experimental-microbiology-investigation-1" class="level4">
 <h4 class="anchored" data-anchor-id="virtual-experimental-microbiology-investigation-1">Virtual Experimental Microbiology Investigation</h4>
 <p>Phage–<em>Klebsiella</em> host range and a separate PA14/DMS3 CRISPR-Cas case.</p>
-<p><a href="./lab-04-virtual-experiment.html" class="btn btn-primary">Open laboratory</a></p>
+<p><a href="./lab-04-virtual-experiment.html" class="btn btn-primary">Open practical class</a></p>
 </section>
 </section>
 </div>
@@ -360,23 +310,8 @@ Importante
 </section>
 <section id="resources-and-setup" class="level2">
 <h2 class="anchored" data-anchor-id="resources-and-setup">Resources and setup</h2>
-<p>All laboratories use five missions and 100 formative points; nickname, attempts and the report stay in the browser. For LAB01 the instructor must prepare authentic AmpWrap demonstration reads and check FastQC/MultiQC. Activate the LAB03 replay only for its dedicated laboratory.</p>
-<p>The <a href="./bash.html">Bash</a>, <a href="./ampwrap.html">AmpWrap</a>, <a href="./intro-r.html">Introduction to R</a>, and <a href="./biostatistica.html">Biostatistics</a> pages remain available as reference resources. Install and check the software environment <strong>before the course</strong>; follow the <a href="https://github.com/LDoni/Microbiologia_Molecolare_2026_2027#readme">full repository instructions</a>.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> activate metabarcoding-phd</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="ex">Rscript</span> env/check_environment.R</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="callout callout-style-default callout-important callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Importante
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Do not start downloading and building the environment on the morning of the course: it takes time, disk space, and a stable connection.</p>
-</div>
-</div>
+<p>You can start with no experience of Linux or R. The instructor prepares the computers, FASTQ files and AmpWrap test outputs. FastQC and MultiQC generate reports on the supplied files in class. The other bioinformatics commands used in the terminal show prepared results.</p>
+<p><a href="./bash.html">Bash</a>, <a href="./ampwrap.html">AmpWrap</a>, <a href="./intro-r.html">Introduction to R</a> and <a href="./biostatistica.html">Biostatistics</a> are reference materials. For computer setup, see the <a href="https://github.com/LDoni/Microbiologia_Molecolare_2026_2027/blob/main/env/README_lezioni_pratiche.md">instructor instructions</a>.</p>
 </section>
 <section id="lab-02-material" class="level2">
 <h2 class="anchored" data-anchor-id="lab-02-material">LAB 02 material</h2>
@@ -387,7 +322,7 @@ Importante
 </section>
 <section id="how-to-use-this-site" class="level2">
 <h2 class="anchored" data-anchor-id="how-to-use-this-site">How to use this site</h2>
-<p>Each laboratory gathers its pathway and links to supporting resources. Short commands run for real in class; long workflows are transparent, labelled replays of precomputed output. Progress and notes are saved only in the browser.</p>
+<p>Work through the missions in order. Answer the questions to open the next mission and record your observations in a file or notebook.</p>
 </section>
 </div>
 
@@ -411,14 +346,6 @@ document.addEventListener("DOMContentLoaded", () => {
     root.classList.remove("lang-it", "lang-en");
     root.classList.add(`lang-${lang}`);
     root.lang = lang;
-    const translations = { 'Practical Labs': 'Laboratori', 'Resources': 'Risorse', 'Course overview': 'Programma', 'Introduction to R': 'Introduzione a R', 'Biostatistics': 'Biostatistica', 'LAB 03 — Interactive Investigation': 'LAB 03 — Indagine interattiva', 'LAB 04 — Virtual Experimental Investigation': 'LAB 04 — Esperimento virtuale' };
-    translations['LAB 01 — From FASTQ to ASVs'] = 'LAB 01 — Da FASTQ ad ASV';
-    translations['LAB 02 — The Atlantic Microbiome'] = 'LAB 02 — Il microbioma atlantico';
-    document.querySelectorAll('.navbar a .menu-text, .navbar .dropdown-text').forEach(node => {
-      if (!node.dataset.english) node.dataset.english = node.textContent.trim();
-      const original = node.dataset.english;
-      node.textContent = lang === 'it' ? (translations[original] || original) : original;
-    });
     localStorage.setItem("molecular-microbiology-lang", lang);
     buttons.forEach((button) => {
       button.classList.toggle("is-active", button.dataset.lang === lang);
@@ -437,16 +364,16 @@ document.addEventListener("DOMContentLoaded", () => {
 (function () {
   "use strict";
   const translations = {
-    "Practical Labs": ["Laboratori pratici", "Practical Labs"],
+    "Practical Classes": ["Lezioni pratiche", "Practical Classes"],
     "Resources": ["Risorse", "Resources"],
     "Course overview": ["Programma del corso", "Course overview"],
     "Introduction to R": ["Introduzione a R", "Introduction to R"],
     "Biostatistics": ["Biostatistica", "Biostatistics"],
     "Setup": ["Installazione", "Setup"],
-    "LAB 01 — From FASTQ to ASVs": ["LAB 01 — Dalle reads alle ASV", "LAB 01 — From FASTQ to ASVs"],
-    "LAB 02 — The Atlantic Microbiome": ["LAB 02 — Il microbioma atlantico", "LAB 02 — The Atlantic Microbiome"],
-    "LAB 03 — Interactive Investigation": ["LAB 03 — Indagine del ristorante", "LAB 03 — Interactive Investigation"],
-    "LAB 04 — Virtual Experimental Investigation": ["LAB 04 — La sfida dei fagi", "LAB 04 — Virtual Experimental Investigation"]
+    "LAB 01 · From FASTQ to ASVs": ["LAB 01 · Dalle reads alle ASV", "LAB 01 · From FASTQ to ASVs"],
+    "LAB 02 · The Atlantic Microbiome": ["LAB 02 · Il microbioma atlantico", "LAB 02 · The Atlantic Microbiome"],
+    "LAB 03 · Interactive Investigation": ["LAB 03 · Indagine del ristorante", "LAB 03 · Interactive Investigation"],
+    "LAB 04 · Virtual Experimental Investigation": ["LAB 04 · La sfida dei fagi", "LAB 04 · Virtual Experimental Investigation"]
   };
   function localize() {
     const index = document.documentElement.classList.contains("lang-en") ? 1 : 0;

@@ -743,7 +743,7 @@ In un'ora non è realistico affrontare bene scripting, cicli `for`, variabili co
 
 Per approfondire:
 
-- [Unix Crash Course — Happy Belly Bioinformatics](https://astrobiomike.github.io/unix/)
+- [Unix Crash Course · Happy Belly Bioinformatics](https://astrobiomike.github.io/unix/)
 - [GNU Bash Reference Manual](https://www.gnu.org/software/bash/manual/)
 - [GNU Coreutils Manual](https://www.gnu.org/software/coreutils/manual/)
 - [SeqKit documentation](https://bioinf.shenwei.me/seqkit/)
@@ -1118,7 +1118,7 @@ In one hour it is not realistic to go deep into scripting, `for` loops, complex 
 
 For further reading:
 
-- [Unix Crash Course — Happy Belly Bioinformatics](https://astrobiomike.github.io/unix/)
+- [Unix Crash Course · Happy Belly Bioinformatics](https://astrobiomike.github.io/unix/)
 - [GNU Bash Reference Manual](https://www.gnu.org/software/bash/manual/)
 - [GNU Coreutils Manual](https://www.gnu.org/software/coreutils/manual/)
 - [SeqKit documentation](https://bioinf.shenwei.me/seqkit/)

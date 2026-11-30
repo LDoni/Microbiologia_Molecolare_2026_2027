@@ -336,7 +336,7 @@ plot_ordination(phyloseq_obj_css, otu.ord, color = "Zone", axes = c(1, 2)) +
 
 ![](figures/biostatistica/06-pcoa-bray.png){fig-align="center" width="90%"}
 
-::: {.callout-question title="Checkpoint 1 — leggere la PCoA"}
+::: {.callout-question title="Checkpoint 1 · leggere la PCoA"}
 Guardate prima le **distanze**, non il nome delle zone: quali due o tre punti sono più vicini tra loro? Quale punto o piccolo gruppo è più lontano? Poi controllate i colori: i campioni vicini appartengono soprattutto alla stessa zona oppure i colori si mescolano?
 
 Scrivete una frase descrittiva: “Nel grafico, ___ è più simile a ___ che a ___”. Non scrivete ancora che una variabile ambientale *causa* il pattern.
@@ -363,7 +363,7 @@ ggplot(data = data_glom, aes(x = Sample, y = Abundance, fill = Genus)) +
 
 ![](figures/biostatistica/08-composition-all.png){fig-align="center" width="95%"}
 
-::: {.callout-question title="Checkpoint 2 — leggere il barplot"}
+::: {.callout-question title="Checkpoint 2 · leggere il barplot"}
 Scegliete **un genere identificabile dalla legenda**. In quale zona sembra più abbondante? Il suo colore è simile in tutti i campioni della zona oppure cambia molto da campione a campione?
 
 Ricordate: ogni barra vale 100%. Il grafico mostra **abbondanze relative**, quindi non dice quante cellule erano presenti in valore assoluto.
@@ -412,7 +412,7 @@ p2 +
 
 ![](figures/biostatistica/09-rda.png){fig-align="center" width="90%"}
 
-::: {.callout-question title="Checkpoint 3 — collegare RDA e transetto"}
+::: {.callout-question title="Checkpoint 3 · collegare RDA e transetto"}
 Seguite la freccia **Longitude**: quali campioni si trovano grossomodo nella sua direzione e quali nella direzione opposta? Questa disposizione è coerente con il gradiente visto nella PCoA?
 
 Le frecce indicano associazioni nella configurazione RDA; non dimostrano che longitudine o richness siano una causa biologica del cambiamento di comunità.
@@ -743,7 +743,7 @@ plot_ordination(phyloseq_obj_css, otu.ord, color = "Zone", axes = c(1, 2)) +
 
 ![](figures/biostatistica/06-pcoa-bray.png){fig-align="center" width="90%"}
 
-::: {.callout-question title="Checkpoint 1 — reading the PCoA"}
+::: {.callout-question title="Checkpoint 1 · reading the PCoA"}
 Look at **distances** before zone names: which two or three points are closest? Which point or small group is furthest away? Then check the colours: do close samples mostly belong to one zone, or do colours mix?
 
 Write one descriptive sentence: “In this plot, ___ is more similar to ___ than to ___.” Do not yet claim that an environmental variable *causes* the pattern.
@@ -770,7 +770,7 @@ ggplot(data = data_glom, aes(x = Sample, y = Abundance, fill = Genus)) +
 
 ![](figures/biostatistica/08-composition-all.png){fig-align="center" width="95%"}
 
-::: {.callout-question title="Checkpoint 2 — reading the bar plot"}
+::: {.callout-question title="Checkpoint 2 · reading the bar plot"}
 Choose **one genus that you can identify in the legend**. In which zone does it appear most abundant? Is its colour similar in every sample in that zone, or does it vary strongly among samples?
 
 Remember: each bar totals 100%. The plot shows **relative abundance**, not the absolute number of cells.
@@ -825,7 +825,7 @@ p2 +
 
 ![](figures/biostatistica/09-rda.png){fig-align="center" width="90%"}
 
-::: {.callout-question title="Checkpoint 3 — connecting RDA and the transect"}
+::: {.callout-question title="Checkpoint 3 · connecting RDA and the transect"}
 Follow the **Longitude** arrow: which samples lie broadly in its direction, and which lie in the opposite direction? Is that arrangement consistent with the gradient seen in the PCoA?
 
 Arrows show associations in the RDA configuration; they do not prove that longitude or richness biologically causes community change.

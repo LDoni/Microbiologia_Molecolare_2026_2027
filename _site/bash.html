@@ -137,25 +137,25 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span class="menu-text">Home</span></a>
   </li>  
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-practical-labs" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Practical Labs</span>
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-practical-classes" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Practical Classes</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-practical-labs">    
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-practical-classes">
         <li>
     <a class="dropdown-item" href="./lab-01-fastq-asv.html">
- <span class="dropdown-text">LAB 01 — From FASTQ to ASVs</span></a>
+ <span class="dropdown-text">LAB 01 · From FASTQ to ASVs</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./lab-02-atlantic-microbiome.html">
- <span class="dropdown-text">LAB 02 — The Atlantic Microbiome</span></a>
+ <span class="dropdown-text">LAB 02 · The Atlantic Microbiome</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./lab-03-interactive-investigation.html">
- <span class="dropdown-text">LAB 03 — Interactive Investigation</span></a>
+ <span class="dropdown-text">LAB 03 · Interactive Investigation</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./lab-04-virtual-experiment.html">
- <span class="dropdown-text">LAB 04 — Virtual Experimental Investigation</span></a>
+ <span class="dropdown-text">LAB 04 · Virtual Experimental Investigation</span></a>
   </li>  
     </ul>
   </li>
@@ -187,7 +187,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     </ul>
   </li>
   <li class="nav-item">
-    <a class="nav-link" href="https://github.com/LDoni/Microbiologia_Molecolare_2026_2027#readme"> 
+    <a class="nav-link" href="https://github.com/LDoni/Microbiologia_Molecolare_2026_2027/blob/main/env/README_lezioni_pratiche.md">
 <span class="menu-text">Setup</span></a>
   </li>  
 </ul>
@@ -1105,7 +1105,7 @@ QUALITA</code></pre>
 <p>In un’ora non è realistico affrontare bene scripting, cicli <code>for</code>, variabili complesse, <code>grep</code>, <code>awk</code>, <code>sed</code>, permessi, accesso a server remoti e gestione dei processi. Questi argomenti diventano utili dopo aver consolidato navigazione, percorsi, pipe e log.</p>
 <p>Per approfondire:</p>
 <ul>
-<li><a href="https://astrobiomike.github.io/unix/">Unix Crash Course — Happy Belly Bioinformatics</a></li>
+<li><a href="https://astrobiomike.github.io/unix/">Unix Crash Course · Happy Belly Bioinformatics</a></li>
 <li><a href="https://www.gnu.org/software/bash/manual/">GNU Bash Reference Manual</a></li>
 <li><a href="https://www.gnu.org/software/coreutils/manual/">GNU Coreutils Manual</a></li>
 <li><a href="https://bioinf.shenwei.me/seqkit/">SeqKit documentation</a></li>
@@ -1601,7 +1601,7 @@ QUALITA</code></pre>
 <p>In one hour it is not realistic to go deep into scripting, <code>for</code> loops, complex variables, <code>grep</code>, <code>awk</code>, <code>sed</code>, permissions, remote servers, and process management. Those topics become useful after navigation, paths, pipes, and logs are solid.</p>
 <p>For further reading:</p>
 <ul>
-<li><a href="https://astrobiomike.github.io/unix/">Unix Crash Course — Happy Belly Bioinformatics</a></li>
+<li><a href="https://astrobiomike.github.io/unix/">Unix Crash Course · Happy Belly Bioinformatics</a></li>
 <li><a href="https://www.gnu.org/software/bash/manual/">GNU Bash Reference Manual</a></li>
 <li><a href="https://www.gnu.org/software/coreutils/manual/">GNU Coreutils Manual</a></li>
 <li><a href="https://bioinf.shenwei.me/seqkit/">SeqKit documentation</a></li>
@@ -1630,14 +1630,6 @@ document.addEventListener("DOMContentLoaded", () => {
     root.classList.remove("lang-it", "lang-en");
     root.classList.add(`lang-${lang}`);
     root.lang = lang;
-    const translations = { 'Practical Labs': 'Laboratori', 'Resources': 'Risorse', 'Course overview': 'Programma', 'Introduction to R': 'Introduzione a R', 'Biostatistics': 'Biostatistica', 'LAB 03 — Interactive Investigation': 'LAB 03 — Indagine interattiva', 'LAB 04 — Virtual Experimental Investigation': 'LAB 04 — Esperimento virtuale' };
-    translations['LAB 01 — From FASTQ to ASVs'] = 'LAB 01 — Da FASTQ ad ASV';
-    translations['LAB 02 — The Atlantic Microbiome'] = 'LAB 02 — Il microbioma atlantico';
-    document.querySelectorAll('.navbar a .menu-text, .navbar .dropdown-text').forEach(node => {
-      if (!node.dataset.english) node.dataset.english = node.textContent.trim();
-      const original = node.dataset.english;
-      node.textContent = lang === 'it' ? (translations[original] || original) : original;
-    });
     localStorage.setItem("molecular-microbiology-lang", lang);
     buttons.forEach((button) => {
       button.classList.toggle("is-active", button.dataset.lang === lang);
@@ -1656,16 +1648,16 @@ document.addEventListener("DOMContentLoaded", () => {
 (function () {
   "use strict";
   const translations = {
-    "Practical Labs": ["Laboratori pratici", "Practical Labs"],
+    "Practical Classes": ["Lezioni pratiche", "Practical Classes"],
     "Resources": ["Risorse", "Resources"],
     "Course overview": ["Programma del corso", "Course overview"],
     "Introduction to R": ["Introduzione a R", "Introduction to R"],
     "Biostatistics": ["Biostatistica", "Biostatistics"],
     "Setup": ["Installazione", "Setup"],
-    "LAB 01 — From FASTQ to ASVs": ["LAB 01 — Dalle reads alle ASV", "LAB 01 — From FASTQ to ASVs"],
-    "LAB 02 — The Atlantic Microbiome": ["LAB 02 — Il microbioma atlantico", "LAB 02 — The Atlantic Microbiome"],
-    "LAB 03 — Interactive Investigation": ["LAB 03 — Indagine del ristorante", "LAB 03 — Interactive Investigation"],
-    "LAB 04 — Virtual Experimental Investigation": ["LAB 04 — La sfida dei fagi", "LAB 04 — Virtual Experimental Investigation"]
+    "LAB 01 · From FASTQ to ASVs": ["LAB 01 · Dalle reads alle ASV", "LAB 01 · From FASTQ to ASVs"],
+    "LAB 02 · The Atlantic Microbiome": ["LAB 02 · Il microbioma atlantico", "LAB 02 · The Atlantic Microbiome"],
+    "LAB 03 · Interactive Investigation": ["LAB 03 · Indagine del ristorante", "LAB 03 · Interactive Investigation"],
+    "LAB 04 · Virtual Experimental Investigation": ["LAB 04 · La sfida dei fagi", "LAB 04 · Virtual Experimental Investigation"]
   };
   function localize() {
     const index = document.documentElement.classList.contains("lang-en") ? 1 : 0;

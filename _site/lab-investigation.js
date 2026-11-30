@@ -1,12 +1,11 @@
-/* Formative assessment: all state stays in this browser. */
+/* Lesson questions and feedback. */
 document.addEventListener('DOMContentLoaded', () => {
  const host=document.querySelector('[data-investigation]'); if(!host)return;
- const lab=host.dataset.investigation, key='mm-formative-v3-'+lab;
+ const lab=host.dataset.investigation;
  const en=()=>document.documentElement.classList.contains('lang-en');
  const t=(a,b)=>en()?b:a;
  let titles=lab==='03'?['Il fascicolo del caso|The case file','Dalle reads ai genomi|From reads to genomes','Qualità e identità|Genome quality and identity','Evidenza genomica|Following genomic evidence','Rapporto finale|Final investigation report']:['Evidenza sperimentale|Experimental evidence','Analisi in RStudio|RStudio analysis','Copertura e genomi|Coverage and genomes','CRISPR-Cas|CRISPR-Cas','Proposta motivata|Defensible proposal'];
  let times=lab==='03'?[15,35,30,45,25]:[20,35,30,40,25];
- // Each answer earns 10 first-attempt points. Practice does not rewrite history.
  let questions=lab==='03'?[
  ['La somiglianza genomica prova la fonte?|Does genomic similarity prove the source?', ['No|No','Sì|Yes'],0,'Servono dati epidemiologici indipendenti.|Independent epidemiological evidence is required.'],
  ['Prima degli SNP, quale informazione distingue le possibili fonti?|Before SNP results, what distinguishes possible sources?', ['Origine e data di raccolta dei campioni|Sample origin and collection date','Solo bootstrap filogenetico|Only phylogenetic bootstrap'],0,'Il registro permette di formulare ipotesi alternative prima dell’analisi genomica.|The sample register supports alternative hypotheses before genomic analysis.'],
@@ -26,25 +25,50 @@ document.addEventListener('DOMContentLoaded', () => {
  ['Numero minimo di fagi per coprire il subset?|Minimum phages covering the subset?',6,6,'Le combinazioni minime verificate contengono sei fagi.|Verified minimum combinations contain six phages.'],['Host range dimostra efficacia clinica?|Does host range prove clinical efficacy?', ['No|No','Sì|Yes'],0,'Il saggio misura interazioni nelle condizioni osservate.|The assay records interactions under observed conditions.']];
  const config=window.MM_LABS?.[lab]; if(config){titles=config.titles;times=config.times;questions=config.questions;}
  const split=s=>s.split('|')[en()?1:0]||s.split('|')[0];
- let state; try{state=JSON.parse(localStorage.getItem(key))}catch{}; state=state||{name:'',answers:{},note:'',open:0};
- const save=()=>{try{localStorage.setItem(key,JSON.stringify(state))}catch{}};
- const score=i=>state.answers[i]?.firstCorrect?10:0;
+ const answers = {};
+ let opened = 0;
+ const canOpen = mission => mission === 0 ||
+   (Object.hasOwn(answers, (mission - 1) * 2) && Object.hasOwn(answers, (mission - 1) * 2 + 1));
+ function updateMissionButtons() {
+   host.querySelectorAll('.mission-card .reveal').forEach((button, mission) => {
+     button.disabled = !canOpen(mission);
+     button.title = button.disabled
+       ? t('Rispondi alle due domande della missione precedente', 'Answer both questions in the previous mission')
+       : '';
+   });
+ }
  function draw(){
- document.title=`LAB ${lab} — ${config?split(config.title):lab==='03'?t('Indagine del focolaio','Outbreak investigation'):t('La sfida dei fagi','The Phage Challenge')}`;
- host.innerHTML=`<label>${t('Nickname','Nickname')} <input id="nickname" autocomplete="off"></label><p>${t('Autovalutazione formativa locale; non è un verbale d’esame.','Browser-local formative self-assessment; not an official examination record.')}</p><p>${t('Primo tentativo','First attempt')}: <strong>${questions.reduce((s,_,i)=>s+score(i),0)}/100</strong></p><div id="missions"></div><label>${t('Rapporto scientifico (non valutato automaticamente)','Scientific report (not automatically graded)')}<textarea id="final-note" rows="7"></textarea></label><button id="export">${t('Scarica rapporto JSON','Download JSON report')}</button> <button id="reset">${t('Azzera laboratorio','Reset laboratory')}</button>`;
- host.querySelector('#nickname').value=state.name;host.querySelector('#nickname').oninput=e=>{state.name=e.target.value;save()};
+ document.title=`LAB ${lab} · ${config?split(config.title):lab==='03'?t('Indagine del focolaio','Outbreak investigation'):t('La sfida dei fagi','The Phage Challenge')}`;
+ host.innerHTML='<div id="missions"></div>';
  titles.forEach((title,m)=>{
- const section=document.createElement('section');section.className='mission-card';section.innerHTML=`<h2>${m+1}. ${split(title)} · ${times[m]} min</h2><p>${t('Primo tentativo missione','Mission first attempt')}: ${score(m*2)+score(m*2+1)}/20</p><button class="reveal">${t('Apri evidenze e attività','Open evidence and activity')}</button><div class="mission-body" ${m>state.open?'hidden':''}></div>`;
- const revealButton=section.querySelector('.reveal');const previousAttempted=m===0||(Boolean(state.answers[(m-1)*2])&&Boolean(state.answers[(m-1)*2+1]));revealButton.disabled=!previousAttempted;if(!previousAttempted){section.querySelector('.mission-body').hidden=true;revealButton.title=t('Completa prima le due domande della missione precedente','Answer both questions in the previous mission first')};revealButton.onclick=()=>{if(!previousAttempted)return;section.querySelector('.mission-body').hidden=false;state.open=Math.max(state.open,m);save()};
+ const section=document.createElement('section');
+ section.className='mission-card';
+ section.innerHTML=`<h2>${m+1}. ${split(title)} · ${times[m]} min</h2><button type="button" class="reveal">${t('Apri evidenze e attività','Open evidence and activity')}</button><div class="mission-body" ${m>opened?'hidden':''}></div>`;
+ section.querySelector('.reveal').onclick=()=>{
+   section.querySelector('.mission-body').hidden=false;
+   opened=Math.max(opened,m);
+ };
  const body=section.querySelector('.mission-body'); const evidence=document.querySelector(`[data-evidence="${m}"]`); if(evidence) body.append(evidence.content.cloneNode(true));
  if(lab==='03'&&m===4){const interview=document.createElement('p');interview.textContent=t('Nuova testimonianza: entrambi avevano mangiato F01; solo P01 aveva consumato F02. Mancano dati sistematici sugli altri clienti e i campioni ambientali sono stati raccolti giorni dopo. Scrivi 120–180 parole, includendo un’ipotesi alternativa.','New interview evidence: both people ate F01; only P01 consumed F02. Systematic data on other diners are unavailable and environmental samples were taken days later. Write 120–180 words, including an alternative hypothesis.');body.prepend(interview)}
  [m*2,m*2+1].forEach(i=>{const q=questions[i], f=document.createElement('form');f.className='formative-question';const numeric=typeof q[1]==='number'; f.innerHTML=`<fieldset><legend>${split(q[0])}</legend>${numeric?'<input type="number" step="any" required aria-label="'+t('Risposta numerica','Numerical answer')+'">':q[1].map((v,j)=>`<label><input required type="radio" name="answer" value="${j}"> ${split(v)}</label><br>`).join('')}<button>${t('Verifica / riprova','Check / practise')}</button><p role="status"></p></fieldset>`;
- const feedback=()=>{const a=state.answers[i]; if(a) f.querySelector('[role=status]').textContent=(a.lastCorrect?t('Corretto. ','Correct. '):t('Rivedi le evidenze. ','Review the evidence. '))+split(q[3])+` ${t('Primo tentativo','First attempt')}: ${score(i)}/10; ${t('tentativi','attempts')}: ${a.attempts}`};feedback();
- f.onsubmit=e=>{e.preventDefault();const v=numeric?Number(f.querySelector('input').value):Number(f.querySelector('input:checked').value);const correct=v===q[2];const prev=state.answers[i];state.answers[i]={firstCorrect:prev?prev.firstCorrect:correct,lastCorrect:correct,attempts:(prev?.attempts||0)+1};save();draw()};body.append(f)});
- host.querySelector('#missions').append(section)});
- host.querySelector('#final-note').value=state.note;host.querySelector('#final-note').oninput=e=>{state.note=e.target.value;save()};
- host.querySelector('#reset').onclick=()=>{state={name:'',answers:{},note:'',open:0};save();draw()};
- host.querySelector('#export').onclick=()=>{const blob=new Blob([JSON.stringify({lab,nickname:state.name,firstAttemptScore:questions.reduce((s,_,i)=>s+score(i),0),missions:titles.map((v,m)=>({mission:split(v),score:score(m*2)+score(m*2+1),maximum:20})),answers:state.answers,scientificReport:state.note,assessment:'formative self-assessment'},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=`lab${lab}-report.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+ const feedback=()=>{
+   if (!Object.hasOwn(answers, i)) return;
+   f.querySelector('[role=status]').textContent =
+     (answers[i] ? t('Corretto. ', 'Correct. ') : t('Rivedi le evidenze. ', 'Review the evidence. ')) + split(q[3]);
+ };
+ feedback();
+ f.onsubmit=e=>{
+   e.preventDefault();
+   const value = numeric ? Number(f.querySelector('input').value) : Number(f.querySelector('input:checked').value);
+   answers[i] = value === q[2];
+   feedback();
+   updateMissionButtons();
+ };
+ body.append(f);
+ });
+ host.querySelector('#missions').append(section);
+ });
+ updateMissionButtons();
  }
  draw();new MutationObserver(draw).observe(document.documentElement,{attributes:true,attributeFilter:['class']});
 });

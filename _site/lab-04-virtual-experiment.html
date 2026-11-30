@@ -101,25 +101,25 @@ ul.task-list li input[type="checkbox"] {
 <span class="menu-text">Home</span></a>
   </li>  
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-practical-labs" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Practical Labs</span>
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-practical-classes" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Practical Classes</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-practical-labs">    
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-practical-classes">
         <li>
     <a class="dropdown-item" href="./lab-01-fastq-asv.html">
- <span class="dropdown-text">LAB 01 — From FASTQ to ASVs</span></a>
+ <span class="dropdown-text">LAB 01 · From FASTQ to ASVs</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./lab-02-atlantic-microbiome.html">
- <span class="dropdown-text">LAB 02 — The Atlantic Microbiome</span></a>
+ <span class="dropdown-text">LAB 02 · The Atlantic Microbiome</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./lab-03-interactive-investigation.html">
- <span class="dropdown-text">LAB 03 — Interactive Investigation</span></a>
+ <span class="dropdown-text">LAB 03 · Interactive Investigation</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./lab-04-virtual-experiment.html">
- <span class="dropdown-text">LAB 04 — Virtual Experimental Investigation</span></a>
+ <span class="dropdown-text">LAB 04 · Virtual Experimental Investigation</span></a>
   </li>  
     </ul>
   </li>
@@ -151,7 +151,7 @@ ul.task-list li input[type="checkbox"] {
     </ul>
   </li>
   <li class="nav-item">
-    <a class="nav-link" href="https://github.com/LDoni/Microbiologia_Molecolare_2026_2027#readme"> 
+    <a class="nav-link" href="https://github.com/LDoni/Microbiologia_Molecolare_2026_2027/blob/main/env/README_lezioni_pratiche.md">
 <span class="menu-text">Setup</span></a>
   </li>  
 </ul>
@@ -181,9 +181,12 @@ ul.task-list li input[type="checkbox"] {
 
 
 <section id="lab-04-la-sfida-dei-fagithe-phage-challenge" class="level1">
-<h1>LAB 04 — <span class="lang-it">La sfida dei fagi</span><span class="lang-en">The Phage Challenge</span></h1>
+<h1>LAB 04 · <span class="lang-it">La sfida dei fagi</span><span class="lang-en">The Phage Challenge</span></h1>
 <p>
-<span class="lang-it">150 minuti · 100 punti formativi. Apri le missioni in ordine. Clicca le figure per ingrandirle.</span><span class="lang-en">150 minutes · 100 formative points. Open missions in order. Click figures to enlarge.</span>
+<span class="lang-it">150 minuti. Apri le missioni in ordine. Clicca le figure per ingrandirle.</span><span class="lang-en">150 minutes. Open missions in order. Click figures to enlarge.</span>
+</p>
+<p>
+<span class="lang-it">Prima volta con RStudio? Aprilo sulla cartella del corso. Seleziona la scheda <strong>Console</strong>, incolla il primo blocco di codice e premi Invio. Il simbolo <code>&gt;</code> indica che R è pronto. Se compare <code>+</code>, premi Esc e incolla il blocco completo. Esegui i blocchi in ordine nella stessa sessione: <code>&lt;-</code> salva un risultato con un nome che userai nelle missioni successive. Le figure appaiono nella scheda <strong>Plots</strong>.</span><span class="lang-en">First time with RStudio? Open it in the course folder. Select <strong>Console</strong>, paste the first code block and press Enter. The <code>&gt;</code> prompt means R is ready. If you see <code>+</code>, press Esc and paste the complete block. Run the blocks in order in the same session: <code>&lt;-</code> stores a result under a name you will use later. Figures appear in the <strong>Plots</strong> tab.</span>
 </p>
 <div data-investigation="04">
 
@@ -238,7 +241,7 @@ head(cocktails)</code></pre>
 <p>
 <span class="lang-it">PA14/DMS3 è un sistema distinto da Klebsiella. Leggi lo studio primario e identifica spacer, protospacer, PAM e seed. Distingui DMS3 e DMS3vir.</span><span class="lang-en">PA14/DMS3 is separate from Klebsiella. Read the primary study and identify spacer, protospacer, PAM and seed. Distinguish DMS3 and DMS3vir.</span>
 </p>
-<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3486085/">Cady et al.&nbsp;2012 — primary study and published figures</a> · <a href="https://www.ncbi.nlm.nih.gov/nuccore/NC_008463.1">PA14</a> · <a href="https://www.ncbi.nlm.nih.gov/nuccore/NC_008717.1">DMS3</a>
+<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3486085/">Cady et al.&nbsp;2012 · primary study and published figures</a> · <a href="https://www.ncbi.nlm.nih.gov/nuccore/NC_008463.1">PA14</a> · <a href="https://www.ncbi.nlm.nih.gov/nuccore/NC_008717.1">DMS3</a>
 <p class="mm-decision-task" data-mm-revision="1">
 <strong><span class="lang-it">Da verificare:</span><span class="lang-en">Your task:</span></strong> <span class="lang-it">Distingui il risultato sperimentale pubblicato dalle informazioni che non sono state verificate nelle sequenze. Che cosa può essere discusso senza inventare un match spacer-protospacer?</span><span class="lang-en">Distinguish published experimental results from sequence features that were not independently validated. What can you discuss without inventing a spacer-protospacer match?</span>
 </p>
@@ -282,14 +285,6 @@ document.addEventListener("DOMContentLoaded", () => {
     root.classList.remove("lang-it", "lang-en");
     root.classList.add(`lang-${lang}`);
     root.lang = lang;
-    const translations = { 'Practical Labs': 'Laboratori', 'Resources': 'Risorse', 'Course overview': 'Programma', 'Introduction to R': 'Introduzione a R', 'Biostatistics': 'Biostatistica', 'LAB 03 — Interactive Investigation': 'LAB 03 — Indagine interattiva', 'LAB 04 — Virtual Experimental Investigation': 'LAB 04 — Esperimento virtuale' };
-    translations['LAB 01 — From FASTQ to ASVs'] = 'LAB 01 — Da FASTQ ad ASV';
-    translations['LAB 02 — The Atlantic Microbiome'] = 'LAB 02 — Il microbioma atlantico';
-    document.querySelectorAll('.navbar a .menu-text, .navbar .dropdown-text').forEach(node => {
-      if (!node.dataset.english) node.dataset.english = node.textContent.trim();
-      const original = node.dataset.english;
-      node.textContent = lang === 'it' ? (translations[original] || original) : original;
-    });
     localStorage.setItem("molecular-microbiology-lang", lang);
     buttons.forEach((button) => {
       button.classList.toggle("is-active", button.dataset.lang === lang);
@@ -308,16 +303,16 @@ document.addEventListener("DOMContentLoaded", () => {
 (function () {
   "use strict";
   const translations = {
-    "Practical Labs": ["Laboratori pratici", "Practical Labs"],
+    "Practical Classes": ["Lezioni pratiche", "Practical Classes"],
     "Resources": ["Risorse", "Resources"],
     "Course overview": ["Programma del corso", "Course overview"],
     "Introduction to R": ["Introduzione a R", "Introduction to R"],
     "Biostatistics": ["Biostatistica", "Biostatistics"],
     "Setup": ["Installazione", "Setup"],
-    "LAB 01 — From FASTQ to ASVs": ["LAB 01 — Dalle reads alle ASV", "LAB 01 — From FASTQ to ASVs"],
-    "LAB 02 — The Atlantic Microbiome": ["LAB 02 — Il microbioma atlantico", "LAB 02 — The Atlantic Microbiome"],
-    "LAB 03 — Interactive Investigation": ["LAB 03 — Indagine del ristorante", "LAB 03 — Interactive Investigation"],
-    "LAB 04 — Virtual Experimental Investigation": ["LAB 04 — La sfida dei fagi", "LAB 04 — Virtual Experimental Investigation"]
+    "LAB 01 · From FASTQ to ASVs": ["LAB 01 · Dalle reads alle ASV", "LAB 01 · From FASTQ to ASVs"],
+    "LAB 02 · The Atlantic Microbiome": ["LAB 02 · Il microbioma atlantico", "LAB 02 · The Atlantic Microbiome"],
+    "LAB 03 · Interactive Investigation": ["LAB 03 · Indagine del ristorante", "LAB 03 · Interactive Investigation"],
+    "LAB 04 · Virtual Experimental Investigation": ["LAB 04 · La sfida dei fagi", "LAB 04 · Virtual Experimental Investigation"]
   };
   function localize() {
     const index = document.documentElement.classList.contains("lang-en") ? 1 : 0;

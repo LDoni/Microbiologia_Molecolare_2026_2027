@@ -4,13 +4,15 @@ toc: false
 title-block-style: none
 ---
 
-# LAB 02 — <span class="lang-it">Il microbioma atlantico</span><span class="lang-en">The Atlantic Microbiome</span>
+# LAB 02 · <span class="lang-it">Il microbioma atlantico</span><span class="lang-en">The Atlantic Microbiome</span>
 
-<p><span class="lang-it">150 minuti · 100 punti formativi. Apri le missioni in ordine; clicca le figure per ingrandirle.</span><span class="lang-en">150 minutes · 100 formative points. Open missions in order; click figures to enlarge.</span></p>
+<p><span class="lang-it">150 minuti. Apri le missioni in ordine; clicca le figure per ingrandirle.</span><span class="lang-en">150 minutes. Open missions in order; click figures to enlarge.</span></p>
+
+<p><span class="lang-it">Prima volta con RStudio? Aprilo sulla cartella del corso. Seleziona la scheda <strong>Console</strong>, incolla il primo blocco di codice e premi Invio. Il simbolo <code>&gt;</code> indica che R è pronto. Se compare <code>+</code>, premi Esc e incolla il blocco completo. Esegui i blocchi in ordine nella stessa sessione: <code>&lt;-</code> salva un risultato con un nome che userai nelle missioni successive. Le figure appaiono nella scheda <strong>Plots</strong>.</span><span class="lang-en">First time with RStudio? Open it in the course folder. Select <strong>Console</strong>, paste the first code block and press Enter. The <code>&gt;</code> prompt means R is ready. If you see <code>+</code>, press Esc and paste the complete block. Run the blocks in order in the same session: <code>&lt;-</code> stores a result under a name you will use later. Figures appear in the <strong>Plots</strong> tab.</span></p>
 
 <div data-investigation="02"></div>
 
-<template data-evidence="0"><p><span class="lang-it">Obiettivo: aprire il dataset in RStudio e distinguere campioni e taxa. Decomprimi lo ZIP una volta. Dalla root del progetto il percorso è materials/Sea4Blue/phyloseq.rds; con lo ZIP scaricato usa invece il percorso estratto.</span><span class="lang-en">Objective: open the dataset in RStudio and distinguish samples and taxa. Extract the ZIP once. From the project root use materials/Sea4Blue/phyloseq.rds; for the downloaded ZIP use its extracted path.</span></p><a download href="downloads/Sea4Blue-student.zip">SEA4BLUE ZIP</a> · <a href="data-curation/lab02/analysis_summary.csv">CSV</a><pre><code>library(phyloseq)
+<template data-evidence="0"><p><span class="lang-it">Obiettivo: aprire il dataset in RStudio e distinguere campioni e taxa. Il file è già nella copia del corso. Se R segnala che il file non esiste, digita <code>getwd()</code> nella Console e mostra il percorso al docente.</span><span class="lang-en">Objective: open the dataset in RStudio and distinguish samples and taxa. Extract the ZIP once. From the project root use materials/Sea4Blue/phyloseq.rds; for the downloaded ZIP use its extracted path.</span></p><a download href="downloads/Sea4Blue-student.zip">SEA4BLUE ZIP</a> · <a href="data-curation/lab02/analysis_summary.csv">CSV</a><pre><code>library(phyloseq)
 library(vegan)
 ps &lt;- readRDS("materials/Sea4Blue/phyloseq.rds")
 nsamples(ps)
@@ -33,8 +35,8 @@ m &lt;- as(otu_table(ps_rel), "matrix")
 if (taxa_are_rows(ps_rel)) m &lt;- t(m)
 bray &lt;- vegdist(m, method="bray")
 ord &lt;- cmdscale(bray, k=2, eig=TRUE, add=TRUE)
-zone <- factor(data.frame(sample_data(ps_rel))[rownames(m), "Zone"])
-cols <- setNames(grDevices::hcl.colors(nlevels(zone), "Dark 3"), levels(zone))
+zone &lt;- factor(data.frame(sample_data(ps_rel))[rownames(m), "Zone"])
+cols &lt;- setNames(grDevices::hcl.colors(nlevels(zone), "Dark 3"), levels(zone))
 plot(ord$points[, 1], ord$points[, 2], pch=19,
      col=cols[as.character(zone)], xlab="PCoA1", ylab="PCoA2")
 text(ord$points[, 1], ord$points[, 2], labels=rownames(m),

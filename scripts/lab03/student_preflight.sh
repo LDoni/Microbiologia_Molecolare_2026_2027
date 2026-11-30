@@ -1,29 +1,25 @@
 #!/usr/bin/env bash
-# Student-side preflight: checks only, no downloads and no software execution.
+# Check the instructor-provided classroom files.
 set -u
-ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
-cd "$ROOT" || exit 2
-printf '%s\n' 'LAB 03: checking local classroom resources'
+project_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
+cd "$project_root" || exit 2
 missing=0
 for path in \
-  "ecoli_outbreak/classroom_data/reads/CP008805_R1.fastq.gz" \
-  "ecoli_outbreak/classroom_data/reads/CP008805_R2.fastq.gz" \
-  "tools/classroom-replay/activate.sh"; do
-  if [ -f "$path" ]; then
+  ecoli_outbreak/classroom_data/reads/CP008805_R1.fastq.gz \
+  ecoli_outbreak/classroom_data/reads/CP008805_R2.fastq.gz \
+  ecoli_outbreak/classroom_data/lab03_read_manifest.json \
+  ecoli_outbreak/epidemiology_extended/quast/report.tsv \
+  tools/classroom-replay/activate.sh \
+  downloads/lab03/case_samples.csv \
+  downloads/lab03/case_snp_distances.csv; do
+  if [[ -s "$path" ]]; then
     printf '[OK] %s\n' "$path"
   else
-    printf '[MISSING] %s\n' "$path"
+    printf '[MISSING] %s\n' "$path" >&2
     missing=1
   fi
 done
-for path in \
-  'downloads/lab03/case_samples.csv' \
-  'downloads/lab03/case_snp_distances.csv'; do
-  if [ -f "$path" ]; then printf '[OK] %s\n' "$path"; else printf '[MISSING] %s\n' "$path"; missing=1; fi
-done
-if [ "$missing" -ne 0 ]; then
-  printf '%s\n' 'Classroom input/replay package is missing or incomplete.'
-  printf '%s\n' 'Public-site reports remain available; request the local teaching package from the instructor.'
+if (( missing )); then
+  printf '%s\n' 'LAB 03: chiedi al docente il pacchetto dati per le lezioni pratiche.' >&2
   exit 2
 fi
-printf '%s\n' 'Inputs available. Activate the classroom replay only for LAB 03.'

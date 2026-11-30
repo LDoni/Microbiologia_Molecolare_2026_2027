@@ -1,0 +1,46 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+case "${*}" in
+  -h|--help|"short -h"|"short --help")
+    printf '%s\n' 'Uso / Usage: ampwrap short' \
+      'Replay didattico / Classroom replay: show the prepared AmpWrap test output.'
+    exit 0
+    ;;
+  short) ;;
+  *)
+    printf '%s\n' 'Uso / Usage: ampwrap short (replay)' >&2
+    exit 2
+    ;;
+esac
+
+project_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../../.." && pwd)"
+output_dir="${MICROMOL_AMPWRAP_OUTPUT:-$project_root/short_test_output}"
+if [[ "$output_dir" != /* ]]; then
+  output_dir="$project_root/$output_dir"
+fi
+
+if [[ ! -d "$output_dir" ]]; then
+  printf 'Cartella del test AmpWrap assente / AmpWrap test folder missing: %s\n' "$output_dir" >&2
+  exit 2
+fi
+
+output_dir="$(cd "$output_dir" && pwd -P)"
+report="$(find "$output_dir" -type f -name final_report.txt -print -quit)"
+if [[ -z "$report" || ! -s "$report" ]]; then
+  printf 'Report AmpWrap assente / AmpWrap report missing in: %s\n' "$output_dir" >&2
+  exit 2
+fi
+
+report_dir="$(dirname "$report")"
+for table in ASVs_counts.tsv ASVs_taxonomy.tsv; do
+  if [[ ! -s "$report_dir/$table" ]]; then
+    printf 'Tabella del test assente / Test table missing: %s\n' "$report_dir/$table" >&2
+    exit 2
+  fi
+done
+
+printf '[replay] Output del test AmpWrap / Prepared AmpWrap test output\n%s\n' "$output_dir"
+printf 'Report: %s\n' "$report"
+printf 'Conteggi ASV / ASV counts: %s\n' "$report_dir/ASVs_counts.tsv"
+printf 'Tassonomia / Taxonomy: %s\n' "$report_dir/ASVs_taxonomy.tsv"

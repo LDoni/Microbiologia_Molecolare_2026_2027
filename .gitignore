@@ -53,3 +53,7 @@ Miniforge3-Linux-x86_64.sh
 .env.*
 /.aws/
 /.codex/
+
+# Instructor-provided data and prepared AmpWrap test output.
+/raw_fastqc/
+/short_test_output/
