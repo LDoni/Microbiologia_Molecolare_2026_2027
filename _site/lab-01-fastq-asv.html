@@ -75,35 +75,6 @@ ul.task-list li input[type="checkbox"] {
 }</script>
 <style>html{ scroll-behavior: smooth; }</style>
 
-  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
-
-<script type="text/javascript">
-const typesetMath = (el) => {
-  if (window.MathJax) {
-    // MathJax Typeset
-    window.MathJax.typeset([el]);
-  } else if (window.katex) {
-    // KaTeX Render
-    var mathElements = el.getElementsByClassName("math");
-    var macros = [];
-    for (var i = 0; i < mathElements.length; i++) {
-      var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
-        window.katex.render(texText.data, mathElements[i], {
-          displayMode: mathElements[i].classList.contains('display'),
-          throwOnError: false,
-          macros: macros,
-          fleqn: false
-        });
-      }
-    }
-  }
-}
-window.Quarto = {
-  typesetMath
-};
-</script>
 
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -186,7 +157,7 @@ window.Quarto = {
 </summary>
 <div class="mission-body">
 <p>
-<span class="lang-it">Apri la cartella del corso nel gestore file. Fai clic destro in uno spazio vuoto e scegli <strong>Apri nel terminale</strong>. Nel terminale scrivi un comando e premi Invio. Quando ricompare il <em>prompt</em>, di solito una riga che finisce con <code><span class="math inline">\(&lt;/code&gt;, puoi scriverne un altro. Copia i comandi una riga alla volta.&lt;/span&gt;&lt;span class="lang-en"&gt;Open the course folder in the file manager. Right-click an empty space and choose &lt;strong&gt;Open in Terminal&lt;/strong&gt;. Type a command and press Enter. When the &lt;em&gt;prompt&lt;/em&gt; returns, usually a line ending in &lt;code&gt;\)</span></code>, you can enter another command. Copy one line at a time.</span>
+<span class="lang-it">Apri la cartella del corso nel gestore file. Fai clic destro in uno spazio vuoto e scegli <strong>Apri nel terminale</strong>. Nel terminale scrivi un comando e premi Invio. Quando ricompare il <em>prompt</em>, di solito una riga che finisce con <code>$</code>, puoi scriverne un altro. Copia i comandi una riga alla volta.</span><span class="lang-en">Open the course folder in the file manager. Right-click an empty space and choose <strong>Open in Terminal</strong>. Type a command and press Enter. When the <em>prompt</em> returns, usually a line ending in <code>$</code>, you can enter another command. Copy one line at a time.</span>
 </p>
 <pre><code>pwd
 ls
@@ -212,7 +183,7 @@ pwd</code></pre>
 </summary>
 <div class="mission-body">
 <p>
-<span class="lang-it">Un percorso assoluto inizia con <code>/</code>. Un percorso relativo parte dalla cartella corrente. Qui <code><span class="math inline">\(MICROMOL_LAB01_READS&lt;/code&gt; è un nome che contiene il percorso dei FASTQ. Le virgolette fanno funzionare il comando anche se il percorso contiene spazi.&lt;/span&gt;&lt;span class="lang-en"&gt;An absolute path starts with &lt;code&gt;/&lt;/code&gt;. A relative path starts at the current folder. Here &lt;code&gt;\)</span>MICROMOL_LAB01_READS</code> is a name that holds the FASTQ path. Quotes keep the command working when the path contains spaces.</span>
+<span class="lang-it">Un percorso assoluto inizia con <code>/</code>. Un percorso relativo parte dalla cartella corrente. Qui <code>$MICROMOL_LAB01_READS</code> è un nome che contiene il percorso dei FASTQ. Le virgolette fanno funzionare il comando anche se il percorso contiene spazi.</span><span class="lang-en">An absolute path starts with <code>/</code>. A relative path starts at the current folder. Here <code>$MICROMOL_LAB01_READS</code> is a name that holds the FASTQ path. Quotes keep the command working when the path contains spaces.</span>
 </p>
 <pre><code>cd "$MICROMOL_LAB01_READS"
 pwd

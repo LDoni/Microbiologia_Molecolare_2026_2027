@@ -75,35 +75,6 @@ ul.task-list li input[type="checkbox"] {
 }</script>
 <style>html{ scroll-behavior: smooth; }</style>
 
-  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
-
-<script type="text/javascript">
-const typesetMath = (el) => {
-  if (window.MathJax) {
-    // MathJax Typeset
-    window.MathJax.typeset([el]);
-  } else if (window.katex) {
-    // KaTeX Render
-    var mathElements = el.getElementsByClassName("math");
-    var macros = [];
-    for (var i = 0; i < mathElements.length; i++) {
-      var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
-        window.katex.render(texText.data, mathElements[i], {
-          displayMode: mathElements[i].classList.contains('display'),
-          throwOnError: false,
-          macros: macros,
-          fleqn: false
-        });
-      }
-    }
-  }
-}
-window.Quarto = {
-  typesetMath
-};
-</script>
 
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -204,10 +175,10 @@ head(demo, 2)
 demo$reads
 table(demo$zone)</code></pre>
 <p>
-<span class="lang-it">In un <em>data frame</em> ogni riga è un campione e ogni colonna è una variabile. <code><span class="math inline">\(&lt;/code&gt; seleziona una colonna per nome. Usa &lt;code&gt;mean(demo\)</span>reads)</code> e spiega che cosa conta <code>table(demo<span class="math inline">\(zone)&lt;/code&gt;. Terrai aperta la stessa Console per le attività successive.&lt;/span&gt;&lt;span class="lang-en"&gt;In a &lt;em&gt;data frame&lt;/em&gt;, each row is a sample and each column is a variable. &lt;code&gt;\)</span></code> selects a column by name. Try <code>mean(demo<span class="math inline">\(reads)&lt;/code&gt; and explain what &lt;code&gt;table(demo\)</span>zone)</code> counts. Keep the same Console open for the next activities.</span>
+<span class="lang-it">In un <em>data frame</em> ogni riga è un campione e ogni colonna è una variabile. <code>$</code> seleziona una colonna per nome. Usa <code>mean(demo$reads)</code> e spiega che cosa conta <code>table(demo$zone)</code>. Terrai aperta la stessa Console per le attività successive.</span><span class="lang-en">In a <em>data frame</em>, each row is a sample and each column is a variable. <code>$</code> selects a column by name. Try <code>mean(demo$reads)</code> and explain what <code>table(demo$zone)</code> counts. Keep the same Console open for the next activities.</span>
 </p>
 <p>
-<span class="lang-it">Prova a calcolare la media di una sola zona. Inserisci <code>demo<span class="math inline">\(zone == "North"&lt;/code&gt; tra le parentesi quadre per selezionare i valori da usare. Ripeti con l’altra zona.&lt;/span&gt;&lt;span class="lang-en"&gt;Try calculating the mean for one zone only. Put &lt;code&gt;demo\)</span>zone == “North”</code> inside square brackets to select the values to use. Repeat for the other zone.</span>
+<span class="lang-it">Prova a calcolare la media di una sola zona. Inserisci <code>demo$zone == “North”</code> tra le parentesi quadre per selezionare i valori da usare. Ripeti con l’altra zona.</span><span class="lang-en">Try calculating the mean for one zone only. Put <code>demo$zone == “North”</code> inside square brackets to select the values to use. Repeat for the other zone.</span>
 </p>
 <pre><code>mean(demo$reads[demo$zone == "North"])</code></pre>
 <p class="lesson-guide">
@@ -221,7 +192,7 @@ table(demo$zone)</code></pre>
 </summary>
 <div class="mission-body">
 <p>
-<span class="lang-it">Passa ai dati reali. Se RStudio è in un’altra cartella, usa <strong>Session → Set Working Directory → Choose Directory</strong> e seleziona la cartella del corso. <code>library()</code> rende disponibili le funzioni di un pacchetto. <code>readRDS()</code> carica un oggetto R salvato. Le righe con <code>&lt;-</code>, <code>head()</code>, <code><span class="math inline">\(&lt;/code&gt; e &lt;code&gt;table()&lt;/code&gt; riprendono i comandi appena provati.&lt;/span&gt;&lt;span class="lang-en"&gt;Move to the real data. If RStudio is in a different folder, go to &lt;strong&gt;Session → Set Working Directory → Choose Directory&lt;/strong&gt; and select the course folder. &lt;code&gt;library()&lt;/code&gt; makes package functions available. &lt;code&gt;readRDS()&lt;/code&gt; loads a saved R object. The lines with &lt;code&gt;&amp;lt;-&lt;/code&gt;, &lt;code&gt;head()&lt;/code&gt;, &lt;code&gt;\)</span></code> and <code>table()</code> reuse the commands you just tried.</span>
+<span class="lang-it">Passa ai dati reali. Se RStudio è in un’altra cartella, usa <strong>Session → Set Working Directory → Choose Directory</strong> e seleziona la cartella del corso. <code>library()</code> rende disponibili le funzioni di un pacchetto. <code>readRDS()</code> carica un oggetto R salvato. Le righe con <code>&lt;-</code>, <code>head()</code>, <code>$</code> e <code>table()</code> riprendono i comandi appena provati.</span><span class="lang-en">Move to the real data. If RStudio is in a different folder, go to <strong>Session → Set Working Directory → Choose Directory</strong> and select the course folder. <code>library()</code> makes package functions available. <code>readRDS()</code> loads a saved R object. The lines with <code>&lt;-</code>, <code>head()</code>, <code>$</code> and <code>table()</code> reuse the commands you just tried.</span>
 </p>
 <pre><code>library(phyloseq)
 library(vegan)

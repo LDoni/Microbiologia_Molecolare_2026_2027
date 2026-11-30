@@ -36,6 +36,12 @@ async function answer(form, value) {
       const lesson = page.locator('[data-investigation]');
       await lesson.locator('.mission-card').first().waitFor();
       assert.equal(await lesson.locator('.mission-card').count(), 5);
+      if (lab === '01' || lab === '02') {
+        assert.equal(await lesson.locator('.math').count(), 0);
+        const examples = await lesson.locator('p .lang-it code').allTextContents();
+        const expectedExamples = lab === '01' ? ['$', '$MICROMOL_LAB01_READS'] : ['$', 'mean(demo$reads)', 'table(demo$zone)'];
+        for (const example of expectedExamples) assert.ok(examples.includes(example), example);
+      }
       assert.equal(await lesson.locator('#nickname, #reset, #export, #final-note').count(), 0);
       const cards = lesson.locator('details.mission-card');
       const buttons = cards.locator('summary');

@@ -13,7 +13,7 @@ title-block-style: none
 <details class="mission-card" data-evidence="0" open>
 <summary><span class="lang-it">1. Orientarsi nel terminale</span><span class="lang-en">1. Find your way in the terminal</span><span class="mission-duration">30 min</span></summary>
 <div class="mission-body">
-<p><span class="lang-it">Apri la cartella del corso nel gestore file. Fai clic destro in uno spazio vuoto e scegli <strong>Apri nel terminale</strong>. Nel terminale scrivi un comando e premi Invio. Quando ricompare il <em>prompt</em>, di solito una riga che finisce con <code>$</code>, puoi scriverne un altro. Copia i comandi una riga alla volta.</span><span class="lang-en">Open the course folder in the file manager. Right-click an empty space and choose <strong>Open in Terminal</strong>. Type a command and press Enter. When the <em>prompt</em> returns, usually a line ending in <code>$</code>, you can enter another command. Copy one line at a time.</span></p>
+<p><span class="lang-it">Apri la cartella del corso nel gestore file. Fai clic destro in uno spazio vuoto e scegli <strong>Apri nel terminale</strong>. Nel terminale scrivi un comando e premi Invio. Quando ricompare il <em>prompt</em>, di solito una riga che finisce con <code>&#36;</code>, puoi scriverne un altro. Copia i comandi una riga alla volta.</span><span class="lang-en">Open the course folder in the file manager. Right-click an empty space and choose <strong>Open in Terminal</strong>. Type a command and press Enter. When the <em>prompt</em> returns, usually a line ending in <code>&#36;</code>, you can enter another command. Copy one line at a time.</span></p>
 <pre><code>pwd
 ls
 cd data-curation
@@ -30,7 +30,7 @@ pwd</code></pre>
 <details class="mission-card" data-evidence="1">
 <summary><span class="lang-it">2. Percorsi, file e FASTQ</span><span class="lang-en">2. Paths, files and FASTQ</span><span class="mission-duration">25 min</span></summary>
 <div class="mission-body">
-<p><span class="lang-it">Un percorso assoluto inizia con <code>/</code>. Un percorso relativo parte dalla cartella corrente. Qui <code>$MICROMOL_LAB01_READS</code> è un nome che contiene il percorso dei FASTQ. Le virgolette fanno funzionare il comando anche se il percorso contiene spazi.</span><span class="lang-en">An absolute path starts with <code>/</code>. A relative path starts at the current folder. Here <code>$MICROMOL_LAB01_READS</code> is a name that holds the FASTQ path. Quotes keep the command working when the path contains spaces.</span></p>
+<p><span class="lang-it">Un percorso assoluto inizia con <code>/</code>. Un percorso relativo parte dalla cartella corrente. Qui <code>&#36;MICROMOL_LAB01_READS</code> è un nome che contiene il percorso dei FASTQ. Le virgolette fanno funzionare il comando anche se il percorso contiene spazi.</span><span class="lang-en">An absolute path starts with <code>/</code>. A relative path starts at the current folder. Here <code>&#36;MICROMOL_LAB01_READS</code> is a name that holds the FASTQ path. Quotes keep the command working when the path contains spaces.</span></p>
 <pre><code>cd "$MICROMOL_LAB01_READS"
 pwd
 ls -lh *.fastq.gz
