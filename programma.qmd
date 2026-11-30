@@ -5,7 +5,7 @@ title: "Programma e obiettivi"
 ::: {.lang-block .lang-it}
 ## Obiettivi formativi
 
-Alla fine della giornata sarete in grado di:
+Al termine delle quattro lezioni pratiche sarete in grado di:
 
 - descrivere il flusso dal campionamento alla tabella di ASV;
 - riconoscere i principali rischi sperimentali e bioinformatici;
@@ -14,45 +14,22 @@ Alla fine della giornata sarete in grado di:
 - scegliere una trasformazione coerente con la domanda;
 - interpretare diversita alfa, beta, PERMANOVA e ordinamenti vincolati.
 
-## Struttura delle 8 ore
+## Le quattro lezioni pratiche
 
-### Lezioni pratiche aggiuntive
+Ogni lezione dura 150 minuti e comprende cinque missioni guidate. La durata complessiva è di 10 ore.
 
-Quattro sessioni autonome da 150 minuti: [LAB01](lab-01-fastq-asv.qmd) reads→ASV,
-[LAB02](lab-02-atlantic-microbiome.qmd) comunità atlantiche,
-[LAB03](lab-03-interactive-investigation.qmd) indagine genomica e
-[LAB04](lab-04-virtual-experiment.qmd) interazioni fago–ospite.
-Ogni lezione ha cinque missioni con domande e feedback. Le dieci ore pratiche
-si aggiungono al programma di otto ore. Il docente prepara le postazioni,
-i FASTQ e gli output AmpWrap del test prima di LAB 01.
-
-| Modulo | Durata | Contenuti |
+| Lezione | Durata | Attività |
 |---|---:|---|
-| Teoria del metabarcoding | 2 h | Disegno sperimentale, marker, primer, controlli, reads, errori, ASV/OTU e tassonomia |
-| Bash essenziale | 1 h | Directory, percorsi, file FASTQ, pipe e ambiente Conda |
-| AmpWrap | 2 h | Configurazione, avvio, log, quality control e output principali |
-| R/RStudio | 1 h | Script, console, oggetti, data frame e importazione |
-| Biostatistica | 2 h | Filtri, profondita, diversita alfa/beta, PERMANOVA, composizione e RDA |
-
-## Filo conduttore: SEA4BLUE
-
-L'esercitazione finale usa un oggetto `phyloseq` gia costruito a partire da campioni raccolti lungo un transetto nell'Atlantico settentrionale. Le reads sono state preprocessate con DADA2 e la tassonomia e stata assegnata con SILVA.
-
-::: {.callout-note}
-Lo scopo non e produrre una figura finale il piu rapidamente possibile, ma capire quale rappresentazione dei dati viene usata in ogni passaggio e quali assunzioni stiamo facendo.
-:::
-
-## Preparazione degli studenti
-
-Le lezioni partono da zero con Linux e R. Apri il sito dalla postazione
-preparata e segui la prima missione. Il docente mostra come aprire il terminale
-e dove incollare i comandi in RStudio.
+| [1. Da FASTQ ad ASV](lab-01-fastq-asv.qmd) | 150 min | Primi comandi nel terminale, controllo qualità con FastQC e MultiQC, lettura degli output del test AmpWrap. |
+| [2. Il microbioma atlantico](lab-02-atlantic-microbiome.qmd) | 150 min | Primi passi in RStudio, confronto delle comunità microbiche, lettura della PCoA e della PERMANOVA. |
+| [3. Indagine del focolaio](lab-03-interactive-investigation.qmd) | 150 min | Confronto tra isolati e valutazione delle ipotesi usando distanze genomiche e dati epidemiologici. |
+| [4. La sfida dei fagi](lab-04-virtual-experiment.qmd) | 150 min | Lettura della matrice di interazioni fago–ospite e interpretazione dei risultati sperimentali. |
 :::
 
 ::: {.lang-block .lang-en}
 ## Learning goals
 
-By the end of the day you should be able to:
+By the end of the four practical classes you should be able to:
 
 - describe the flow from sampling to an ASV table;
 - recognize the main experimental and bioinformatic risks;
@@ -61,37 +38,14 @@ By the end of the day you should be able to:
 - choose a transformation that matches the question;
 - interpret alpha and beta diversity, PERMANOVA, and constrained ordinations.
 
-## The 8-hour structure
+## The four practical classes
 
-### Additional practical classes
+Each class lasts 150 minutes and includes five guided missions. The total duration is 10 hours.
 
-Four standalone 150-minute sessions: [LAB01](lab-01-fastq-asv.qmd) reads→ASVs,
-[LAB02](lab-02-atlantic-microbiome.qmd) Atlantic communities,
-[LAB03](lab-03-interactive-investigation.qmd) genomic investigation and
-[LAB04](lab-04-virtual-experiment.qmd) phage–host interactions.
-Each class has five missions with questions and feedback. These ten practical
-hours are additional to the eight-hour course. The instructor prepares the
-computers, FASTQ files and AmpWrap test outputs before LAB 01.
-
-| Module | Duration | Content |
+| Class | Duration | Activities |
 |---|---:|---|
-| Metabarcoding theory | 2 h | Experimental design, markers, primers, controls, reads, errors, ASV/OTU, and taxonomy |
-| Essential Bash | 1 h | Directories, paths, FASTQ files, pipes, and the Conda environment |
-| AmpWrap | 2 h | Configuration, launch, logs, quality control, and main outputs |
-| R/RStudio | 1 h | Scripts, console, objects, data frames, and import |
-| Biostatistics | 2 h | Filtering, depth, alpha/beta diversity, PERMANOVA, composition, and RDA |
-
-## The running example: SEA4BLUE
-
-The final exercise uses a `phyloseq` object already built from samples collected along a transect in the North Atlantic. Reads were preprocessed with DADA2 and taxonomy was assigned with SILVA.
-
-::: {.callout-note}
-The goal is not to produce a final figure as fast as possible, but to understand which data representation is used at each step and which assumptions we are making.
-:::
-
-## Student preparation
-
-The classes assume no experience of Linux or R. Open the site on the
-prepared computer and follow the first mission. The instructor shows you how
-to open the terminal and where to paste commands in RStudio.
+| [1. From FASTQ to ASVs](lab-01-fastq-asv.qmd) | 150 min | First terminal commands, quality checks with FastQC and MultiQC, and reading the AmpWrap test outputs. |
+| [2. The Atlantic Microbiome](lab-02-atlantic-microbiome.qmd) | 150 min | First steps in RStudio, comparing microbial communities, and interpreting PCoA and PERMANOVA. |
+| [3. Outbreak Investigation](lab-03-interactive-investigation.qmd) | 150 min | Comparing isolates and evaluating hypotheses using genomic distances and epidemiological data. |
+| [4. The Phage Challenge](lab-04-virtual-experiment.qmd) | 150 min | Reading a phage–host interaction matrix and interpreting the experimental results. |
 :::
