@@ -91,8 +91,14 @@
   margin-top: 2rem;
 }
 
-.lesson-chapter h2[id] {
+.lesson-chapter h2[id],
+#esercizi-r,
+#sea4blue {
   scroll-margin-top: 7rem;
+}
+
+main:has(#sea4blue) > #title-block-header {
+  display: none;
 }
 
 .lesson-nav {

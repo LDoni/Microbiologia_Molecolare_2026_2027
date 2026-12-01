@@ -234,7 +234,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <p class="lesson-parent">
-<a href="lab-02-atlantic-microbiome.html"><span class="lang-it">← Lezione 2 · R e biostatistica del microbioma atlantico</span><span class="lang-en">← Class 2 · R and the Atlantic Microbiome</span></a>
+<a href="lab-02-atlantic-microbiome.html#sea4blue"><span class="lang-it">← Lezione 2 · R e biostatistica del microbioma atlantico</span><span class="lang-en">← Class 2 · R and the Atlantic Microbiome</span></a>
 </p>
 <section id="sea4blue-project" class="level1 lang-it">
 <h1>SEA4BLUE Project</h1>
@@ -284,8 +284,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="analisi-in-r" class="level2">
 <h2 class="anchored" data-anchor-id="analisi-in-r">Analisi in R</h2>
 <p>Questa pagina è volutamente statica: il codice serve da guida, ma i grafici sono già pronti e mostrati nel flusso della lezione.</p>
-<p>Il dataset è nella cartella del corso, in <code>materials/Sea4Blue/</code>.</p>
-<p>Apri RStudio nella cartella del corso prima di leggere il file <code>.rds</code>.</p>
+<p>Il dataset è in <code>materials/Sea4Blue/</code>. Apri RStudio dalla cartella del corso.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Puliamo la sessione</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">rm</span>(<span class="at">list =</span> <span class="fu">ls</span>())</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -310,7 +309,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a>ps</span>
 <span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="fu">sample_data</span>(ps)</span>
 <span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(<span class="fu">t</span>(<span class="fu">otu_table</span>(ps)))</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="callout callout-style-default callout-tip callout-empty-content callout-titled">
+<div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
@@ -320,7 +319,7 @@ Consiglio
 </div>
 </div>
 <div class="callout-body-container callout-body">
-
+<p>Verifica con <code>getwd()</code> di essere nella radice del clone prima di usare i percorsi qui sopra.</p>
 </div>
 </div>
 <section id="controllo-rapido-delloggetto-phyloseq" class="level3">
@@ -551,14 +550,13 @@ Consiglio
 <p><img src="figures/biostatistica/06-pcoa-bray.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:90.0%"></p>
 </figure>
 </div>
-<div class="callout-question" title="Checkpoint 1 · leggere la PCoA">
-<p>Guardate prima le <strong>distanze</strong>, non il nome delle zone: quali due o tre punti sono più vicini tra loro? Quale punto o piccolo gruppo è più lontano? Poi controllate i colori: i campioni vicini appartengono soprattutto alla stessa zona oppure i colori si mescolano?</p>
-<p>Scrivete una frase descrittiva: “Nel grafico, ___ è più simile a ___ che a ___”. Non scrivete ancora che una variabile ambientale <em>causa</em> il pattern.</p>
+<div class="callout-question" title="Domanda di interpretazione">
+<p>Guardando alpha e beta diversity insieme, quali campioni vi sembrano più diversi dagli altri lungo il transetto? La differenza osservata sembra dipendere più dalla zona geografica o da un campione particolare?</p>
 </div>
 </section>
 <section id="composizione-della-comunità-e-rda" class="level2">
 <h2 class="anchored" data-anchor-id="composizione-della-comunità-e-rda">Composizione della comunità e RDA</h2>
-<p>Prima guardiamo la composizione tassonomica a livello di genere, poi usiamo la RDA per riassumere l’associazione tra composizione e variabili del transetto.</p>
+<p>Prima guardiamo la composizione tassonomica a livello di genere, poi chiudiamo con una RDA vincolata dalla longitudine e dalla richness.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Usiamo una funzione helper per preparare la composizione</span></span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>comp <span class="ot">&lt;-</span> <span class="fu">prepare_composition_data</span>(phyloseq_obj_css, <span class="at">top_n =</span> <span class="dv">20</span>)</span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>data_glom <span class="ot">&lt;-</span> comp<span class="sc">$</span>data_glom</span>
@@ -576,9 +574,11 @@ Consiglio
 <p><img src="figures/biostatistica/08-composition-all.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:95.0%"></p>
 </figure>
 </div>
-<div class="callout-question" title="Checkpoint 2 · leggere il barplot">
-<p>Scegliete <strong>un genere identificabile dalla legenda</strong>. In quale zona sembra più abbondante? Il suo colore è simile in tutti i campioni della zona oppure cambia molto da campione a campione?</p>
-<p>Ricordate: ogni barra vale 100%. Il grafico mostra <strong>abbondanze relative</strong>, quindi non dice quante cellule erano presenti in valore assoluto.</p>
+<div class="callout-question" title="Cosa osservate?">
+<p>Quali gruppi tassonomici dominano e cambiano di più tra le zone?</p>
+</div>
+<div class="callout-question" title="Cosa osservate?">
+<p>Quali gruppi tassonomici dominano e cambiano di più tra le zone?</p>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Stesso grafico, ma con i top genera evidenziati</span></span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> data_glom, <span class="fu">aes</span>(<span class="at">x =</span> Sample, <span class="at">y =</span> Abundance, <span class="at">fill =</span> Genus)) <span class="sc">+</span></span>
@@ -586,6 +586,11 @@ Consiglio
 <span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_bar</span>(<span class="at">stat =</span> <span class="st">"identity"</span>, <span class="at">position =</span> <span class="st">"fill"</span>, <span class="at">width =</span> <span class="fl">0.7</span>) <span class="sc">+</span></span>
 <span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">sample</span>(color, <span class="fu">length</span>(<span class="fu">unique</span>(data_glom<span class="sc">$</span>Genus))), <span class="at">breaks =</span> topGenera) <span class="sc">+</span></span>
 <span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">axis.text.x =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">90</span>, <span class="at">vjust =</span> <span class="fl">0.5</span>, <span class="at">hjust =</span> <span class="dv">1</span>))</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/biostatistica/08-composition-top.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:95.0%"></p>
+</figure>
+</div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Prepariamo la tabella minima della richness e calcoliamo la RDA con un helper</span></span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>alpha_df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">Sample =</span> p1<span class="sc">$</span>data<span class="sc">$</span>samples, <span class="at">Observed =</span> p1<span class="sc">$</span>data<span class="sc">$</span>value)</span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>rda_data <span class="ot">&lt;-</span> <span class="fu">prepare_rda_data</span>(phyloseq_obj_css_round, alpha_df)</span>
@@ -620,9 +625,11 @@ Consiglio
 <p><img src="figures/biostatistica/09-rda.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:90.0%"></p>
 </figure>
 </div>
-<div class="callout-question" title="Checkpoint 3 · collegare RDA e transetto">
-<p>Seguite la freccia <strong>Longitude</strong>: quali campioni si trovano grossomodo nella sua direzione e quali nella direzione opposta? Questa disposizione è coerente con il gradiente visto nella PCoA?</p>
-<p>Le frecce indicano associazioni nella configurazione RDA; non dimostrano che longitudine o richness siano una causa biologica del cambiamento di comunità.</p>
+<div class="callout-question" title="Cosa osservate?">
+<p>Le frecce della RDA vi suggeriscono una relazione più forte con la longitudine o con la richness?</p>
+</div>
+<div class="callout-question" title="Cosa osservate?">
+<p>Le frecce della RDA vi suggeriscono una relazione più forte con la longitudine o con la richness?</p>
 </div>
 </section>
 </section>
@@ -678,7 +685,7 @@ Consiglio
 </section>
 <section id="getting-started-in-r" class="level2">
 <h2 class="anchored" data-anchor-id="getting-started-in-r">Getting started in R</h2>
-<p>Open RStudio in the course folder before reading the <code>.rds</code> file.</p>
+<p>Open RStudio from the course folder before reading the <code>.rds</code> file.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Clear the workspace</span></span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="fu">rm</span>(<span class="at">list =</span> <span class="fu">ls</span>())</span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -692,7 +699,7 @@ Consiglio
 <span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(metagenomeSeq)</span>
 <span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(vegan)</span>
 <span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Load the helper functions saved inside the dataset zip</span></span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Load the dataset helper functions</span></span>
 <span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"materials/Sea4Blue/biostatistics_helpers.R"</span>)</span>
 <span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a>zone_colors <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">ANW =</span> <span class="st">"#4280fc"</span>, <span class="at">ANC =</span> <span class="st">"#ffb452"</span>, <span class="at">ANE =</span> <span class="st">"#f7170a"</span>)</span>
 <span id="cb13-17"><a href="#cb13-17" aria-hidden="true" tabindex="-1"></a></span>
@@ -703,7 +710,7 @@ Consiglio
 <span id="cb13-22"><a href="#cb13-22" aria-hidden="true" tabindex="-1"></a>ps</span>
 <span id="cb13-23"><a href="#cb13-23" aria-hidden="true" tabindex="-1"></a><span class="fu">sample_data</span>(ps)</span>
 <span id="cb13-24"><a href="#cb13-24" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(<span class="fu">t</span>(<span class="fu">otu_table</span>(ps)))</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="callout callout-style-default callout-tip callout-empty-content callout-titled">
+<div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
 <div class="callout-icon-container">
 <i class="callout-icon"></i>
@@ -713,7 +720,7 @@ Consiglio
 </div>
 </div>
 <div class="callout-body-container callout-body">
-
+<p>Use <code>getwd()</code> to check that you are in the course repository before using the paths above.</p>
 </div>
 </div>
 <section id="quick-check-of-the-phyloseq-object" class="level3">
@@ -935,14 +942,16 @@ Consiglio
 <p><img src="figures/biostatistica/06-pcoa-bray.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:90.0%"></p>
 </figure>
 </div>
-<div class="callout-question" title="Checkpoint 1 · reading the PCoA">
-<p>Look at <strong>distances</strong> before zone names: which two or three points are closest? Which point or small group is furthest away? Then check the colours: do close samples mostly belong to one zone, or do colours mix?</p>
-<p>Write one descriptive sentence: “In this plot, ___ is more similar to ___ than to ___.” Do not yet claim that an environmental variable <em>causes</em> the pattern.</p>
+<div class="callout-question" title="Interpretation question">
+<p>Looking at alpha and beta diversity together, which samples seem most different from the others along the transect?</p>
+</div>
+<div class="callout-question" title="Interpretation question">
+<p>Looking at alpha and beta diversity together, which samples seem most different from the others along the transect? Does the pattern look more driven by geographic zone or by one specific sample?</p>
 </div>
 </section>
 <section id="community-composition-and-rda" class="level2">
 <h2 class="anchored" data-anchor-id="community-composition-and-rda">Community composition and RDA</h2>
-<p>First we look at taxonomic composition at genus level, then use RDA to summarize the association between composition and transect variables.</p>
+<p>First we look at the taxonomic composition at genus level, then we close with an RDA constrained by longitude and richness.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Use one helper function to prepare composition data</span></span>
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>comp <span class="ot">&lt;-</span> <span class="fu">prepare_composition_data</span>(phyloseq_obj_css, <span class="at">top_n =</span> <span class="dv">20</span>)</span>
 <span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>data_glom <span class="ot">&lt;-</span> comp<span class="sc">$</span>data_glom</span>
@@ -960,9 +969,8 @@ Consiglio
 <p><img src="figures/biostatistica/08-composition-all.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:95.0%"></p>
 </figure>
 </div>
-<div class="callout-question" title="Checkpoint 2 · reading the bar plot">
-<p>Choose <strong>one genus that you can identify in the legend</strong>. In which zone does it appear most abundant? Is its colour similar in every sample in that zone, or does it vary strongly among samples?</p>
-<p>Remember: each bar totals 100%. The plot shows <strong>relative abundance</strong>, not the absolute number of cells.</p>
+<div class="callout-question" title="What do you notice?">
+<p>Which taxonomic groups dominate, and which ones change most between zones?</p>
 </div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Same plot, highlighting the top genera</span></span>
 <span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> data_glom, <span class="fu">aes</span>(<span class="at">x =</span> Sample, <span class="at">y =</span> Abundance, <span class="at">fill =</span> Genus)) <span class="sc">+</span></span>
@@ -1012,9 +1020,8 @@ Consiglio
 <p><img src="figures/biostatistica/09-rda.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:90.0%"></p>
 </figure>
 </div>
-<div class="callout-question" title="Checkpoint 3 · connecting RDA and the transect">
-<p>Follow the <strong>Longitude</strong> arrow: which samples lie broadly in its direction, and which lie in the opposite direction? Is that arrangement consistent with the gradient seen in the PCoA?</p>
-<p>Arrows show associations in the RDA configuration; they do not prove that longitude or richness biologically causes community change.</p>
+<div class="callout-question" title="What do you notice?">
+<p>Do the RDA arrows suggest a stronger link with longitude or with richness?</p>
 </div>
 </section>
 </section>

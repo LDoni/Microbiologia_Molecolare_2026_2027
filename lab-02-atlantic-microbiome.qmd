@@ -1,5 +1,5 @@
 ---
-pagetitle: "R e biostatistica del microbioma atlantico"
+title: "R e biostatistica del microbioma atlantico"
 toc: false
 title-block-style: none
 ---
@@ -8,11 +8,20 @@ title-block-style: none
 
 <p><span class="lang-it">Giorno 2 · 150 minuti. Parti da piccoli esercizi in R e riusa gli stessi comandi per esplorare i campioni atlantici e confrontare le comunità.</span><span class="lang-en">Day 2 · 150 minutes. Start with small R exercises, then use the same commands to explore the Atlantic samples and compare their communities.</span></p>
 
-<div data-investigation="02">
+<nav class="chapter-nav" aria-label="Capitoli / Chapters">
+<a href="#esercizi-r"><span class="lang-it">Esercizi in R</span><span class="lang-en">R exercises</span></a>
+<a href="#sea4blue">SEA4BLUE</a>
+</nav>
+
+<div id="esercizi-r" data-investigation="02">
 
 <details class="mission-card" data-evidence="0" open>
 <summary><span class="lang-it">1. Primi comandi in R</span><span class="lang-en">1. First commands in R</span><span class="mission-duration">40 min</span></summary>
 <div class="mission-body">
+<figure>
+<img src="figures/biostatistica/02-transect.png" width="1200" height="750" alt="SEA4BLUE: transetto nell’Atlantico settentrionale / North Atlantic sampling transect">
+<figcaption><span class="lang-it">I punti indicano i siti di campionamento lungo il transetto SEA4BLUE e i colori distinguono le zone ANW, ANC e ANE. <a href="#sea4blue">Vai alla lezione originale SEA4BLUE.</a></span><span class="lang-en">Points mark the SEA4BLUE sampling sites, with colours for zones ANW, ANC and ANE. <a href="#sea4blue">Go to the original SEA4BLUE lesson.</a></span></figcaption>
+</figure>
 <p><span class="lang-it">Apri RStudio nella cartella del corso. Seleziona <strong>Console</strong> e prova <code>2 + 3</code>. Il simbolo <code>&gt;</code> dice che R è pronto. Se compare <code>+</code>, premi Esc e incolla il blocco completo.</span><span class="lang-en">Open RStudio in the course folder. Select <strong>Console</strong> and try <code>2 + 3</code>. The <code>&gt;</code> prompt means R is ready. If you see <code>+</code>, press Esc and paste the complete block.</span></p>
 <pre><code>reads_demo &lt;- c(120, 90, 150)
 reads_demo
@@ -96,11 +105,17 @@ set.seed(42)
 adonis2(bray ~ Zone, data=meta_rel, permutations=999)
 disp &lt;- betadisper(bray, group=meta_rel$Zone)
 set.seed(42)
-permutest(disp, permutations=999)</code></pre><code class="lesson-file">data-curation/lab02/analysis_summary.csv</code> · <code class="lesson-file">scripts/lab02/analyze_lab02.R</code><p class="lesson-guide"><a href="biostatistica.html" target="_blank" rel="noopener"><span class="lang-it">Approfondimento · analisi SEA4BLUE</span><span class="lang-en">Further reading · the SEA4BLUE analysis</span></a></p><p class="mm-decision-task" data-mm-revision="1"><strong><span class="lang-it">Da verificare:</span><span class="lang-en">Your task:</span></strong> <span class="lang-it">Interpreta R² = 0,4872 e p = 0,001 insieme al test di dispersione. Scrivi ciò che i risultati supportano e un’ipotesi alternativa legata a una covariata ambientale.</span><span class="lang-en">Interpret R² = 0.4872 and p = 0.001 alongside the dispersion test. State what the results support and one alternative explanation involving an environmental covariate.</span></p>
+permutest(disp, permutations=999)</code></pre><code class="lesson-file">data-curation/lab02/analysis_summary.csv</code> · <code class="lesson-file">scripts/lab02/analyze_lab02.R</code><p class="lesson-guide"><a href="#sea4blue"><span class="lang-it">Lezione originale SEA4BLUE</span><span class="lang-en">Original SEA4BLUE lesson</span></a></p><p class="mm-decision-task" data-mm-revision="1"><strong><span class="lang-it">Da verificare:</span><span class="lang-en">Your task:</span></strong> <span class="lang-it">Interpreta R² = 0,4872 e p = 0,001 insieme al test di dispersione. Scrivi ciò che i risultati supportano e un’ipotesi alternativa legata a una covariata ambientale.</span><span class="lang-en">Interpret R² = 0.4872 and p = 0.001 alongside the dispersion test. State what the results support and one alternative explanation involving an environmental covariate.</span></p>
 </div>
 </details>
 
 </div>
+
+:::: {#sea4blue .sea4blue-reference}
+
+{{< include _sea4blue.qmd >}}
+
+::::
 
 <nav class="lesson-nav" aria-label="Lezioni / Classes">
 <a href="index.html"><span class="lang-it">Tutte le lezioni</span><span class="lang-en">All classes</span></a>
