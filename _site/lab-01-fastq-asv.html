@@ -150,7 +150,17 @@ ul.task-list li input[type="checkbox"] {
 <p>
 <span class="lang-it">Giorno 1 · 150 minuti. Impara a muoverti tra cartelle e file. Usa gli stessi comandi per controllare i FASTQ, lanciare la simulazione AmpWrap e leggere i risultati.</span><span class="lang-en">Day 1 · 150 minutes. Learn to navigate folders and files. Use the same commands to check FASTQ files, run the AmpWrap simulation and read its results.</span>
 </p>
+<nav class="chapter-nav" aria-label="Capitoli / Chapters">
+<a href="#bash"><span class="lang-it">1. Bash essenziale per il metabarcoding</span><span class="lang-en">1. Essential Bash for metabarcoding</span></a> <a href="#ampwrap">2. AmpWrap</a>
+</nav>
 <div data-investigation="01">
+<section class="lesson-chapter" aria-labelledby="bash">
+<h2 id="bash" class="anchored" data-anchor-id="linux-e-ampwraplinux-and-ampwrap">
+<span class="lang-it">Bash essenziale per il metabarcoding</span><span class="lang-en">Essential Bash for metabarcoding</span>
+</h2>
+<p>
+<span class="lang-it">Il terminale è la finestra in cui scrivi i comandi. Bash è il programma che li interpreta. Parti da <code>pwd</code>, <code>ls</code> e <code>cd</code>, poi usali per trovare i file FASTQ del test.</span><span class="lang-en">The terminal is the window where you type commands. Bash is the program that interprets them. Start with <code>pwd</code>, <code>ls</code> and <code>cd</code>, then use them to find the test FASTQ files.</span>
+</p>
 <details class="mission-card" data-evidence="0" open="">
 <summary>
 <span class="lang-it">1. Orientarsi nel terminale</span><span class="lang-en">1. Find your way in the terminal</span><span class="mission-duration">30 min</span>
@@ -170,10 +180,7 @@ pwd</code></pre>
 <span class="lang-it"><code>pwd</code> stampa la cartella corrente, <code>ls</code> elenca il suo contenuto e <code>cd</code> cambia cartella. <code>..</code> indica la cartella superiore. Prima di eseguire l’ultimo <code>pwd</code>, prevedi cosa mostrerà e confrontalo con il primo.</span><span class="lang-en"><code>pwd</code> prints the current folder, <code>ls</code> lists its contents and <code>cd</code> changes folder. <code>..</code> means the parent folder. Before running the last <code>pwd</code>, predict what it will show and compare it with the first.</span>
 </p>
 <p>
-<span class="lang-it">Esercizio. Entra in <code>figures</code>, osserva il percorso e torna alla cartella del corso. Ripeti con <code>downloads</code> senza copiare di nuovo il primo blocco.</span><span class="lang-en">Exercise. Enter <code>figures</code>, check the path and return to the course folder. Repeat with <code>downloads</code> without copying the first block again.</span>
-</p>
-<p class="lesson-guide">
-<a class="lang-it" href="bash.html#terminale-shell-e-bash" target="_blank" rel="noopener">Guida Bash · capire il terminale</a><a class="lang-en" href="bash.html#terminal-shell-and-bash" target="_blank" rel="noopener">Bash guide · getting to know the terminal</a>
+<span class="lang-it">Esercizio. Entra in <code>figures</code>, osserva il percorso e torna alla cartella del corso. Ripeti con <code>materials</code> senza copiare di nuovo il primo blocco.</span><span class="lang-en">Exercise. Enter <code>figures</code>, check the path and return to the course folder. Repeat with <code>materials</code> without copying the first block again.</span>
 </p>
 </div>
 </details>
@@ -191,7 +198,7 @@ ls -lh *.fastq.gz
 cd -
 pwd</code></pre>
 <p>
-<span class="lang-it"><code>-lh</code> aggiunge informazioni come la dimensione dei file. <code><em></em></code><em> corrisponde a qualsiasi parte iniziale del nome. <code>cd -</code> torna alla cartella precedente. Individua R1 e R2 per ogni campione e verifica di essere tornato nella cartella del corso.</em></span><em><span class="lang-en"><code>-lh</code> adds details such as file sizes. <code></code></span></em> matches any prefix in the name. <code>cd -</code> returns to the previous folder. Find R1 and R2 for each sample and check that you returned to the course folder.
+<span class="lang-it">In <code>ls -lh <em>.fastq.gz</em></code><em>, <code>ls</code> è il comando, <code>-lh</code> sono le opzioni e i file che corrispondono a <code></code></em><code>.fastq.gz</code> sono gli argomenti. <code>-l</code> mostra i dettagli e <code>-h</code> esprime le dimensioni in unità leggibili. <code><em></em></code><em> corrisponde a qualsiasi parte iniziale del nome. <code>cd -</code> torna alla cartella precedente. Individua R1 e R2 per ogni campione e verifica di essere tornato nella cartella del corso.</em></span><em><span class="lang-en">In <code>ls -lh </code></span></em><code>.fastq.gz</code>, <code>ls</code> is the command, <code>-lh</code> are the options, and the files matching <code><em>.fastq.gz</em></code><em> are its arguments. <code>-l</code> shows details and <code>-h</code> displays human-readable sizes. <code></code></em> matches any prefix in the name. <code>cd -</code> returns to the previous folder. Find R1 and R2 for each sample and check that you returned to the course folder.
 </p>
 <p>
 <span class="lang-it">I due file contengono le letture appaiate. In questo esempio ogni record FASTQ ha quattro righe: identificativo, sequenza, separatore <code>+</code> e qualità. Individua la parte comune dei due identificativi.</span><span class="lang-en">The two files contain paired reads. Each FASTQ record in this example has four lines: identifier, sequence, <code>+</code> separator and quality. Find the shared part of the two identifiers.</span>
@@ -205,8 +212,21 @@ IIII
 TGCA
 +
 IIII</code></pre>
+<p>
+<span class="lang-it">Dalla cartella del corso prova a leggere un file di testo. <code>head -n 5</code> mostra le prime cinque righe. Nel secondo comando, la barra verticale passa il testo prodotto da <code>ls –help</code> a <code>head</code>, così ne leggi solo le prime righe.</span><span class="lang-en">From the course folder, try reading a text file. <code>head -n 5</code> shows its first five lines. In the second command, the vertical bar passes the text from <code>ls –help</code> to <code>head</code>, so you see just the first few lines.</span>
+</p>
+<pre><code>head -n 5 README.md
+ls --help | head -n 12</code></pre>
 </div>
 </details>
+</section>
+<section class="lesson-chapter" aria-labelledby="ampwrap">
+<h2 id="ampwrap" class="anchored">
+AmpWrap
+</h2>
+<p>
+<span class="lang-it">Usa i percorsi, le opzioni e i comandi del capitolo Bash sui file del test. Prima esegui FastQC e MultiQC. Poi richiami AmpWrap in simulazione e leggi gli output già calcolati.</span><span class="lang-en">Use the paths, options and commands from the Bash chapter on the test files. First, run FastQC and MultiQC. Then start the AmpWrap simulation and read the precomputed outputs.</span>
+</p>
 <details class="mission-card" data-evidence="2">
 <summary>
 <span class="lang-it">3. Dai FASTQ ai report di qualità</span><span class="lang-en">3. From FASTQ to quality reports</span><span class="mission-duration">25 min</span>
@@ -230,10 +250,13 @@ ls results/lab01/multiqc</code></pre>
 </summary>
 <div class="mission-body">
 <p>
-<span class="lang-it">Leggi l’help, poi lancia AmpWrap in modalità simulata. Il comando mostra gli output del test già disponibili, senza avviare l’analisi.</span><span class="lang-en">Read the help, then run the AmpWrap simulation. The command shows the existing test outputs without starting an analysis.</span>
+<span class="lang-it">Come con <code>ls –help</code>, usa <code>–help</code> per vedere che cosa accetta il comando. Poi lancia AmpWrap in modalità simulata. Il comando mostra gli output del test già disponibili, senza avviare l’analisi.</span><span class="lang-en">As with <code>ls –help</code>, use <code>–help</code> to see what the command accepts. Then run the AmpWrap simulation. The command shows the existing test outputs without starting an analysis.</span>
 </p>
 <pre><code>ampwrap short --help
 ampwrap short</code></pre>
+<p>
+<span class="lang-it">Nel workflow reale, Cutadapt rimuove i primer, FIGARO aiuta a scegliere dove tagliare le reads e DADA2 ricostruisce le ASV. Nel report puoi seguire quante reads restano dopo filtraggio, unione delle coppie e rimozione delle chimere.</span><span class="lang-en">In the real workflow, Cutadapt removes primers, FIGARO helps choose where to trim the reads, and DADA2 infers ASVs. The report shows how many reads remain after filtering, merging pairs and removing chimeras.</span>
+</p>
 <p>
 <span class="lang-it">Copia e lancia la riga <code>cd</code> stampata da AmpWrap. Riusa <code>pwd</code> e <code>ls</code> per verificare dove sei. <code>cat</code> stampa il contenuto di un file breve direttamente nel terminale.</span><span class="lang-en">Copy and run the <code>cd</code> line printed by AmpWrap. Reuse <code>pwd</code> and <code>ls</code> to check where you are. <code>cat</code> prints a short file directly in the terminal.</span>
 </p>
@@ -242,9 +265,6 @@ ls
 cat final_report.txt</code></pre>
 <p>
 <span class="lang-it">Per un campione annota <code>raw_reads</code>, <code>filtered</code>, <code>merged</code> e <code>nonchim</code>. Calcola la percentuale di reads rimaste alla fine sul totale iniziale. Poi calcola la percentuale di reads unite che rimangono dopo la rimozione delle chimere. Indica il denominatore di ogni percentuale.</span><span class="lang-en">For one sample, record <code>raw_reads</code>, <code>filtered</code>, <code>merged</code> and <code>nonchim</code>. Calculate final reads as a percentage of starting reads. Then calculate what percentage of merged reads remain after chimera removal. State both denominators.</span>
-</p>
-<p class="lesson-guide">
-<a class="lang-it" href="ampwrap.html#ampwrap-nella-lezione-pratica" target="_blank" rel="noopener">Guida AmpWrap · leggere il report</a><a class="lang-en" href="ampwrap.html#ampwrap-in-the-practical-class" target="_blank" rel="noopener">AmpWrap guide · reading the report</a>
 </p>
 </div>
 </details>
@@ -259,11 +279,26 @@ cat final_report.txt</code></pre>
 <pre><code>head -n 5 ASVs_counts.tsv
 head -n 5 ASVs_taxonomy.tsv
 wc -l ASVs_counts.tsv</code></pre>
+<dl>
+<dt>
+<code>ASVs_counts.tsv</code>
+</dt>
+<dd>
+<span class="lang-it">Conteggio di ciascuna variante di sequenza in ogni campione.</span><span class="lang-en">Counts for each sequence variant in each sample.</span>
+</dd>
+<dt>
+<code>ASVs_taxonomy.tsv</code>
+</dt>
+<dd>
+<span class="lang-it">Assegnazione tassonomica delle stesse varianti, associabile attraverso l’identificativo ASV.</span><span class="lang-en">Taxonomic assignments for the same variants, linked by ASV identifier.</span>
+</dd>
+</dl>
 <p>
 <span class="lang-it">Scegli un identificativo ASV e ritrovalo in entrambi i file. Annota il conteggio per un campione e un livello tassonomico disponibile. Sottrai l’intestazione per ricavare il numero di ASV. Chiudi l’attività con tre elementi: una differenza osservata in FastQC, una percentuale calcolata dal report e un esempio di ASV con la sua assegnazione. Torna alla cartella del corso con <code>cd -</code>.</span><span class="lang-en">Pick an ASV identifier and find it in both files. Record its count in one sample and one available taxonomic rank. Subtract the header to get the number of ASVs. Finish with three items: one FastQC difference, one percentage from the report and one ASV with its assignment. Return to the course folder with <code>cd -</code>.</span>
 </p>
 </div>
 </details>
+</section>
 </div>
 <nav class="lesson-nav" aria-label="Lezioni / Classes">
 <a href="index.html"><span class="lang-it">Tutte le lezioni</span><span class="lang-en">All classes</span></a> <a class="next-class" href="lab-02-atlantic-microbiome.html"><span class="lang-it">Lezione 2 · R e biostatistica del microbioma atlantico</span><span class="lang-en">Class 2 · R and the Atlantic Microbiome</span></a>

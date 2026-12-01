@@ -75,6 +75,26 @@
   background: #f0f7f9;
 }
 
+.chapter-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .45rem 1.25rem;
+  padding-block: .7rem;
+  border-block: 1px solid #d9e3ea;
+}
+
+.chapter-nav a {
+  font-weight: 650;
+}
+
+.lesson-chapter + .lesson-chapter {
+  margin-top: 2rem;
+}
+
+.lesson-chapter h2[id] {
+  scroll-margin-top: 7rem;
+}
+
 .lesson-nav {
   display: flex;
   flex-wrap: wrap;

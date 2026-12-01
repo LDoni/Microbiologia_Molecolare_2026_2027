@@ -73,19 +73,18 @@ async function answer(form, value) {
         assert.equal(new URL(nextHref).pathname, `/${nextFile}.html`);
       }
       if (lab === '01') {
-        const guides = lesson.locator('.lesson-guide a:visible');
-        assert.deepEqual(
-          await guides.evaluateAll(nodes => nodes.map(node => new URL(node.href).pathname)),
-          ['/bash.html', '/ampwrap.html'],
-        );
-        for (const href of await guides.evaluateAll(nodes => nodes.map(node => node.href))) {
-          const url = new URL(href);
-          const response = await page.request.get(href);
-          assert.equal(response.ok(), true, href);
-          const html = await response.text();
-          assert.ok(html.includes(`id="${url.hash.slice(1)}"`), href);
-          assert.match(html, /class="lesson-parent">\s*<a href="(?:\.\/)?lab-01-fastq-asv\.html"/);
-        }
+        const chapterNav = page.locator('.chapter-nav');
+        const chapterLinks = chapterNav.getByRole('link');
+        const sections = lesson.locator('.lesson-chapter');
+        assert.deepEqual(await sections.locator('h2').evaluateAll(nodes => nodes.map(node => node.id)), ['bash', 'ampwrap']);
+        assert.deepEqual(await sections.evaluateAll(nodes => nodes.map(section => section.querySelectorAll('details.mission-card').length)), [2, 3]);
+        assert.match(await sections.first().locator('h2').innerText(), /Bash essenziale per il metabarcoding/);
+        assert.equal((await sections.last().locator('h2').innerText()).trim(), 'AmpWrap');
+        await chapterLinks.last().click();
+        assert.equal(new URL(page.url()).hash, '#ampwrap');
+        assert.equal(page.context().pages().length, 1);
+        await chapterLinks.first().click();
+        assert.equal(new URL(page.url()).hash, '#bash');
       }
 
       await page.locator('.lang-toggle[data-lang=en]').click();
