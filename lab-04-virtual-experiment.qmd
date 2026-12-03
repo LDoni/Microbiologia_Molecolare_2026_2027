@@ -1,6 +1,7 @@
 ---
 pagetitle: "Interazioni fago–ospite"
 toc: false
+page-layout: full
 title-block-style: none
 ---
 

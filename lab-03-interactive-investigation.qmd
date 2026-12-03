@@ -1,6 +1,7 @@
 ---
 pagetitle: "Indagine genomica di un focolaio"
 toc: false
+page-layout: full
 title-block-style: none
 ---
 

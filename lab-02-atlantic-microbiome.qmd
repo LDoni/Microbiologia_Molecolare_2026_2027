@@ -1,6 +1,7 @@
 ---
 title: "R e biostatistica del microbioma atlantico"
 toc: false
+page-layout: full
 title-block-style: none
 ---
 

@@ -1,6 +1,7 @@
 ---
 pagetitle: "Linux e AmpWrap"
 toc: false
+page-layout: full
 title-block-style: none
 ---
 
