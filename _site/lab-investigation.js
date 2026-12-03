@@ -39,8 +39,9 @@ document.addEventListener('DOMContentLoaded', () => {
      const quiz = document.createElement('div');
      quiz.className = 'mission-questions';
      const index = Number(mission.dataset.evidence) * 2;
+     const questionCount = Number(mission.dataset.questionCount ?? 2);
 
-     for (const [offset, question] of questions.slice(index, index + 2).entries()) {
+     for (const [offset, question] of questions.slice(index, index + questionCount).entries()) {
        const questionIndex = index + offset;
        const [label, options, correct, explanation] = question;
        const form = document.createElement('form');

@@ -176,7 +176,10 @@ ul.task-list li input[type="checkbox"] {
 <p>
 <span class="lang-it">Apri il terminale nella cartella del corso. Incolla un comando alla volta e premi Invio. I due FASTQ sintetici con etichetta E03 rappresentano il campione E03 nell’esercizio. FastQC li analizza, mentre il comando SPAdes in aula scrive un esempio FASTA sintetico in <code>results/lab03/spades/</code>.</span><span class="lang-en">Open the terminal in the course folder. Paste one command at a time and press Enter. The two synthetic FASTQ files labelled E03 represent sample E03 in this exercise. FastQC analyses them, while the classroom SPAdes command writes a synthetic FASTA example to <code>results/lab03/spades/</code>.</span>
 </p>
-<pre><code>fastqc -o results/lab03/fastqc tools/classroom-replay/fixtures/lab03/E03_R1.fq tools/classroom-replay/fixtures/lab03/E03_R2.fq
+<pre><code>conda activate micromol-aula
+source tools/classroom-replay/activate.sh
+mkdir -p results/lab03/fastqc
+fastqc --outdir results/lab03/fastqc tools/classroom-replay/fixtures/lab03/E03_R1.fq tools/classroom-replay/fixtures/lab03/E03_R2.fq
 spades.py -1 tools/classroom-replay/fixtures/lab03/E03_R1.fq -2 tools/classroom-replay/fixtures/lab03/E03_R2.fq -o results/lab03/spades</code></pre>
 <p>
 <span class="lang-it">Dal gestore file apri i report HTML in <code>results/lab03/fastqc/</code> e individua <code>contigs.fasta</code> in <code>results/lab03/spades/</code>. Se i file d’aula mancano, puoi proseguire dal CSV QUAST nella missione successiva.</span><span class="lang-en">In the file manager, open the HTML reports in <code>results/lab03/fastqc/</code> and find <code>contigs.fasta</code> in <code>results/lab03/spades/</code>. If the classroom files are unavailable, continue with the QUAST CSV in the next mission.</span>

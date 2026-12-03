@@ -15,103 +15,173 @@ title-block-style: none
 
 <div id="esercizi-r" data-investigation="02">
 
-<details class="mission-card" data-evidence="0" open>
-<summary><span class="lang-it">1. Primi comandi in R</span><span class="lang-en">1. First commands in R</span><span class="mission-duration">40 min</span></summary>
+<details class="mission-card" open><summary><span class="lang-it">Crash course R e RStudio</span><span class="lang-en">R and RStudio crash course</span><span class="mission-duration">60 min</span></summary>
 <div class="mission-body">
-<figure>
-<img src="figures/biostatistica/02-transect.png" width="1200" height="750" alt="SEA4BLUE: transetto nell’Atlantico settentrionale / North Atlantic sampling transect">
-<figcaption><span class="lang-it">I punti indicano i siti di campionamento lungo il transetto SEA4BLUE e i colori distinguono le zone ANW, ANC e ANE. <a href="#sea4blue">Vai alla lezione originale SEA4BLUE.</a></span><span class="lang-en">Points mark the SEA4BLUE sampling sites, with colours for zones ANW, ANC and ANE. <a href="#sea4blue">Go to the original SEA4BLUE lesson.</a></span></figcaption>
-</figure>
-<p><span class="lang-it">Apri RStudio nella cartella del corso. Seleziona <strong>Console</strong> e prova <code>2 + 3</code>. Il simbolo <code>&gt;</code> dice che R è pronto. Se compare <code>+</code>, premi Esc e incolla il blocco completo.</span><span class="lang-en">Open RStudio in the course folder. Select <strong>Console</strong> and try <code>2 + 3</code>. The <code>&gt;</code> prompt means R is ready. If you see <code>+</code>, press Esc and paste the complete block.</span></p>
+<p><span class="lang-it"><strong>Impara · 10 min.</strong> R esegue i comandi e RStudio è la finestra in cui lavori. Nella <strong>Console</strong> provi un comando e leggi la risposta. Nel pannello <strong>Source</strong> scrivi uno script, cioè un file di istruzioni che puoi salvare e rieseguire. Apri uno script con <strong>File → New File → R Script</strong> e salvalo come <code>results/lab02/lezione02.R</code>. L’<strong>Environment</strong> mostra gli oggetti creati e <strong>Plots</strong> mostra i grafici.</span><span class="lang-en"><strong>Learn · 10 min.</strong> R runs the commands, and RStudio is the window where you work. In the <strong>Console</strong> you try commands and read the results. In the <strong>Source</strong> pane you write a script, a file of instructions that you can save and rerun. Create one with <strong>File → New File → R Script</strong> and save it as <code>results/lab02/lezione02.R</code>. The <strong>Environment</strong> pane shows objects and <strong>Plots</strong> shows plots.</span></p>
+<pre><code>2 + 3
+getwd()</code></pre>
+<p><span class="lang-it">Prova questi comandi in Console: il primo restituisce 5, il secondo mostra la cartella di lavoro. Se occorre, seleziona la cartella del corso con <strong>Session → Set Working Directory → Choose Directory</strong>. Il prompt <code>&gt;</code> segnala che R è pronto. Il prompt <code>+</code> indica una riga incompleta: premi <kbd>Esc</kbd> e riprova con la riga intera.</span><span class="lang-en">Try these commands in the Console: the first returns 5, the second shows your working directory. If needed, use <strong>Session → Set Working Directory → Choose Directory</strong> to select the course folder. The <code>&gt;</code> prompt means R is ready. The <code>+</code> prompt means the line is incomplete: press <kbd>Esc</kbd> and try the full line again.</span></p>
+<p><span class="lang-it"><strong>Prova · 25 min.</strong> Inserisci i blocchi nello script. Metti il cursore su una riga, oppure seleziona un blocco, e premi <kbd>Ctrl</kbd>+<kbd>Invio</kbd> per inviarlo alla Console. <code>&lt;-</code> assegna un nome a un valore. <code>c()</code> crea un vettore da più valori. <code>[2]</code> prende il secondo elemento. Una funzione come <code>mean()</code> riceve i suoi argomenti tra parentesi.</span><span class="lang-en"><strong>Try · 25 min.</strong> Put the blocks in your script. Place the cursor on a line, or select a block, then press <kbd>Ctrl</kbd>+<kbd>Enter</kbd> to send it to the Console. <code>&lt;-</code> assigns a value to a name. <code>c()</code> creates a vector from several values. <code>[2]</code> selects the second element. A function such as <code>mean()</code> takes its arguments in parentheses.</span></p>
 <pre><code>reads_demo &lt;- c(120, 90, 150)
 reads_demo
 reads_demo[2]
 mean(reads_demo)</code></pre>
-<p><span class="lang-it"><code>&lt;-</code> dà un nome al risultato, <code>c()</code> raccoglie i valori in un vettore, <code>[2]</code> seleziona il secondo valore e <code>mean()</code> calcola la media. Prevedi il risultato, poi cambia il valore 90 e ricalcola la media.</span><span class="lang-en"><code>&lt;-</code> gives the result a name, <code>c()</code> puts values in a vector, <code>[2]</code> selects the second value, and <code>mean()</code> calculates the mean. Predict the output, then change 90 and recalculate the mean.</span></p>
+<p><span class="lang-it">Prevedi la media prima di eseguire il blocco: dovresti ottenere 120. Il secondo valore è 90. Modifica 90 in 180 nello script e riesegui tutte le righe per osservare la nuova media; poi ripristina i dati iniziali.</span><span class="lang-en">Predict the mean before running the block: you should get 120. The second value is 90. Change 90 to 180 in the script and rerun all lines to see the new mean, then restore the starting values.</span></p>
+<p><span class="lang-it">Un <em>data frame</em> è una tabella con una variabile per colonna e un campione per riga. <code>&#36;</code> seleziona una colonna per nome. In <code>[righe, colonne]</code> la virgola separa i due indici. <code>==</code> confronta due valori e restituisce <code>TRUE</code> o <code>FALSE</code>.</span><span class="lang-en">A <em>data frame</em> is a table with one variable per column and one sample per row. <code>&#36;</code> selects a column by name. In <code>[rows, columns]</code> the comma separates the two indices. <code>==</code> compares values and returns <code>TRUE</code> or <code>FALSE</code>.</span></p>
 <pre><code>demo &lt;- data.frame(
   id = c("A", "B", "C"),
   zone = c("North", "South", "North"),
-  reads = c(120, 90, 150)
+  reads = reads_demo
 )
 head(demo, 2)
-demo$reads
+demo[2, "reads"]
+demo$zone == "North"
+mean(demo$reads[demo$zone == "North"])
 table(demo$zone)</code></pre>
-<p><span class="lang-it">In un <em>data frame</em> ogni riga è un campione e ogni colonna è una variabile. <code>&#36;</code> seleziona una colonna per nome. Usa <code>mean(demo&#36;reads)</code> e spiega che cosa conta <code>table(demo&#36;zone)</code>. Terrai aperta la stessa Console per le attività successive.</span><span class="lang-en">In a <em>data frame</em>, each row is a sample and each column is a variable. <code>&#36;</code> selects a column by name. Try <code>mean(demo&#36;reads)</code> and explain what <code>table(demo&#36;zone)</code> counts. Keep the same Console open for the next activities.</span></p>
-<p><span class="lang-it">Prova a calcolare la media di una sola zona. Inserisci <code>demo&#36;zone == "North"</code> tra le parentesi quadre per selezionare i valori da usare. Ripeti con l’altra zona.</span><span class="lang-en">Try calculating the mean for one zone only. Put <code>demo&#36;zone == "North"</code> inside square brackets to select the values to use. Repeat for the other zone.</span></p>
-<pre><code>mean(demo$reads[demo$zone == "North"])</code></pre>
-<p class="lesson-guide"><a class="lang-it" href="intro-r.html#r-rstudio-console-e-script-r-rstudio-the-console-and-scripts" target="_blank" rel="noopener">Guida RStudio · usare la Console</a><a class="lang-en" href="intro-r.html#r-rstudio-console-e-script-r-rstudio-the-console-and-scripts" target="_blank" rel="noopener">RStudio guide · using the Console</a></p>
+<p><span class="lang-it">La media per <code>North</code> è 135, calcolata sui campioni A e C. Ora importa una tabella effettiva del corso. <code>read.csv()</code> legge un file CSV; <code>str()</code> mostra le colonne e i tipi. <code>barplot()</code> rappresenta un vettore di altezze. L’argomento nominato <code>names.arg</code> fornisce le etichette delle barre.</span><span class="lang-en">The mean for <code>North</code> is 135, calculated from samples A and C. Now import a real course table. <code>read.csv()</code> reads a CSV file; <code>str()</code> shows its columns and types. <code>barplot()</code> plots a vector of heights. The named argument <code>names.arg</code> supplies the bar labels.</span></p>
+<pre><code>file.exists("data-curation/lab02/sequencing_depth.csv")
+depth_table &lt;- read.csv("data-curation/lab02/sequencing_depth.csv")
+str(depth_table)
+head(depth_table[, c("sample_id", "reads", "sample_type")], 3)
+first_three &lt;- depth_table[1:3, ]
+barplot(first_three$reads, names.arg = first_three$sample_id, ylab = "Reads")</code></pre>
+<p><span class="lang-it"><code>file.exists()</code> deve restituire <code>TRUE</code>. Se la lettura fallisce controlla <code>getwd()</code> e il nome del file. Il grafico atteso mostra sa1, sa2 e sa3. <code>1:3</code> seleziona le prime tre righe e lo spazio dopo la virgola conserva tutte le colonne.</span><span class="lang-en"><code>file.exists()</code> should return <code>TRUE</code>. If import fails, check <code>getwd()</code> and the filename. The expected plot shows sa1, sa2 and sa3. <code>1:3</code> selects the first three rows, and the empty position after the comma keeps all columns.</span></p>
+<p><span class="lang-it"><strong>Fai pratica · 18 min.</strong> Cambia la selezione del grafico per usare le righe da 4 a 6 e indica il campione con più reads tra i tre. Poi usa <code>==</code> sulla colonna <code>sample_type</code> per conservare i due controlli, stampa ID, nome, reads e crea un secondo grafico. Conserva nello script entrambi i grafici affinché un compagno possa rieseguirli.</span><span class="lang-en"><strong>Practice · 18 min.</strong> Change the plot’s selection to rows 4 through 6 and identify the sample with the most reads among the three. Then use <code>==</code> on <code>sample_type</code> to keep the two controls, print their ID, name and reads, and make a second plot. Keep both plots in your script so a classmate can rerun them.</span></p>
+<details class="lesson-hint"><summary><span class="lang-it">Mostra un indizio</span><span class="lang-en">Show a hint</span></summary>
+<p><span class="lang-it">Per il primo grafico cambia soltanto gli indici tra parentesi quadre. Per i controlli usa un confronto con il testo <code>Control</code>.</span><span class="lang-en">For the first plot, change only the indices in square brackets. For the controls, compare with the text <code>Control</code>.</span></p>
+</details>
+<p><span class="lang-it"><strong>Interpreta · 7 min.</strong> Spiega che cosa rappresenta l’altezza di una barra e perché i controlli hanno uno scopo diverso dai campioni ambientali. Indica qual è il valore che merita una verifica quando un controllo negativo contiene reads.</span><span class="lang-en"><strong>Interpret · 7 min.</strong> Explain what each bar represents and why controls have a different role from environmental samples. Identify what needs checking when a negative control contains reads.</span></p>
+<details class="lesson-solution"><summary><span class="lang-it">Controlla il tuo lavoro · soluzione</span><span class="lang-en">Check your work · solution</span></summary>
+<pre><code>next_three &lt;- depth_table[4:6, ]
+next_three[, c("sample_id", "reads")]
+barplot(next_three$reads, names.arg = next_three$sample_id, ylab = "Reads")
+controls &lt;- depth_table[depth_table$sample_type == "Control", ]
+controls[, c("sample_id", "SampleName", "reads")]
+barplot(controls$reads, names.arg = controls$sample_id, ylab = "Reads")</code></pre>
+<p><span class="lang-it">Tra le righe 4–6, sa6 ha il conteggio più alto, 53.093 reads. Il controllo negativo sa16 ha 43 reads e il positivo sa17 ne ha 43.179. La profondità conta letture per campione. Nel negativo occorre verificare la natura delle 43 reads, per esempio confrontandone la composizione con quella dei campioni ambientali.</span><span class="lang-en">Among rows 4–6, sa6 has the highest count, 53,093 reads. The negative control sa16 has 43 reads and the positive control sa17 has 43,179. Depth counts reads per sample. For the negative control, examine what the 43 reads represent, for example by comparing their composition with the environmental samples.</span></p>
+</details>
+<p><span class="lang-it"><a href="intro-r.html">Guida RStudio · console, script, grafici ed errori</a></span><span class="lang-en"><a href="intro-r.html">RStudio guide · console, scripts, plots and troubleshooting</a></span></p>
 </div>
 </details>
-
-<details class="mission-card" data-evidence="1">
-<summary><span class="lang-it">2. Dagli esempi ai dati atlantici</span><span class="lang-en">2. From examples to Atlantic data</span><span class="mission-duration">25 min</span></summary>
+<details class="mission-card"><summary><span class="lang-it">Importare ed esplorare SEA4BLUE</span><span class="lang-en">Import and explore SEA4BLUE</span><span class="mission-duration">20 min</span></summary>
 <div class="mission-body">
-<p><span class="lang-it">Passa ai dati reali. Se RStudio è in un’altra cartella, usa <strong>Session → Set Working Directory → Choose Directory</strong> e seleziona la cartella del corso. <code>library()</code> rende disponibili le funzioni di un pacchetto. <code>readRDS()</code> carica un oggetto R salvato. Le righe con <code>&lt;-</code>, <code>head()</code>, <code>&#36;</code> e <code>table()</code> riprendono i comandi appena provati.</span><span class="lang-en">Move to the real data. If RStudio is in a different folder, go to <strong>Session → Set Working Directory → Choose Directory</strong> and select the course folder. <code>library()</code> makes package functions available. <code>readRDS()</code> loads a saved R object. The lines with <code>&lt;-</code>, <code>head()</code>, <code>&#36;</code> and <code>table()</code> reuse the commands you just tried.</span></p>
+<p><span class="lang-it"><strong>Impara · 4 min.</strong> La figura collega i campioni alle zone del transetto. Un oggetto <code>phyloseq</code> raccoglie conteggi, assegnazioni tassonomiche e metadati collegati per identificativo.</span><span class="lang-en"><strong>Learn · 4 min.</strong> The figure links samples to the transect zones. A <code>phyloseq</code> object combines counts, taxonomic assignments and metadata linked by sample ID.</span></p>
+<figure><img src="figures/biostatistica/02-transect.png" alt="Transetto SEA4BLUE / SEA4BLUE transect"><figcaption><span class="lang-it">Stazioni del transetto nell’Atlantico settentrionale.</span><span class="lang-en">Stations along the North Atlantic transect.</span></figcaption></figure>
+<p><span class="lang-it"><strong>Prova · 7 min.</strong> <code>library()</code> carica le funzioni del pacchetto. <code>readRDS()</code> apre l’oggetto salvato nel file. <code>sample_sums()</code> somma le letture per campione e restituisce un vettore che puoi selezionare con un ID.</span><span class="lang-en"><strong>Try · 7 min.</strong> <code>library()</code> loads the package functions. <code>readRDS()</code> opens the object saved in the file. <code>sample_sums()</code> adds up the reads for each sample and returns a vector you can index by ID.</span></p>
 <pre><code>library(phyloseq)
 library(vegan)
 ps &lt;- readRDS("materials/Sea4Blue/phyloseq.rds")
 nsamples(ps)
 ntaxa(ps)
 meta &lt;- data.frame(sample_data(ps))
-head(meta)
+head(meta[, c("SampleName", "Zone", "Longitude")])
 table(meta$Zone, useNA = "ifany")
 depth &lt;- sample_sums(ps)
-summary(depth)</code></pre>
-<p><span class="lang-it"><code>nsamples()</code> conta i campioni, <code>ntaxa()</code> conta le caratteristiche nella tabella e <code>sample_sums()</code> somma le reads per campione. Cerca il controllo negativo nella tabella dei metadati e confronta la sua profondità con quella di un campione del transetto. <code>NA</code> indica un valore mancante.</span><span class="lang-en"><code>nsamples()</code> counts samples, <code>ntaxa()</code> counts features in the table, and <code>sample_sums()</code> adds up reads for each sample. Find the negative control in the metadata table and compare its sequencing depth with a transect sample. <code>NA</code> marks a missing value.</span></p>
-<p><code class="lesson-file">data-curation/lab02/sequencing_depth.csv</code> · <code class="lesson-file">data-curation/lab02/sample_metadata.csv</code></p>
-<a target="_blank" href="figures/lab02/lab02_sequencing_depth.svg"><img src="figures/lab02/lab02_sequencing_depth.svg" alt="SEA4BLUE"></a>
+depth[c("sa1", "sa16")]</code></pre>
+<p><span class="lang-it">In Console dovresti vedere 17 campioni e 1.312 taxa. Il confronto guidato è tra sa1 (45.181 reads) e il controllo negativo sa16 (43). In <code>table()</code>, l’argomento <code>useNA</code> mostra anche quanti campioni sono privi di zona.</span><span class="lang-en">The Console should show 17 samples and 1,312 taxa. The worked comparison is between sa1 (45,181 reads) and the negative control sa16 (43). In <code>table()</code>, <code>useNA</code> also shows how many samples lack a zone.</span></p>
+<p><span class="lang-it"><strong>Fai pratica · 6 min.</strong> Scambia gli ID per confrontare sa15 e sa17. Confronta i risultati con la tabella CSV appena importata. Poi cerca nella tabella dei metadati la zona di sa15 e conta quante righe non hanno zona.</span><span class="lang-en"><strong>Practice · 6 min.</strong> Change the IDs to compare sa15 and sa17. Compare the results with the CSV you just imported. Then look up sa15’s zone in the metadata table and count how many rows lack a zone.</span></p>
+<details class="lesson-hint"><summary><span class="lang-it">Mostra un indizio</span><span class="lang-en">Show a hint</span></summary>
+<p><span class="lang-it">Per la zona scegli una riga per ID e una colonna per nome. La riga <code>&lt;NA&gt;</code> della tabella dei conteggi è il gruppo delle zone mancanti.</span><span class="lang-en">For zone, select a row by ID and a column by name. The <code>&lt;NA&gt;</code> entry in the count table groups the missing zones.</span></p>
+</details>
+<p><span class="lang-it"><strong>Interpreta · 3 min.</strong> Decidi quali righe possono entrare in un confronto tra zone e spiega perché un controllo positivo può avere molte reads.</span><span class="lang-en"><strong>Interpret · 3 min.</strong> Decide which rows can enter a comparison between zones and explain why a positive control can have many reads.</span></p>
+<details class="lesson-solution"><summary><span class="lang-it">Controlla il tuo lavoro · soluzione</span><span class="lang-en">Check your work · solution</span></summary>
+<pre><code>depth[c("sa15", "sa17")]
+depth_table[depth_table$sample_id %in% c("sa15", "sa17"), c("sample_id", "reads")]
+meta["sa15", "Zone"]
+sum(is.na(meta$Zone))</code></pre>
+<p><span class="lang-it">sa15 ha 23.897 reads e appartiene alla zona ANC. sa17, controllo positivo, ha 43.179 reads. Due righe non hanno una zona. I controlli servono per valutare la procedura e rimangono fuori dal confronto ecologico tra zone.</span><span class="lang-en">sa15 has 23,897 reads and belongs to ANC. sa17, the positive control, has 43,179 reads. Two rows lack a zone. The controls assess the procedure and stay out of the ecological comparison between zones.</span></p>
+</details>
+<figure><img src="figures/lab02/lab02_sequencing_depth.svg" alt="Profondità per campione / Reads per sample"><figcaption><span class="lang-it">Profondità di sequenziamento, inclusi i controlli.</span><span class="lang-en">Sequencing depth, including controls.</span></figcaption></figure>
 </div>
 </details>
-
-<details class="mission-card" data-evidence="2">
-<summary><span class="lang-it">3. Filtri e diversità entro campione</span><span class="lang-en">3. Filtering and within-sample diversity</span><span class="mission-duration">25 min</span></summary>
+<details class="mission-card"><summary><span class="lang-it">Composizione e diversità alfa</span><span class="lang-en">Composition and alpha diversity</span><span class="mission-duration">25 min</span></summary>
 <div class="mission-body">
-<p><span class="lang-it">Obiettivo: distinguere composizione relativa e diversità entro campione. Applica i filtri dello script verificato e confronta la figura Shannon con la composizione.</span><span class="lang-en">Objective: distinguish relative composition and within-sample diversity. Apply the verified script filters and compare Shannon with composition.</span></p><pre><code>ps_clean &lt;- subset_taxa(ps, (is.na(Family) | Family != "Mitochondria") &amp; (is.na(Order) | Order != "Chloroplast"))
-ps_clean &lt;- prune_taxa(taxa_sums(ps_clean) > 1, ps_clean)
+<p><span class="lang-it"><strong>Impara · 5 min.</strong> La composizione indica quali gruppi contribuiscono alle letture di un campione. <code>Observed</code> conta le ASV osservate. Shannon combina ricchezza e distribuzione dei conteggi. Due campioni con Shannon simile possono avere composizioni diverse.</span><span class="lang-en"><strong>Learn · 5 min.</strong> Composition describes which groups contribute to a sample’s reads. <code>Observed</code> counts observed ASVs. Shannon combines richness and the distribution of counts. Two samples with similar Shannon values can differ in composition.</span></p>
+<p><span class="lang-it"><strong>Prova · 8 min.</strong> Il blocco applica i filtri del report. <code>subset_taxa()</code> esclude mitocondri e cloroplasti, conservando i ranghi non assegnati. <code>prune_taxa()</code> usa una condizione sui conteggi totali. <code>subset_samples()</code> tiene soltanto campioni con zona; <code>!</code> inverte la condizione <code>|</code> accetta una condizione o l’altra, e <code>&amp;</code> richiede che entrambe siano vere.</span><span class="lang-en"><strong>Try · 8 min.</strong> This block applies the report’s filters. <code>subset_taxa()</code> excludes mitochondria and chloroplasts while retaining unassigned ranks. <code>prune_taxa()</code> uses a condition on total counts. <code>subset_samples()</code> keeps samples with a zone; <code>!</code> negates the condition <code>|</code> accepts either condition, and <code>&amp;</code> requires both conditions to be true.</span></p>
+<pre><code>ps_clean &lt;- subset_taxa(ps, (is.na(Family) | Family != "Mitochondria") &amp;
+                         (is.na(Order) | Order != "Chloroplast"))
+ps_clean &lt;- prune_taxa(taxa_sums(ps_clean) &gt; 1, ps_clean)
 ps_clean &lt;- subset_samples(ps_clean, !is.na(Zone))
-ps_clean &lt;- prune_taxa(taxa_sums(ps_clean) > 0, ps_clean)
+ps_clean &lt;- prune_taxa(taxa_sums(ps_clean) &gt; 0, ps_clean)
 nsamples(ps_clean)
 ntaxa(ps_clean)
-alpha &lt;- estimate_richness(ps_clean, measures=c("Observed", "Shannon"))
-head(alpha)</code></pre><code class="lesson-file">data-curation/lab02/alpha_diversity.csv</code><a target="_blank" href="figures/lab02/lab02_alpha_shannon.svg"><img src="figures/lab02/lab02_alpha_shannon.svg" alt="SEA4BLUE: lab02_alpha_shannon"></a><a target="_blank" href="figures/lab02/lab02_genus_composition.svg"><img src="figures/lab02/lab02_genus_composition.svg" alt="SEA4BLUE: lab02_genus_composition"></a><p class="mm-decision-task" data-mm-revision="1"><strong><span class="lang-it">Da verificare:</span><span class="lang-en">Your task:</span></strong> <span class="lang-it">Cerca due campioni con Shannon simile e confronta la loro composizione. Una diversità alfa simile implica che ospitino gli stessi taxa?</span><span class="lang-en">Find two samples with similar Shannon values and compare their composition. Does similar alpha diversity imply identical taxonomic composition?</span></p>
+alpha &lt;- estimate_richness(ps_clean, measures = c("Observed", "Shannon"))
+alpha["sa4", ]
+composition &lt;- read.csv("data-curation/lab02/genus_composition_top12.csv")
+subset(composition, Sample == "sa4" &amp; genus_plot == "Alteromonas")</code></pre>
+<p><span class="lang-it">Restano 15 campioni e 1.219 ASV. Per sa4 aspettati 205 ASV, Shannon circa 3,700 e una frazione di <em>Alteromonas</em> pari a circa 0,040. Moltiplica la frazione per 100 per esprimerla come percentuale. La tabella di composizione si riferisce ai gruppi del grafico validato.</span><span class="lang-en">You should retain 15 samples and 1,219 ASVs. For sa4 expect 205 ASVs, Shannon about 3.700, and an <em>Alteromonas</em> fraction of about 0.040. Multiply the fraction by 100 to express it as a percentage. The composition table corresponds to the groups in the verified plot.</span></p>
+<figure><img src="figures/lab02/lab02_alpha_shannon.svg" alt="Indice di Shannon per campione / Shannon index by sample"><figcaption><span class="lang-it">Diversità alfa nei campioni filtrati.</span><span class="lang-en">Alpha diversity in the filtered samples.</span></figcaption></figure>
+<figure><img src="figures/lab02/lab02_genus_composition.svg" alt="Composizione relativa per genere / Relative genus composition"><figcaption><span class="lang-it">Gli stessi campioni rappresentati per composizione.</span><span class="lang-en">The same samples shown by composition.</span></figcaption></figure>
+<p><span class="lang-it"><strong>Fai pratica · 8 min.</strong> Sostituisci sa4 con sa6 in entrambe le letture. Costruisci una tabella con ricchezza, Shannon e percentuale di <em>Alteromonas</em> per i due campioni. Poi osserva la loro posizione nella figura Shannon e cerca il genere nel grafico di composizione.</span><span class="lang-en"><strong>Practice · 8 min.</strong> Replace sa4 with sa6 in both lookups. Make a table with richness, Shannon and <em>Alteromonas</em> percentage for the two samples. Then find their positions in the Shannon figure and locate the genus in the composition plot.</span></p>
+<details class="lesson-hint"><summary><span class="lang-it">Mostra un indizio</span><span class="lang-en">Show a hint</span></summary>
+<p><span class="lang-it">L’oggetto <code>alpha</code> usa gli ID come nomi delle righe. Nella tabella <code>composition</code> l’ID si trova nella colonna <code>Sample</code>.</span><span class="lang-en">The object <code>alpha</code> uses IDs as row names. In the <code>composition</code> table the ID is in the <code>Sample</code> column.</span></p>
+</details>
+<p><span class="lang-it"><strong>Interpreta · 4 min.</strong> Indica quali risultati sono simili e quali differiscono. Spiega perché una percentuale più alta di un genere non implica più cellule per millilitro.</span><span class="lang-en"><strong>Interpret · 4 min.</strong> Identify which results are similar and which differ. Explain why a higher genus percentage does not imply more cells per millilitre.</span></p>
+<details class="lesson-solution"><summary><span class="lang-it">Controlla il tuo lavoro · soluzione</span><span class="lang-en">Check your work · solution</span></summary>
+<pre><code>alpha[c("sa4", "sa6"), ]
+comparison &lt;- subset(composition, Sample %in% c("sa4", "sa6") &amp; genus_plot == "Alteromonas")
+round(100 * comparison$relative_abundance, digits = 2)</code></pre>
+<p><span class="lang-it">Shannon è circa 3,700 per sa4 e 3,694 per sa6. La ricchezza è rispettivamente 205 e 271. La frazione di <em>Alteromonas</em> è circa 4,01% contro 0,52%. Le frazioni hanno come riferimento la libreria di ciascun campione e non misurano la densità di cellule.</span><span class="lang-en">Shannon is about 3.700 for sa4 and 3.694 for sa6. Richness is 205 and 271 respectively. The <em>Alteromonas</em> fraction is about 4.01% versus 0.52%. Fractions are relative to each sample’s library and do not measure cell density.</span></p>
+</details>
 </div>
 </details>
-
-<details class="mission-card" data-evidence="3">
-<summary><span class="lang-it">4. Confrontare i campioni con la PCoA</span><span class="lang-en">4. Compare samples with PCoA</span><span class="mission-duration">35 min</span></summary>
+<details class="mission-card"><summary><span class="lang-it">Bray–Curtis e PCoA</span><span class="lang-en">Bray–Curtis and PCoA</span><span class="mission-duration">25 min</span></summary>
 <div class="mission-body">
-<p><span class="lang-it">Obiettivo: calcolare Bray–Curtis e PCoA con la stessa trasformazione del report. I valori vengono divisi per il totale del loro campione. Poi Bray–Curtis misura le differenze di composizione tra coppie di campioni; la PCoA le rappresenta su un piano.</span><span class="lang-en">Objective: calculate Bray–Curtis and PCoA with the report transformation. Counts are divided by the total for their sample. Bray–Curtis then measures differences in composition between pairs of samples; PCoA represents them in a plot.</span></p><pre><code>ps_rel &lt;- transform_sample_counts(ps_clean, function(x) x/sum(x))
+<p><span class="lang-it"><strong>Impara · 5 min.</strong> Bray–Curtis confronta la composizione tra due campioni. Zero indica composizioni uguali, e valori più alti indicano composizioni più diverse. Nel report i conteggi sono espressi come frazioni per campione. La PCoA rappresenta le distanze su pochi assi, con una perdita di informazione.</span><span class="lang-en"><strong>Learn · 5 min.</strong> Bray–Curtis compares composition between two samples. Zero indicates identical compositions, and higher values indicate larger differences. The report expresses counts as within-sample fractions. PCoA represents the distances on a few axes, with some loss of information.</span></p>
+<p><span class="lang-it"><strong>Prova · 9 min.</strong> Usa il blocco già impostato: <code>vegdist()</code> restituisce le distanze e <code>cmdscale()</code> le coordinate. <code>k = 2</code> chiede due assi e <code>add = TRUE</code> usa la correzione del report. <code>as.matrix()</code> consente di leggere una distanza con due ID come indici.</span><span class="lang-en"><strong>Try · 9 min.</strong> Use the prepared block: <code>vegdist()</code> returns distances and <code>cmdscale()</code> returns coordinates. <code>k = 2</code> requests two axes and <code>add = TRUE</code> uses the report’s correction. <code>as.matrix()</code> lets you look up a distance using two IDs as indices.</span></p>
+<pre><code>ps_rel &lt;- transform_sample_counts(ps_clean, function(x) x / sum(x))
 m &lt;- as(otu_table(ps_rel), "matrix")
 if (taxa_are_rows(ps_rel)) m &lt;- t(m)
-bray &lt;- vegdist(m, method="bray")
-ord &lt;- cmdscale(bray, k=2, eig=TRUE, add=TRUE)
+bray &lt;- vegdist(m, method = "bray")
+ord &lt;- cmdscale(bray, k = 2, eig = TRUE, add = TRUE)
+bray_table &lt;- as.matrix(bray)
+round(bray_table["sa4", "sa6"], digits = 3)
 zone &lt;- factor(data.frame(sample_data(ps_rel))[rownames(m), "Zone"])
-cols &lt;- setNames(grDevices::hcl.colors(nlevels(zone), "Dark 3"), levels(zone))</code></pre>
-<p><span class="lang-it">Il prossimo blocco usa gli oggetti che hai appena creato. Vai nella scheda <strong>Plots</strong> e usa colori ed etichette per confrontare due campioni.</span><span class="lang-en">The next block uses the objects you just created. Open the <strong>Plots</strong> tab and use colours and labels to compare two samples.</span></p>
-<pre><code>plot(ord$points[, 1], ord$points[, 2], pch=19,
-     col=cols[as.character(zone)], xlab="PCoA1", ylab="PCoA2")
-text(ord$points[, 1], ord$points[, 2], labels=rownames(m),
-     pos=3, cex=0.65)
-legend("topright", legend=levels(zone),
-       col=cols, pch=19, cex=0.8, bty="n")</code></pre><code class="lesson-file">data-curation/lab02/pcoa_bray_coordinates.csv</code><a target="_blank" href="figures/lab02/lab02_bray_pcoa.svg"><img src="figures/lab02/lab02_bray_pcoa.svg" alt="SEA4BLUE: lab02_bray_pcoa"></a><p class="mm-decision-task" data-mm-revision="1"><strong><span class="lang-it">Da verificare:</span><span class="lang-en">Your task:</span></strong> <span class="lang-it">Usa colori e identificativi per descrivere un pattern osservabile nella PCoA. Cita due campioni e verifica che la loro posizione sia coerente con una distanza Bray-Curtis maggiore o minore.</span><span class="lang-en">Use zone colours and sample labels to describe an observed PCoA pattern. Cite two samples and check whether their positions agree with a smaller or larger Bray-Curtis distance.</span></p>
+cols &lt;- setNames(grDevices::hcl.colors(nlevels(zone), "Dark 3"), levels(zone))
+plot(ord$points[, 1], ord$points[, 2], col = cols[as.character(zone)],
+     pch = 19, xlab = "PCoA1", ylab = "PCoA2")
+text(ord$points[, 1], ord$points[, 2], labels = rownames(m), pos = 3, cex = 0.65)
+legend("topright", legend = levels(zone), col = cols, pch = 19, bty = "n")</code></pre>
+<figure><img src="figures/lab02/lab02_bray_pcoa.svg" alt="PCoA di Bray–Curtis / Bray–Curtis PCoA"><figcaption><span class="lang-it">Ordinamento di riferimento. Confronta i punti con le etichette prodotte dal tuo script.</span><span class="lang-en">Reference ordination. Compare its points with the labels produced by your script.</span></figcaption></figure>
+<p><span class="lang-it"><strong>Fai pratica · 7 min.</strong> Sostituisci sa6 con sa1 nella lettura della distanza. Confronta sa4–sa1 con sa4–sa6 nella matrice e sul grafico. Poi scegli una terza coppia dalla figura, prevedi se sarà più o meno dissimile di sa4–sa1 e verifica la previsione. Se le etichette si sovrappongono, riduci <code>cex</code> e ridisegna il grafico.</span><span class="lang-en"><strong>Practice · 7 min.</strong> Replace sa6 with sa1 in the distance lookup. Compare sa4–sa1 with sa4–sa6 in the matrix and on the plot. Then choose a third pair from the figure, predict whether it is more or less dissimilar than sa4–sa1 and check the prediction. If labels overlap, reduce <code>cex</code> and redraw.</span></p>
+<details class="lesson-hint"><summary><span class="lang-it">Mostra un indizio</span><span class="lang-en">Show a hint</span></summary>
+<p><span class="lang-it">Nella matrice il primo ID è la riga, il secondo è la colonna. Un valore più alto indica maggiore dissimilarità.</span><span class="lang-en">In the matrix the first ID is the row, the second is the column. A higher value indicates greater dissimilarity.</span></p>
+</details>
+<p><span class="lang-it"><strong>Interpreta · 4 min.</strong> Scrivi una frase che usi sia la distanza sia il grafico. Spiega perché due punti possono apparire vicini nel piano anche se i campioni non hanno esattamente la stessa composizione.</span><span class="lang-en"><strong>Interpret · 4 min.</strong> Write a sentence using both the distance and the plot. Explain why two points can look close in the plane even when the samples do not have exactly the same composition.</span></p>
+<details class="lesson-solution"><summary><span class="lang-it">Controlla il tuo lavoro · soluzione</span><span class="lang-en">Check your work · solution</span></summary>
+<pre><code>round(bray_table["sa4", c("sa6", "sa1")], digits = 3)
+round(bray_table["sa1", "sa8"], digits = 3)</code></pre>
+<p><span class="lang-it">sa4 e sa6 sono vicini nel piano e meno dissimili di sa4 e sa1 nella matrice. I due assi rappresentano una parte delle distanze e il confronto quantitativo va verificato nella matrice.</span><span class="lang-en">sa4 and sa6 appear close in the plane and are less dissimilar than sa4 and sa1 in the matrix. The two axes represent part of the distances, so confirm quantitative comparisons in the matrix.</span></p>
+</details>
 </div>
 </details>
-
-<details class="mission-card" data-evidence="4">
-<summary><span class="lang-it">5. Interpretare PERMANOVA e dispersione</span><span class="lang-en">5. Interpret PERMANOVA and dispersion</span><span class="mission-duration">25 min</span></summary>
+<details class="mission-card"><summary><span class="lang-it">PERMANOVA, dispersione e interpretazione</span><span class="lang-en">PERMANOVA, dispersion and interpretation</span><span class="mission-duration">20 min</span></summary>
 <div class="mission-body">
-<p><span class="lang-it">Obiettivo: interpretare effetto, dispersione e limiti ecologici. La PERMANOVA verifica se la composizione è associata alla zona. Il secondo test confronta la dispersione entro le zone. Leggi insieme i due risultati.</span><span class="lang-en">Objective: interpret effect, dispersion and ecological limits. PERMANOVA tests whether composition is associated with zone. The second test compares dispersion within zones. Read the two results together.</span></p><pre><code>meta_rel &lt;- data.frame(sample_data(ps_rel))[rownames(m), , drop=FALSE]
+<p><span class="lang-it"><strong>Impara · 4 min.</strong> La PERMANOVA misura l’associazione fra zona e composizione; R² riassume la frazione di variazione delle distanze associata alla zona. La dispersione descrive quanto sono sparsi i campioni entro ogni zona. Un effetto apparente di gruppo va letto insieme alla dispersione.</span><span class="lang-en"><strong>Learn · 4 min.</strong> PERMANOVA measures the association between zone and composition; R² summarizes the fraction of variation in the distances associated with zone. Dispersion describes how spread out the samples are within each zone. An apparent group effect should be read alongside dispersion.</span></p>
+<p><span class="lang-it"><strong>Prova · 6 min.</strong> <code>bray ~ Zone</code> indica la distanza da confrontare per zona. <code>set.seed()</code> rende ripetibile la sequenza di permutazioni. Esegui i due test, leggi la riga <code>Zone</code> e poi la riga <code>Groups</code>.</span><span class="lang-en"><strong>Try · 6 min.</strong> <code>bray ~ Zone</code> specifies the distances to compare by zone. <code>set.seed()</code> makes the permutation sequence repeatable. Run both tests, read the <code>Zone</code> row and then the <code>Groups</code> row.</span></p>
+<pre><code>meta_rel &lt;- data.frame(sample_data(ps_rel))[rownames(m), , drop = FALSE]
 set.seed(42)
-adonis2(bray ~ Zone, data=meta_rel, permutations=999)
-disp &lt;- betadisper(bray, group=meta_rel$Zone)
+adonis2(bray ~ Zone, data = meta_rel, permutations = 999)
+disp &lt;- betadisper(bray, group = meta_rel$Zone)
 set.seed(42)
-permutest(disp, permutations=999)</code></pre><code class="lesson-file">data-curation/lab02/analysis_summary.csv</code> · <code class="lesson-file">scripts/lab02/analyze_lab02.R</code><p class="lesson-guide"><a href="#sea4blue"><span class="lang-it">Lezione originale SEA4BLUE</span><span class="lang-en">Original SEA4BLUE lesson</span></a></p><p class="mm-decision-task" data-mm-revision="1"><strong><span class="lang-it">Da verificare:</span><span class="lang-en">Your task:</span></strong> <span class="lang-it">Interpreta R² = 0,4872 e p = 0,001 insieme al test di dispersione. Scrivi ciò che i risultati supportano e un’ipotesi alternativa legata a una covariata ambientale.</span><span class="lang-en">Interpret R² = 0.4872 and p = 0.001 alongside the dispersion test. State what the results support and one alternative explanation involving an environmental covariate.</span></p>
+permutest(disp, permutations = 999)</code></pre>
+<p><span class="lang-it">Annota R² e il p-value della PERMANOVA, e il p-value del test di dispersione. Il file <code>data-curation/lab02/analysis_summary.csv</code> è il riferimento per i valori.</span><span class="lang-en">Record R² and the PERMANOVA p-value, and the dispersion-test p-value. Use <code>data-curation/lab02/analysis_summary.csv</code> to check your values.</span></p>
+<p><span class="lang-it"><strong>Fai pratica · 6 min.</strong> Sostituisci la parola “causa” nella frase “la zona causa le differenze nella comunità” con una conclusione proporzionata ai risultati. Inserisci il valore di R² e due p-value. Poi usa metadati e transetto per proporre una variabile che potrebbe essere confusa con la zona.</span><span class="lang-en"><strong>Practice · 6 min.</strong> Replace “causes” in “zone causes community differences” with a conclusion supported by the results. Include R² and the two p-values. Then use the metadata and the transect to propose a variable that might be confounded with zone.</span></p>
+<details class="lesson-hint"><summary><span class="lang-it">Mostra un indizio</span><span class="lang-en">Show a hint</span></summary>
+<p><span class="lang-it">Confronta due metadati che cambiano lungo il viaggio. Uno deve descrivere la posizione e uno il momento del campionamento.</span><span class="lang-en">Compare two metadata fields that change during the voyage. One should describe location, and the other sampling time.</span></p>
+</details>
+<p><span class="lang-it"><strong>Interpreta · 4 min.</strong> Discuti con un compagno che cosa resta incerto quando il test di dispersione non risulta significativo e quale informazione sul campionamento migliorerebbe l’interpretazione.</span><span class="lang-en"><strong>Interpret · 4 min.</strong> Discuss what remains uncertain when the dispersion test is not significant and what information about sampling would improve interpretation.</span></p>
+<details class="lesson-solution"><summary><span class="lang-it">Controlla il tuo lavoro · soluzione</span><span class="lang-en">Check your work · solution</span></summary>
+<p><span class="lang-it">La zona è associata alla composizione, con R² ≈ 0,487 e p = 0,001. Il test di dispersione ha p = 0,090; questo risultato non dimostra dispersioni uguali. Longitudine e giorno di navigazione cambiano lungo il transetto e potrebbero covariare con la zona. Un disegno con campioni raccolti in tempi comparabili in più zone aiuterebbe a separare gli effetti.</span><span class="lang-en">Zone is associated with composition, with R² ≈ 0.487 and p = 0.001. The dispersion test has p = 0.090; this finding does not establish equal dispersion. Longitude and navigation day change along the transect and may covary with zone. Sampling multiple zones at comparable times would help distinguish the effects.</span></p>
+</details>
 </div>
 </details>
 
 </div>
 
 :::: {#sea4blue .sea4blue-reference}
+
+<p><span class="lang-it"><strong>Approfondimento facoltativo.</strong> I blocchi seguenti appartengono alla lezione originale. Le cinque missioni si completano con i comandi qui sopra.</span><span class="lang-en"><strong>Optional reference.</strong> The following blocks come from the original lesson. Complete the five missions using the commands above.</span></p>
 
 {{< include _sea4blue.qmd >}}
 
@@ -121,7 +191,3 @@ permutest(disp, permutations=999)</code></pre><code class="lesson-file">data-cur
 <a href="index.html"><span class="lang-it">Tutte le lezioni</span><span class="lang-en">All classes</span></a>
 <a class="next-class" href="lab-03-interactive-investigation.html"><span class="lang-it">Lezione 3 · Indagine genomica di un focolaio</span><span class="lang-en">Class 3 · Genomic Outbreak Investigation</span></a>
 </nav>
-
-<script src="lab-community-config.js?v=2"></script>
-<script src="lab-investigation.js?v=2"></script>
-

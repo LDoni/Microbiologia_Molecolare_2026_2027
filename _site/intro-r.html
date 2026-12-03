@@ -394,7 +394,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="lang-block lang-en">
 <p>Open the Ubuntu terminal, activate the course environment, and start RStudio. On Windows, use the Ubuntu terminal in WSL2, not PowerShell.</p>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> activate metabarcoding-phd</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> activate micromol-aula</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">rstudio</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="lang-block lang-it">
 <p>Se RStudio non si apre, puoi comunque avviare R nel terminale con <code>R</code>, ma durante la lezione l’interfaccia di RStudio sarà più comoda.</p>
@@ -410,16 +410,14 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="lang-block lang-en">
 <p>In the <strong>RStudio console</strong>, run:</p>
 </div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>R.version.string</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>R.version.string</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">Sys.which</span>(<span class="fu">c</span>(<span class="st">"R"</span>, <span class="st">"Rscript"</span>))</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">.libPaths</span>()</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
 <div class="lang-block lang-it">
-<p>I percorsi dovrebbero appartenere all’ambiente <code>metabarcoding-phd</code>. Se non è così, chiudi RStudio, attiva nuovamente Conda nel terminale e riaprilo.</p>
+<p>I percorsi dovrebbero appartenere all’ambiente <code>micromol-aula</code>. Se non è così, chiudi RStudio, attiva nuovamente Conda nel terminale e riaprilo.</p>
 </div>
 <div class="lang-block lang-en">
-<p>The paths should belong to the <code>metabarcoding-phd</code> environment. If they do not, close RStudio, activate Conda again in the terminal, and reopen it.</p>
+<p>The paths should belong to the <code>micromol-aula</code> environment. If they do not, close RStudio, activate Conda again in the terminal, and reopen it.</p>
 </div>
 <hr>
 </section>
@@ -500,10 +498,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="lang-block lang-en">
 <p>Write this in the script:</p>
 </div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># La mia prima riga di R</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># La mia prima riga di R</span></span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="dv">2</span> <span class="sc">+</span> <span class="dv">3</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
 <div class="lang-block lang-it">
 <p>Posiziona il cursore sulla seconda riga e premi <code>Ctrl+Enter</code>. Il comando viene inviato alla console e R restituisce <code>5</code>.</p>
 <p>Il simbolo <code>&gt;</code> nella console è il <strong>prompt</strong>: indica che R è pronto. Non deve essere copiato nello script. Una riga che inizia con <code>#</code> è un commento e non viene eseguita.</p>
@@ -567,14 +563,12 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="espressioni-oggetti-e-funzioni-expressions-objects-and-functions">2. Espressioni, oggetti e funzioni / Expressions, objects, and functions</h2>
 <section id="usare-r-come-calcolatrice-using-r-as-a-calculator" class="level3">
 <h3 class="anchored" data-anchor-id="usare-r-come-calcolatrice-using-r-as-a-calculator">Usare R come calcolatrice / Using R as a calculator</h3>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="dv">10</span> <span class="sc">+</span> <span class="dv">5</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="dv">10</span> <span class="sc">+</span> <span class="dv">5</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="dv">10</span> <span class="sc">-</span> <span class="dv">5</span></span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="dv">10</span> <span class="sc">*</span> <span class="dv">5</span></span>
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="dv">10</span> <span class="sc">/</span> <span class="dv">5</span></span>
 <span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a><span class="dv">2</span><span class="sc">^</span><span class="dv">3</span></span>
 <span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>(<span class="dv">10</span> <span class="sc">+</span> <span class="dv">5</span>) <span class="sc">/</span> <span class="dv">3</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
 <div class="lang-block lang-it">
 <p>Le parentesi rendono esplicito l’ordine delle operazioni. R ignora quasi tutti gli spazi, ma usarli bene rende il codice leggibile.</p>
 </div>
@@ -584,10 +578,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="creare-un-oggetto-con---creating-an-object-with--" class="level3">
 <h3 class="anchored" data-anchor-id="creare-un-oggetto-con---creating-an-object-with--">Creare un oggetto con <code>&lt;-</code> / Creating an object with <code>&lt;-</code></h3>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>sequencing_depth <span class="ot">&lt;-</span> <span class="dv">15200</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>sequencing_depth <span class="ot">&lt;-</span> <span class="dv">15200</span></span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>sequencing_depth</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
 <div class="lang-block lang-it">
 <p>L’operatore <code>&lt;-</code> assegna il valore a destra al nome a sinistra. L’oggetto compare nel pannello <strong>Environment</strong>.</p>
 <p>Un nome chiaro descrive il contenuto. Usa lettere, numeri e underscore; non iniziare con un numero e non inserire spazi.</p>
@@ -596,10 +588,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>The <code>&lt;-</code> operator assigns the value on the right to the name on the left. The object appears in the <strong>Environment</strong> pane.</p>
 <p>A clear name describes its content. Use letters, numbers, and underscores; do not begin with a number or include spaces.</p>
 </div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>sample_name <span class="ot">&lt;-</span> <span class="st">"S01"</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>sample_name <span class="ot">&lt;-</span> <span class="st">"S01"</span></span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>passed_qc <span class="ot">&lt;-</span> <span class="cn">TRUE</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
 <div class="lang-block lang-it">
 <p>R distingue maiuscole e minuscole: <code>sample_name</code>, <code>Sample_name</code> e <code>SAMPLE_NAME</code> sono oggetti differenti. Il testo deve essere racchiuso tra virgolette; i valori logici <code>TRUE</code> e <code>FALSE</code> non richiedono virgolette.</p>
 </div>
@@ -609,10 +599,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="chiamare-una-funzione-calling-a-function" class="level3">
 <h3 class="anchored" data-anchor-id="chiamare-una-funzione-calling-a-function">Chiamare una funzione / Calling a function</h3>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sqrt</span>(<span class="dv">16</span>)</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sqrt</span>(<span class="dv">16</span>)</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(<span class="fl">3.14159</span>, <span class="at">digits =</span> <span class="dv">2</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
 <div class="lang-block lang-it">
 <p>Una funzione riceve uno o più <strong>argomenti</strong> tra parentesi e restituisce un risultato. In <code>round()</code>:</p>
 <ul>
@@ -631,10 +619,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ul>
 <p>To read the documentation:</p>
 </div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>?round</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>?round</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">args</span>(round)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
 <div class="lang-block lang-it">
 <div class="callout callout-style-default callout-tip callout-titled">
 <div class="callout-header d-flex align-content-center">
@@ -676,19 +662,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="lang-block lang-en">
 <p>A <strong>vector</strong> contains multiple values of the same type. The <code>c()</code> function combines values.</p>
 </div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>reads <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">15200</span>, <span class="dv">9800</span>, <span class="dv">12400</span>, <span class="dv">17100</span>, <span class="cn">NA</span>, <span class="dv">14300</span>)</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>reads <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">15200</span>, <span class="dv">9800</span>, <span class="dv">12400</span>, <span class="dv">17100</span>, <span class="cn">NA</span>, <span class="dv">14300</span>)</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>sample_ids <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"S01"</span>, <span class="st">"S02"</span>, <span class="st">"S03"</span>, <span class="st">"S04"</span>, <span class="st">"S05"</span>, <span class="st">"S06"</span>)</span>
 <span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>treatment <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"control"</span>, <span class="st">"control"</span>, <span class="st">"control"</span>, <span class="st">"treatment"</span>, <span class="st">"treatment"</span>, <span class="st">"treatment"</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
 <section id="ispezionare-un-vettore-inspecting-a-vector" class="level3">
 <h3 class="anchored" data-anchor-id="ispezionare-un-vettore-inspecting-a-vector">Ispezionare un vettore / Inspecting a vector</h3>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>reads</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>reads</span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="fu">length</span>(reads)</span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="fu">class</span>(reads)</span>
 <span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(reads)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
 <div class="lang-block lang-it">
 <p>Le classi che incontreremo più spesso sono:</p>
 <table class="caption-top table">
@@ -762,11 +744,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="operazioni-vettoriali-vectorised-operations" class="level3">
 <h3 class="anchored" data-anchor-id="operazioni-vettoriali-vectorised-operations">Operazioni vettoriali / Vectorised operations</h3>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>reads <span class="sc">/</span> <span class="dv">1000</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>reads <span class="sc">/</span> <span class="dv">1000</span></span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>reads <span class="sc">&gt;=</span> <span class="dv">12000</span></span>
 <span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>reads <span class="sc">==</span> <span class="dv">9800</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
 <div class="lang-block lang-it">
 <p>R applica l’operazione a ogni elemento. Il confronto <code>&gt;= 12000</code> produce un vettore logico della stessa lunghezza.</p>
 <p>Attenzione agli operatori:</p>
@@ -848,12 +828,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="selezionare-elementi-con-selecting-elements-with" class="level3">
 <h3 class="anchored" data-anchor-id="selezionare-elementi-con-selecting-elements-with">Selezionare elementi con <code>[]</code> / Selecting elements with <code>[]</code></h3>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>reads[<span class="dv">1</span>]</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>reads[<span class="dv">1</span>]</span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>reads[<span class="dv">2</span><span class="sc">:</span><span class="dv">4</span>]</span>
 <span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>reads[<span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">4</span>, <span class="dv">6</span>)]</span>
 <span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>reads[reads <span class="sc">&gt;=</span> <span class="dv">12000</span>]</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
 <div class="lang-block lang-it">
 <p>Le parentesi quadre selezionano elementi. R conta le posizioni a partire da <strong>1</strong>, non da 0.</p>
 <p>La selezione logica conserva gli elementi per i quali la condizione è <code>TRUE</code>. Poiché un elemento è <code>NA</code>, anche il confronto corrispondente è <code>NA</code>.</p>
@@ -862,11 +840,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>Square brackets select elements. R counts positions beginning at <strong>1</strong>, not 0.</p>
 <p>Logical selection keeps elements for which the condition is <code>TRUE</code>. Because one element is <code>NA</code>, its corresponding comparison is also <code>NA</code>.</p>
 </div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">is.na</span>(reads)</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">is.na</span>(reads)</span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(<span class="fu">is.na</span>(reads))</span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>reads[<span class="sc">!</span><span class="fu">is.na</span>(reads) <span class="sc">&amp;</span> reads <span class="sc">&gt;=</span> <span class="dv">12000</span>]</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
 <div class="lang-block lang-it">
 <p><code>is.na()</code> è il modo corretto per cercare valori mancanti. Non usare <code>reads == NA</code>, perché il risultato non può essere vero o falso quando il valore è sconosciuto.</p>
 </div>
@@ -896,8 +872,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </ul>
 <p>We will create a small table of microbiological samples.</p>
 </div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>samples <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>samples <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
 <span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">sample_id =</span> sample_ids,</span>
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">group =</span> treatment,</span>
 <span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">site =</span> <span class="fu">c</span>(<span class="st">"soil"</span>, <span class="st">"soil"</span>, <span class="st">"water"</span>, <span class="st">"soil"</span>, <span class="st">"water"</span>, <span class="st">"water"</span>),</span>
@@ -907,16 +882,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>samples</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
 <section id="conoscere-la-struttura-prima-di-analizzare-inspecting-structure-before-analysis" class="level3">
 <h3 class="anchored" data-anchor-id="conoscere-la-struttura-prima-di-analizzare-inspecting-structure-before-analysis">Conoscere la struttura prima di analizzare / Inspecting structure before analysis</h3>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(samples)</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(samples)</span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(samples)</span>
 <span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(samples)</span>
 <span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(samples)</span>
 <span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(samples)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
 <div class="lang-block lang-it">
 <p>Questi comandi rispondono a domande differenti:</p>
 <table class="caption-top table">
@@ -988,13 +960,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="selezionare-colonne-e-righe-selecting-columns-and-rows" class="level3">
 <h3 class="anchored" data-anchor-id="selezionare-colonne-e-righe-selecting-columns-and-rows">Selezionare colonne e righe / Selecting columns and rows</h3>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>samples<span class="sc">$</span>reads</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>samples<span class="sc">$</span>reads</span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>samples[<span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>, ]</span>
 <span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>samples[, <span class="fu">c</span>(<span class="st">"sample_id"</span>, <span class="st">"reads"</span>, <span class="st">"shannon"</span>)]</span>
 <span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>samples[samples<span class="sc">$</span>group <span class="sc">==</span> <span class="st">"control"</span>, ]</span>
 <span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>samples[<span class="sc">!</span><span class="fu">is.na</span>(samples<span class="sc">$</span>reads) <span class="sc">&amp;</span> samples<span class="sc">$</span>reads <span class="sc">&gt;=</span> <span class="dv">12000</span>, ]</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
 <div class="lang-block lang-it">
 <p>Nella forma <code>tabella[righe, colonne]</code>, la virgola separa le due dimensioni:</p>
 <ul>
@@ -1016,12 +986,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="riassunti-e-na-summaries-and-na" class="level3">
 <h3 class="anchored" data-anchor-id="riassunti-e-na-summaries-and-na">Riassunti e <code>NA</code> / Summaries and <code>NA</code></h3>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(samples<span class="sc">$</span>reads)</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(samples<span class="sc">$</span>reads)</span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(samples<span class="sc">$</span>reads, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
 <span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="fu">median</span>(samples<span class="sc">$</span>reads, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span>
 <span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(samples<span class="sc">$</span>observed_asvs)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
 <div class="lang-block lang-it">
 <p>Il primo <code>mean()</code> restituisce <code>NA</code>, perché il vettore contiene un valore mancante. L’argomento <code>na.rm = TRUE</code> chiede di rimuovere gli <code>NA</code> durante il calcolo.</p>
 <p>Non aggiungere <code>na.rm = TRUE</code> senza riflettere: prima controlla quanti valori mancano e perché.</p>
@@ -1030,10 +998,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>The first <code>mean()</code> returns <code>NA</code> because the vector contains a missing value. The argument <code>na.rm = TRUE</code> asks R to remove <code>NA</code> values during the calculation.</p>
 <p>Do not add <code>na.rm = TRUE</code> without thinking: first check how many values are missing and why.</p>
 </div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(<span class="fu">is.na</span>(samples<span class="sc">$</span>reads))</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(<span class="fu">is.na</span>(samples<span class="sc">$</span>reads))</span>
 <span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>samples[<span class="fu">is.na</span>(samples<span class="sc">$</span>reads), ]</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
 <hr>
 </section>
 </section>
@@ -1041,10 +1007,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <h2 class="anchored" data-anchor-id="importare-e-salvare-dati-importing-and-saving-data">5. Importare e salvare dati / Importing and saving data</h2>
 <section id="directory-di-lavoro-e-progetto-rstudio-working-directory-and-rstudio-project" class="level3">
 <h3 class="anchored" data-anchor-id="directory-di-lavoro-e-progetto-rstudio-working-directory-and-rstudio-project">Directory di lavoro e progetto RStudio / Working directory and RStudio Project</h3>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">getwd</span>()</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">getwd</span>()</span>
 <span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="fu">list.files</span>()</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
 <div class="lang-block lang-it">
 <p><code>getwd()</code> mostra la directory di lavoro. I percorsi relativi vengono interpretati a partire da questa posizione.</p>
 <p>Per le analisi reali, apri il file <code>.Rproj</code> del progetto e usa percorsi relativi. Evita di iniziare ogni script con un percorso assoluto personale come <code>setwd("C:/Users/...")</code>: funzionerà soltanto sul tuo computer.</p>
@@ -1096,8 +1060,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="creare-un-file-tabulare-di-esercitazione-creating-a-practice-table" class="level3">
 <h3 class="anchored" data-anchor-id="creare-un-file-tabulare-di-esercitazione-creating-a-practice-table">Creare un file tabulare di esercitazione / Creating a practice table</h3>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">dir.create</span>(<span class="st">"r-lab-data"</span>, <span class="at">showWarnings =</span> <span class="cn">FALSE</span>)</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">dir.create</span>(<span class="st">"r-lab-data"</span>, <span class="at">showWarnings =</span> <span class="cn">FALSE</span>)</span>
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a><span class="fu">write.table</span>(</span>
 <span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>  samples,</span>
@@ -1109,7 +1072,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb22-10"><a href="#cb22-10" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb22-11"><a href="#cb22-11" aria-hidden="true" tabindex="-1"></a><span class="fu">file.exists</span>(<span class="st">"r-lab-data/samples.tsv"</span>)</span>
 <span id="cb22-12"><a href="#cb22-12" aria-hidden="true" tabindex="-1"></a><span class="fu">list.files</span>(<span class="st">"r-lab-data"</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
 <div class="lang-block lang-it">
 <p>Il file TSV è testo semplice con colonne separate da tabulazioni. <code>row.names = FALSE</code> evita di aggiungere una colonna artificiale con i numeri delle righe.</p>
 </div>
@@ -1119,8 +1081,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="importare-con-readr-importing-with-readr" class="level3">
 <h3 class="anchored" data-anchor-id="importare-con-readr-importing-with-readr">Importare con <code>readr</code> / Importing with <code>readr</code></h3>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(readr)</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(readr)</span>
 <span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>samples_imported <span class="ot">&lt;-</span> <span class="fu">read_tsv</span>(</span>
 <span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>  <span class="st">"r-lab-data/samples.tsv"</span>,</span>
@@ -1129,19 +1090,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a>samples_imported</span>
 <span id="cb23-9"><a href="#cb23-9" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(samples_imported)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
 <div class="lang-block lang-it">
 <p><code>library(readr)</code> carica il pacchetto nella sessione. Una forma alternativa, utile quando vogliamo indicare chiaramente la provenienza della funzione, è:</p>
 </div>
 <div class="lang-block lang-en">
 <p><code>library(readr)</code> loads the package into the session. An alternative form, useful when we want to state clearly where a function comes from, is:</p>
 </div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>samples_imported <span class="ot">&lt;-</span> readr<span class="sc">::</span><span class="fu">read_tsv</span>(</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>samples_imported <span class="ot">&lt;-</span> readr<span class="sc">::</span><span class="fu">read_tsv</span>(</span>
 <span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">"r-lab-data/samples.tsv"</span>,</span>
 <span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">show_col_types =</span> <span class="cn">FALSE</span></span>
 <span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
 <div class="lang-block lang-it">
 <p>La sintassi <code>pacchetto::funzione()</code> usa una funzione senza caricare tutto il pacchetto.</p>
 <p>Durante il corso i pacchetti richiesti sono già installati nell’ambiente Conda. <code>install.packages()</code> installa un pacchetto una volta; <code>library()</code> lo carica in ogni nuova sessione. Non reinstallare i pacchetti all’inizio di ogni script.</p>
@@ -1153,11 +1111,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="salvare-un-oggetto-r-saving-an-r-object" class="level3">
 <h3 class="anchored" data-anchor-id="salvare-un-oggetto-r-saving-an-r-object">Salvare un oggetto R / Saving an R object</h3>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="fu">saveRDS</span>(samples, <span class="st">"r-lab-data/samples.rds"</span>)</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="fu">saveRDS</span>(samples, <span class="st">"r-lab-data/samples.rds"</span>)</span>
 <span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>samples_from_rds <span class="ot">&lt;-</span> <span class="fu">readRDS</span>(<span class="st">"r-lab-data/samples.rds"</span>)</span>
 <span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a><span class="fu">identical</span>(samples, samples_from_rds)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
 <div class="lang-block lang-it">
 <p><code>saveRDS()</code> conserva un singolo oggetto R, incluse classi e attributi. È il formato che incontrerai spesso per oggetti complessi come quelli di <code>phyloseq</code>.</p>
 </div>
@@ -1245,19 +1201,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </table>
 <p>The native pipe <code>|&gt;</code> passes the result of one line to the next function.</p>
 </div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <section id="filtrare-e-scegliere-colonne-filtering-and-selecting-columns" class="level3">
 <h3 class="anchored" data-anchor-id="filtrare-e-scegliere-colonne-filtering-and-selecting-columns">Filtrare e scegliere colonne / Filtering and selecting columns</h3>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>high_depth <span class="ot">&lt;-</span> samples <span class="sc">|&gt;</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>high_depth <span class="ot">&lt;-</span> samples <span class="sc">|&gt;</span></span>
 <span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(reads), reads <span class="sc">&gt;=</span> <span class="dv">12000</span>) <span class="sc">|&gt;</span></span>
 <span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(sample_id, group, site, reads, shannon) <span class="sc">|&gt;</span></span>
 <span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">arrange</span>(<span class="fu">desc</span>(reads))</span>
 <span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a>high_depth</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
 <div class="lang-block lang-it">
 <p>Leggi il codice dall’alto verso il basso:</p>
 <ol type="1">
@@ -1283,12 +1235,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="creare-una-colonna-creating-a-column" class="level3">
 <h3 class="anchored" data-anchor-id="creare-una-colonna-creating-a-column">Creare una colonna / Creating a column</h3>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>samples_with_ratio <span class="ot">&lt;-</span> samples <span class="sc">|&gt;</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a>samples_with_ratio <span class="ot">&lt;-</span> samples <span class="sc">|&gt;</span></span>
 <span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">asvs_per_1000_reads =</span> observed_asvs <span class="sc">/</span> reads <span class="sc">*</span> <span class="dv">1000</span>)</span>
 <span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a>samples_with_ratio</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
 <div class="lang-block lang-it">
 <p><code>mutate()</code> crea una nuova colonna senza modificare l’oggetto originale, perché il risultato viene assegnato a un nome nuovo.</p>
 </div>
@@ -1298,8 +1248,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="riassumere-per-gruppo-summarising-by-group" class="level3">
 <h3 class="anchored" data-anchor-id="riassumere-per-gruppo-summarising-by-group">Riassumere per gruppo / Summarising by group</h3>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>group_summary <span class="ot">&lt;-</span> samples <span class="sc">|&gt;</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a>group_summary <span class="ot">&lt;-</span> samples <span class="sc">|&gt;</span></span>
 <span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(group) <span class="sc">|&gt;</span></span>
 <span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(</span>
 <span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">n_samples =</span> <span class="fu">n</span>(),</span>
@@ -1310,7 +1259,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb29-9"><a href="#cb29-9" aria-hidden="true" tabindex="-1"></a>  )</span>
 <span id="cb29-10"><a href="#cb29-10" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb29-11"><a href="#cb29-11" aria-hidden="true" tabindex="-1"></a>group_summary</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
 <div class="lang-block lang-it">
 <p><code>group_by(group)</code> non calcola ancora nulla: indica che il riepilogo successivo deve essere eseguito separatamente per ogni gruppo.</p>
 <p>Controlla sempre se il numero di campioni e i valori mancanti corrispondono alle aspettative prima di interpretare le medie.</p>
@@ -1370,8 +1318,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>scales, labels, and themes modify the presentation.</li>
 </ol>
 </div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
 <span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>p <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(</span>
 <span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a>  samples,</span>
@@ -1386,7 +1333,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb30-13"><a href="#cb30-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span>
 <span id="cb30-14"><a href="#cb30-14" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb30-15"><a href="#cb30-15" aria-hidden="true" tabindex="-1"></a>p</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
 <div class="lang-block lang-it">
 <p>Dentro <code>aes()</code> colleghiamo colonne del data frame a proprietà visive:</p>
 <ul>
@@ -1407,8 +1353,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <section id="salvare-il-grafico-saving-the-plot" class="level3">
 <h3 class="anchored" data-anchor-id="salvare-il-grafico-saving-the-plot">Salvare il grafico / Saving the plot</h3>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="fu">dir.create</span>(<span class="st">"figures"</span>, <span class="at">showWarnings =</span> <span class="cn">FALSE</span>)</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="fu">dir.create</span>(<span class="st">"figures"</span>, <span class="at">showWarnings =</span> <span class="cn">FALSE</span>)</span>
 <span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsave</span>(</span>
 <span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">filename =</span> <span class="st">"figures/reads-vs-asvs.png"</span>,</span>
@@ -1417,7 +1362,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb31-7"><a href="#cb31-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">height =</span> <span class="dv">5</span>,</span>
 <span id="cb31-8"><a href="#cb31-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">dpi =</span> <span class="dv">300</span></span>
 <span id="cb31-9"><a href="#cb31-9" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
 <div class="lang-block lang-it">
 <p>Salvare il grafico via codice rende riproducibili nome, dimensioni e risoluzione. Il file viene scritto nella directory indicata dal percorso relativo.</p>
 </div>
@@ -1545,9 +1489,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <li>the result of <code>sessionInfo()</code> if the problem concerns packages or versions.</li>
 </ol>
 </div>
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sessionInfo</span>()</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sessionInfo</span>()</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <hr>
 </section>
 <section id="esercizio-finale-final-exercise" class="level2">
@@ -1588,8 +1530,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </div>
 <div id="callout-11" class="callout-11-contents callout-collapse collapse">
 <div class="callout-body-container callout-body">
-<div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>complete_samples <span class="ot">&lt;-</span> samples <span class="sc">|&gt;</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a>complete_samples <span class="ot">&lt;-</span> samples <span class="sc">|&gt;</span></span>
 <span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="sc">!</span><span class="fu">is.na</span>(reads)) <span class="sc">|&gt;</span></span>
 <span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(sample_id, group, reads, observed_asvs, shannon) <span class="sc">|&gt;</span></span>
 <span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">mutate</span>(<span class="at">thousands_reads =</span> reads <span class="sc">/</span> <span class="dv">1000</span>)</span>
@@ -1618,7 +1559,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb33-27"><a href="#cb33-27" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb33-28"><a href="#cb33-28" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb33-29"><a href="#cb33-29" aria-hidden="true" tabindex="-1"></a><span class="fu">file.exists</span>(<span class="st">"r-lab-data/final-summary.tsv"</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
-</div>
 </div>
 </div>
 </div>

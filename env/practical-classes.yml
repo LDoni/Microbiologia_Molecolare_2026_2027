@@ -9,4 +9,11 @@ dependencies:
   - multiqc
   - r-base
   - r-vegan
+  - r-ggplot2
+  - r-dplyr
+  - r-readr
+  - r-maps
+  - r-ggrepel
+  - r-ggside
   - bioconductor-phyloseq
+  - bioconductor-metagenomeseq

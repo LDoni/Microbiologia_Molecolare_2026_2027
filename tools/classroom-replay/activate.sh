@@ -12,7 +12,12 @@ case ":$PATH:" in
   *) PATH="$_micromol_replay_dir/student-bin:$PATH" ;;
 esac
 export PATH
-export MICROMOL_LAB01_READS="${MICROMOL_LAB01_READS:-$_micromol_project/raw_fastqc}"
+MICROMOL_LAB01_READS="${MICROMOL_LAB01_READS:-$_micromol_project/raw_fastqc}"
+case "$MICROMOL_LAB01_READS" in
+  /*) ;;
+  *) MICROMOL_LAB01_READS="$_micromol_project/$MICROMOL_LAB01_READS" ;;
+esac
+export MICROMOL_LAB01_READS
 export CLASSROOM_REPLAY_DURATION="${CLASSROOM_REPLAY_DURATION:-0}"
 hash -r
 unset _micromol_replay_dir _micromol_project _micromol_path

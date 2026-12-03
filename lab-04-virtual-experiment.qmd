@@ -34,7 +34,7 @@ coverage &lt;- vapply(pairs, function(p) {
   sum(rowSums(m[, p, drop=FALSE] == 1, na.rm=TRUE) &gt; 0)
 }, integer(1))
 max(coverage)
-paste(pairs[[which.max(coverage)]], collapse=" + ")</code></pre><p class="mm-decision-task" data-mm-revision="1"><strong><span class="lang-it">Da verificare:</span><span class="lang-en">Your task:</span></strong> <span class="lang-it">Calcola la percentuale di interazioni positive e identifica una coppia di fagi con copertura massima. Registra quanti isolati rimangono scoperti.</span><span class="lang-en">Calculate the positive-interaction percentage and identify a maximum-coverage phage pair. Record how many isolates remain uncovered.</span></p>
+vapply(pairs[coverage == max(coverage)], paste, character(1), collapse=" + ")</code></pre><p class="mm-decision-task" data-mm-revision="1"><strong><span class="lang-it">Da verificare:</span><span class="lang-en">Your task:</span></strong> <span class="lang-it">Calcola la percentuale di interazioni positive e identifica una coppia di fagi con copertura massima. Registra quanti isolati rimangono scoperti.</span><span class="lang-en">Calculate the positive-interaction percentage and identify a maximum-coverage phage pair. Record how many isolates remain uncovered.</span></p>
 </div>
 </details>
 
@@ -45,14 +45,26 @@ paste(pairs[[which.max(coverage)]], collapse=" + ")</code></pre><p class="mm-dec
 cocktails &lt;- read.csv("data-curation/lab04/derived/minimum_covering_cocktails.csv")
 str(pair_table)
 head(pair_table)
-head(cocktails)</code></pre><p class="mm-decision-task" data-mm-revision="1"><strong><span class="lang-it">Da verificare:</span><span class="lang-en">Your task:</span></strong> <span class="lang-it">Confronta la copertura massima di una coppia (4/8) con quella delle combinazioni minime complete (6 fagi). Spiega perché scegliere i due fagi con la maggiore copertura individuale non garantisce una copertura complementare.</span><span class="lang-en">Compare the best pair (4/8) with minimum complete combinations (six phages). Explain why selecting the two broadest individual host ranges does not guarantee complementary coverage.</span></p>
+head(cocktails)</code></pre><figure>
+<img src="figures/lab04/lab04_pairwise_coverage.svg" alt="Isolati coperti da ciascuna coppia di fagi / Isolates covered by each phage pair">
+<figcaption><span class="lang-it">Ogni cella indica quanti degli otto isolati risultano coperti da almeno uno dei due fagi, dalla tabella verificata.</span><span class="lang-en">Each cell shows how many of the eight isolates are covered by at least one of the two phages, from the verified table.</span></figcaption>
+</figure><p class="mm-decision-task" data-mm-revision="1"><strong><span class="lang-it">Da verificare:</span><span class="lang-en">Your task:</span></strong> <span class="lang-it">Confronta la copertura massima di una coppia (4/8) con quella delle combinazioni minime complete (6 fagi). Spiega perché scegliere i due fagi con la maggiore copertura individuale non garantisce una copertura complementare.</span><span class="lang-en">Compare the best pair (4/8) with minimum complete combinations (six phages). Explain why selecting the two broadest individual host ranges does not guarantee complementary coverage.</span></p>
 </div>
 </details>
 
 <details class="mission-card" data-evidence="3">
 <summary><span class="lang-it">4. CRISPR-Cas</span><span class="lang-en">4. CRISPR-Cas</span><span class="mission-duration">40 min</span></summary>
 <div class="mission-body">
-<p><span class="lang-it">PA14/DMS3 è un sistema distinto da Klebsiella. Leggi lo studio primario e identifica spacer, protospacer, PAM e seed. Distingui DMS3 e DMS3vir.</span><span class="lang-en">PA14/DMS3 is separate from Klebsiella. Read the primary study and identify spacer, protospacer, PAM and seed. Distinguish DMS3 and DMS3vir.</span></p><a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3486085/">Cady et al. 2012 · primary study and published figures</a> · <a href="https://www.ncbi.nlm.nih.gov/nuccore/NC_008463.1">PA14</a> · <a href="https://www.ncbi.nlm.nih.gov/nuccore/NC_008717.1">DMS3</a><p class="mm-decision-task" data-mm-revision="1"><strong><span class="lang-it">Da verificare:</span><span class="lang-en">Your task:</span></strong> <span class="lang-it">Distingui il risultato sperimentale pubblicato dalle informazioni che non sono state verificate nelle sequenze. Che cosa può essere discusso senza inventare un match spacer-protospacer?</span><span class="lang-en">Distinguish published experimental results from sequence features that were not independently validated. What can you discuss without inventing a spacer-protospacer match?</span></p>
+<p><span class="lang-it">PA14/DMS3 è un sistema distinto da Klebsiella. Apri la lettura locale indicata sotto e identifica spacer, protospacer, PAM e seed. Distingui DMS3 e DMS3vir.</span><span class="lang-en">PA14/DMS3 is separate from Klebsiella. Open the local reading below and identify spacer, protospacer, PAM and seed. Distinguish DMS3 and DMS3vir.</span></p><p><code class="lesson-file">materials/lab04/cady-2012-reading.md</code> · <a href="https://doi.org/10.1128/JB.01184-12">Cady et al. 2012</a></p><figure>
+<table class="table">
+<caption><span class="lang-it">Saggio di placche con DMS3 originale nel sistema PA14, da Cady et al. (2012), tabella 2.</span><span class="lang-en">Plaque assay with wild-type DMS3 in the PA14 system, from Cady et al. (2012), Table 2.</span></caption>
+<thead><tr><th scope="col"><span class="lang-it">Condizione di PA14</span><span class="lang-en">PA14 condition</span></th><th scope="col"><span class="lang-it">Placche osservate</span><span class="lang-en">Plaques observed</span></th></tr></thead>
+<tbody><tr><th scope="row"><span class="lang-it">CRISPR-Cas intatto</span><span class="lang-en">Intact CRISPR-Cas</span></th><td><span class="lang-it">Sì</span><span class="lang-en">Yes</span></td></tr>
+<tr><th scope="row"><span class="lang-it">CRISPR-Cas inattivo</span><span class="lang-en">Inactive CRISPR-Cas</span></th><td><span class="lang-it">Sì</span><span class="lang-en">Yes</span></td></tr></tbody>
+</table>
+<figcaption><span class="lang-it">Confronta le due condizioni. Che cosa puoi concludere sull’inibizione di DMS3 in questo saggio?</span><span class="lang-en">Compare the two conditions. What can you conclude about DMS3 inhibition in this assay?</span></figcaption>
+</figure>
+<p class="mm-decision-task" data-mm-revision="1"><strong><span class="lang-it">Da verificare:</span><span class="lang-en">Your task:</span></strong> <span class="lang-it">Distingui il risultato sperimentale pubblicato dalle informazioni che non sono state verificate nelle sequenze. Che cosa può essere discusso senza inventare un match spacer-protospacer?</span><span class="lang-en">Distinguish published experimental results from sequence features that were not independently validated. What can you discuss without inventing a spacer-protospacer match?</span></p>
 </div>
 </details>
 

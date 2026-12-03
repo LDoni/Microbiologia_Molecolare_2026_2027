@@ -29,6 +29,7 @@ Miniforge3-Linux-x86_64.sh
 /scientific-pack/
 /reports/*
 !/reports/site_publication.md
+!/reports/final_classroom_readiness_2026.md
 /*Case_Pack.zip
 /*Scientific_Pack*.zip
 /*Design_Pack*.zip
@@ -54,6 +55,30 @@ Miniforge3-Linux-x86_64.sh
 /.aws/
 /.codex/
 
-# Instructor-provided data and prepared AmpWrap test output.
-/raw_fastqc/
-/short_test_output/
+# Only the fixed LAB 01 student data and reports are tracked.
+# Other inputs, logs and outputs under these directories stay local.
+/raw_fastqc/*
+!/raw_fastqc/S1_10_L001_R1_001.fastq.gz
+!/raw_fastqc/S1_10_L001_R2_001.fastq.gz
+!/raw_fastqc/S2_11_L001_R1_001.fastq.gz
+!/raw_fastqc/S2_11_L001_R2_001.fastq.gz
+/short_test_output/*
+!/short_test_output/results/
+/short_test_output/results/*
+!/short_test_output/results/final_report.txt
+!/short_test_output/results/ASVs_counts.tsv
+!/short_test_output/results/ASVs_taxonomy.tsv
+!/short_test_output/results/read-count-tracking.tsv
+
+# Classroom-only material and student work are outside the Pages artifact.
+/_site/raw_fastqc/
+/_site/short_test_output/
+/_site/materials/
+/_site/data-curation/
+/_site/downloads/
+/_site/scripts/
+/_site/tools/
+/r-lab-data/
+/Rplots.pdf
+/.conda/
+/micromol_revision_*.zip

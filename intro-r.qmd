@@ -2,11 +2,6 @@
 title: "Introduzione a R e RStudio / Introduction to R and RStudio"
 subtitle: "Una lezione pratica di 60 minuti per chi parte da zero / A 60-minute practical lesson for complete beginners"
 description: "Script, oggetti, vettori, data frame, valori mancanti, importazione, dplyr, grafici e riproducibilita."
-execute:
-  eval: false
-  echo: true
-  warning: false
-  message: false
 toc-depth: 2
 ---
 
@@ -103,7 +98,7 @@ Open the Ubuntu terminal, activate the course environment, and start RStudio. On
 :::
 
 ```bash
-conda activate metabarcoding-phd
+conda activate micromol-aula
 rstudio
 ```
 
@@ -125,18 +120,18 @@ Nella **console di RStudio**, esegui:
 In the **RStudio console**, run:
 :::
 
-```{r}
+```r
 R.version.string
 Sys.which(c("R", "Rscript"))
 .libPaths()
 ```
 
 ::: {.lang-block .lang-it}
-I percorsi dovrebbero appartenere all'ambiente `metabarcoding-phd`. Se non è così, chiudi RStudio, attiva nuovamente Conda nel terminale e riaprilo.
+I percorsi dovrebbero appartenere all'ambiente `micromol-aula`. Se non è così, chiudi RStudio, attiva nuovamente Conda nel terminale e riaprilo.
 :::
 
 ::: {.lang-block .lang-en}
-The paths should belong to the `metabarcoding-phd` environment. If they do not, close RStudio, activate Conda again in the terminal, and reopen it.
+The paths should belong to the `micromol-aula` environment. If they do not, close RStudio, activate Conda again in the terminal, and reopen it.
 :::
 
 ---
@@ -177,7 +172,7 @@ Scrivi nello script:
 Write this in the script:
 :::
 
-```{r}
+```r
 # La mia prima riga di R
 2 + 3
 ```
@@ -228,7 +223,7 @@ The console is useful for testing, but the script is the analysis protocol. Save
 
 ### Usare R come calcolatrice / Using R as a calculator
 
-```{r}
+```r
 10 + 5
 10 - 5
 10 * 5
@@ -247,7 +242,7 @@ Parentheses make the order of operations explicit. R ignores most spaces, but us
 
 ### Creare un oggetto con `<-` / Creating an object with `<-`
 
-```{r}
+```r
 sequencing_depth <- 15200
 sequencing_depth
 ```
@@ -264,7 +259,7 @@ The `<-` operator assigns the value on the right to the name on the left. The ob
 A clear name describes its content. Use letters, numbers, and underscores; do not begin with a number or include spaces.
 :::
 
-```{r}
+```r
 sample_name <- "S01"
 passed_qc <- TRUE
 ```
@@ -279,7 +274,7 @@ R is case-sensitive: `sample_name`, `Sample_name`, and `SAMPLE_NAME` are differe
 
 ### Chiamare una funzione / Calling a function
 
-```{r}
+```r
 sqrt(16)
 round(3.14159, digits = 2)
 ```
@@ -304,7 +299,7 @@ A function receives one or more **arguments** inside parentheses and returns a r
 To read the documentation:
 :::
 
-```{r}
+```r
 ?round
 args(round)
 ```
@@ -333,7 +328,7 @@ Un **vettore** contiene più valori dello stesso tipo. La funzione `c()` combina
 A **vector** contains multiple values of the same type. The `c()` function combines values.
 :::
 
-```{r}
+```r
 reads <- c(15200, 9800, 12400, 17100, NA, 14300)
 sample_ids <- c("S01", "S02", "S03", "S04", "S05", "S06")
 treatment <- c("control", "control", "control", "treatment", "treatment", "treatment")
@@ -341,7 +336,7 @@ treatment <- c("control", "control", "control", "treatment", "treatment", "treat
 
 ### Ispezionare un vettore / Inspecting a vector
 
-```{r}
+```r
 reads
 length(reads)
 class(reads)
@@ -376,7 +371,7 @@ The classes we will encounter most often are:
 
 ### Operazioni vettoriali / Vectorised operations
 
-```{r}
+```r
 reads / 1000
 reads >= 12000
 reads == 9800
@@ -418,7 +413,7 @@ Pay attention to operators:
 
 ### Selezionare elementi con `[]` / Selecting elements with `[]`
 
-```{r}
+```r
 reads[1]
 reads[2:4]
 reads[c(1, 4, 6)]
@@ -437,7 +432,7 @@ Square brackets select elements. R counts positions beginning at **1**, not 0.
 Logical selection keeps elements for which the condition is `TRUE`. Because one element is `NA`, its corresponding comparison is also `NA`.
 :::
 
-```{r}
+```r
 is.na(reads)
 sum(is.na(reads))
 reads[!is.na(reads) & reads >= 12000]
@@ -475,7 +470,7 @@ A **data frame** is a table in which:
 We will create a small table of microbiological samples.
 :::
 
-```{r}
+```r
 samples <- data.frame(
   sample_id = sample_ids,
   group = treatment,
@@ -490,7 +485,7 @@ samples
 
 ### Conoscere la struttura prima di analizzare / Inspecting structure before analysis
 
-```{r}
+```r
 dim(samples)
 names(samples)
 head(samples)
@@ -528,7 +523,7 @@ Before any analysis, run at least `dim()`, `names()`, and `str()`.
 
 ### Selezionare colonne e righe / Selecting columns and rows
 
-```{r}
+```r
 samples$reads
 samples[1:3, ]
 samples[, c("sample_id", "reads", "shannon")]
@@ -558,7 +553,7 @@ The `$` symbol extracts a column by name.
 
 ### Riassunti e `NA` / Summaries and `NA`
 
-```{r}
+```r
 mean(samples$reads)
 mean(samples$reads, na.rm = TRUE)
 median(samples$reads, na.rm = TRUE)
@@ -577,7 +572,7 @@ The first `mean()` returns `NA` because the vector contains a missing value. The
 Do not add `na.rm = TRUE` without thinking: first check how many values are missing and why.
 :::
 
-```{r}
+```r
 sum(is.na(samples$reads))
 samples[is.na(samples$reads), ]
 ```
@@ -588,7 +583,7 @@ samples[is.na(samples$reads), ]
 
 ### Directory di lavoro e progetto RStudio / Working directory and RStudio Project
 
-```{r}
+```r
 getwd()
 list.files()
 ```
@@ -635,7 +630,7 @@ project/
 
 ### Creare un file tabulare di esercitazione / Creating a practice table
 
-```{r}
+```r
 dir.create("r-lab-data", showWarnings = FALSE)
 
 write.table(
@@ -660,7 +655,7 @@ A TSV file is plain text with columns separated by tabs. `row.names = FALSE` pre
 
 ### Importare con `readr` / Importing with `readr`
 
-```{r}
+```r
 library(readr)
 
 samples_imported <- read_tsv(
@@ -680,7 +675,7 @@ str(samples_imported)
 `library(readr)` loads the package into the session. An alternative form, useful when we want to state clearly where a function comes from, is:
 :::
 
-```{r}
+```r
 samples_imported <- readr::read_tsv(
   "r-lab-data/samples.tsv",
   show_col_types = FALSE
@@ -701,7 +696,7 @@ During the course, the required packages are already installed in the Conda envi
 
 ### Salvare un oggetto R / Saving an R object
 
-```{r}
+```r
 saveRDS(samples, "r-lab-data/samples.rds")
 samples_from_rds <- readRDS("r-lab-data/samples.rds")
 identical(samples, samples_from_rds)
@@ -749,13 +744,13 @@ La pipe nativa `|>` passa il risultato di una riga alla funzione successiva.
 The native pipe `|>` passes the result of one line to the next function.
 :::
 
-```{r}
+```r
 library(dplyr)
 ```
 
 ### Filtrare e scegliere colonne / Filtering and selecting columns
 
-```{r}
+```r
 high_depth <- samples |>
   filter(!is.na(reads), reads >= 12000) |>
   select(sample_id, group, site, reads, shannon) |>
@@ -790,7 +785,7 @@ Each line of the pipe should represent one understandable step.
 
 ### Creare una colonna / Creating a column
 
-```{r}
+```r
 samples_with_ratio <- samples |>
   mutate(asvs_per_1000_reads = observed_asvs / reads * 1000)
 
@@ -807,7 +802,7 @@ samples_with_ratio
 
 ### Riassumere per gruppo / Summarising by group
 
-```{r}
+```r
 group_summary <- samples |>
   group_by(group) |>
   summarise(
@@ -865,7 +860,7 @@ In `ggplot2`, we build a plot by adding layers with `+`:
 3. scales, labels, and themes modify the presentation.
 :::
 
-```{r}
+```r
 library(ggplot2)
 
 p <- ggplot(
@@ -905,7 +900,7 @@ Inside `aes()`, we connect data-frame columns to visual properties:
 
 ### Salvare il grafico / Saving the plot
 
-```{r}
+```r
 dir.create("figures", showWarnings = FALSE)
 
 ggsave(
@@ -973,7 +968,7 @@ When asking for help, provide:
 4. the result of `sessionInfo()` if the problem concerns packages or versions.
 :::
 
-```{r}
+```r
 sessionInfo()
 ```
 
@@ -1008,7 +1003,7 @@ Inspect the result after every step.
 :::
 
 ::: {.callout-tip title="Soluzione / Solution" collapse="true"}
-```{r}
+```r
 complete_samples <- samples |>
   filter(!is.na(reads)) |>
   select(sample_id, group, reads, observed_asvs, shannon) |>
