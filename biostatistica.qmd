@@ -15,7 +15,7 @@ Il dataset iniziale contiene **17 campioni e 1.312 ASV**: 15 campioni ambientali
 
 <figure>
 <img src="figures/biostatistica/02-transect.png" alt="Stazioni SEA4BLUE lungo l'Atlantico settentrionale nelle zone ANW, ANC e ANE">
-<figcaption>Transetto dal <a href="https://ebosi.github.io/phd-microbiome-2026/biostatistica.html">corso SEA4BLUE originale</a>. La linea collega le stazioni in ordine di campionamento; non indica una corrente marina misurata.</figcaption>
+<figcaption>Stazioni di campionamento del transetto SEA4BLUE. La linea collega le stazioni in ordine di campionamento; non indica una corrente marina misurata.</figcaption>
 </figure>
 
 L'oggetto `phyloseq` tiene insieme conteggi, assegnazioni tassonomiche e metadati. Gli identificativi devono corrispondere: due tabelle con 15 righe non sono automaticamente nello stesso ordine.

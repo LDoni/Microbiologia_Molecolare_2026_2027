@@ -203,16 +203,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <h1 id="lab03-unindagine-con-i-genomi">LAB03 · Un’indagine con i genomi</h1>
 <p class="lesson-lead">
-Due persone hanno mangiato nello stesso ristorante. Gli isolati raccolti da pazienti, alimenti e superfici si assomigliano davvero? Useremo i file di sequenziamento, le statistiche degli assembly e le distanze genomiche per valutare le ipotesi.
+Due persone si sono sentite male dopo aver mangiato nello stesso ristorante e si sono presentate in ospedale con disturbi gastrointestinali. I Carabinieri dei NAS hanno quindi ispezionato il ristorante e fatto prelevare campioni di alimenti e superfici. Il laboratorio ha isolato ceppi di <em>E. coli</em> sia dai campioni clinici sia da quelli del ristorante. Quali ceppi del ristorante sono più simili a quelli dei pazienti?
 </p>
-<div class="lesson-overview">
-Terminale Linux e RStudio · Lavoro a coppie
-<p>
-Al termine saprai riconoscere gli input e gli output di un’analisi genomica, leggere un report di assembly e costruire una conclusione che distingua osservazioni e interpretazione.
-</p>
-</div>
-<h2 id="prima-di-cominciare-unindagine-genomica-ed-epidemiologica" class="anchored">Prima di cominciare: un’indagine genomica ed epidemiologica</h2>
-<p>Un’indagine confronta isolati ottenuti da campioni differenti. La sola identificazione della specie non basta a stabilire una relazione tra i campioni. Il sequenziamento produce reads; un assembly le rappresenta attraverso sequenze continue chiamate contig. Le metriche di qualità descrivono il risultato, mentre il confronto delle posizioni genomiche permette di misurare differenze fra isolati.</p>
+<h2 id="gli-strumenti-dellindagine" class="anchored">Gli strumenti dell’indagine</h2>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -221,35 +214,36 @@ Al termine saprai riconoscere gli input e gli output di un’analisi genomica, l
 <thead>
 <tr class="header">
 <th>Strumento o risultato</th>
-<th>Che cosa osserverai</th>
+<th>A che cosa serve</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td>FastQC e MultiQC</td>
-<td>Qualità e caratteristiche dei file FASTQ</td>
+<td>FastQC</td>
+<td>Controlla ogni file FASTQ e mostra, fra le altre misure, come cambia la qualità delle basi lungo le letture.</td>
 </tr>
 <tr class="even">
+<td>MultiQC</td>
+<td>Riunisce i report di FastQC in una pagina per confrontare i file dei diversi campioni.</td>
+</tr>
+<tr class="odd">
 <td>SPAdes</td>
-<td>Il passaggio illustrativo dalle reads ai contig</td>
-</tr>
-<tr class="odd">
-<td>QUAST</td>
-<td>Numero di contig, lunghezza totale, N50 e contenuto GC</td>
+<td>Ricostruisce tratti di genoma, chiamati <em>contig</em>, a partire dalle letture. Il comando d’aula restituisce un assembly già preparato.</td>
 </tr>
 <tr class="even">
-<td>Matrice core-SNP</td>
-<td>Differenze nelle posizioni confrontabili fra coppie di isolati</td>
+<td>QUAST</td>
+<td>Descrive l’assembly misurando quanti contig contiene, la loro lunghezza totale, l’N50 e la percentuale di basi G e C. Il comando d’aula restituisce il report preparato.</td>
 </tr>
 <tr class="odd">
+<td>Matrice core-SNP</td>
+<td>Per ogni coppia di isolati indica in quante posizioni confrontabili del genoma comune le basi differiscono.</td>
+</tr>
+<tr class="even">
 <td>Albero filogenetico</td>
-<td>Rappresentazione delle relazioni tra isolati</td>
+<td>Rappresenta le relazioni di parentela stimate dai dati genomici. I punti in cui i rami si uniscono indicano antenati comuni stimati.</td>
 </tr>
 </tbody>
 </table>
-<p>Le informazioni genomiche non identificano da sole l’origine di una contaminazione. Per questo apriremo anche il registro dei campioni e le informazioni sui pasti. L’obiettivo è trovare la pista più compatibile con le evidenze del fascicolo.</p>
-<h2 id="preparare-la-postazione" class="anchored">Preparare la postazione</h2>
-<p>Il sito contiene istruzioni, figure e domande. I comandi vanno eseguiti nel <strong>terminale Linux del PC</strong>; i blocchi R nello <strong>script aperto in RStudio</strong>. Tutti i file sono già nella cartella del corso. Mantieni aperto il gestore file: servirà per aprire i report HTML e vedere dove vengono scritti i risultati.</p>
 <p>Riprendiamo <code>pwd</code>, <code>ls</code>, <code>head</code> e i percorsi della lezione 1; in R useremo <code>read.csv()</code>, righe, colonne e piccoli vettori della lezione 2. Sono disponibili le <a href="./bash.html">schede Linux</a> e <a href="./intro-r.html">R</a> se non ricordi una sintassi.</p>
 <p>Apri <code>materials/lab03/scheda_indagine.md</code> in un editor di testo e salva una copia in <code>results/lab03/</code>, oppure usa un quaderno. Chi usa la tastiera nella coppia cambia dopo la pausa.</p>
 <div data-investigation="03">
@@ -257,8 +251,7 @@ Al termine saprai riconoscere gli input e gli output di un’analisi genomica, l
 <summary>1. Aprire il fascicolo</summary>
 <div class="mission-body">
 <h3 id="il-caso-e-la-domanda" class="anchored">Il caso e la domanda</h3>
-<p>Dopo un pasto nello stesso ristorante, due persone segnalano disturbi gastrointestinali. Il laboratorio ha isolato <em>E. coli</em> da campioni dei pazienti e da alcuni alimenti e punti dell’ambiente. Il pasto è il <strong>giorno 0</strong>. Il registro indica il momento del prelievo, non quello in cui è avvenuta un’eventuale contaminazione.</p>
-<p>Un <strong>isolato</strong> è la popolazione microbica ottenuta da un campione e considerata separatamente nelle analisi. Il nome della specie è un primo livello di identificazione: due isolati di <em>E. coli</em> possono avere genomi differenti. Il confronto genomico ci aiuta a distinguere isolati più o meno simili.</p>
+<p>Il pasto è il <strong>giorno 0</strong>. Le date del registro indicano quando sono stati prelevati i campioni.</p>
 <p><strong>Domanda di lavoro:</strong> quale candidato è più compatibile con gli isolati dei due pazienti, alla luce delle informazioni disponibili?</p>
 <h3 id="leggere-il-registro" class="anchored">Leggere il registro</h3>
 <table class="caption-top table">

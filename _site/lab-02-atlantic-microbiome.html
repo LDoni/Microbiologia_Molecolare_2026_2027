@@ -442,6 +442,44 @@ Impara a riconoscere la funzione dei pannelli: la loro posizione può cambiare. 
 </ul>
 <h3 id="analisi-in-r" class="anchored">Analisi in R</h3>
 <p>Questa pagina è volutamente statica: il codice serve da guida, ma i grafici sono già pronti e mostrati nel flusso della lezione.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Pacchetto R</th>
+<th>A che cosa serve</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>phyloseq</code></td>
+<td>Riunisce conteggi ASV, tassonomia e metadati e permette di selezionare campioni e varianti.</td>
+</tr>
+<tr class="even">
+<td><code>dplyr</code></td>
+<td>Seleziona, raggruppa e riassume le righe delle tabelle.</td>
+</tr>
+<tr class="odd">
+<td><code>ggplot2</code>, <code>ggrepel</code> e <code>ggside</code></td>
+<td>Il primo disegna i grafici, il secondo distanzia le etichette sovrapposte e il terzo aggiunge pannelli ai margini del grafico.</td>
+</tr>
+<tr class="even">
+<td><code>maps</code></td>
+<td>Fornisce i contorni geografici su cui disegniamo le stazioni del transetto.</td>
+</tr>
+<tr class="odd">
+<td><code>metagenomeSeq</code></td>
+<td>Calcola la normalizzazione CSS dei conteggi.</td>
+</tr>
+<tr class="even">
+<td><code>vegan</code></td>
+<td>Fornisce funzioni per confrontare le comunità, incluse le distanze di Bray–Curtis e l’ordinamento vincolato RDA.</td>
+</tr>
+</tbody>
+</table>
 <p>Il dataset è in <code>materials/Sea4Blue/</code>. Apri RStudio dalla cartella del corso.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Puliamo la sessione</span></span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="fu">rm</span>(<span class="at">list =</span> <span class="fu">ls</span>())</span>
@@ -640,7 +678,7 @@ Consiglio
 <span id="cb20-9"><a href="#cb20-9" aria-hidden="true" tabindex="-1"></a>phyloseq_obj_css <span class="ot">&lt;-</span> ps_css</span>
 <span id="cb20-10"><a href="#cb20-10" aria-hidden="true" tabindex="-1"></a>phyloseq_obj_css_round <span class="ot">&lt;-</span> ps_css_round</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <h3 id="alpha-diversity" class="anchored">Alpha diversity</h3>
-<p>In questa pagina teniamo la stessa logica della lezione originale: prima arrotondiamo i conteggi normalizzati, poi stimiamo la richness e infine la leggiamo lungo il transetto.</p>
+<p>Prima arrotondiamo i conteggi normalizzati, poi stimiamo la richness e infine la leggiamo lungo il transetto.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Arrotondiamo i conteggi normalizzati per la richness</span></span>
 <span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>phyloseq_obj_css_round <span class="ot">&lt;-</span> phyloseq_obj_css</span>
 <span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a><span class="fu">otu_table</span>(phyloseq_obj_css_round) <span class="ot">&lt;-</span> <span class="fu">round</span>(<span class="fu">otu_table</span>(phyloseq_obj_css), <span class="at">digits =</span> <span class="dv">0</span>)</span>
@@ -678,7 +716,7 @@ Consiglio
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Salviamo la richness nei metadata: ci servirà dopo</span></span>
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sample_data</span>(phyloseq_obj_css)<span class="sc">$</span>Richness <span class="ot">&lt;-</span> p1<span class="sc">$</span>data<span class="sc">$</span>value</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <h3 id="beta-diversity" class="anchored">Beta diversity</h3>
-<p>Qui ci fermiamo alla PCoA su Bray-Curtis. La lezione originale mostrava anche il controllo sulle dispersioni, ma in questa versione didattica lo togliamo per mantenere il flusso più lineare.</p>
+<p>La PCoA rappresenta su pochi assi le distanze di Bray–Curtis tra i campioni.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Calcoliamo l'ordinamento Bray-Curtis</span></span>
 <span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>otu.ord <span class="ot">&lt;-</span> <span class="fu">ordinate</span>(phyloseq_obj_css, <span class="st">"PCoA"</span>, <span class="at">distance =</span> <span class="st">"bray"</span>)</span>
 <span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a></span>
@@ -773,7 +811,6 @@ Consiglio
 <div class="callout-question" title="Cosa osservate?">
 <p>Le frecce della RDA vi suggeriscono una relazione più forte con la longitudine o con la richness?</p>
 </div>
-<p><a href="https://ebosi.github.io/phd-microbiome-2026/biostatistica.html">Lezione originale di biostatistica</a></p>
 </div>
 </details>
 </div>

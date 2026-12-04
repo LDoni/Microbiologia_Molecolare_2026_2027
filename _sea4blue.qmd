@@ -49,6 +49,15 @@ Che cosa serve a `phyloseq`?
 
 Questa pagina è volutamente statica: il codice serve da guida, ma i grafici sono già pronti e mostrati nel flusso della lezione.
 
+| Pacchetto R | A che cosa serve |
+|---|---|
+| `phyloseq` | Riunisce conteggi ASV, tassonomia e metadati e permette di selezionare campioni e varianti. |
+| `dplyr` | Seleziona, raggruppa e riassume le righe delle tabelle. |
+| `ggplot2`, `ggrepel` e `ggside` | Il primo disegna i grafici, il secondo distanzia le etichette sovrapposte e il terzo aggiunge pannelli ai margini del grafico. |
+| `maps` | Fornisce i contorni geografici su cui disegniamo le stazioni del transetto. |
+| `metagenomeSeq` | Calcola la normalizzazione CSS dei conteggi. |
+| `vegan` | Fornisce funzioni per confrontare le comunità, incluse le distanze di Bray–Curtis e l’ordinamento vincolato RDA. |
+
 Il dataset è in `materials/Sea4Blue/`. Apri RStudio dalla cartella del corso.
 
 ```r
@@ -265,7 +274,7 @@ phyloseq_obj_css_round <- ps_css_round
 
 ### Alpha diversity
 
-In questa pagina teniamo la stessa logica della lezione originale: prima arrotondiamo i conteggi normalizzati, poi stimiamo la richness e infine la leggiamo lungo il transetto.
+Prima arrotondiamo i conteggi normalizzati, poi stimiamo la richness e infine la leggiamo lungo il transetto.
 
 ```r
 # Arrotondiamo i conteggi normalizzati per la richness
@@ -309,7 +318,7 @@ sample_data(phyloseq_obj_css)$Richness <- p1$data$value
 
 ### Beta diversity
 
-Qui ci fermiamo alla PCoA su Bray-Curtis. La lezione originale mostrava anche il controllo sulle dispersioni, ma in questa versione didattica lo togliamo per mantenere il flusso più lineare.
+La PCoA rappresenta su pochi assi le distanze di Bray–Curtis tra i campioni.
 
 ```r
 # Calcoliamo l'ordinamento Bray-Curtis

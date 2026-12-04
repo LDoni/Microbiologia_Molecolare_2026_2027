@@ -321,8 +321,6 @@ La [scheda R e RStudio](intro-r.html) riassume i comandi e contiene altri piccol
 
 {{< include _sea4blue.qmd >}}
 
-[Lezione originale di biostatistica](https://ebosi.github.io/phd-microbiome-2026/biostatistica.html)
-
 ```{=html}
 </div>
 </details>

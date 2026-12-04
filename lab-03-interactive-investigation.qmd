@@ -8,30 +8,18 @@ title-block-style: none
 
 # LAB03 · Un'indagine con i genomi
 
-<p class="lesson-lead">Due persone hanno mangiato nello stesso ristorante. Gli isolati raccolti da pazienti, alimenti e superfici si assomigliano davvero? Useremo i file di sequenziamento, le statistiche degli assembly e le distanze genomiche per valutare le ipotesi.</p>
+<p class="lesson-lead">Due persone si sono sentite male dopo aver mangiato nello stesso ristorante e si sono presentate in ospedale con disturbi gastrointestinali. I Carabinieri dei NAS hanno quindi ispezionato il ristorante e fatto prelevare campioni di alimenti e superfici. Il laboratorio ha isolato ceppi di <em>E. coli</em> sia dai campioni clinici sia da quelli del ristorante. Quali ceppi del ristorante sono più simili a quelli dei pazienti?</p>
 
-<div class="lesson-overview">
-Terminale Linux e RStudio · Lavoro a coppie
-<p>Al termine saprai riconoscere gli input e gli output di un'analisi genomica, leggere un report di assembly e costruire una conclusione che distingua osservazioni e interpretazione.</p>
-</div>
+## Gli strumenti dell'indagine
 
-## Prima di cominciare: un'indagine genomica ed epidemiologica
-
-Un'indagine confronta isolati ottenuti da campioni differenti. La sola identificazione della specie non basta a stabilire una relazione tra i campioni. Il sequenziamento produce reads; un assembly le rappresenta attraverso sequenze continue chiamate contig. Le metriche di qualità descrivono il risultato, mentre il confronto delle posizioni genomiche permette di misurare differenze fra isolati.
-
-| Strumento o risultato | Che cosa osserverai |
+| Strumento o risultato | A che cosa serve |
 |---|---|
-| FastQC e MultiQC | Qualità e caratteristiche dei file FASTQ |
-| SPAdes | Il passaggio illustrativo dalle reads ai contig |
-| QUAST | Numero di contig, lunghezza totale, N50 e contenuto GC |
-| Matrice core-SNP | Differenze nelle posizioni confrontabili fra coppie di isolati |
-| Albero filogenetico | Rappresentazione delle relazioni tra isolati |
-
-Le informazioni genomiche non identificano da sole l'origine di una contaminazione. Per questo apriremo anche il registro dei campioni e le informazioni sui pasti. L'obiettivo è trovare la pista più compatibile con le evidenze del fascicolo.
-
-## Preparare la postazione
-
-Il sito contiene istruzioni, figure e domande. I comandi vanno eseguiti nel **terminale Linux del PC**; i blocchi R nello **script aperto in RStudio**. Tutti i file sono già nella cartella del corso. Mantieni aperto il gestore file: servirà per aprire i report HTML e vedere dove vengono scritti i risultati.
+| FastQC | Controlla ogni file FASTQ e mostra, fra le altre misure, come cambia la qualità delle basi lungo le letture. |
+| MultiQC | Riunisce i report di FastQC in una pagina per confrontare i file dei diversi campioni. |
+| SPAdes | Ricostruisce tratti di genoma, chiamati *contig*, a partire dalle letture. Il comando d’aula restituisce un assembly già preparato. |
+| QUAST | Descrive l’assembly misurando quanti contig contiene, la loro lunghezza totale, l’N50 e la percentuale di basi G e C. Il comando d’aula restituisce il report preparato. |
+| Matrice core-SNP | Per ogni coppia di isolati indica in quante posizioni confrontabili del genoma comune le basi differiscono. |
+| Albero filogenetico | Rappresenta le relazioni di parentela stimate dai dati genomici. I punti in cui i rami si uniscono indicano antenati comuni stimati. |
 
 Riprendiamo <code>pwd</code>, <code>ls</code>, <code>head</code> e i percorsi della lezione 1; in R useremo <code>read.csv()</code>, righe, colonne e piccoli vettori della lezione 2. Sono disponibili le [schede Linux](bash.qmd) e [R](intro-r.qmd) se non ricordi una sintassi.
 
@@ -61,9 +49,7 @@ Apri <code>materials/lab03/scheda_indagine.md</code> in un editor di testo e sal
 
 ### Il caso e la domanda
 
-Dopo un pasto nello stesso ristorante, due persone segnalano disturbi gastrointestinali. Il laboratorio ha isolato *E. coli* da campioni dei pazienti e da alcuni alimenti e punti dell'ambiente. Il pasto è il **giorno 0**. Il registro indica il momento del prelievo, non quello in cui è avvenuta un'eventuale contaminazione.
-
-Un **isolato** è la popolazione microbica ottenuta da un campione e considerata separatamente nelle analisi. Il nome della specie è un primo livello di identificazione: due isolati di *E. coli* possono avere genomi differenti. Il confronto genomico ci aiuta a distinguere isolati più o meno simili.
+Il pasto è il **giorno 0**. Le date del registro indicano quando sono stati prelevati i campioni.
 
 **Domanda di lavoro:** quale candidato è più compatibile con gli isolati dei due pazienti, alla luce delle informazioni disponibili?
 
