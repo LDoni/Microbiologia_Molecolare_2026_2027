@@ -191,12 +191,46 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
 <!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Sezione">
+    <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active" data-toc-expanded="2">
+    <h2 id="toc-title">Indice</h2>
 
+  <ul>
+  <li><a href="#r-e-il-microbioma-atlantico" id="toc-r-e-il-microbioma-atlantico" class="nav-link active" data-scroll-target="#r-e-il-microbioma-atlantico">R e il microbioma atlantico</a>
+  <ul class="collapse">
+  <li><a href="#la-domanda-di-oggi" id="toc-la-domanda-di-oggi" class="nav-link" data-scroll-target="#la-domanda-di-oggi">La domanda di oggi</a></li>
+  <li><a href="#prima-di-cominciare-che-cosa-raccontano-i-file-del-preprocessing" id="toc-prima-di-cominciare-che-cosa-raccontano-i-file-del-preprocessing" class="nav-link" data-scroll-target="#prima-di-cominciare-che-cosa-raccontano-i-file-del-preprocessing">Prima di cominciare: che cosa raccontano i file del preprocessing?</a></li>
+  <li><a href="#indice-r" id="toc-indice-r" class="nav-link" data-scroll-target="#indice-r">1. Crash course R e RStudio</a>
+  <ul class="collapse">
+  <li><a href="#aprire-il-posto-giusto-e-scrivere-il-primo-comando" id="toc-aprire-il-posto-giusto-e-scrivere-il-primo-comando" class="nav-link" data-scroll-target="#aprire-il-posto-giusto-e-scrivere-il-primo-comando">Aprire il posto giusto e scrivere il primo comando</a></li>
+  <li><a href="#dare-un-nome-ai-risultati" id="toc-dare-un-nome-ai-risultati" class="nav-link" data-scroll-target="#dare-un-nome-ai-risultati">Dare un nome ai risultati</a></li>
+  <li><a href="#usare-un-vettore" id="toc-usare-un-vettore" class="nav-link" data-scroll-target="#usare-un-vettore">Usare un vettore</a></li>
+  <li><a href="#da-un-vettore-a-una-tabella" id="toc-da-un-vettore-a-una-tabella" class="nav-link" data-scroll-target="#da-un-vettore-a-una-tabella">Da un vettore a una tabella</a></li>
+  <li><a href="#fare-un-grafico-e-cambiarlo" id="toc-fare-un-grafico-e-cambiarlo" class="nav-link" data-scroll-target="#fare-un-grafico-e-cambiarlo">Fare un grafico e cambiarlo</a></li>
+  <li><a href="#controllo-a-coppie-e-breve-pausa" id="toc-controllo-a-coppie-e-breve-pausa" class="nav-link" data-scroll-target="#controllo-a-coppie-e-breve-pausa">Controllo a coppie e breve pausa</a></li>
+  </ul></li>
+  <li><a href="#indice-sea4blue" id="toc-indice-sea4blue" class="nav-link" data-scroll-target="#indice-sea4blue">2. Analisi SEA4BLUE</a>
+  <ul class="collapse">
+  <li><a href="#sea4blue-project" id="toc-sea4blue-project" class="nav-link" data-scroll-target="#sea4blue-project">SEA4BLUE Project</a></li>
+  <li><a href="#preprocessing-con-ampwrap" id="toc-preprocessing-con-ampwrap" class="nav-link" data-scroll-target="#preprocessing-con-ampwrap">Preprocessing con AmpWrap</a></li>
+  <li><a href="#analisi-in-r" id="toc-analisi-in-r" class="nav-link" data-scroll-target="#analisi-in-r">Analisi in R</a></li>
+  <li><a href="#mappa-del-transetto" id="toc-mappa-del-transetto" class="nav-link" data-scroll-target="#mappa-del-transetto">Mappa del transetto</a></li>
+  <li><a href="#profondità-di-sequenziamento-e-rarefaction-curves" id="toc-profondità-di-sequenziamento-e-rarefaction-curves" class="nav-link" data-scroll-target="#profondità-di-sequenziamento-e-rarefaction-curves">Profondità di sequenziamento e rarefaction curves</a></li>
+  <li><a href="#normalizzazione" id="toc-normalizzazione" class="nav-link" data-scroll-target="#normalizzazione">Normalizzazione</a></li>
+  <li><a href="#alpha-diversity" id="toc-alpha-diversity" class="nav-link" data-scroll-target="#alpha-diversity">Alpha diversity</a></li>
+  <li><a href="#beta-diversity" id="toc-beta-diversity" class="nav-link" data-scroll-target="#beta-diversity">Beta diversity</a></li>
+  <li><a href="#composizione-della-comunità-e-rda" id="toc-composizione-della-comunità-e-rda" class="nav-link" data-scroll-target="#composizione-della-comunità-e-rda">Composizione della comunità e RDA</a></li>
+  </ul></li>
+  </ul></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/LDoni/Microbiologia_Molecolare_2026_2027/blob/main/lab-02-atlantic-microbiome.qmd" class="toc-action"><i class="bi bi-github"></i>Mostra il codice</a></li><li><a href="https://github.com/LDoni/Microbiologia_Molecolare_2026_2027/issues/new" class="toc-action"><i class="bi empty"></i>Segnala un problema</a></li></ul></div></nav>
+</nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+    </div>
 <!-- main -->
-<main class="content column-page" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block"></header>
+<main class="content column-page-right" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block"></header>
 
 
 
@@ -215,7 +249,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </nav>
 <div data-investigation="02">
 <details class="mission-card" id="r-da-zero" open="">
-<summary>1. Crash course R e RStudio</summary>
+<summary>
+<h2 class="m-0 fs-5 anchored" id="indice-r">1. Crash course R e RStudio</h2>
+</summary>
 <div class="mission-body">
 <h3 id="aprire-il-posto-giusto-e-scrivere-il-primo-comando" class="anchored">Aprire il posto giusto e scrivere il primo comando</h3>
 <p><strong>R</strong> è il linguaggio che esegue i calcoli. <strong>RStudio</strong> è il programma che ci permette di scrivere codice, vedere gli oggetti e leggere i grafici. Il <strong>Terminale Linux</strong> della prima lezione e la <strong>Console R</strong> accettano linguaggi diversi: <code>ls</code> appartiene al terminale; <code>mean()</code> è una funzione di R.</p>
@@ -356,7 +392,9 @@ Impara a riconoscere la funzione dei pannelli: la loro posizione può cambiare. 
 </div>
 </details>
 <details class="mission-card" id="sea4blue">
-<summary>2. Analisi SEA4BLUE</summary>
+<summary>
+<h2 class="m-0 fs-5 anchored" id="indice-sea4blue">2. Analisi SEA4BLUE</h2>
+</summary>
 <div class="mission-body">
 <h3 id="sea4blue-project" class="anchored">SEA4BLUE Project</h3>
 <p>I campioni SEA4BLUE sono stati raccolti nell’Oceano Atlantico settentrionale, dalla Florida alle Azzorre, lungo un transetto longitudinale, tra maggio e giugno 2022. La raccolta è stata fatta con l’eDNA Citizen Scientist Sampler e il Self-preserving eDNA Filter. Ogni campione corrisponde a circa 8–10 litri di acqua filtrata. I filtri sono stati conservati a temperatura ambiente e il DNA è stato estratto con il kit DNeasy PowerWater di Qiagen.</p>
@@ -1237,7 +1275,7 @@ document.documentElement.lang = 'it';
 </div>
     <div class="nav-footer-center">
       &nbsp;
-    <div class="toc-actions"><ul><li><a href="https://github.com/LDoni/Microbiologia_Molecolare_2026_2027/blob/main/lab-02-atlantic-microbiome.qmd" class="toc-action"><i class="bi bi-github"></i>Mostra il codice</a></li><li><a href="https://github.com/LDoni/Microbiologia_Molecolare_2026_2027/issues/new" class="toc-action"><i class="bi empty"></i>Segnala un problema</a></li></ul></div></div>
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/LDoni/Microbiologia_Molecolare_2026_2027/blob/main/lab-02-atlantic-microbiome.qmd" class="toc-action"><i class="bi bi-github"></i>Mostra il codice</a></li><li><a href="https://github.com/LDoni/Microbiologia_Molecolare_2026_2027/issues/new" class="toc-action"><i class="bi empty"></i>Segnala un problema</a></li></ul></div></div>
     <div class="nav-footer-right">
       <ul class="footer-items list-unstyled">
     <li class="nav-item compact">

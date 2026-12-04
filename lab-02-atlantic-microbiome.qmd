@@ -1,6 +1,10 @@
 ---
 pagetitle: "LAB 02 · R e il microbioma atlantico"
-toc: false
+toc: true
+toc-title: Indice
+toc-location: left
+toc-depth: 3
+toc-expand: 2
 page-layout: full
 section-divs: false
 title-block-style: none
@@ -42,7 +46,13 @@ Non serve conoscere R: prima costruiremo una piccola tabella e un grafico, poi r
 
 
 ```{=html}
-<summary>1. Crash course R e RStudio</summary>
+<summary>
+```
+
+## 1. Crash course R e RStudio {#indice-r .m-0 .fs-5}
+
+```{=html}
+</summary>
 ```
 
 
@@ -299,7 +309,13 @@ La [scheda R e RStudio](intro-r.html) riassume i comandi e contiene altri piccol
 ```
 
 ```{=html}
-<summary>2. Analisi SEA4BLUE</summary>
+<summary>
+```
+
+## 2. Analisi SEA4BLUE {#indice-sea4blue .m-0 .fs-5}
+
+```{=html}
+</summary>
 <div class="mission-body">
 ```
 

@@ -97,6 +97,24 @@ async function checkStudentLayout(page, host, lab) {
     'LAB ' + lab.id + ': no duration labels on the student page');
 }
 
+async function checkSea4BlueIndex(page) {
+  const sidebar = page.locator('#quarto-sidebar #TOC');
+  const indexBox = await sidebar.boundingBox();
+  const contentBox = await page.locator('main').boundingBox();
+  assert.ok(indexBox && contentBox && indexBox.x < contentBox.x, 'LAB 02 index is to the left');
+
+  const analysis = page.locator('details#sea4blue');
+  const heading = sidebar.getByRole('link', { name: '2. Analisi SEA4BLUE', exact: true });
+  const map = sidebar.getByRole('link', { name: 'Mappa del transetto', exact: true });
+  assert.equal(await analysis.evaluate(node => node.open), false);
+  await heading.click();
+  assert.equal(await analysis.evaluate(node => node.open), true, 'Index opens the analysis');
+  await analysis.evaluate(node => { node.open = false; });
+  await map.click();
+  assert.equal(await analysis.evaluate(node => node.open), true, 'Index opens a subsection');
+  assert.ok(await page.locator('#mappa-del-transetto').isVisible(), 'The target heading is visible');
+}
+
 async function checkDisclosures(host) {
   const cards = host.locator('details.mission-card');
   assert.ok(await cards.count() > 0, 'At least one activity is available');
@@ -297,6 +315,7 @@ async function checkMobile(page, host) {
       ).count(), 0, 'No student identity, score or export controls');
 
       await checkStudentLayout(page, host, lab);
+      if (lab.id === "02") await checkSea4BlueIndex(page);
       await checkDisclosures(host);
       await checkQuizzes(host);
       await checkImages(page);

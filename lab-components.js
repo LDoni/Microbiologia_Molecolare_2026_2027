@@ -50,6 +50,26 @@ document.addEventListener("DOMContentLoaded", () => {
     host.prepend(toolbar);
   });
 
+  function revealSection(hash) {
+    if (!hash) return;
+    let id;
+    try {
+      id = decodeURIComponent(hash.slice(1));
+    } catch {
+      return;
+    }
+    const target = document.getElementById(id);
+    for (let details = target?.closest("details"); details; details = details.parentElement.closest("details")) {
+      details.open = true;
+    }
+  }
+
+  document.querySelectorAll('#TOC a[data-scroll-target], .chapter-nav a[href^="#"]').forEach(link => {
+    link.addEventListener("click", () => revealSection(link.hash));
+  });
+  revealSection(window.location.hash);
+  window.addEventListener("hashchange", () => revealSection(window.location.hash));
+
   // Plain Pandoc output and hand-written examples also get a copy button.
   document.querySelectorAll("main pre").forEach(pre => {
     const codeBlock = pre.closest(".code-copy-outer-scaffold") || pre.closest(".sourceCode") || pre;
