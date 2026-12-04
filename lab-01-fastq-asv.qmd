@@ -16,9 +16,9 @@ Nel metabarcoding si amplifica una regione di DNA condivisa da molti organismi, 
 
 Il **preprocessing** trasforma questi file in tabelle utilizzabili: controllo qualità, rimozione dei primer, filtraggio, denoising, unione delle reads quando si sovrappongono, rimozione delle chimere e classificazione tassonomica. Una **ASV** (*amplicon sequence variant*) rappresenta una variante della regione sequenziata, non necessariamente una specie.
 
-| Strumento | A che cosa serve | Ingresso | Risultato |
+| Strumento | A che cosa serve | Input | Risultato |
 |---|---|---|---|
-| FastQC | Controlla la qualità delle letture di ogni file, per esempio come varia lungo la sequenza. | File FASTQ | Un report di qualità per file |
+| FastQC | Controlla la qualità delle reads di ogni file, per esempio come varia lungo la sequenza. | File FASTQ | Un report di qualità per file |
 | MultiQC | Riunisce i report FastQC per confrontare campioni e coppie R1/R2 nella stessa pagina. | Report FastQC | Un report comparativo |
 | AmpWrap | Coordina il preprocessing del metabarcoding, l'inferenza delle ASV e l'assegnazione tassonomica. | FASTQ e configurazione del workflow | Tabella dei conteggi ASV, tassonomia e report di ritenzione |
 
@@ -64,18 +64,63 @@ Tieni aperti **questa pagina, il terminale e il gestore file**. Il browser conti
 
 
 ### 1A. Linux, terminale e shell
-**Linux** è il sistema operativo dei computer dell'aula: gestisce programmi, file e risorse della macchina. Puoi usarlo attraverso finestre e icone oppure scrivendo comandi. Useremo entrambe le possibilità.
+**Linux** è il sistema operativo dei computer dell'aula: gestisce programmi, file e risorse della macchina. Puoi usarlo attraverso finestre e icone (versione grafica) oppure tramite il terminale scrivendo comandi. 
 
-Il **terminale** è la finestra in cui scrivi; la **shell**, in questa lezione Bash, interpreta ciò che scrivi. Un comando indica un'azione. Il suo **output** è la risposta che appare a schermo o viene salvata in un file. Un programma può richiedere qualche secondo: attendi che ricompaia il **prompt**, la riga su cui puoi digitare.
+Il **terminale** è la finestra in cui scrivi; la **shell**, in questa lezione Bash, interpreta ciò che scrivi. Un comando indica un'azione. Il suo **output** è la risposta che appare a schermo o viene salvata in un file. 
+Un programma può richiedere qualche secondo/minuto: attendi che ricompaia il **prompt**, la riga su cui puoi digitare.
 
 Apri la cartella del corso nel gestore file. In uno spazio vuoto fai clic destro e scegli **Apri nel terminale**. Se questa voce non c'è, apri il terminale e usa il percorso della cartella del corso.
 
-Il prompt può assomigliare a <code>studente@pc:~/Microbiologia_Molecolare_2026_2027$</code>. È già sullo schermo: **non copiarlo nei comandi**. Il percorso e il nome del PC possono essere diversi.
+Il prompt può assomigliare a <code>studente@pc:~/Microbiologia_Molecolare_2026_2027$</code>. È già sullo schermo: **non copiarlo nei comandi**. 
+è formato da **USER** il nome del **PC**  e il path in cui ci troviamo.
 
-**Terminale Linux · cartella del corso. Scrivi una riga, premi Invio, leggi la risposta.**
+
+
+### Alcune regole fondamentali della riga di comando
+
+1. **Gli spazi sono importanti!** La shell utilizza gli spazi per separare i diversi elementi di un comando. Per questo motivo è preferibile evitare spazi nei nomi di file e cartelle, utilizzando trattini (`-`) o underscore (`_`).
+
+   - Consigliato: `sample_01.fastq.gz`
+   - Da evitare: `sample 01.fastq.gz`
+
+   Se un nome contiene spazi, è necessario racchiuderlo tra virgolette.
+
+2. **La struttura generale di un comando** è:
+
+   ```bash
+   comando [opzioni] [argomenti]
+   ```
+
+   Ad esempio:
+
+   ```bash
+   ls -lh dati/
+   ```
+
+   - `ls` è il comando
+   - `-lh` sono le opzioni, che modificano il comportamento del comando
+   - `dati/` è l'argomento, ovvero la cartella su cui agisce il comando
+
+3. **Opzioni e argomenti** possono essere obbligatori oppure facoltativi, a seconda del programma utilizzato. Le opzioni (chiamate anche *flags*) sono spesso precedute da un trattino (`-`) o da due trattini (`--`).
+
+   Per conoscere le opzioni e gli argomenti accettati da un programma, generalmente possiamo utilizzare:
+
+   ```bash
+   comando --help
+   ```
+
+4. **Linux distingue maiuscole e minuscole** (*case-sensitive*). Ad esempio, `Sample_01.fastq` e `sample_01.fastq` sono considerati due file differenti.
+
+
+
+
+**Terminale Linux · cartella del corso. 
+Scrivi una riga, premi Invio, leggi la risposta.**
 
 ~~~bash
 pwd
+~~~
+~~~bash
 ls
 ~~~
 
