@@ -338,7 +338,9 @@ cat results/lab01/elenco_fastq.txt
 wc -l results/lab01/elenco_fastq.txt
 ~~~
 
-<code>ls -1</code> contiene il **numero uno**, non la lettera l: produce un nome per riga. <code>&gt;</code> scrive l'output nel file indicato e lo sostituisce se esiste. <code>cat</code> legge tutto il piccolo elenco; <code>wc -l</code> ne conta le righe. Dovresti ottenere **4**.
+<code>ls -1</code> contiene il **numero uno**, non la lettera l: produce un nome per riga. 
+<code>&gt;</code> scrive l'output nel file indicato e lo sostituisce se esiste. 
+<code>cat</code> legge tutto il piccolo elenco; <code>wc -l</code> ne conta le righe. Dovresti ottenere **4**.
 
 Per leggere un FASTQ compresso occorre decomprimerne il contenuto. Non usare <code>head</code> direttamente su <code>.gz</code>: vedresti i byte compressi.
 
