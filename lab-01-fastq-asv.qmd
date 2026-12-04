@@ -174,12 +174,12 @@ Hai cambiato l'argomento, quindi <code>ls</code> elenca <code>materials</code>, 
 |---|---|
 | <kbd>Tab</kbd> | Completa un nome di file o cartella; due pressioni mostrano le alternative |
 | <kbd>↑</kbd> | Recupera il comando precedente per correggerlo |
-| <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>V</kbd> | Incolla in molti terminali Linux |
+| <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>V</kbd> | Incolla |
 | <kbd>Ctrl</kbd> + <kbd>C</kbd> | Annulla la riga in preparazione o interrompe il comando in esecuzione |
 | <kbd>Ctrl</kbd> + <kbd>L</kbd> | Ripulisce lo schermo senza cancellare i file |
 
 ### 1C. Cartelle e percorsi
-Una **cartella**, detta anche directory, contiene file e altre cartelle. Il **percorso** specifica come raggiungerla. <code>cd</code>, da *change directory*, cambia la cartella corrente del terminale.
+Una **cartella**, detta anche directory, contiene file e altre cartelle. Il **percorso** o **path** specifica come raggiungerla. <code>cd</code>, da *change directory*, cambia la cartella corrente del terminale.
 
 **Terminale Linux · parti dalla cartella del corso.**
 
@@ -193,10 +193,7 @@ pwd
 
 <code>cd raw_fastqc</code> entra nella cartella dei dati; <code>cd ..</code> risale di un livello. Se <code>cd</code> riesce, di solito non stampa niente. Verifica lo spostamento con <code>pwd</code>.
 
-<figure>
-<img src="figures/lab01/lab01_percorsi.svg" alt="Dalla cartella del corso si raggiungono raw_fastqc, materials, tools e results. Da raw_fastqc, due punti risalgono alla cartella del corso.">
-<figcaption>Il terminale ha una cartella corrente. Un percorso relativo viene interpretato a partire da quella posizione.</figcaption>
-</figure>
+![Struttura gerarchica del filesystem Linux](https://astrobiomike.github.io/images/file_system_structure.png){width=80% fig-align="center"}
 
 | Notazione | Significato | Esempio |
 |---|---|---|
