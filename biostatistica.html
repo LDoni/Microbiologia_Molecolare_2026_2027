@@ -1,0 +1,847 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="it" xml:lang="it"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>SEA4BLUE: guida alla lettura dei risultati – Microbiologia Molecolare 2026/2027</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-4e3b523c642d9e1542e2953f683b2335.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Nessun risultato",
+    "search-matching-documents-text": "documenti trovati",
+    "search-copy-link-title": "Copiare il link nella ricerca",
+    "search-hide-matches-text": "Nascondere i risultati aggiuntivi",
+    "search-more-match-text": "ci sono altri risultati in questo documento",
+    "search-more-matches-text": "ulteriori risultati in questo documento",
+    "search-clear-button-title": "Pulire",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancellare",
+    "search-submit-button-title": "Inviare",
+    "search-label": "Ricerca"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Vai al contenuto principale</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Sito web">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Microbiologia Molecolare</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Attiva/disattiva la navigazione" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-lezioni-pratiche" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Lezioni pratiche</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-lezioni-pratiche">
+        <li>
+    <a class="dropdown-item" href="./lab-01-fastq-asv.html">
+ <span class="dropdown-text">LAB 01 · Linux e AmpWrap</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./lab-02-atlantic-microbiome.html">
+ <span class="dropdown-text">LAB 02 · R e SEA4BLUE</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./lab-03-interactive-investigation.html">
+ <span class="dropdown-text">LAB 03 · Un’indagine con i genomi</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./lab-04-virtual-experiment.html">
+ <span class="dropdown-text">LAB 04 · Fagi e CRISPR</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="./programma.html">
+<span class="menu-text">Programma e avvio</span></a>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-schede-rapide" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Schede rapide</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-schede-rapide">
+        <li>
+    <a class="dropdown-item" href="./bash.html">
+ <span class="dropdown-text">Linux</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./intro-r.html">
+ <span class="dropdown-text">R e RStudio</span></a>
+  </li>
+        <li>
+    <a class="dropdown-item" href="./ampwrap.html">
+ <span class="dropdown-text">AmpWrap e file di output</span></a>
+  </li>
+        <li>
+    <a class="dropdown-item" href="./biostatistica.html">
+ <span class="dropdown-text">Interpretare le analisi in R</span></a>
+  </li>
+    </ul>
+  </li>
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Ricerca"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Sezione">
+    <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">In questa pagina</h2>
+   
+  <ul class="collapse">
+  <li><a href="#che-cosa-contiene-sea4blue" id="toc-che-cosa-contiene-sea4blue" class="nav-link active" data-scroll-target="#che-cosa-contiene-sea4blue">Che cosa contiene SEA4BLUE?</a></li>
+  <li><a href="#profondità-e-controlli" id="toc-profondità-e-controlli" class="nav-link" data-scroll-target="#profondità-e-controlli">Profondità e controlli</a></li>
+  <li><a href="#filtri-usati-nella-lezione" id="toc-filtri-usati-nella-lezione" class="nav-link" data-scroll-target="#filtri-usati-nella-lezione">Filtri usati nella lezione</a></li>
+  <li><a href="#diversità-alfa-e-composizione" id="toc-diversità-alfa-e-composizione" class="nav-link" data-scroll-target="#diversità-alfa-e-composizione">Diversità alfa e composizione</a></li>
+  <li><a href="#bray-curtis-e-pcoa" id="toc-bray-curtis-e-pcoa" class="nav-link" data-scroll-target="#bray-curtis-e-pcoa">Bray-Curtis e PCoA</a></li>
+  <li><a href="#permanova-e-dispersione" id="toc-permanova-e-dispersione" class="nav-link" data-scroll-target="#permanova-e-dispersione">PERMANOVA e dispersione</a></li>
+  <li><a href="#approfondimenti-facoltativi" id="toc-approfondimenti-facoltativi" class="nav-link" data-scroll-target="#approfondimenti-facoltativi">Approfondimenti facoltativi</a></li>
+  <li><a href="#provenienza-e-documentazione" id="toc-provenienza-e-documentazione" class="nav-link" data-scroll-target="#provenienza-e-documentazione">Provenienza e documentazione</a></li>
+  </ul>
+<div class="toc-actions"><ul class="collapse"><li><a href="https://github.com/LDoni/Microbiologia_Molecolare_2026_2027/blob/main/biostatistica.qmd" class="toc-action"><i class="bi bi-github"></i>Mostra il codice</a></li><li><a href="https://github.com/LDoni/Microbiologia_Molecolare_2026_2027/issues/new" class="toc-action"><i class="bi empty"></i>Segnala un problema</a></li></ul></div></nav>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">SEA4BLUE: guida alla lettura dei risultati</h1>
+<p class="subtitle lead">Campioni, diversità e confronto tra zone</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><a href="lab-02-atlantic-microbiome.html">Torna alla lezione pratica LAB 02</a></p>
+<p>Questa scheda approfondisce il significato delle analisi eseguite nella lezione. Il percorso operativo, il crash course R e i blocchi da eseguire in ordine sono in <strong>LAB 02</strong>. Tutti i risultati descritti qui si riferiscono ai file <code>data-curation/lab02/</code> e al dataset <code>materials/Sea4Blue/phyloseq.rds</code>.</p>
+<section id="che-cosa-contiene-sea4blue" class="level2">
+<h2 class="anchored" data-anchor-id="che-cosa-contiene-sea4blue">Che cosa contiene SEA4BLUE?</h2>
+<p>Il dataset iniziale contiene <strong>17 campioni e 1.312 ASV</strong>: 15 campioni ambientali del transetto atlantico, un controllo negativo e un positivo. I metadati collegano gli ID analitici <code>sa1</code>, <code>sa2</code> e così via ai nomi di campionamento, alla posizione e al giorno di navigazione.</p>
+<figure class="figure">
+<img src="figures/biostatistica/02-transect.png" alt="Stazioni SEA4BLUE lungo l'Atlantico settentrionale nelle zone ANW, ANC e ANE" class="figure-img">
+<figcaption>
+Stazioni di campionamento del transetto SEA4BLUE. La linea collega le stazioni in ordine di campionamento; non indica una corrente marina misurata.
+</figcaption>
+</figure>
+<p>L’oggetto <code>phyloseq</code> tiene insieme conteggi, assegnazioni tassonomiche e metadati. Gli identificativi devono corrispondere: due tabelle con 15 righe non sono automaticamente nello stesso ordine.</p>
+<p><strong>Controllo dei metadati:</strong> sa9 ha giorno di navigazione 4 e data <code>26/06/2022</code>, mentre sa1 al giorno 1 ha data <code>23/05/2022</code>. Manteniamo il valore originale e segnaliamo l’incongruenza per la verifica sul registro. Nelle figure del percorso corrente l’ordinamento segue <code>NavigationDay</code>.</p>
+</section>
+<section id="profondità-e-controlli" class="level2">
+<h2 class="anchored" data-anchor-id="profondità-e-controlli">Profondità e controlli</h2>
+<p>La <strong>profondità di sequenziamento</strong> è il numero di letture che contribuisce a un campione nella tabella considerata. Specificare la fase conta: un totale prima del filtraggio può essere diverso da quello dopo il filtraggio.</p>
+<figure class="figure">
+<img src="figures/lab02/lab02_profondita_it.svg" alt="Profondità dei campioni ambientali e dei controlli SEA4BLUE" class="figure-img">
+<figcaption>
+Conteggi della tabella iniziale. Il controllo negativo sa16 ha 43 reads e il positivo sa17 ne ha 43.179.
+</figcaption>
+</figure>
+<p>Un segnale nel negativo richiede di verificare le sequenze e il contesto sperimentale; il numero da solo non ne identifica l’origine. Un positivo serve a controllare la procedura e non è una replica del transetto. I controlli si esaminano prima di separarli dal confronto ecologico.</p>
+<p>Un campione con più reads può rivelare più ASV rare. Perciò la differenza di ricchezza osservata va letta insieme alla profondità e ai filtri, senza attribuirla automaticamente alla comunità biologica.</p>
+</section>
+<section id="filtri-usati-nella-lezione" class="level2">
+<h2 class="anchored" data-anchor-id="filtri-usati-nella-lezione">Filtri usati nella lezione</h2>
+<p>La funzione <code>filtra_sea4blue()</code> applica le stesse scelte documentate in <code>scripts/lab02/analyze_lab02.R</code>:</p>
+<ol type="1">
+<li>Esclude le ASV assegnate alla famiglia <code>Mitochondria</code> o all’ordine <code>Chloroplast</code>, mantenendo le assegnazioni mancanti a quei ranghi.</li>
+<li>Esclude le ASV con un solo conteggio totale nel dataset a questo punto della procedura.</li>
+<li>Separa i campioni senza zona, che in questo dataset sono i due controlli.</li>
+<li>Rimuove le ASV rimaste a conteggio totale zero.</li>
+</ol>
+<p>Il risultato contiene <strong>15 campioni e 1.219 ASV</strong>. Cambiare l’ordine o le soglie può cambiare il risultato; per confrontare due analisi occorre conoscere queste scelte.</p>
+<p>La ricchezza e Shannon sono calcolati sui <strong>conteggi filtrati</strong>. Le abbondanze relative usate per composizione e Bray-Curtis si ottengono dividendo per il totale di ciascun campione. Nel percorso corrente non calcoliamo la ricchezza su conteggi CSS arrotondati.</p>
+</section>
+<section id="diversità-alfa-e-composizione" class="level2">
+<h2 class="anchored" data-anchor-id="diversità-alfa-e-composizione">Diversità alfa e composizione</h2>
+<p>La <strong>ricchezza osservata</strong> conta le ASV con almeno una read nel campione. Non identifica necessariamente specie e non stima tutte le ASV che rileveremmo con campionamento illimitato. <strong>Shannon</strong> tiene conto anche della distribuzione delle abbondanze.</p>
+<figure class="figure">
+<img src="figures/lab02/lab02_diversita_it.svg" alt="Ricchezza osservata e indice di Shannon nei campioni SEA4BLUE filtrati" class="figure-img">
+<figcaption>
+La stessa coppia di campioni può avere ricchezze diverse ma Shannon simile.
+</figcaption>
+</figure>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Campione</th>
+<th style="text-align: right;">ASV osservate</th>
+<th style="text-align: right;">Shannon</th>
+<th style="text-align: right;">Alteromonas (%)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>sa4</td>
+<td style="text-align: right;">205</td>
+<td style="text-align: right;">3,700</td>
+<td style="text-align: right;">4,01</td>
+</tr>
+<tr class="even">
+<td>sa6</td>
+<td style="text-align: right;">271</td>
+<td style="text-align: right;">3,694</td>
+<td style="text-align: right;">0,52</td>
+</tr>
+</tbody>
+</table>
+<p>Questa coppia mostra perché un indice alfa non sostituisce la composizione. Due comunità possono avere un valore simile dell’indice pur contenendo gruppi o proporzioni diversi.</p>
+<figure class="figure">
+<img src="figures/lab02/lab02_composizione_it.svg" alt="Composizione relativa per genere nei campioni SEA4BLUE" class="figure-img">
+<figcaption>
+Ogni barra somma al 100%. «Altri» aggrega gruppi diversi e assegnazioni mancanti al livello di genere.
+</figcaption>
+</figure>
+<p>Le percentuali sono <strong>relative alla libreria</strong>. Se una frazione cresce, non sappiamo da questa sola misura se quel gruppo è aumentato in termini assoluti o se sono diminuiti gli altri. Per parlare di cellule per millilitro servono misure ulteriori.</p>
+</section>
+<section id="bray-curtis-e-pcoa" class="level2">
+<h2 class="anchored" data-anchor-id="bray-curtis-e-pcoa">Bray-Curtis e PCoA</h2>
+<p>Bray-Curtis misura la dissimilarità dei profili di abbondanza. Qui le righe della matrice sono campioni, le colonne ASV e ogni riga somma a uno. Distanza 0 indica profili uguali; distanza 1 indica nessuna ASV positiva condivisa.</p>
+<p>La <strong>PCoA</strong> rappresenta le distanze con coordinate. Il grafico mostra due assi: la vicinanza nel piano è un’approssimazione delle relazioni complessive e va verificata nella matrice quando serve un confronto quantitativo.</p>
+<figure class="figure">
+<img src="figures/lab02/lab02_pcoa_it.svg" alt="PCoA di Bray-Curtis con ID e zone dei campioni SEA4BLUE" class="figure-img">
+<figcaption>
+Coordinate archiviate in <code>pcoa_bray_coordinates.csv</code>. Il calcolo usa <code>cmdscale(..., add = TRUE)</code>, cioè la correzione di Cailliez.
+</figcaption>
+</figure>
+<p>Riflettere un asse può cambiare il lato su cui compare un gruppo senza cambiare le relazioni tra campioni. Gli assi non rappresentano direttamente una variabile ambientale. Non si può leggere la distanza in SNP da una PCoA del microbioma: il dato di partenza e la distanza sono diversi.</p>
+</section>
+<section id="permanova-e-dispersione" class="level2">
+<h2 class="anchored" data-anchor-id="permanova-e-dispersione">PERMANOVA e dispersione</h2>
+<p>Nel modello della lezione il predittore è <code>Zone</code> e la risposta è la matrice di distanze. Con 999 permutazioni e seed 42, il report conservato riporta:</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Risultato</th>
+<th style="text-align: right;">Valore</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>R² PERMANOVA</td>
+<td style="text-align: right;">0,487205</td>
+</tr>
+<tr class="even">
+<td>p-value PERMANOVA</td>
+<td style="text-align: right;">0,001</td>
+</tr>
+<tr class="odd">
+<td>p-value del test di dispersione per permutazione</td>
+<td style="text-align: right;">0,090</td>
+</tr>
+</tbody>
+</table>
+<p>R² descrive la frazione di variazione delle distanze associata al raggruppamento nel modello; non è una percentuale di organismi. Il p-value non misura la grandezza dell’effetto né la probabilità che l’ipotesi nulla sia vera.</p>
+<p>La dispersione riguarda la variabilità entro i gruppi. Un risultato non significativo per questo test non prova che le dispersioni siano uguali, soprattutto con pochi campioni. La PERMANOVA può risentire sia delle differenze di posizione sia delle differenze di dispersione: i due risultati vanno letti insieme.</p>
+<p><strong>Una conclusione proporzionata ai dati:</strong> la composizione è associata alla zona nel dataset analizzato. La zona coincide però con una porzione del viaggio; posizione, tempo e condizioni ambientali possono covariare. Le permutazioni libere usate nell’esercizio presuppongono una scambiabilità che un transetto con dipendenza spaziale o temporale può non soddisfare. Il confronto è esplorativo: non identifica una causa geografica.</p>
+</section>
+<section id="approfondimenti-facoltativi" class="level2">
+<h2 class="anchored" data-anchor-id="approfondimenti-facoltativi">Approfondimenti facoltativi</h2>
+<p><strong>Rarefazione.</strong> Una curva di rarefazione mostra come cresce il numero di ASV rilevate campionando un numero crescente di reads dalla libreria. La sua forma aiuta a discutere la copertura; un plateau non dimostra che tutte le sequenze biologicamente presenti siano state osservate. La rarefazione non fa parte dei comandi obbligatori della lezione.</p>
+<p><strong>RDA.</strong> Un’analisi vincolata richiede una domanda, variabili esplicative appropriate e trasformazioni coerenti con il dato. La ricchezza calcolata dalla stessa matrice delle comunità non è una misura ambientale indipendente: usarla come predittore richiede una motivazione diversa dal testare un effetto esterno. Per questo la lezione obbligatoria si chiude con PCoA, PERMANOVA e dispersione, senza aggiungere un modello RDA automatico.</p>
+<p><strong>Disegno di campionamento.</strong> Prima di un’analisi conclusiva occorrerebbe verificare i metadati, la dipendenza tra osservazioni e se eventuali permutazioni vincolate sono giustificate dal disegno. La scelta non si ricava soltanto da un p-value.</p>
+</section>
+<section id="provenienza-e-documentazione" class="level2">
+<h2 class="anchored" data-anchor-id="provenienza-e-documentazione">Provenienza e documentazione</h2>
+<p>Dati e risultati: <code>materials/Sea4Blue/</code>, <code>data-curation/lab02/</code>, <code>scripts/lab02/analyze_lab02.R</code>. Figure italiane: <code>materials/lab02/genera_figure.py</code>; non sostituiscono le tabelle da cui sono ricavate.</p>
+<p>Riferimenti metodologici: <a href="https://joey711.github.io/phyloseq/">phyloseq</a>, <a href="https://vegandevs.github.io/vegan/reference/adonis.html">vegan: adonis2</a>, <a href="https://vegandevs.github.io/vegan/reference/betadisper.html">vegan: betadisper</a>, <a href="https://stat.ethz.ch/R-manual/R-devel/library/stats/html/cmdscale.html">R: cmdscale</a>.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<!-- Italian classroom edition. Existing translated resources remain in source history. -->
+<script>
+document.documentElement.classList.remove('lang-en');
+document.documentElement.classList.add('lang-it');
+document.documentElement.lang = 'it';
+</script>
+<script src="lab-components.js" defer=""></script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiato!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiato!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/ldoni\.github\.io\/Microbiologia_Molecolare_2026_2027\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Codice scorrevole","output":"Uscita scorrevole"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Microbiologia Molecolare · 2026/2027</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/LDoni/Microbiologia_Molecolare_2026_2027/blob/main/biostatistica.qmd" class="toc-action"><i class="bi bi-github"></i>Mostra il codice</a></li><li><a href="https://github.com/LDoni/Microbiologia_Molecolare_2026_2027/issues/new" class="toc-action"><i class="bi empty"></i>Segnala un problema</a></li></ul></div></div>
+    <div class="nav-footer-right">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/LDoni/Microbiologia_Molecolare_2026_2027">
+      <i class="bi bi-github" role="img">
+</i> 
+    </a>
+  </li>  
+</ul>
+    </div>
+  </div>
+</footer>
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

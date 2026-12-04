@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="630" viewBox="0 0 1060 630" role="img" aria-labelledby="title desc"><title id="title">CRISPR: dove si trovano spacer e protospacer</title><desc id="desc">Nel DNA batterico le ripetizioni CRISPR si alternano agli spacer. Uno spacer contribuisce alla sequenza di una guida RNA associata a proteine Cas. Nel DNA bersaglio si trova il protospacer, vicino a un PAM nei sistemi che lo richiedono. Lo schema è concettuale e non rappresenta sequenze del dataset.</desc><style>text{font-family:DejaVu Sans,Arial,sans-serif;fill:#173344}.h{font-size:26px;font-weight:700}.s{font-size:19px}.b{font-size:21px;font-weight:700}.small{font-size:17px}.num{font-size:28px;font-weight:700}</style>
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#527182"/></marker></defs>
+<rect width="1060" height="630" rx="18" fill="#f5f8fa"/>
+<text font-family="DejaVu Sans,Arial,sans-serif" fill="#173344" x="38" y="47" font-size="26" font-weight="700">Una memoria nel batterio, un bersaglio nel fago</text>
+<text font-family="DejaVu Sans,Arial,sans-serif" fill="#173344" x="38" y="86" font-size="19" font-weight="400">Spacer, guida e protospacer occupano posizioni diverse</text>
+<text font-family="DejaVu Sans,Arial,sans-serif" fill="#173344" x="38" y="142" font-size="21" font-weight="700">DNA del batterio · array CRISPR</text>
+<line x1="43" y1="191" x2="1010" y2="191" stroke="#173344" stroke-width="3"/>
+<rect x="75" y="168" width="105" height="46" rx="6" fill="#c9d5dd"/><text font-family="DejaVu Sans,Arial,sans-serif" fill="#173344" x="127" y="197" font-size="17" font-weight="400" text-anchor="middle">repeat</text>
+<rect x="180" y="168" width="160" height="46" rx="6" fill="#146783"/><text font-family="DejaVu Sans,Arial,sans-serif" fill="#ffffff" x="260" y="197" font-size="19" font-weight="400" text-anchor="middle" >spacer A</text>
+<rect x="340" y="168" width="105" height="46" rx="6" fill="#c9d5dd"/><text font-family="DejaVu Sans,Arial,sans-serif" fill="#173344" x="392" y="197" font-size="17" font-weight="400" text-anchor="middle">repeat</text>
+<rect x="445" y="168" width="160" height="46" rx="6" fill="#dcb36e"/><text font-family="DejaVu Sans,Arial,sans-serif" fill="#173344" x="525" y="197" font-size="19" font-weight="400" text-anchor="middle">spacer B</text>
+<rect x="605" y="168" width="105" height="46" rx="6" fill="#c9d5dd"/><text font-family="DejaVu Sans,Arial,sans-serif" fill="#173344" x="657" y="197" font-size="17" font-weight="400" text-anchor="middle">repeat</text>
+<rect x="710" y="168" width="160" height="46" rx="6" fill="#91b9aa"/><text font-family="DejaVu Sans,Arial,sans-serif" fill="#173344" x="790" y="197" font-size="19" font-weight="400" text-anchor="middle">spacer C</text>
+<rect x="870" y="168" width="105" height="46" rx="6" fill="#c9d5dd"/><text font-family="DejaVu Sans,Arial,sans-serif" fill="#173344" x="922" y="197" font-size="17" font-weight="400" text-anchor="middle">repeat</text>
+<path d="M260 220 L260 268" stroke="#527182" stroke-width="3"/><path d="M252 267 L268 267 L260 280 Z" fill="#527182"/>
+<text font-family="DejaVu Sans,Arial,sans-serif" fill="#173344" x="306" y="256" font-size="17" font-weight="400">trascrizione e processamento</text>
+<rect x="110" y="289" width="440" height="66" rx="20" fill="#e0edf3" stroke="#6e9aaf" stroke-width="2"/>
+<text font-family="DejaVu Sans,Arial,sans-serif" fill="#173344" x="330" y="330" font-size="21" font-weight="700" text-anchor="middle">guida RNA + proteine Cas</text>
+<path d="M330 363 L330 415" stroke="#527182" stroke-width="3"/><path d="M322 414 L338 414 L330 427 Z" fill="#527182"/>
+<text font-family="DejaVu Sans,Arial,sans-serif" fill="#173344" x="378" y="397" font-size="17" font-weight="400">riconoscimento del bersaglio</text>
+<text font-family="DejaVu Sans,Arial,sans-serif" fill="#173344" x="38" y="460" font-size="21" font-weight="700">DNA bersaglio del fago</text>
+<line x1="45" y1="501" x2="640" y2="501" stroke="#173344" stroke-width="3"/>
+<rect x="150" y="478" width="360" height="46" rx="5" fill="#146783"/><text font-family="DejaVu Sans,Arial,sans-serif" fill="#ffffff" x="330" y="507" font-size="19" font-weight="400"  text-anchor="middle">protospacer</text>
+<rect x="515" y="478" width="105" height="46" rx="5" fill="#dcb36e"/><text font-family="DejaVu Sans,Arial,sans-serif" fill="#173344" x="567" y="507" font-size="19" font-weight="400" text-anchor="middle">PAM</text>
+<text font-family="DejaVu Sans,Arial,sans-serif" fill="#173344" x="660" y="494" font-size="17" font-weight="400">Il PAM è vicino al bersaglio</text><text font-family="DejaVu Sans,Arial,sans-serif" fill="#173344" x="660" y="519" font-size="17" font-weight="400">nei sistemi che lo richiedono.</text>
+<text font-family="DejaVu Sans,Arial,sans-serif" fill="#173344" x="38" y="579" font-size="19" font-weight="400">Acquisizione: aggiungere memoria. Interferenza: usare una guida già presente.</text>
+<text font-family="DejaVu Sans,Arial,sans-serif" fill="#173344" x="38" y="608" font-size="17" font-weight="400">La presenza di un sistema CRISPR-Cas non prova protezione contro qualunque fago.</text>
+</svg>

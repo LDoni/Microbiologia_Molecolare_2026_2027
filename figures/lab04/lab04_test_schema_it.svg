@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="470" viewBox="0 0 1060 470" role="img" aria-labelledby="title desc"><title id="title">Da un'osservazione alla tabella</title><desc id="desc">Tre esempi schematici: un segnale visibile è registrato come 1; assenza di segnale come 0; test non eseguito come NA. Non sono fotografie o risultati del pannello.</desc><style>text{font-family:DejaVu Sans,Arial,sans-serif;fill:#173344}.h{font-size:26px;font-weight:700}.s{font-size:19px}.b{font-size:21px;font-weight:700}.small{font-size:17px}.num{font-size:28px;font-weight:700}</style>
+<rect width="1060" height="470" rx="18" fill="#f5f8fa"/>
+<text font-family="DejaVu Sans,Arial,sans-serif" fill="#173344" x="38" y="46" font-size="26" font-weight="700">Che cosa significa una cella?</text>
+<text font-family="DejaVu Sans,Arial,sans-serif" fill="#173344" x="38" y="77" font-size="19" font-weight="400">Schema di lettura di un test su un tappeto batterico</text>
+<circle cx="180" cy="210" r="87" fill="#d5e4ce" stroke="#75898a" stroke-width="3"/>
+<circle cx="180" cy="210" r="35" fill="#f6f7ed" stroke="#a0ae99" stroke-width="2"/>
+<text font-family="DejaVu Sans,Arial,sans-serif" fill="#173344" x="180" y="333" font-size="21" font-weight="700" text-anchor="middle">Segnale osservato</text>
+<text font-family="DejaVu Sans,Arial,sans-serif" fill="#173344" x="180" y="379" font-size="28" font-weight="700" text-anchor="middle">1</text>
+<circle cx="530" cy="210" r="87" fill="#d5e4ce" stroke="#75898a" stroke-width="3"/>
+<text font-family="DejaVu Sans,Arial,sans-serif" fill="#173344" x="530" y="333" font-size="21" font-weight="700" text-anchor="middle">Segnale non osservato</text>
+<text font-family="DejaVu Sans,Arial,sans-serif" fill="#173344" x="530" y="379" font-size="28" font-weight="700" text-anchor="middle">0</text>
+<circle cx="880" cy="210" r="87" fill="none" stroke="#a9b5bd" stroke-width="3" stroke-dasharray="8 7"/>
+<text font-family="DejaVu Sans,Arial,sans-serif" fill="#173344" x="880" y="221" font-size="26" font-weight="700" text-anchor="middle">?</text>
+<text font-family="DejaVu Sans,Arial,sans-serif" fill="#173344" x="880" y="333" font-size="21" font-weight="700" text-anchor="middle">Test non eseguito</text>
+<text font-family="DejaVu Sans,Arial,sans-serif" fill="#173344" x="880" y="379" font-size="28" font-weight="700" text-anchor="middle">NA</text>
+<text font-family="DejaVu Sans,Arial,sans-serif" fill="#173344" x="38" y="438" font-size="17" font-weight="400">Un risultato negativo richiede un test. Una misura mancante non è un risultato negativo.</text>
+</svg>
