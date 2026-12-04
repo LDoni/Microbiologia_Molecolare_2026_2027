@@ -22,7 +22,7 @@ Il **preprocessing** trasforma questi file in tabelle utilizzabili: controllo qu
 | MultiQC | Riunisce i report FastQC per confrontare campioni e coppie R1/R2 nella stessa pagina. | Report FastQC | Un report comparativo |
 | AmpWrap | Coordina il preprocessing del metabarcoding, l'inferenza delle ASV e l'assegnazione tassonomica. | FASTQ e configurazione del workflow | Tabella dei conteggi ASV, tassonomia e report di ritenzione |
 
-**DADA2 è integrato in AmpWrap.** Usa un modello degli errori di sequenziamento per inferire le ASV. Nell'esercizio AmpWrap riproduce il lancio e apre risultati già calcolati.
+**DADA2 è integrato in AmpWrap.** Usa un modello degli errori di sequenziamento per inferire le ASV.
 
 Tieni aperti **questa pagina, il terminale e il gestore file**. Il browser contiene le istruzioni; i comandi si eseguono nel terminale del PC. I dati sono già nella cartella del corso.
 
@@ -346,9 +346,12 @@ Un **ambiente Conda** raccoglie i programmi e le loro dipendenze. È già instal
 ~~~bash
 conda activate micromol-aula
 source tools/classroom-replay/activate.sh
+man ampwrap
 command -v fastqc
 command -v ampwrap
 ~~~
+
+Per leggere il manuale di un programma usa <code>man nome-programma</code>. Premi <kbd>q</kbd> per tornare al terminale. Con <code>--help</code> puoi vedere rapidamente la sintassi.
 
 <code>source</code> applica le istruzioni del file al terminale corrente; <code>command -v</code> mostra quale eseguibile verrà usato. <code>fastqc</code> deve provenire dall'ambiente Conda e <code>ampwrap</code> dalla cartella del corso. Se non compaiono, controlla l'attivazione dell'ambiente prima di continuare.
 
@@ -851,7 +854,7 @@ Nella prossima lezione userai R per lavorare su tabelle e metadati di un transet
 ```
 
 
-I quattro FASTQ in <code>raw_fastqc</code> sono dati autentici della demo del corso. FastQC e MultiQC vengono eseguiti sui file locali. Il comando AmpWrap predisposto per l'aula riproduce il lancio e copia risultati già calcolati nella cartella scelta; non ricalcola DADA2. I conteggi iniziali di questo run preparato differiscono da quelli dei FASTQ disponibili: per la ritenzione si usa il denominatore interno a <code>final_report.txt</code>, senza attribuire la differenza a passaggi non documentati.
+I quattro FASTQ in <code>raw_fastqc</code> sono dati di sequenziamento del corso. FastQC e MultiQC vengono eseguiti sui file locali. Il comando AmpWrap predisposto per l'aula riproduce il lancio e copia risultati già calcolati nella cartella scelta; non ricalcola DADA2. I conteggi iniziali di questo run preparato differiscono da quelli dei FASTQ disponibili: per la ritenzione si usa il denominatore interno a <code>final_report.txt</code>, senza attribuire la differenza a passaggi non documentati.
 
 Le soluzioni numeriche derivano da <code>short_test_output/results/final_report.txt</code>, <code>ASVs_counts.tsv</code> e <code>ASVs_taxonomy.tsv</code>. Il run documenta SILVA 138 e assegnazione a specie disattivata. Le figure sul FASTQ, sui percorsi e sulla sovrapposizione sono schemi originali del corso; i profili FastQC e il grafico delle ASV descrivono i file indicati.
 

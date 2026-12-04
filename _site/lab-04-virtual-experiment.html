@@ -230,11 +230,11 @@ Lezione 4 · Placche, genomi e difese batteriche
 </tr>
 <tr class="even">
 <td><code>phage-annotate</code></td>
-<td>Legge i FASTA didattici dei fagi e restituisce il referto già preparato con le funzioni assegnate alle sequenze.</td>
+<td>Legge i FASTA dei fagi e restituisce il referto con le funzioni assegnate alle sequenze.</td>
 </tr>
 <tr class="odd">
 <td><code>defense-scan</code></td>
-<td>Legge i FASTA didattici dei batteri e restituisce la tabella già preparata dei sistemi di difesa segnalati per ciascun isolato.</td>
+<td>Legge i FASTA dei batteri e restituisce la tabella dei sistemi di difesa segnalati per ciascun isolato.</td>
 </tr>
 <tr class="even">
 <td>R e RStudio</td>
@@ -255,8 +255,10 @@ Lezione 4 · Placche, genomi e difese batteriche
 <p>Tieni aperti questa pagina, il <strong>terminale Linux</strong> e <strong>RStudio</strong>. Dal terminale aperto nella cartella principale del corso esegui:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> activate micromol-aula</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="bu">source</span> tools/classroom-replay/activate.sh</span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> results/lab04</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="bu">pwd</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">man</span> phage-annotate</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> results/lab04</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="bu">pwd</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Per leggere il manuale di un programma usa <code>man nome-programma</code>. Premi <kbd>q</kbd> per tornare al terminale. Con <code>–help</code> puoi vedere rapidamente la sintassi.</p>
 <p><code>conda activate</code> seleziona l’ambiente; <code>source</code> rende disponibili i comandi del corso; <code>mkdir -p</code> crea la cartella dei risultati, se manca. <code>pwd</code> deve indicare la cartella che contiene <code>materials</code>, <code>tools</code> e il progetto RStudio. Se apri un altro terminale, ripeti l’attivazione.</p>
 <p>In RStudio usa il progetto <code>Microbiologia_Molecolare.Rproj</code>. Se RStudio è chiuso, avvialo dal terminale con <code>bash scripts/start-rstudio.sh</code>. Apri <code>materials/lab04/lab04_guidato.R</code> e usa <strong>File → Save As</strong> per salvarne una copia come <code>results/lab04/lab04_appunti.R</code>. Apri anche <code>materials/lab04/scheda_caso.md</code> e salva una copia in <code>results/lab04/</code>: raccoglierà le decisioni del fascicolo.</p>
 <p>I blocchi <strong>Bash</strong> vanno nel terminale Linux; i blocchi <strong>R</strong> nello script di RStudio, eseguiti con <strong>Ctrl+Invio</strong>. Il sito contiene istruzioni, figure e domande.</p>

@@ -228,11 +228,11 @@ Due persone si sono sentite male dopo aver mangiato nello stesso ristorante e si
 </tr>
 <tr class="odd">
 <td>SPAdes</td>
-<td>Ricostruisce tratti di genoma, chiamati <em>contig</em>, a partire dalle letture. Il comando d’aula restituisce un assembly già preparato.</td>
+<td>Ricostruisce tratti di genoma, chiamati <em>contig</em>, a partire dalle letture.</td>
 </tr>
 <tr class="even">
 <td>QUAST</td>
-<td>Descrive l’assembly misurando quanti contig contiene, la loro lunghezza totale, l’N50 e la percentuale di basi G e C. Il comando d’aula restituisce il report preparato.</td>
+<td>Descrive l’assembly misurando quanti contig contiene, la loro lunghezza totale, l’N50 e la percentuale di basi G e C.</td>
 </tr>
 <tr class="odd">
 <td>Matrice core-SNP</td>
@@ -384,15 +384,17 @@ Terminale Linux · cartella principale del corso
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">pwd</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> activate micromol-aula</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="bu">source</span> tools/classroom-replay/activate.sh</span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> results/lab03/fastqc results/lab03/multiqc</span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> materials/lab03/workflow</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">man</span> spades.py</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> results/lab03/fastqc results/lab03/multiqc</span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> materials/lab03/workflow</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Per leggere il manuale di un programma usa <code>man nome-programma</code>. Premi <kbd>q</kbd> per tornare al terminale. Con <code>–help</code> puoi vedere rapidamente la sintassi.</p>
 <p><code>source</code> carica le impostazioni nell’attuale terminale. <code>mkdir -p</code> crea le cartelle se mancano. Non è necessario reinstallare i programmi.</p>
 <p>Leggi un record di R1 e il suo compagno R2:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span> <span class="at">-n</span> 4 materials/lab03/workflow/demo_R1.fastq</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span> <span class="at">-n</span> 4 materials/lab03/workflow/demo_R2.fastq</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span> <span class="at">-n</span> 4 materials/lab03/workflow/W01_R1.fastq</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span> <span class="at">-n</span> 4 materials/lab03/workflow/W01_R2.fastq</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p>I nomi condividono la stessa parte identificativa e terminano con <code>/1</code> e <code>/2</code>. Qui i file non sono compressi: <code>head</code> può leggerli direttamente.</p>
 <h3 id="controllare-le-reads" class="anchored">Controllare le reads</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">fastqc</span> <span class="at">--outdir</span> results/lab03/fastqc materials/lab03/workflow/demo_R1.fastq materials/lab03/workflow/demo_R2.fastq</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">fastqc</span> <span class="at">--outdir</span> results/lab03/fastqc materials/lab03/workflow/W01_R1.fastq materials/lab03/workflow/W01_R2.fastq</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="ex">multiqc</span> results/lab03/fastqc <span class="at">-o</span> results/lab03/multiqc</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p>FastQC scrive un report per file; MultiQC li riunisce. Apri <code>results/lab03/multiqc/multiqc_report.html</code> nel browser dal gestore file. Guarda <strong>Basic Statistics</strong> e <strong>Per base sequence quality</strong> nei report FastQC se vuoi il dettaglio.</p>
 <p>Annota:</p>
@@ -405,7 +407,7 @@ Terminale Linux · cartella principale del corso
 <p>Il piccolo esempio ha <strong>180 coppie</strong>, quindi 180 reads in R1 e 180 in R2; ogni read è lunga <strong>100 basi</strong>. Il profilo di qualità uniforme è una proprietà dell’esempio. Non usarlo per descrivere i pazienti o per stabilire la qualità dei dieci genomi del fascicolo.</p>
 <h3 id="richiamare-lassemblaggio-e-riconoscere-il-risultato" class="anchored">Richiamare l’assemblaggio e riconoscere il risultato</h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">spades.py</span> <span class="at">--help</span></span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="ex">spades.py</span> <span class="at">-1</span> materials/lab03/workflow/demo_R1.fastq <span class="at">-2</span> materials/lab03/workflow/demo_R2.fastq <span class="at">-o</span> results/lab03/assembly</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="ex">spades.py</span> <span class="at">-1</span> materials/lab03/workflow/W01_R1.fastq <span class="at">-2</span> materials/lab03/workflow/W01_R2.fastq <span class="at">-o</span> results/lab03/assembly</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> results/lab03/assembly</span>
 <span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span> <span class="at">-n</span> 5 results/lab03/assembly/contigs.fasta</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <table class="caption-top table">

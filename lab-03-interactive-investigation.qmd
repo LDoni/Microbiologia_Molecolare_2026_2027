@@ -16,8 +16,8 @@ title-block-style: none
 |---|---|
 | FastQC | Controlla ogni file FASTQ e mostra, fra le altre misure, come cambia la qualità delle basi lungo le letture. |
 | MultiQC | Riunisce i report di FastQC in una pagina per confrontare i file dei diversi campioni. |
-| SPAdes | Ricostruisce tratti di genoma, chiamati *contig*, a partire dalle letture. Il comando d’aula restituisce un assembly già preparato. |
-| QUAST | Descrive l’assembly misurando quanti contig contiene, la loro lunghezza totale, l’N50 e la percentuale di basi G e C. Il comando d’aula restituisce il report preparato. |
+| SPAdes | Ricostruisce tratti di genoma, chiamati *contig*, a partire dalle letture. |
+| QUAST | Descrive l’assembly misurando quanti contig contiene, la loro lunghezza totale, l’N50 e la percentuale di basi G e C. |
 | Matrice core-SNP | Per ogni coppia di isolati indica in quante posizioni confrontabili del genoma comune le basi differiscono. |
 | Albero filogenetico | Rappresenta le relazioni di parentela stimate dai dati genomici. I punti in cui i rami si uniscono indicano antenati comuni stimati. |
 
@@ -163,24 +163,27 @@ Apri il terminale dalla cartella del corso. Questi comandi attivano gli strument
 pwd
 conda activate micromol-aula
 source tools/classroom-replay/activate.sh
+man spades.py
 mkdir -p results/lab03/fastqc results/lab03/multiqc
 ls materials/lab03/workflow
 ~~~
+
+Per leggere il manuale di un programma usa <code>man nome-programma</code>. Premi <kbd>q</kbd> per tornare al terminale. Con <code>--help</code> puoi vedere rapidamente la sintassi.
 
 <code>source</code> carica le impostazioni nell'attuale terminale. <code>mkdir -p</code> crea le cartelle se mancano. Non è necessario reinstallare i programmi.
 
 Leggi un record di R1 e il suo compagno R2:
 
 ~~~bash
-head -n 4 materials/lab03/workflow/demo_R1.fastq
-head -n 4 materials/lab03/workflow/demo_R2.fastq
+head -n 4 materials/lab03/workflow/W01_R1.fastq
+head -n 4 materials/lab03/workflow/W01_R2.fastq
 ~~~
 
 I nomi condividono la stessa parte identificativa e terminano con <code>/1</code> e <code>/2</code>. Qui i file non sono compressi: <code>head</code> può leggerli direttamente.
 
 ### Controllare le reads
 ~~~bash
-fastqc --outdir results/lab03/fastqc materials/lab03/workflow/demo_R1.fastq materials/lab03/workflow/demo_R2.fastq
+fastqc --outdir results/lab03/fastqc materials/lab03/workflow/W01_R1.fastq materials/lab03/workflow/W01_R2.fastq
 multiqc results/lab03/fastqc -o results/lab03/multiqc
 ~~~
 
@@ -198,7 +201,7 @@ Il piccolo esempio ha **180 coppie**, quindi 180 reads in R1 e 180 in R2; ogni r
 ### Richiamare l'assemblaggio e riconoscere il risultato
 ~~~bash
 spades.py --help
-spades.py -1 materials/lab03/workflow/demo_R1.fastq -2 materials/lab03/workflow/demo_R2.fastq -o results/lab03/assembly
+spades.py -1 materials/lab03/workflow/W01_R1.fastq -2 materials/lab03/workflow/W01_R2.fastq -o results/lab03/assembly
 ls results/lab03/assembly
 head -n 5 results/lab03/assembly/contigs.fasta
 ~~~

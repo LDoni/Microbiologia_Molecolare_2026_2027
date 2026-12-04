@@ -77,12 +77,12 @@ def main():
     assert int(metrics['L50'])==l50==2
     gc=100*sum(s.count('G')+s.count('C') for s in contigs.values())/total
     assert abs(float(metrics['GC (%)'])-gc)<.005
-    mate1,mate2=records(workflow/'demo_R1.fastq'),records(workflow/'demo_R2.fastq')
+    mate1,mate2=records(workflow/'W01_R1.fastq'),records(workflow/'W01_R2.fastq')
     assert len(mate1)==len(mate2)==180
     for a,b in zip(mate1,mate2):
         assert a[0][:-2]==b[0][:-2] and a[0].endswith('/1') and b[0].endswith('/2')
         ci=re.search(r'_c(\d+)_',a[0]).group(1)
-        sequence=contigs['demo_contig_'+ci]
+        sequence=contigs['W01_contig_'+ci]
         right=b[1].translate(str.maketrans('ACGT','TGCA'))[::-1]
         assert any(sequence[start:start+100]==a[1] and sequence[start+150:start+250]==right
                    for start in range(len(sequence)-249))
@@ -96,15 +96,15 @@ def main():
             if p.is_file():assert sha(p)==sha(out/'ampwrap/results'/p.name)
         run('ampwrap',['short','-i',ROOT/'raw_fastqc','-o',out/'ampwrap'],success=False)
         run('ampwrap',['short','-i',out/'missing','-o',out/'bad'],success=False)
-        run('spades.py',['-1',workflow/'demo_R1.fastq','-2',workflow/'demo_R2.fastq','-o',out/'assembly'])
+        run('spades.py',['-1',workflow/'W01_R1.fastq','-2',workflow/'W01_R2.fastq','-o',out/'assembly'])
         run('quast.py',['-o',out/'quast',out/'assembly/contigs.fasta'])
         assert sha(out/'assembly/contigs.fasta')==sha(workflow/'contigs.fasta')
         assert sha(out/'quast/report.tsv')==sha(workflow/'report.tsv')
         altered=out/'changed.fastq'
-        original=(workflow/'demo_R1.fastq').read_text()
+        original=(workflow/'W01_R1.fastq').read_text()
         i=original.index('\n')+1
         altered.write_text(original[:i]+('A' if original[i]!='A' else 'C')+original[i+1:])
-        run('spades.py',['-1',altered,'-2',workflow/'demo_R2.fastq','-o',out/'wrong'],success=False)
+        run('spades.py',['-1',altered,'-2',workflow/'W01_R2.fastq','-o',out/'wrong'],success=False)
         run('quast.py',['-o',out/'quast',out/'assembly/contigs.fasta'],success=False)
         old=ROOT/'tools/classroom-replay/fixtures/lab03/contigs.fasta'
         run('quast.py',['-o',out/'legacy',old],success=False)

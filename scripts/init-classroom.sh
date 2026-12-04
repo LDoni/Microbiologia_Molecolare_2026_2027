@@ -27,6 +27,14 @@ fail() {
 
 source tools/classroom-replay/activate.sh || exit 2
 
+if command -v man >/dev/null; then
+  for tool in fastqc multiqc ampwrap spades.py quast.py phage-annotate defense-scan; do
+    man -w "$tool" >/dev/null 2>&1 || fail "Manuale man assente per $tool."
+  done
+else
+  fail "Installare il lettore di manuali man (man-db) sulla postazione."
+fi
+
 if [[ -z "${CONDA_PREFIX:-}" || ! -d "$CONDA_PREFIX/conda-meta" ]]; then
   fail 'Activate the classroom Conda environment from env/practical-classes.yml.'
 else
@@ -96,7 +104,7 @@ for path in Microbiologia_Molecolare.Rproj scripts/start-rstudio.sh \
   materials/lab01/scheda_lavoro.md materials/lab02/lezione02.R \
   materials/lab02/funzioni_sea4blue.R materials/lab02/verifica_lab02.R \
   materials/lab03/registro_campioni.csv materials/lab03/analisi_guidata.R \
-  materials/lab03/workflow/demo_R1.fastq materials/lab03/workflow/demo_R2.fastq \
+  materials/lab03/workflow/W01_R1.fastq materials/lab03/workflow/W01_R2.fastq \
   materials/lab04/lab04_guidato.R materials/lab04/verifica_lab04.R \
   materials/lab04/scheda_caso.md materials/lab04/caso/placche_B01.csv \
   materials/lab04/caso/referto_genomi.csv materials/lab04/caso/risposte_ospiti.csv \

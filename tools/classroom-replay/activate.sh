@@ -12,6 +12,10 @@ case ":$PATH:" in
   *) PATH="$_micromol_replay_dir/student-bin:$PATH" ;;
 esac
 export PATH
+case ":${MANPATH:-}:" in
+  *":$_micromol_replay_dir/man:"*) ;;
+  *) export MANPATH="$_micromol_replay_dir/man:${MANPATH:-}" ;;
+esac
 MICROMOL_LAB01_READS="${MICROMOL_LAB01_READS:-$_micromol_project/raw_fastqc}"
 case "$MICROMOL_LAB01_READS" in
   /*) ;;

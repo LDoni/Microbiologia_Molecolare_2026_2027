@@ -65,7 +65,7 @@ def _workflow_matches(path: Path, name: str) -> bool:
 
 def lab03_spades(r1, r2, outdir, duration):
     workflow = project_root() / "materials/lab03/workflow"
-    if _workflow_matches(Path(r1), "demo_R1.fastq") and _workflow_matches(Path(r2), "demo_R2.fastq"):
+    if _workflow_matches(Path(r1), "W01_R1.fastq") and _workflow_matches(Path(r2), "W01_R2.fastq"):
         destination = Path(outdir).resolve()
         safe_output(destination)
         show(["Lettura della coppia FASTQ", "Preparazione dei contig", "Scrittura del risultato"], duration)
@@ -109,7 +109,7 @@ def lab03_quast(contigs, outdir, duration):
         return
     demo_contigs = _matches(path, _lab03_demo_dir() / "contigs.fasta")
     if demo_contigs:
-        raise ValidationError("Il vecchio FASTA di formato non descrive gli isolati del caso. Usa materials/lab03/workflow/demo_R1.fastq e demo_R2.fastq per l'attività aggiornata.")
+        raise ValidationError("Il vecchio FASTA di formato non descrive gli isolati del caso. Usa materials/lab03/workflow/W01_R1.fastq e W01_R2.fastq per l'attività aggiornata.")
     else:
         manifest = project_root() / "ecoli_outbreak/classroom_data/lab03_read_manifest.json"
         if not manifest.is_file():

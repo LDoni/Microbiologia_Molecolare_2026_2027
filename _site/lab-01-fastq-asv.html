@@ -244,7 +244,7 @@ LAB 01 · Terminale Linux e browser
 </tr>
 </tbody>
 </table>
-<p><strong>DADA2 è integrato in AmpWrap.</strong> Usa un modello degli errori di sequenziamento per inferire le ASV. Nell’esercizio AmpWrap riproduce il lancio e apre risultati già calcolati.</p>
+<p><strong>DADA2 è integrato in AmpWrap.</strong> Usa un modello degli errori di sequenziamento per inferire le ASV.</p>
 <p>Tieni aperti <strong>questa pagina, il terminale e il gestore file</strong>. Il browser contiene le istruzioni; i comandi si eseguono nel terminale del PC. I dati sono già nella cartella del corso.</p>
 <nav class="chapter-nav" aria-label="Sezioni della lezione">
 <a href="#bash">1. Linux da zero</a> <a href="#qc">2. Controllo qualità</a> <a href="#ampwrap">3. AmpWrap</a> <a href="#asv">4. Tabelle ASV</a> <a href="bash.html">Scheda comandi</a>
@@ -478,8 +478,10 @@ Struttura di un record FASTQ, illustrata su 12 basi per renderla leggibile. Nei 
 <p><strong>Terminale Linux · cartella del corso.</strong></p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> activate micromol-aula</span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="bu">source</span> tools/classroom-replay/activate.sh</span>
-<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="bu">command</span> <span class="at">-v</span> fastqc</span>
-<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="bu">command</span> <span class="at">-v</span> ampwrap</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="fu">man</span> ampwrap</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="bu">command</span> <span class="at">-v</span> fastqc</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="bu">command</span> <span class="at">-v</span> ampwrap</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Per leggere il manuale di un programma usa <code>man nome-programma</code>. Premi <kbd>q</kbd> per tornare al terminale. Con <code>–help</code> puoi vedere rapidamente la sintassi.</p>
 <p><code>source</code> applica le istruzioni del file al terminale corrente; <code>command -v</code> mostra quale eseguibile verrà usato. <code>fastqc</code> deve provenire dall’ambiente Conda e <code>ampwrap</code> dalla cartella del corso. Se non compaiono, controlla l’attivazione dell’ambiente prima di continuare.</p>
 <p><strong>Confronto a coppie.</strong> Una persona indica comando, opzioni e argomento di <code>ls -lh raw_fastqc</code>; l’altra spiega la differenza tra leggere un file e cambiarlo. Scambiatevi i ruoli. Salva la scheda e fare una breve pausa prima dei report.</p>
 <details class="lesson-hint">
@@ -916,7 +918,7 @@ Numero di ASV con almeno una read in ciascun campione, calcolato dalla tabella d
 </section>
 <details class="lesson-methods">
 <summary>Metodi, dati e fonti</summary>
-<p>I quattro FASTQ in <code>raw_fastqc</code> sono dati autentici della demo del corso. FastQC e MultiQC vengono eseguiti sui file locali. Il comando AmpWrap predisposto per l’aula riproduce il lancio e copia risultati già calcolati nella cartella scelta; non ricalcola DADA2. I conteggi iniziali di questo run preparato differiscono da quelli dei FASTQ disponibili: per la ritenzione si usa il denominatore interno a <code>final_report.txt</code>, senza attribuire la differenza a passaggi non documentati.</p>
+<p>I quattro FASTQ in <code>raw_fastqc</code> sono dati di sequenziamento del corso. FastQC e MultiQC vengono eseguiti sui file locali. Il comando AmpWrap predisposto per l’aula riproduce il lancio e copia risultati già calcolati nella cartella scelta; non ricalcola DADA2. I conteggi iniziali di questo run preparato differiscono da quelli dei FASTQ disponibili: per la ritenzione si usa il denominatore interno a <code>final_report.txt</code>, senza attribuire la differenza a passaggi non documentati.</p>
 <p>Le soluzioni numeriche derivano da <code>short_test_output/results/final_report.txt</code>, <code>ASVs_counts.tsv</code> e <code>ASVs_taxonomy.tsv</code>. Il run documenta SILVA 138 e assegnazione a specie disattivata. Le figure sul FASTQ, sui percorsi e sulla sovrapposizione sono schemi originali del corso; i profili FastQC e il grafico delle ASV descrivono i file indicati.</p>
 <ul>
 <li><a href="https://www.gnu.org/software/bash/manual/html_node/index.html">Manuale Bash, GNU</a>.</li>

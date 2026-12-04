@@ -17,10 +17,10 @@
   "assembly_executed": false,
   "full_quast_executed": false,
   "sha256": {
-    "contigs.fasta": "0c0f6f7fa6d53124da2f4091139386a0543df3e2fdf4b9a33d2da318ffcdbd1a",
-    "demo_R1.fastq": "f507192add71f1419110283db993c1e684bbc6bd2d7930700d4af9e3b5f883ce",
-    "demo_R2.fastq": "6786a35094adf459a4aabf427ac586a89333cfb5e2983de13294fa770cf0a435",
-    "report.html": "d610cc908f008831a9e6295a4e282d83f382239238a506ba5e2624d73fbcdedb",
-    "report.tsv": "85f02a10a8d225ea4466ea589b04fb2a773b891ba0a3f2fb2300b7183086a38f"
+    "W01_R1.fastq": "2964bb678a7a3016e7035d81d042a1664bc667ac34b08cec249bd2275ee0488d",
+    "W01_R2.fastq": "75f592b0f9258f59b8602677c1e6581130dc0b8d82f2343148cbe6d713a58fc3",
+    "contigs.fasta": "03f40fe5a2606a58a4a0cdb2f253c1cfa38744b97bee4946c1e2e29428474e47",
+    "report.html": "828ce318b62e67f36e3513c01872f05814b296464e2d39ea7a423cf5576e7eb8",
+    "report.tsv": "6fa2ddf7b4c23b7215c3c590837d42bb282a01cce702f47a3a19b4f25005fa05"
   }
 }

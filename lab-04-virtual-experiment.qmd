@@ -27,8 +27,8 @@ Anche i batteri hanno difese. I **Defense Systems** comprendono, fra gli altri, 
 | Strumento o materiale | A che cosa serve |
 |---|---|
 | Immagini delle piastre | Permettono di confrontare le zone di lisi su B01 con il controllo senza fago. |
-| `phage-annotate` | Legge i FASTA didattici dei fagi e restituisce il referto già preparato con le funzioni assegnate alle sequenze. |
-| `defense-scan` | Legge i FASTA didattici dei batteri e restituisce la tabella già preparata dei sistemi di difesa segnalati per ciascun isolato. |
+| `phage-annotate` | Legge i FASTA dei fagi e restituisce il referto con le funzioni assegnate alle sequenze. |
+| `defense-scan` | Legge i FASTA dei batteri e restituisce la tabella dei sistemi di difesa segnalati per ciascun isolato. |
 | R e RStudio | R legge i referti e la tabella degli esiti e disegna il grafico delle risposte. RStudio permette di scrivere ed eseguire il codice e visualizzare il grafico. |
 
 ::: {.callout-note title="Postazione di lavoro"}
@@ -37,9 +37,12 @@ Tieni aperti questa pagina, il **terminale Linux** e **RStudio**. Dal terminale 
 ```bash
 conda activate micromol-aula
 source tools/classroom-replay/activate.sh
+man phage-annotate
 mkdir -p results/lab04
 pwd
 ```
+
+Per leggere il manuale di un programma usa <code>man nome-programma</code>. Premi <kbd>q</kbd> per tornare al terminale. Con <code>--help</code> puoi vedere rapidamente la sintassi.
 
 `conda activate` seleziona l'ambiente; `source` rende disponibili i comandi del corso; `mkdir -p` crea la cartella dei risultati, se manca. `pwd` deve indicare la cartella che contiene `materials`, `tools` e il progetto RStudio. Se apri un altro terminale, ripeti l'attivazione.
 
