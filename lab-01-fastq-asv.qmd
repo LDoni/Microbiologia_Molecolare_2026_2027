@@ -10,21 +10,19 @@ title-block-style: none
 
 <p class="lesson-kicker">LAB 01 · Terminale Linux e browser</p>
 
-## Prima di cominciare: dalle reads alle ASV
+## Introduzione al metabarcoding
 
-Nel metabarcoding si amplifica una regione di DNA condivisa da molti organismi, per esempio una regione del gene dell'rRNA 16S. La sequenza di questo marcatore aiuta a descrivere quali gruppi microbici sono rappresentati nel campione. Una coppia di file FASTQ contiene le letture forward (R1) e reverse (R2) e i punteggi di qualità delle basi.
+Nel metabarcoding si amplifica e si sequenzia una regione di un gene marcatore, per esempio il gene che codifica l'rRNA 16S. Le sequenze ottenute permettono di descrivere quali gruppi microbici sono rappresentati nel campione. Nel sequenziamento paired-end si ottengono due reads per frammento, R1 (forward) e R2 (reverse), distribuite in due file FASTQ che contengono le sequenze e i punteggi di qualità delle singole basi.
 
-Il **preprocessing** trasforma questi file in tabelle utilizzabili: controllo qualità, rimozione dei primer, filtraggio, denoising, unione delle reads quando si sovrappongono, rimozione delle chimere e classificazione tassonomica. Una **ASV** (*amplicon sequence variant*) rappresenta una variante della regione sequenziata, non necessariamente una specie.
+Attraverso il **controllo qualità**, il preprocessing e l'assegnazione tassonomica si passa dai file FASTQ alle tabelle utilizzate per descrivere la comunità microbica. Una **ASV** (*amplicon sequence variant*) è una variante di sequenza dell'amplicone inferita distinguendo le differenze di sequenza dagli errori di sequenziamento. Non corrisponde necessariamente a una specie.
 
 | Strumento | A che cosa serve | Input | Risultato |
 |---|---|---|---|
-| FastQC | Controlla la qualità delle reads di ogni file, per esempio come varia lungo la sequenza. | File FASTQ | Un report di qualità per file |
-| MultiQC | Riunisce i report FastQC per confrontare campioni e coppie R1/R2 nella stessa pagina. | Report FastQC | Un report comparativo |
-| AmpWrap | Coordina il preprocessing del metabarcoding, l'inferenza delle ASV e l'assegnazione tassonomica. | FASTQ e configurazione del workflow | Tabella dei conteggi ASV, tassonomia e report di ritenzione |
+| FastQC | Controlla la qualità delle reads | File FASTQ | Un report per file |
+| MultiQC | Riunisce i report FastQC per confrontare campioni e reads R1/R2 | Report FastQC | Un report comparativo |
+| AmpWrap | Automatizza il preprocessing, l'inferenza delle ASV e l'assegnazione tassonomica | File FASTQ e parametri di analisi | Tabelle ASV, tassonomia e report dell'analisi |
 
-**DADA2 è integrato in AmpWrap.** Usa un modello degli errori di sequenziamento per inferire le ASV.
-
-Tieni aperti **questa pagina, il terminale e il gestore file**. Il browser contiene le istruzioni; i comandi si eseguono nel terminale del PC. I dati sono già nella cartella del corso.
+Tieni aperti **il browser con questa lezione, il terminale e la finestra della cartella del corso**. Esegui i comandi nel terminale. I dati sono già nella cartella del corso.
 
 <nav class="chapter-nav" aria-label="Sezioni della lezione">
 <a href="#bash">1. Linux da zero</a>
@@ -34,12 +32,9 @@ Tieni aperti **questa pagina, il terminale e il gestore file**. Il browser conti
 <a href="bash.html">Scheda comandi</a>
 </nav>
 
-
 ```{=html}
 <div data-investigation="01">
 ```
-
-
 
 ```{=html}
 <section class="lesson-chapter" aria-labelledby="bash">
@@ -47,43 +42,36 @@ Tieni aperti **questa pagina, il terminale e il gestore file**. Il browser conti
 
 <h2 id="bash">1. Linux da zero</h2>
 
-
 ```{=html}
 <details class="mission-card" open>
 ```
 
-
 ```{=html}
-<summary>Dal desktop al primo comando</summary>
+<summary>Introduzione a Linux</summary>
 ```
-
 
 ```{=html}
 <div class="mission-body">
 ```
 
-
 ### 1A. Linux, terminale e shell
-**Linux** è il sistema operativo dei computer dell'aula: gestisce programmi, file e risorse della macchina. Puoi usarlo attraverso finestre e icone (versione grafica) oppure tramite il terminale scrivendo comandi. 
+**Linux** è il sistema operativo dei computer dell'aula: gestisce programmi, file e risorse della macchina. Puoi usare Linux attraverso finestre e icone oppure scrivendo comandi nel terminale.
 
-Il **terminale** è la finestra in cui scrivi; la **shell**, in questa lezione Bash, interpreta ciò che scrivi. Un comando indica un'azione. Il suo **output** è la risposta che appare a schermo o viene salvata in un file. 
-Un programma può richiedere qualche secondo/minuto: attendi che ricompaia il **prompt**, la riga su cui puoi digitare.
+Il **terminale** è la finestra in cui scrivi i comandi. La **shell** (Bash) li interpreta ed esegue. L'**output** può comparire a schermo o essere salvato in un file. Il **prompt** indica dove scrivere un comando: attendi che ricompaia prima di proseguire.
 
-Apri la cartella del corso nel gestore file. In uno spazio vuoto fai clic destro e scegli **Apri nel terminale**. Se questa voce non c'è, apri il terminale e usa il percorso della cartella del corso.
+Apri la cartella del corso con un doppio clic. All'interno della finestra, fai clic destro in uno spazio vuoto e seleziona **Apri nel terminale**. Se questa voce non compare, apri il terminale dal menu delle applicazioni. Digita `cd` seguito da uno spazio e dal percorso completo della cartella del corso, racchiuso tra virgolette. Puoi copiare il percorso dalla barra degli indirizzi della finestra della cartella.
 
-Il prompt può assomigliare a <code>studente@pc:~/Microbiologia_Molecolare_2026_2027$</code>. È già sullo schermo: **non copiarlo nei comandi**. 
-è formato da **USER** il nome del **PC**  e il path in cui ci troviamo.
+Il prompt può assomigliare a <code>studente@pc:~/Microbiologia_Molecolare_2026_2027$</code>. È già sullo schermo: **non copiarlo nei comandi**.
+In questo esempio il prompt mostra il nome utente, il nome del computer e la cartella corrente.
 
+### Sintassi dei comandi
 
-
-### Alcune regole fondamentali della riga di comando
-
-1. **Gli spazi sono importanti!** La shell utilizza gli spazi per separare i diversi elementi di un comando. Per questo motivo è preferibile evitare spazi nei nomi di file e cartelle, utilizzando trattini (`-`) o underscore (`_`).
+1. **Spazi.** La shell usa gli spazi per separare gli elementi di un comando. Nei nomi di file e cartelle è preferibile usare trattini (`-`) o underscore (`_`) al posto degli spazi.
 
    - Consigliato: `sample_01.fastq.gz`
    - Da evitare: `sample 01.fastq.gz`
 
-   Se un nome contiene spazi, è necessario racchiuderlo tra virgolette.
+   Se un nome contiene spazi, puoi racchiuderlo tra virgolette.
 
 2. **La struttura generale di un comando** è:
 
@@ -91,52 +79,34 @@ Il prompt può assomigliare a <code>studente@pc:~/Microbiologia_Molecolare_2026_
    comando [opzioni] [argomenti]
    ```
 
-   Ad esempio:
-
-   ```bash
-   ls -lh dati/
-   ```
-
-   - `ls` è il comando
-   - `-lh` sono le opzioni, che modificano il comportamento del comando
-   - `dati/` è l'argomento, ovvero la cartella su cui agisce il comando
+   Le parentesi quadre indicano elementi che possono essere facoltativi: non vanno digitate.
 
 3. **Opzioni e argomenti** possono essere obbligatori oppure facoltativi, a seconda del programma utilizzato. Le opzioni (chiamate anche *flags*) sono spesso precedute da un trattino (`-`) o da due trattini (`--`).
 
-   Per conoscere le opzioni e gli argomenti accettati da un programma, generalmente possiamo utilizzare:
-
-   ```bash
-   comando --help
-   ```
-
 4. **Linux distingue maiuscole e minuscole** (*case-sensitive*). Ad esempio, `Sample_01.fastq` e `sample_01.fastq` sono considerati due file differenti.
 
+**Dalla cartella del corso, esegui una riga alla volta.**
 
-
-
-**Terminale Linux · cartella del corso. 
-Scrivi una riga, premi Invio, leggi la risposta.**
-
-~~~bash
+```bash
 pwd
-~~~
-~~~bash
+```
+
+```bash
 ls
-~~~
+```
 
-<code>pwd</code> mostra **dove ti trovi**; <code>ls</code> mostra **che cosa c'è in quella cartella**. Nell'elenco cerca <code>raw_fastqc</code>, <code>materials</code>, <code>tools</code> e <code>README.md</code>. Se non li trovi, torna nel gestore file e apri il terminale dalla cartella corretta.
+<code>pwd</code> mostra **dove ti trovi**; <code>ls</code> mostra **che cosa c'è in quella cartella**. Nell'elenco cerca <code>raw_fastqc</code>, <code>materials</code>, <code>tools</code> e <code>README.md</code>. Se non li trovi, apri il terminale dalla cartella del corso come indicato sopra.
 
-**Prova tu.** Affianca terminale e gestore file. Individua in entrambi la cartella <code>raw_fastqc</code>. Hai aperto il suo contenuto o hai soltanto visto il suo nome?
+**Prova tu.** Individua `raw_fastqc` nell'elenco mostrato da `ls` e nella finestra della cartella del corso.
 
-### 1B. Leggere un comando
-**Terminale Linux · cartella del corso.**
+### 1B. Comandi, opzioni e argomenti
 
-~~~bash
+```bash
 ls raw_fastqc
 ls -lh raw_fastqc
-~~~
+```
 
-Il secondo comando esegue la stessa azione del primo, con più dettagli. Non ha modificato i file.
+Il secondo comando mostra più informazioni sugli stessi file.
 
 | Parte di <code>ls -lh raw_fastqc</code> | Significato |
 |---|---|
@@ -145,55 +115,51 @@ Il secondo comando esegue la stessa azione del primo, con più dettagli. Non ha 
 | <code>-h</code> | Opzione: scrive le dimensioni in unità leggibili, come MB |
 | <code>raw_fastqc</code> | Argomento: cartella da esaminare |
 
-Le opzioni brevi <code>-l</code> e <code>-h</code> possono stare insieme come <code>-lh</code>. **Gli spazi separano le parti**: <code>ls-lh</code> sarebbe un nome diverso. Linux distingue maiuscole e minuscole: <code>raw_fastqc</code> e <code>Raw_fastqc</code> sono nomi differenti.
+Le opzioni brevi `-l` e `-h` possono essere combinate in `-lh`.
 
-Un'opzione può richiedere un valore. In <code>head -n 5 README.md</code>, <code>-n</code> è l'opzione, <code>5</code> il numero di righe da mostrare e <code>README.md</code> il file da leggere. Fra poco lo proveremo.
+Un'opzione può richiedere un valore. In <code>head -n 5 README.md</code>, <code>-n</code> è l'opzione, <code>5</code> il numero di righe da mostrare e <code>README.md</code> il file da leggere.
 
-**Prova tu.** Prima di eseguirlo, spiega che cosa prevedi di vedere con <code>ls -lh materials</code>. Confronta la risposta con la previsione. Perché questo comando non elenca i FASTQ?
-
+**Prova tu.** Modifica il comando per visualizzare il contenuto della cartella `materials` con le stesse opzioni. Verifica con `pwd` se la cartella corrente è cambiata.
 
 ```{=html}
 <details class="lesson-solution">
 ```
 
-
 ```{=html}
-<summary>Controlla il ragionamento</summary>
+<summary>Soluzione</summary>
 ```
 
-
-Hai cambiato l'argomento, quindi <code>ls</code> elenca <code>materials</code>, mantenendo le stesse opzioni. Cambiare l'argomento non sposta il terminale in quella cartella: <code>pwd</code> continua a mostrare la cartella del corso.
-
+`ls -lh materials` mostra il contenuto di `materials` senza cambiare la cartella corrente.
 
 ```{=html}
 </details>
 ```
 
-
 | Tasto | Quando ti serve |
 |---|---|
 | <kbd>Tab</kbd> | Completa un nome di file o cartella; due pressioni mostrano le alternative |
 | <kbd>↑</kbd> | Recupera il comando precedente per correggerlo |
-| <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>V</kbd> | Incolla |
+| <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>V</kbd> | Incolla nel terminale |
 | <kbd>Ctrl</kbd> + <kbd>C</kbd> | Annulla la riga in preparazione o interrompe il comando in esecuzione |
 | <kbd>Ctrl</kbd> + <kbd>L</kbd> | Ripulisce lo schermo senza cancellare i file |
 
 ### 1C. Cartelle e percorsi
+
 Una **cartella**, detta anche directory, contiene file e altre cartelle. Il **percorso** o **path** specifica come raggiungerla. <code>cd</code>, da *change directory*, cambia la cartella corrente del terminale.
 
-**Terminale Linux · parti dalla cartella del corso.**
+**Parti dalla cartella del corso.**
 
-~~~bash
+```bash
 cd raw_fastqc
 pwd
 ls
 cd ..
 pwd
-~~~
+```
 
 <code>cd raw_fastqc</code> entra nella cartella dei dati; <code>cd ..</code> risale di un livello. Verifica lo spostamento con <code>pwd</code>.
 
-![Struttura gerarchica del filesystem Linux](https://astrobiomike.github.io/images/file_system_structure.png){width=80% fig-align="center"}
+![Struttura gerarchica del filesystem Linux (fonte: AstroBioMike)](figures/lab01/file_system_structure.png){width=80% fig-align="center"}
 
 | Notazione | Significato | Esempio |
 |---|---|---|
@@ -203,68 +169,61 @@ pwd
 | Percorso relativo | Parte dalla cartella corrente | <code>raw_fastqc</code> |
 | Percorso assoluto | Parte dalla radice <code>/</code> | Il percorso completo stampato da <code>pwd</code> |
 
-**Prova tu.** Dalla cartella del corso entra in <code>figures</code>. Da lì raggiungi <code>raw_fastqc</code> con **un solo comando**. Prima indica con il dito il tragitto nella figura.
-
+**Prova tu.** Dalla cartella del corso entra in `figures`. Da lì raggiungi `raw_fastqc` con **un solo comando**.
 
 ```{=html}
 <details class="lesson-hint">
 ```
 
-
 ```{=html}
-<summary>Un indizio</summary>
+<summary>Suggerimento</summary>
 ```
 
-
 Devi prima risalire al corso e poi entrare nella cartella dei dati. Le parti di un percorso sono separate da <code>/</code>.
-
 
 ```{=html}
 </details>
 ```
-
-
 
 ```{=html}
 <details class="lesson-solution">
 ```
 
-
 ```{=html}
-<summary>Soluzione da provare nel terminale</summary>
+<summary>Soluzione</summary>
 ```
 
+Partendo da `figures`:
 
-~~~bash
-cd figures
+```bash
 cd ../raw_fastqc
 pwd
 cd ..
-~~~
+```
 
-L'ultimo comando ti riporta al corso. <code>ls raw_fastqc</code>, lanciato mentre sei già dentro <code>raw_fastqc</code>, cercherebbe una seconda cartella con quel nome al suo interno.
-
+L'ultimo comando ti riporta al corso.
 
 ```{=html}
 </details>
 ```
 
+Torna nella cartella del corso. Controlla con `pwd` e `ls`: devono essere presenti `raw_fastqc` e `materials`.
 
-Prima di proseguire, torna nella cartella principale del corso con `cd ..` se sei ancora in una sottocartella; controlla con `pwd` e `ls`. Devi vedere `raw_fastqc` e `materials`.
+### Variabili
 
-Per conservare il percorso del corso useremo una sola **variabile**: un nome a cui associamo un valore. <code>PWD</code> contiene già il percorso corrente; <code>$PWD</code> ne legge il valore.
+Una **variabile** è un nome associato a un valore. La variabile `PWD` contiene il percorso della directory corrente. Con `$PWD` accedi al suo valore.
 
-**Terminale Linux · controlla di essere nella cartella del corso.**
-**Variabili**
-~~~bash
+Controlla con `pwd` di essere nella cartella del corso, poi salva il percorso nella variabile `COURSE_DIR`:
+
+```bash
 pwd
-~~~
-~~~bash
+```
+
+```bash
 COURSE_DIR="$PWD"
-~~~
+```
 
-Nell'assegnazione non ci sono spazi intorno a <code>=</code>. Da questo momento <code>cd "$COURSE_DIR"</code> ti riporta al corso da qualunque cartella **nello stesso terminale**. Le virgolette mantengono il percorso unito anche se contiene spazi.
-
+Non inserire spazi intorno a `=`. Ora puoi tornare nella cartella del corso con `cd "$COURSE_DIR"` da qualsiasi directory, nello stesso terminale. Le virgolette servono a mantenere unito il percorso anche se contiene spazi.
 
 ```{=html}
 <div data-quiz>
@@ -279,35 +238,38 @@ Nell'assegnazione non ci sono spazi intorno a <code>=</code>. Da questo momento 
 </div>
 ```
 
+### 1D. Gestione dei file
 
-### 1D. Leggere, selezionare e salvare file
-**Terminale Linux · cartella del corso.**
-
-~~~bash
+```bash
 cd "$COURSE_DIR"
 head -n 5 README.md
 ls raw_fastqc/*_R1_*.fastq.gz
 ls raw_fastqc/*_R2_*.fastq.gz
-~~~
+```
 
-<code>head</code> legge l'inizio di un file di testo. L'asterisco <code>*</code> è un **carattere jolly**: corrisponde a una parte del nome, anche vuota. Qui serve per selezionare i file R1 o R2 senza scrivere tutti i nomi. Ogni campione ha due file, uno per ciascuna direzione di lettura.
+<code>head</code> legge l'inizio di un file di testo. L'asterisco <code>*</code> è un **carattere jolly**: corrisponde a una parte del nome, anche vuota. Qui serve per selezionare i file R1 o R2 senza scrivere tutti i nomi. Per ciascun campione sono presenti due file: uno per le reads R1 e uno per le reads R2.
 
-Ora crea lo spazio per il tuo lavoro. <code>mkdir -p</code> crea la cartella e gli eventuali livelli mancanti tra cartelle
+Ora crea la directory in cui salverai i risultati:
 
-**Terminale Linux · cartella del corso.**
-
-~~~bash
+```bash
 mkdir results/lab01
-~~~
-~~~bash
+```
+
+Se la directory `results` non esiste, il comando restituisce un errore. Se `lab01` esiste già, lo segnala. Prova ora lo stesso comando con l'opzione `-p`:
+
+```bash
 mkdir -p results/lab01
-~~~
-~~~bash
+```
+
+`-p` crea anche le directory intermedie mancanti e non restituisce un errore se la directory esiste già.
+
+```bash
 cp materials/lab01/scheda_lavoro.md results/lab01/scheda_lavoro.md
-~~~
-~~~bash
+```
+
+```bash
 ls results/lab01
-~~~
+```
 
 <code>cp</code> copia un file: il primo percorso è la **sorgente**, il secondo la **destinazione**.
 
@@ -319,126 +281,116 @@ nano results/lab01/scheda_lavoro.md
 
 Puoi spostarti nel testo con le frecce della tastiera e scrivere direttamente le tue risposte.
 
-I principali comandi di `nano` sono:
-
-- <kbd>Ctrl</kbd> + <kbd>O</kbd>: salva il file
-- <kbd>Invio</kbd>: conferma il nome del file
-- <kbd>Ctrl</kbd> + <kbd>X</kbd>: chiude l'editor e torna al terminale
-- <kbd>Ctrl</kbd> + <kbd>W</kbd>: cerca una parola nel testo
+Per salvare usa <kbd>Ctrl</kbd> + <kbd>O</kbd>, poi premi <kbd>Invio</kbd> per confermare il nome del file. Con <kbd>Ctrl</kbd> + <kbd>X</kbd> torni al terminale; con <kbd>Ctrl</kbd> + <kbd>W</kbd> puoi cercare una parola nel testo.
 
 Nella parte inferiore dell'editor trovi un riepilogo dei comandi disponibili. Il simbolo `^` indica il tasto <kbd>Ctrl</kbd>.
 
-La copia originale resta disponibile in <code>materials</code>. Ripetere <code>cp</code> sovrascrive la copia di lavoro: dopo averci scritto, non ripetere questa operazione.
+La scheda originale resta in `materials`. Non ripetere `cp` dopo aver scritto le risposte: sovrascriveresti la tua copia. Per riaprire la scheda da qualsiasi directory usa `nano "$COURSE_DIR/results/lab01/scheda_lavoro.md"`.
 
-**Terminale Linux · cartella del corso.**
-
-~~~bash
+```bash
 ls -1 raw_fastqc/*.fastq.gz > results/lab01/elenco_fastq.txt
 cat results/lab01/elenco_fastq.txt
 wc -l results/lab01/elenco_fastq.txt
-~~~
+```
 
-<code>ls -1</code> contiene il **numero uno**, non la lettera l: produce un nome per riga. 
-<code>&gt;</code> scrive l'output nel file indicato e lo sostituisce se esiste. 
-<code>cat</code> legge tutto il piccolo elenco; <code>wc -l</code> ne conta le righe. Dovresti ottenere **4**.
+<code>ls -1</code> contiene il **numero uno**, non la lettera l: produce un nome per riga.
+<code>&gt;</code> scrive l'output nel file indicato e lo sostituisce se esiste.
+`cat` mostra il contenuto del file; `wc -l` conta le righe terminate da un carattere di fine riga. Il risultato è **4**.
 
 Per leggere un FASTQ compresso occorre decomprimerne il contenuto. Non usare <code>head</code> direttamente su <code>.gz</code>: vedresti i byte compressi.
 
-**Terminale Linux · cartella del corso.**
-
-~~~bash
+```bash
 gzip -dc raw_fastqc/S1_10_L001_R1_001.fastq.gz | head -n 4
-~~~
+```
 
 <code>gzip -d</code> decomprime; <code>-c</code> manda il testo in uscita e lascia intatto il file originale. La barra <code>|</code>, chiamata **pipe**, passa il testo a <code>head</code>, che ne mostra soltanto quattro righe. Non è necessario creare un secondo file non compresso.
 
 <figure>
 <img src="figures/lab01/lab01_fastq_record.svg" alt="Un record FASTQ contiene identificativo, sequenza, separatore più e caratteri di qualità. Sequenza e qualità hanno la stessa lunghezza.">
-<figcaption>Struttura di un record FASTQ, illustrata su 12 basi per renderla leggibile. Nei file dell'aula le reads sono lunghe 301 basi.</figcaption>
+<figcaption>Struttura di un record FASTQ: identificativo, sequenza, separatore (+) e punteggi di qualità.</figcaption>
 </figure>
 
-**Prova tu.** Modifica il comando per leggere **due record di S1 R2**. Quante righe devi chiedere? Confronta il primo identificativo con quello di S1 R1: la parte che identifica la coppia è comune; il campo che distingue i mate cambia.
-
+**Esercizio.** Visualizza le prime due reads R2 del campione S1. Modifica il nome del file e il numero di righe da mostrare con `head`. Confronta poi la prima riga (identificativo) della prima read R2 con quella della prima read R1.
 
 ```{=html}
 <details class="lesson-solution">
 ```
 
-
 ```{=html}
-<summary>Soluzione e controllo</summary>
+<summary>Soluzione</summary>
 ```
 
-
-~~~bash
+```bash
 gzip -dc raw_fastqc/S1_10_L001_R2_001.fastq.gz | head -n 8
-~~~
+```
 
-Ogni record occupa quattro righe: due record richiedono otto righe. Il suffisso del nome del file e gli identificativi supportano l'appaiamento. Guardare due record è un controllo a campione, non una verifica di tutto il file.
-
+Ogni read è rappresentata da quattro righe nel FASTQ: per due reads occorrono otto righe. Le reads R1 e R2 della stessa coppia condividono l'identificativo del frammento, mentre il campo che indica R1 o R2 è diverso.
 
 ```{=html}
 </details>
 ```
 
+### 1E. Esercizio
 
-### 1E. Esercizio autonomo e ambiente di lavoro
-Prova questa consegna senza ricopiare i blocchi precedenti: dalla cartella del corso salva un elenco dei soli R2 in <code>results/lab01/elenco_R2.txt</code>, leggilo e conta le righe. Se un comando dà errore, individua prima la cartella corrente e poi il nome del file.
-
+Dalla cartella del corso salva un elenco dei soli file R2 in `results/lab01/elenco_R2.txt`. Visualizza il contenuto del file e conta le righe usando i comandi già visti.
 
 ```{=html}
 <details class="lesson-solution">
 ```
 
-
 ```{=html}
-<summary>Confronta i tuoi comandi</summary>
+<summary>Soluzione</summary>
 ```
 
-
-~~~bash
+```bash
 cd "$COURSE_DIR"
 ls -1 raw_fastqc/*_R2_*.fastq.gz > results/lab01/elenco_R2.txt
 cat results/lab01/elenco_R2.txt
 wc -l results/lab01/elenco_R2.txt
-~~~
+```
 
-Il risultato atteso è due righe. I due file sono i mate R2 di S1 e S2, non due coppie complete.
-
+Il risultato atteso è di due righe: un file R2 per S1 e uno per S2.
 
 ```{=html}
 </details>
 ```
 
+### 1F. Attivazione dell'ambiente Conda
 
-Un **ambiente Conda** raccoglie i programmi e le loro dipendenze. È già installato: attivarlo li rende disponibili in questo terminale. Lo script del corso prepara inoltre i comandi didattici. Non cambia la cartella dei dati.
+Un **ambiente Conda** contiene i programmi e le librerie software necessarie al loro funzionamento. Attiva quello predisposto per il corso:
 
-**Terminale Linux · cartella del corso.**
-
-~~~bash
+```bash
 conda activate micromol-aula
 source tools/classroom-replay/activate.sh
-man ampwrap
-command -v fastqc
-command -v ampwrap
-~~~
+```
 
-Per leggere il manuale di un programma usa <code>man nome-programma</code>. Premi <kbd>q</kbd> per tornare al terminale. Con <code>--help</code> puoi vedere rapidamente la sintassi.
+Il primo comando attiva l'ambiente Conda; `source` configura la shell corrente per utilizzare anche i programmi didattici del corso.
 
-<code>source</code> applica le istruzioni del file al terminale corrente; <code>command -v</code> mostra quale eseguibile verrà usato. <code>fastqc</code> deve provenire dall'ambiente Conda e <code>ampwrap</code> dalla cartella del corso. Se non compaiono, controlla l'attivazione dell'ambiente prima di continuare.
+### 1G. Come trovare informazioni sui comandi
 
-**Confronto a coppie.** Una persona indica comando, opzioni e argomento di <code>ls -lh raw_fastqc</code>; l'altra spiega la differenza tra leggere un file e cambiarlo. Scambiatevi i ruoli. Salva la scheda e fare una breve pausa prima dei report.
+Se non conosci un comando o non ricordi le sue opzioni, puoi consultare il manuale con `man` oppure usare l'opzione `--help`.
 
+```bash
+man ls
+```
+
+`man ls` apre il manuale di `ls`. Usa le frecce per scorrere il testo e premi <kbd>q</kbd> per uscire.
+
+```bash
+ls --help
+```
+
+`ls --help` mostra direttamente nel terminale le opzioni del comando e la loro funzione. Non tutti i programmi dispongono di un manuale o supportano `--help`. Per i comandi integrati in Bash, come `cd`, puoi usare `help cd`.
+
+Prima di passare al controllo qualità, salva le risposte nella tua scheda di lavoro.
 
 ```{=html}
 <details class="lesson-hint">
 ```
 
-
 ```{=html}
-<summary>Se qualcosa non funziona</summary>
+<summary>Errori comuni</summary>
 ```
-
 
 | Messaggio o situazione | Controllo da fare |
 |---|---|
@@ -448,508 +400,244 @@ Per leggere il manuale di un programma usa <code>man nome-programma</code>. Prem
 | Compare un prompt di continuazione, per esempio <code>&gt;</code> | Potrebbe mancare una virgoletta. Annulla con <kbd>Ctrl</kbd> + <kbd>C</kbd> e riscrivi la riga completa |
 | <code>mkdir</code> o <code>cp</code> non stampa nulla | Può essere normale: controlla il risultato con <code>ls</code> |
 
-
 ```{=html}
 </details>
 ```
-
-
 
 ```{=html}
 </div>
 ```
 
-
 ```{=html}
 </details>
 ```
 
-
 ```{=html}
 </section>
 ```
-
-
 
 ```{=html}
 <section class="lesson-chapter" aria-labelledby="qc">
 ```
 
-<h2 id="qc">2. Che qualità hanno le letture?</h2>
-
+<h2 id="qc">2. FastQC e MultiQC</h2>
 
 ```{=html}
 <details class="mission-card">
 ```
-
 
 ```{=html}
 <summary>FASTQ, FastQC e MultiQC</summary>
 ```
 
-
 ```{=html}
 <div class="mission-body">
 ```
 
+### Controllo qualità delle reads
 
-### Capire il controllo
-R1 e R2 sono due letture delle estremità dello stesso frammento. Non sono due campioni biologici. I caratteri dell'ultima riga FASTQ codificano una qualità per ogni base. Un punteggio Phred più alto indica una probabilità di errore stimata più bassa: **Q20 corrisponde all'1%, Q30 allo 0,1% per base**.
+Il punteggio **Phred** indica la qualità di una base sequenziata: Q20 corrisponde a una probabilità di errore dell'1%, Q30 dello 0,1%. Più alto è il punteggio, minore è la probabilità stimata di errore.
 
-**FastQC** esamina ciascun file e produce un report. **MultiQC** legge quei report e li riunisce in una pagina. Nessuno dei due esegue il filtraggio delle reads.
+FastQC e MultiQC permettono di valutare la qualità delle reads, ma non le filtrano né modificano i file FASTQ.
 
-Nel grafico *Per base sequence quality*, l'asse orizzontale è la posizione nella read; quello verticale è il punteggio di qualità. Il box riassume la distribuzione dei punteggi a quella posizione. Osserva dove cambia la distribuzione, non solo il simbolo PASS o FAIL.
+Nel grafico *Per base sequence quality*, l'asse orizzontale è la posizione nella read; quello verticale è il punteggio di qualità. Il boxplot riassume la distribuzione dei punteggi di qualità delle reads per ciascuna posizione o intervallo di posizioni. I risultati PASS, WARN e FAIL indicano rispettivamente un controllo superato, un avviso e un controllo non superato.
 
-### Avviare i programmi
-**Terminale Linux · cartella del corso, ambiente attivo.**
+### Esecuzione di FastQC e MultiQC
+**Dalla cartella del corso, con l'ambiente Conda attivo.**
 
-~~~bash
+```bash
 cd "$COURSE_DIR"
+```
+
+```bash
 mkdir -p results/lab01/fastqc
+```
+
+```bash
 fastqc -t 2 --outdir results/lab01/fastqc raw_fastqc/*.fastq.gz
+```
+
+```bash
 multiqc --no-version-check results/lab01/fastqc -o results/lab01/multiqc
-~~~
+```
 
 | Parte del comando | Funzione |
 |---|---|
-| <code>-t 2</code> in FastQC | Usa al massimo due thread |
+| <code>-t 2</code> in FastQC | Permette di analizzare fino a due file contemporaneamente |
 | <code>--outdir results/lab01/fastqc</code> | Scrive lì i report; la cartella è stata creata con <code>mkdir</code> |
 | <code>raw_fastqc/*.fastq.gz</code> | Seleziona i quattro file da controllare |
 | <code>results/lab01/fastqc</code> in MultiQC | Indica dove cercare i report |
-| <code>-o results/lab01/multiqc</code> | Indica dove scrivere il riepilogo |
+| <code>-o results/lab01/multiqc</code> | Indica dove scrivere l'output |
 | <code>--no-version-check</code> | Evita la verifica online della versione durante la lezione |
 
-Aspetta il completamento prima di aprire il report. Nel gestore file entra in <code>results/lab01/multiqc</code> e apri **multiqc_report.html** nel browser con un doppio clic. Il report è un file locale; non devi caricarlo su un sito. Se MultiQC segnala che l'output esiste già, usa <code>results/lab01/multiqc_secondo</code> come nuova cartella.
+Aspetta il completamento prima di aprire il report.
+Apri la cartella del corso, poi le cartelle `results`, `lab01` e `multiqc`. Fai doppio clic sul file **multiqc_report.html** per aprirlo nel browser.
+Se MultiQC segnala che l'output esiste già, usa <code>results/lab01/multiqc_secondo</code> come nuova cartella.
 
-### Leggere insieme S1, poi analizzare S2
-Nel report individua la tabella generale e il modulo FastQC. Cerca i quattro nomi completi e controlla che non manchi un mate. Per il conteggio esatto puoi aprire anche il singolo report HTML in <code>results/lab01/fastqc</code>, se MultiQC arrotonda il valore.
+### Qualità di R1 e R2
+Nel report individua la tabella generale e il modulo FastQC. Controlla che siano presenti R1 e R2 di entrambi i campioni. Per il conteggio esatto puoi aprire anche il singolo report HTML in <code>results/lab01/fastqc</code>, se MultiQC arrotonda il valore.
 
 <figure>
 <img src="figures/lab01/fastqc_s1_r1_base_quality.png" alt="Grafico FastQC della qualità per posizione per le reads S1 R1.">
 <img src="figures/lab01/fastqc_s1_r2_base_quality.png" alt="Grafico FastQC della qualità per posizione per le reads S1 R2, da confrontare con R1.">
-<figcaption>Report dei file d'aula: S1 R1 sopra, S1 R2 sotto. Confronta prima gli assi, poi le ultime posizioni. Le immagini si possono ingrandire.</figcaption>
+<figcaption>Qualità delle reads del campione S1: R1 (sopra) e R2 (sotto).</figcaption>
 </figure>
 
-Osserva prima i due grafici di **S1**. Cerca il punto in cui la qualità di R2 peggiora. Poi completa nella scheda i due file di **S2**: numero di reads, lunghezza, esito di *Per base sequence quality* e tratto del grafico in cui la qualità peggiora. Scrivi il nome del modulo da cui hai ricavato ogni informazione.
+Osserva i grafici di S1 e individua le posizioni in cui la qualità delle reads R2 diminuisce. Ripeti il confronto per S2 nel report MultiQC. Completa la tabella FastQC della scheda di lavoro.
 
-
-```{=html}
-<details class="lesson-solution">
-```
-
-
-```{=html}
-<summary>Valori di controllo</summary>
-```
-
-
-| Campione | R1 | R2 | Lunghezza | Qualità per base |
-|---|---:|---:|---:|---|
-| S1 | 148.934 reads | 148.934 reads | 301 bp | R1 PASS, R2 FAIL |
-| S2 | 189.638 reads | 189.638 reads | 301 bp | R1 PASS, R2 FAIL |
-
-I conteggi uguali sono compatibili con letture appaiate. La verifica del pairing richiede anche identificativi e ordine coerenti. I numeri si riferiscono ai file in <code>raw_fastqc</code>.
-
-
-```{=html}
-</details>
-```
-
-
-### Decidere che cosa controllare
-
-```{=html}
-<div data-quiz>
-<fieldset>
-<legend>S1 R2 ha un calo di qualità verso la fine. Quale decisione è sostenuta dal report?</legend>
-<label><input type="radio" name="l01-qc" data-correct="false" data-feedback-it="Un simbolo FAIL non giustifica da solo l'eliminazione dell'intero campione. Occorre localizzare il problema e valutarne l'effetto sul passaggio successivo."> Escludere subito S1 dall'analisi</label><br>
-<label><input type="radio" name="l01-qc" data-correct="false" data-feedback-it="La qualità di R1 non rende affidabili le basi di R2. I due profili devono essere esaminati entrambi."> Ignorare R2 perché R1 è PASS</label><br>
-<label><input type="radio" name="l01-qc" data-correct="true" data-feedback-it="Sì: valuta il tratto di bassa qualità e la lunghezza che rimarrebbe per unire i mate. Il report orienta questa verifica; non decide da solo il taglio."> Valutare il tratto da tagliare e la sovrapposizione che rimarrebbe</label>
-<button type="button" data-check-answer>Verifica il ragionamento</button>
-<p data-quiz-feedback role="status" aria-live="polite"></p>
-</fieldset>
-</div>
-```
-
-
-Un segnale di composizione non uniforme ha un significato diverso da un calo di qualità: qui abbiamo amplificato una regione specifica. Non aspettarti tutte le proprietà di una libreria genomica casuale. Per ciascun avviso chiediti **che cosa misura il modulo** e **che tipo di libreria stai analizzando**.
-
+Quali reads hanno una qualità peggiore nelle ultime posizioni, R1 o R2?
 
 ```{=html}
 </div>
 ```
 
-
 ```{=html}
 </details>
 ```
-
 
 ```{=html}
 </section>
 ```
-
-
 
 ```{=html}
 <section class="lesson-chapter" aria-labelledby="ampwrap">
 ```
 
-<h2 id="ampwrap">3. Dalle letture alle varianti con AmpWrap</h2>
-
+<h2 id="ampwrap">3. Preprocessing con AmpWrap</h2>
 
 ```{=html}
 <details class="mission-card">
 ```
 
-
 ```{=html}
-<summary>Avviare il workflow e seguirne i risultati</summary>
+<summary>Workflow e report di AmpWrap</summary>
 ```
-
 
 ```{=html}
 <div class="mission-body">
 ```
 
+### Workflow di AmpWrap
 
-### Che cosa farà l'analisi
-AmpWrap coordina programmi che elaborano i dati di metabarcoding. Il prodotto finale comprende una tabella di **ASV**, le varianti di sequenza inferite, e una tabella di assegnazioni tassonomiche.
+AmpWrap coordina diversi programmi per eseguire i passaggi necessari all'analisi di metabarcoding, a partire dai file FASTQ. Il risultato finale comprende una tabella con i conteggi delle **ASV** per ciascun campione e una tabella con le relative assegnazioni tassonomiche.
 
-| Passaggio | Domanda a cui risponde |
+| Passaggio | Descrizione |
 |---|---|
-| Rimozione dei primer | Quale parte della lettura appartiene alla regione da analizzare? |
-| Filtraggio e taglio | Quali letture e quali tratti hanno qualità sufficiente? |
-| Inferenza delle ASV con DADA2 | Quali differenze di sequenza sono supportate dal modello degli errori? |
-| Unione di R1 e R2 | I due mate consentono di ricostruire la stessa regione? |
-| Rimozione delle chimere | Sono presenti sequenze compatibili con combinazioni di altre sequenze? |
-| Assegnazione tassonomica | A quali gruppi del database è possibile assegnare le varianti? |
+| Rimozione dei primer | Identificazione e rimozione delle sequenze dei primer dalle reads |
+| Filtraggio e trimming | Rimozione delle reads di bassa qualità e taglio delle estremità meno affidabili |
+| Denoising (DADA2) | Inferenza delle varianti di sequenza di R1 e R2 separatamente, mediante un modello statistico degli errori |
+| Unione di R1 e R2 (merging) | Ricostruzione della sequenza dell'amplicone attraverso la sovrapposizione delle reads forward e reverse (dopo il reverse complement di R2) |
+| Rimozione delle chimere | Identificazione ed eliminazione delle sequenze chimeriche generate durante la PCR |
+| Assegnazione tassonomica | Classificazione delle ASV mediante un database tassonomico di riferimento |
 
-Una **chimera** può formarsi durante la PCR dall'unione di tratti provenienti da sequenze differenti. Non è una nuova specie. Allo stesso modo, una ASV non equivale automaticamente a una specie: è una variante della regione sequenziata.
+![Workflow di AmpWrap](figures/ampwrap/Fig1.jpg){width=100% fig-align="center"}
 
-Per unire le reads deve rimanere una porzione comune. Tagliare di più può eliminare basi poco affidabili, ma riduce la lunghezza disponibile.
+Una **chimera** può formarsi durante la PCR dall'unione di tratti provenienti da sequenze differenti.
+
+Il merging richiede una sovrapposizione sufficiente tra R1 e R2. Un trimming più aggressivo può eliminare basi di bassa qualità, ma riduce la regione disponibile per la sovrapposizione.
 
 <figure>
 <img src="figures/lab01/lab01_overlap.svg" alt="Esempio su una regione di 400 basi: R1 di 250 e R2 di 200 si sovrappongono per 50 basi; R1 di 220 e R2 di 170 lasciano un tratto non coperto di 10 basi.">
-<figcaption>Esempio geometrico su una regione di 400 bp, dopo la rimozione dei primer. Serve a ragionare sulla sovrapposizione; non rappresenta le lunghezze scelte nel run d'aula.</figcaption>
 </figure>
 
-### Lanciare AmpWrap
-Il dataset d'aula ha una configurazione preparata. Leggi l'help per riconoscere ingresso e uscita, poi avvia il comando.
+### Esecuzione di AmpWrap
+**Dalla cartella del corso, con l'ambiente attivo.**
 
-**Terminale Linux · cartella del corso, ambiente attivo.**
-
-~~~bash
+```bash
 cd "$COURSE_DIR"
+```
+
+```bash
 ampwrap short --help
+```
+
+```bash
 ampwrap short -i raw_fastqc -o results/lab01/ampwrap
-~~~
+```
 
-<code>short</code> seleziona il percorso per reads corte; <code>-i</code> indica la cartella di ingresso e <code>-o</code> quella in cui troverai l'output. I messaggi mostrano il percorso dell'elaborazione. Attendi il ritorno del prompt e controlla il contenuto.
+`short` seleziona il workflow per le short reads; `-i` indica la directory di input e `-o` quella di output. In questa esercitazione il comando restituisce i risultati di un run di AmpWrap già eseguito.
 
-**Terminale Linux · parti dalla cartella del corso ed entra nei risultati.**
+Entra nella cartella dei risultati:
 
-~~~bash
+```bash
 cd results/lab01/ampwrap/results
 pwd
 ls
 cat final_report.txt
-~~~
+```
 
 Nella cartella devono comparire <code>final_report.txt</code>, <code>ASVs_counts.tsv</code> e <code>ASVs_taxonomy.tsv</code>. Se ripeti il lancio, scegli un nuovo output, per esempio <code>results/lab01/ampwrap_secondo</code>, e modifica di conseguenza il percorso del successivo <code>cd</code>.
 
-Nel report trova i parametri di taglio, le statistiche e il database tassonomico. I passaggi dell'analisi sono riportati da sinistra a destra. Le colonne <code>dadaF</code> e <code>dadaR</code> descrivono i due mate alla stessa fase: **non sono passaggi consecutivi da sottrarre tra loro**.
+Nel report individua i parametri di trimming per R1 e R2, le statistiche del denoising e il database tassonomico utilizzato.
 
-### Un calcolo guidato e uno autonomo
-Per S1 il report riporta **146.658** in <code>raw_reads</code> e **116.023** in <code>nonchim</code>. La percentuale finale si calcola così:
+### Report di AmpWrap
 
-<p class="lesson-formula"><strong>Ritenzione complessiva = 100 × conteggio finale / conteggio iniziale dello stesso report</strong></p>
+Per S1 e S2 confronta i conteggi nelle colonne `raw_reads`, `cutadapt`, `filtered`, `merged` e `nonchim`. Le colonne `dadaF` e `dadaR` riportano i risultati del denoising di R1 e R2, eseguito separatamente. Dopo il merging ogni sequenza corrisponde a una coppia di reads unita. Usa i conteggi iniziali del report AmpWrap, che non coincidono con quelli dei FASTQ analizzati con FastQC.
 
-Con la calcolatrice del PC: <code>100 × 116023 / 146658 = 79,1%</code>, arrotondato a una cifra decimale. Questa percentuale risponde a una domanda precisa: quanta parte del conteggio iniziale del run è ancora presente alla fine?
-
-**Nota sui due conteggi iniziali.** I FASTQ controllati prima e il report AmpWrap preparato riportano conteggi iniziali differenti. Le percentuali di questa attività usano esclusivamente <code>raw_reads</code> del report AmpWrap. I file disponibili non documentano un confronto completo fra le due fasi: non attribuire quella differenza a uno specifico filtro.
-
-Ora lavora su **S2**, senza aprire la soluzione:
-
-1. Trascrivi <code>raw_reads</code>, <code>cutadapt</code>, <code>filtered</code>, <code>merged</code> e <code>nonchim</code>.
-2. Calcola le differenze fra questi conteggi. Tra <code>filtered</code> e <code>merged</code> sono compresi inferenza delle varianti e unione dei mate.
-3. Calcola <code>100 × nonchim / raw_reads</code>.
-4. Calcola <code>100 × nonchim / merged</code> e spiega che cosa cambia nel denominatore.
-5. Confronta quest'ultimo valore con quello di S1.
-
-
-```{=html}
-<details class="lesson-hint">
-```
-
-
-```{=html}
-<summary>Un indizio sul denominatore</summary>
-```
-
-
-Per la ritenzione complessiva parti dal conteggio iniziale. Per valutare il passaggio da letture unite a non chimeriche parti da <code>merged</code>. Le due percentuali non misurano la stessa cosa.
-
-
-```{=html}
-</details>
-```
-
-
-
-```{=html}
-<details class="lesson-solution">
-```
-
-
-```{=html}
-<summary>Calcoli e interpretazione</summary>
-```
-
-
-| Fase | S1 | S2 |
-|---|---:|---:|
-| <code>raw_reads</code> | 146.658 | 186.498 |
-| <code>cutadapt</code> | 146.658 | 186.498 |
-| <code>filtered</code> | 131.181 | 168.218 |
-| <code>merged</code> | 125.561 | 147.837 |
-| <code>nonchim</code> | 116.023 | 140.695 |
-
-Per S2 le differenze successive nell'elenco sono **0, 18.280, 20.381 e 7.142**. La ritenzione complessiva è **75,4%**, contro **79,1%** di S1. Fra le letture già unite, S2 conserva **95,2%**, contro **92,4%** di S1. Si può quindi avere una ritenzione complessiva inferiore ma una perdita minore durante il solo passaggio di rimozione delle chimere.
-
-Le percentuali stampate tra parentesi nel report fanno riferimento al conteggio iniziale. Non sono percentuali calcolate ogni volta sulla colonna precedente.
-
-
-```{=html}
-</details>
-```
-
-
-### Interpretare prima di passare alle tabelle
-
-```{=html}
-<div data-quiz>
-<fieldset>
-<legend>Vuoi misurare la frazione di letture unite di S2 che resta dopo la rimozione delle chimere. Quale calcolo scegli?</legend>
-<label><input type="radio" name="l01-ritenzione" data-correct="true" data-feedback-it="Corretto: 140695 / 147837 × 100 = circa 95,2%. Il denominatore comprende soltanto le letture già unite."> <code>100 × 140695 / 147837</code></label><br>
-<label><input type="radio" name="l01-ritenzione" data-correct="false" data-feedback-it="Questo misura la ritenzione complessiva del run, pari a circa 75,4%. È corretto per un'altra domanda."> <code>100 × 140695 / 186498</code></label><br>
-<label><input type="radio" name="l01-ritenzione" data-correct="false" data-feedback-it="Le 189638 letture appartengono al conteggio FastQC. Non sono il denominatore del passaggio merged → nonchim del report AmpWrap."> <code>100 × 140695 / 189638</code></label>
-<button type="button" data-check-answer>Verifica il ragionamento</button>
-<p data-quiz-feedback role="status" aria-live="polite"></p>
-</fieldset>
-</div>
-```
-
-
-Nella scheda scrivi una frase con **valore, denominatore e significato**. Poi confrontala con quella del vicino: una percentuale senza denominatore non permette di capire quale parte del workflow stai valutando.
-
+**In quale passaggio si osserva la maggiore riduzione dei conteggi in S1 e S2?** La differenza tra `filtered` e `merged` comprende sia il denoising sia il merging.
 
 ```{=html}
 </div>
-```
-
-
-```{=html}
 </details>
-```
-
-
-```{=html}
 </section>
 ```
-
-
 
 ```{=html}
 <section class="lesson-chapter" aria-labelledby="asv">
 ```
 
-<h2 id="asv">4. Che cosa raccontano le tabelle ASV?</h2>
-
+<h2 id="asv">4. Tabelle ASV e tassonomia</h2>
 
 ```{=html}
 <details class="mission-card">
 ```
 
-
 ```{=html}
-<summary>Collegare conteggi e tassonomia</summary>
+<summary>Conteggi e assegnazione tassonomica</summary>
 ```
-
 
 ```{=html}
 <div class="mission-body">
 ```
 
+### Struttura delle tabelle
 
-### Leggere la struttura
-Un file <code>.tsv</code> è una tabella di testo con campi separati da tabulazioni. Nella tabella dei conteggi ogni riga rappresenta una ASV e ogni colonna un campione; nella tabella tassonomica lo stesso identificativo collega la variante ai ranghi assegnati.
+Un file <code>.tsv</code> è una tabella di testo con campi separati da tabulazioni. Nella tabella dei conteggi ogni riga di dati rappresenta una ASV e le colonne S1 e S2 riportano i conteggi nei due campioni. Nella tabella tassonomica lo stesso identificativo ASV permette di associare ciascuna variante ai ranghi tassonomici assegnati.
 
-**Terminale Linux · <code>results/lab01/ampwrap/results</code>.**
+Esegui i comandi nella directory `results/lab01/ampwrap/results`.
 
-~~~bash
+```bash
 head -n 5 ASVs_counts.tsv
 head -n 5 ASVs_taxonomy.tsv
-wc -l ASVs_counts.tsv
-~~~
-
-Le intestazioni originali hanno un campo in meno rispetto alle righe: <code>S1</code> e <code>S2</code> etichettano i conteggi, mentre la colonna iniziale contiene gli ID delle ASV senza una propria etichetta. Leggi quindi la riga <code>ASV_1 33874 0</code> come **ASV_1, 33.874 reads in S1, zero in S2**.
-
-<code>wc -l</code> restituisce **1.671 righe**: una è l'intestazione, dunque la tabella contiene **1.670 ASV**. Questo non significa 1.670 ASV osservate in ciascun campione, perché alcuni conteggi sono zero.
-
-### Un esempio guidato
-Per cercare una riga introduciamo <code>grep</code>. L'opzione <code>-w</code> richiede una parola intera: <code>ASV_3</code> non deve trovare anche <code>ASV_36</code>. Il primo argomento è l'ID da cercare, poi vengono i due file.
-
-**Terminale Linux · cartella dei risultati AmpWrap.**
-
-~~~bash
-grep -w ASV_36 ASVs_counts.tsv ASVs_taxonomy.tsv
-~~~
-
-Con due file, <code>grep</code> scrive anche da quale file proviene ciascuna riga. Per **ASV_36** trovi **1.056** reads in S1 e **4** in S2; il genere assegnato è *Synechococcus CC9902*.
-
-Per confrontare le frazioni, usa i totali della tabella dei conteggi: **116.023 per S1** e **140.695 per S2**, che qui coincidono con <code>nonchim</code> del report. Ottieni circa **0,91%** e **0,003%**. I conteggi della tabella originale includono ancora le varianti assegnate a organelli: stai descrivendo questa tabella, prima di ulteriori filtri.
-
-### Ora scegli e collega le evidenze
-Ripeti la ricerca sostituendo soltanto l'ID. Compila la scheda per **ASV_58**, **ASV_3** e **ASV_5**:
-
-| Da annotare | Dove cercarlo |
-|---|---|
-| Conteggio in S1 e in S2 | <code>ASVs_counts.tsv</code> |
-| Rango più specifico assegnato e relativo nome | <code>ASVs_taxonomy.tsv</code> |
-| Eventuali zeri | Tabella dei conteggi |
-| Eventuali <code>NA</code> | Tabella tassonomica |
-
-Calcola poi le percentuali di ASV_58 nei due campioni. La direzione del confronto è la stessa di ASV_36?
-
-**Zero e NA rispondono a domande diverse.** Uno zero significa che nessuna read è stata assegnata a quella ASV in quel campione in questa tabella. Non dimostra l'assenza biologica dell'organismo. <code>NA</code> in tassonomia significa che a quel rango non è stata assegnata un'etichetta.
-
-
-```{=html}
-<details class="lesson-solution">
 ```
 
+**Esercizio.** Quante ASV sono state inferite complessivamente nei due campioni? Usa i comandi già visti e osserva la struttura della tabella.
 
-```{=html}
-<summary>Risultati di controllo</summary>
+### Ricerca di una ASV con grep
+
+`grep` cerca in un file le righe che contengono il testo specificato. L'opzione `-w` richiede una corrispondenza con una parola intera: cercando `ASV_1` non verrà selezionata anche `ASV_16`. Dopo le opzioni si indicano il testo da cercare e il nome del file.
+
+```bash
+grep -w ASV_1 ASVs_taxonomy.tsv
+grep -w ASV_1 ASVs_counts.tsv
 ```
 
+### Esercizio sulle ASV
 
-| ASV | S1 | S2 | Rango più specifico assegnato |
-|---|---:|---:|---|
-| ASV_58 | 88 | 592 | Genere: *Ruegeria* |
-| ASV_3 | 0 | 10.450 | Famiglia: *Mitochondria*; genere <code>NA</code> |
-| ASV_5 | 0 | 9.124 | Genere: *Mastigocoleus BC008* |
+Ripeti la ricerca per `ASV_2` e `ASV_3`. In quali campioni sono presenti? Qual è il rango tassonomico più specifico assegnato a ciascuna ASV?
 
-ASV_58 rappresenta circa **0,076% di S1** e **0,421% di S2**. Ha quindi una frazione maggiore in S2, mentre ASV_36 ha una frazione maggiore in S1.
-
-Il database colloca ASV_3 in una linea tassonomica che include *Mitochondria*. Se l'obiettivo è descrivere la comunità batterica escludendo gli organelli, occorre identificare e filtrare queste assegnazioni prima di calcolare gli indici. Non basta leggere la sola etichetta più alta, <code>Bacteria</code>.
-
+```{=html}
+</div>
+```
 
 ```{=html}
 </details>
 ```
-
-
-
-```{=html}
-<div data-quiz>
-<fieldset>
-<legend>ASV_3 ha conteggio 10.450 in S2, famiglia <em>Mitochondria</em> e genere <code>NA</code>. Che cosa scrivi nel quaderno?</legend>
-<label><input type="radio" name="l01-na" data-correct="false" data-feedback-it="NA riguarda l'assegnazione al rango genere, non il numero di letture. S2 contiene 10450 reads assegnate a questa ASV."> La variante non è stata rilevata in S2</label><br>
-<label><input type="radio" name="l01-na" data-correct="true" data-feedback-it="Esatto: la variante è osservata, il genere non è assegnato e l'etichetta Mitochondria richiede attenzione prima dell'analisi della comunità batterica."> La variante è osservata; l'assegnazione indica un possibile contributo mitocondriale da trattare nel filtraggio</label><br>
-<label><input type="radio" name="l01-na" data-correct="false" data-feedback-it="Un'assegnazione mancante non dimostra una specie nuova. Le reads possono non consentire un'identificazione a quel rango o il database può non rappresentare adeguatamente la sequenza."> È stata identificata una nuova specie batterica</label>
-<button type="button" data-check-answer>Verifica il ragionamento</button>
-<p data-quiz-feedback role="status" aria-live="polite"></p>
-</fieldset>
-</div>
-```
-
-
-### Confrontare i campioni e chiudere il quaderno
-<figure>
-<img src="figures/lab01/asv_observed_by_sample.svg" alt="ASV con almeno una read: 319 in S1 e 1377 in S2, prima di ulteriori filtri tassonomici.">
-<figcaption>Numero di ASV con almeno una read in ciascun campione, calcolato dalla tabella d'aula. La somma può superare il numero di righe, perché una ASV può essere presente in entrambi i campioni.</figcaption>
-</figure>
-
-S2 mostra più ASV osservate. Ha anche un totale di reads differente e comprende assegnazioni a organelli. Prima di attribuire la differenza a una proprietà della comunità, bisogna decidere il filtraggio, valutare la profondità di sequenziamento e considerare il disegno di campionamento. Due campioni dimostrativi non bastano per un confronto statistico fra gruppi.
-
-
-```{=html}
-<div data-quiz>
-<fieldset>
-<legend>ASV_58 ha una percentuale maggiore in S2. Quale conclusione puoi sostenere con queste sole tabelle?</legend>
-<label><input type="radio" name="l01-relativa" data-correct="false" data-feedback-it="Le tabelle riportano reads del marcatore, non un conteggio assoluto delle cellule. Una frazione maggiore non basta a dimostrare più cellule per volume."> In S2 ci sono sicuramente più cellule di quel taxon per millilitro</label><br>
-<label><input type="radio" name="l01-relativa" data-correct="false" data-feedback-it="Una differenza fra due campioni non dimostra un effetto ambientale, e qui mancano gruppi replicati e un test pertinente."> La differenza è statisticamente significativa</label><br>
-<label><input type="radio" name="l01-relativa" data-correct="true" data-feedback-it="Corretto: puoi confrontare la frazione di reads assegnata alla variante. Quantità assolute e cause biologiche richiedono altre misure e un disegno appropriato."> Una frazione maggiore delle reads della tabella è assegnata ad ASV_58 in S2</label>
-<button type="button" data-check-answer>Verifica il ragionamento</button>
-<p data-quiz-feedback role="status" aria-live="polite"></p>
-</fieldset>
-</div>
-```
-
-
-Completa la scheda con **quattro frasi brevi**: una osservazione FastQC riferita al modulo; una percentuale AmpWrap con il denominatore; un confronto ASV con la sua assegnazione; una domanda che i soli dati di oggi lasciano aperta. Per ogni frase indica il file o il report da cui proviene.
-
-**Terminale Linux · per tornare alla cartella del corso.**
-
-~~~bash
-cd "$COURSE_DIR"
-~~~
-
-Nella prossima lezione userai R per lavorare su tabelle e metadati di un transetto atlantico con più campioni.
-
-
-```{=html}
-</div>
-```
-
-
-```{=html}
-</details>
-```
-
 
 ```{=html}
 </section>
 ```
 
-
-
-```{=html}
-<details class="lesson-methods">
-```
-
-
-```{=html}
-<summary>Metodi, dati e fonti</summary>
-```
-
-
-I quattro FASTQ in <code>raw_fastqc</code> sono dati di sequenziamento del corso. FastQC e MultiQC vengono eseguiti sui file locali. Il comando AmpWrap predisposto per l'aula riproduce il lancio e copia risultati già calcolati nella cartella scelta; non ricalcola DADA2. I conteggi iniziali di questo run preparato differiscono da quelli dei FASTQ disponibili: per la ritenzione si usa il denominatore interno a <code>final_report.txt</code>, senza attribuire la differenza a passaggi non documentati.
-
-Le soluzioni numeriche derivano da <code>short_test_output/results/final_report.txt</code>, <code>ASVs_counts.tsv</code> e <code>ASVs_taxonomy.tsv</code>. Il run documenta SILVA 138 e assegnazione a specie disattivata. Le figure sul FASTQ, sui percorsi e sulla sovrapposizione sono schemi originali del corso; i profili FastQC e il grafico delle ASV descrivono i file indicati.
-
-- [Manuale Bash, GNU](https://www.gnu.org/software/bash/manual/html_node/index.html).
-- [FastQC: qualità per base, Babraham Bioinformatics](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/Help/3%20Analysis%20Modules/2%20Per%20Base%20Sequence%20Quality.html).
-- [FastQC: composizione per posizione](https://www.bioinformatics.babraham.ac.uk/projects/fastqc/Help/3%20Analysis%20Modules/4%20Per%20Base%20Sequence%20Content.html).
-- [MultiQC: esecuzione e cartelle di output](https://docs.seqera.io/multiqc/getting_started/running_multiqc).
-- [AmpWrap: documentazione del progetto](https://github.com/LDoni/AmpWrap).
-- [DADA2: tutorial degli sviluppatori](https://benjjneb.github.io/dada2/tutorial.html).
-
-
-```{=html}
-</details>
-```
-
-
-
 ```{=html}
 </div>
 ```
-
-
-<nav class="lesson-nav" aria-label="Lezioni">
-<a href="index.html">Tutte le lezioni</a>
-<a class="next-class" href="lab-02-atlantic-microbiome.html">Lezione 2 · R e microbioma atlantico</a>
-</nav>

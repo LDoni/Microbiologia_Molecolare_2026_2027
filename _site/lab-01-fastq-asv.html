@@ -134,50 +134,50 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-lezioni-pratiche" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Lezioni pratiche</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-lezioni-pratiche">
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-lezioni-pratiche">    
         <li>
     <a class="dropdown-item" href="./lab-01-fastq-asv.html">
  <span class="dropdown-text">LAB 01 · Linux e AmpWrap</span></a>
-  </li>
+  </li>  
         <li>
     <a class="dropdown-item" href="./lab-02-atlantic-microbiome.html">
  <span class="dropdown-text">LAB 02 · R e SEA4BLUE</span></a>
-  </li>
+  </li>  
         <li>
     <a class="dropdown-item" href="./lab-03-interactive-investigation.html">
  <span class="dropdown-text">LAB 03 · Un’indagine con i genomi</span></a>
-  </li>
+  </li>  
         <li>
     <a class="dropdown-item" href="./lab-04-virtual-experiment.html">
  <span class="dropdown-text">LAB 04 · Fagi e CRISPR</span></a>
-  </li>
+  </li>  
     </ul>
   </li>
   <li class="nav-item">
-    <a class="nav-link" href="./programma.html">
+    <a class="nav-link" href="./programma.html"> 
 <span class="menu-text">Programma e avvio</span></a>
-  </li>
+  </li>  
   <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-schede-rapide" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Schede rapide</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-schede-rapide">
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-schede-rapide">    
         <li>
     <a class="dropdown-item" href="./bash.html">
  <span class="dropdown-text">Linux</span></a>
-  </li>
+  </li>  
         <li>
     <a class="dropdown-item" href="./intro-r.html">
  <span class="dropdown-text">R e RStudio</span></a>
-  </li>
+  </li>  
         <li>
     <a class="dropdown-item" href="./ampwrap.html">
  <span class="dropdown-text">AmpWrap e file di output</span></a>
-  </li>
+  </li>  
         <li>
     <a class="dropdown-item" href="./biostatistica.html">
  <span class="dropdown-text">Interpretare le analisi in R</span></a>
-  </li>
+  </li>  
     </ul>
   </li>
 </ul>
@@ -191,7 +191,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
 <!-- sidebar -->
-
+  
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
     
@@ -205,9 +205,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p class="lesson-kicker">
 LAB 01 · Terminale Linux e browser
 </p>
-<h2 id="prima-di-cominciare-dalle-reads-alle-asv" class="anchored">Prima di cominciare: dalle reads alle ASV</h2>
-<p>Nel metabarcoding si amplifica una regione di DNA condivisa da molti organismi, per esempio una regione del gene dell’rRNA 16S. La sequenza di questo marcatore aiuta a descrivere quali gruppi microbici sono rappresentati nel campione. Una coppia di file FASTQ contiene le letture forward (R1) e reverse (R2) e i punteggi di qualità delle basi.</p>
-<p>Il <strong>preprocessing</strong> trasforma questi file in tabelle utilizzabili: controllo qualità, rimozione dei primer, filtraggio, denoising, unione delle reads quando si sovrappongono, rimozione delle chimere e classificazione tassonomica. Una <strong>ASV</strong> (<em>amplicon sequence variant</em>) rappresenta una variante della regione sequenziata, non necessariamente una specie.</p>
+<h2 id="introduzione-al-metabarcoding" class="anchored">Introduzione al metabarcoding</h2>
+<p>Nel metabarcoding si amplifica e si sequenzia una regione di un gene marcatore, per esempio il gene che codifica l’rRNA 16S. Le sequenze ottenute permettono di descrivere quali gruppi microbici sono rappresentati nel campione. Nel sequenziamento paired-end si ottengono due reads per frammento, R1 (forward) e R2 (reverse), distribuite in due file FASTQ che contengono le sequenze e i punteggi di qualità delle singole basi.</p>
+<p>Attraverso il <strong>controllo qualità</strong>, il preprocessing e l’assegnazione tassonomica si passa dai file FASTQ alle tabelle utilizzate per descrivere la comunità microbica. Una <strong>ASV</strong> (<em>amplicon sequence variant</em>) è una variante di sequenza dell’amplicone inferita distinguendo le differenze di sequenza dagli errori di sequenziamento. Non corrisponde necessariamente a una specie.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 25%">
@@ -219,33 +219,32 @@ LAB 01 · Terminale Linux e browser
 <tr class="header">
 <th>Strumento</th>
 <th>A che cosa serve</th>
-<th>Ingresso</th>
+<th>Input</th>
 <th>Risultato</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td>FastQC</td>
-<td>Controlla la qualità delle letture di ogni file, per esempio come varia lungo la sequenza.</td>
+<td>Controlla la qualità delle reads</td>
 <td>File FASTQ</td>
-<td>Un report di qualità per file</td>
+<td>Un report per file</td>
 </tr>
 <tr class="even">
 <td>MultiQC</td>
-<td>Riunisce i report FastQC per confrontare campioni e coppie R1/R2 nella stessa pagina.</td>
+<td>Riunisce i report FastQC per confrontare campioni e reads R1/R2</td>
 <td>Report FastQC</td>
 <td>Un report comparativo</td>
 </tr>
 <tr class="odd">
 <td>AmpWrap</td>
-<td>Coordina il preprocessing del metabarcoding, l’inferenza delle ASV e l’assegnazione tassonomica.</td>
-<td>FASTQ e configurazione del workflow</td>
-<td>Tabella dei conteggi ASV, tassonomia e report di ritenzione</td>
+<td>Automatizza il preprocessing, l’inferenza delle ASV e l’assegnazione tassonomica</td>
+<td>File FASTQ e parametri di analisi</td>
+<td>Tabelle ASV, tassonomia e report dell’analisi</td>
 </tr>
 </tbody>
 </table>
-<p><strong>DADA2 è integrato in AmpWrap.</strong> Usa un modello degli errori di sequenziamento per inferire le ASV.</p>
-<p>Tieni aperti <strong>questa pagina, il terminale e il gestore file</strong>. Il browser contiene le istruzioni; i comandi si eseguono nel terminale del PC. I dati sono già nella cartella del corso.</p>
+<p>Tieni aperti <strong>il browser con questa lezione, il terminale e la finestra della cartella del corso</strong>. Esegui i comandi nel terminale. I dati sono già nella cartella del corso.</p>
 <nav class="chapter-nav" aria-label="Sezioni della lezione">
 <a href="#bash">1. Linux da zero</a> <a href="#qc">2. Controllo qualità</a> <a href="#ampwrap">3. AmpWrap</a> <a href="#asv">4. Tabelle ASV</a> <a href="bash.html">Scheda comandi</a>
 </nav>
@@ -257,23 +256,36 @@ LAB 01 · Terminale Linux e browser
 </li></ol></h2>
 
 <details class="mission-card" open="">
-<summary>Dal desktop al primo comando</summary>
+<summary>Introduzione a Linux</summary>
 <div class="mission-body">
 <h3 id="a.-linux-terminale-e-shell" class="anchored">1A. Linux, terminale e shell</h3>
-<p><strong>Linux</strong> è il sistema operativo dei computer dell’aula: gestisce programmi, file e risorse della macchina. Puoi usarlo attraverso finestre e icone oppure scrivendo comandi. Useremo entrambe le possibilità.</p>
-<p>Il <strong>terminale</strong> è la finestra in cui scrivi; la <strong>shell</strong>, in questa lezione Bash, interpreta ciò che scrivi. Un comando indica un’azione. Il suo <strong>output</strong> è la risposta che appare a schermo o viene salvata in un file. Un programma può richiedere qualche secondo: attendi che ricompaia il <strong>prompt</strong>, la riga su cui puoi digitare.</p>
-<p>Apri la cartella del corso nel gestore file. In uno spazio vuoto fai clic destro e scegli <strong>Apri nel terminale</strong>. Se questa voce non c’è, apri il terminale e usa il percorso della cartella del corso.</p>
-<p>Il prompt può assomigliare a <code>studente@pc:~/Microbiologia_Molecolare_2026_2027$</code>. È già sullo schermo: <strong>non copiarlo nei comandi</strong>. Il percorso e il nome del PC possono essere diversi.</p>
-<p><strong>Terminale Linux · cartella del corso. Scrivi una riga, premi Invio, leggi la risposta.</strong></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">pwd</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
-<p><code>pwd</code> mostra <strong>dove ti trovi</strong>; <code>ls</code> mostra <strong>che cosa c’è in quella cartella</strong>. Nell’elenco cerca <code>raw_fastqc</code>, <code>materials</code>, <code>tools</code> e <code>README.md</code>. Se non li trovi, torna nel gestore file e apri il terminale dalla cartella corretta.</p>
-<p><strong>Prova tu.</strong> Affianca terminale e gestore file. Individua in entrambi la cartella <code>raw_fastqc</code>. Hai aperto il suo contenuto o hai soltanto visto il suo nome?</p>
-<h3 id="b.-leggere-un-comando" class="anchored">1B. Leggere un comando</h3>
-<p><strong>Terminale Linux · cartella del corso.</strong></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> raw_fastqc</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> <span class="at">-lh</span> raw_fastqc</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Il secondo comando esegue la stessa azione del primo, con più dettagli. Non ha modificato i file.</p>
+<p><strong>Linux</strong> è il sistema operativo dei computer dell’aula: gestisce programmi, file e risorse della macchina. Puoi usare Linux attraverso finestre e icone oppure scrivendo comandi nel terminale.</p>
+<p>Il <strong>terminale</strong> è la finestra in cui scrivi i comandi. La <strong>shell</strong> (Bash) li interpreta ed esegue. L’<strong>output</strong> può comparire a schermo o essere salvato in un file. Il <strong>prompt</strong> indica dove scrivere un comando: attendi che ricompaia prima di proseguire.</p>
+<p>Apri la cartella del corso con un doppio clic. All’interno della finestra, fai clic destro in uno spazio vuoto e seleziona <strong>Apri nel terminale</strong>. Se questa voce non compare, apri il terminale dal menu delle applicazioni. Digita <code>cd</code> seguito da uno spazio e dal percorso completo della cartella del corso, racchiuso tra virgolette. Puoi copiare il percorso dalla barra degli indirizzi della finestra della cartella.</p>
+<p>Il prompt può assomigliare a <code>studente@pc:~/Microbiologia_Molecolare_2026_2027$</code>. È già sullo schermo: <strong>non copiarlo nei comandi</strong>. In questo esempio il prompt mostra il nome utente, il nome del computer e la cartella corrente.</p>
+<h3 id="sintassi-dei-comandi" class="anchored">Sintassi dei comandi</h3>
+<ol type="1">
+<li><p><strong>Spazi.</strong> La shell usa gli spazi per separare gli elementi di un comando. Nei nomi di file e cartelle è preferibile usare trattini (<code>-</code>) o underscore (<code>_</code>) al posto degli spazi.</p>
+<ul>
+<li>Consigliato: <code>sample_01.fastq.gz</code></li>
+<li>Da evitare: <code>sample 01.fastq.gz</code></li>
+</ul>
+<p>Se un nome contiene spazi, puoi racchiuderlo tra virgolette.</p></li>
+<li><p><strong>La struttura generale di un comando</strong> è:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">comando</span> <span class="pp">[</span><span class="ss">opzioni</span><span class="pp">]</span> <span class="pp">[</span><span class="ss">argomenti</span><span class="pp">]</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Le parentesi quadre indicano elementi che possono essere facoltativi: non vanno digitate.</p></li>
+<li><p><strong>Opzioni e argomenti</strong> possono essere obbligatori oppure facoltativi, a seconda del programma utilizzato. Le opzioni (chiamate anche <em>flags</em>) sono spesso precedute da un trattino (<code>-</code>) o da due trattini (<code>--</code>).</p></li>
+<li><p><strong>Linux distingue maiuscole e minuscole</strong> (<em>case-sensitive</em>). Ad esempio, <code>Sample_01.fastq</code> e <code>sample_01.fastq</code> sono considerati due file differenti.</p></li>
+</ol>
+<p><strong>Dalla cartella del corso, esegui una riga alla volta.</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="bu">pwd</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>pwd</code> mostra <strong>dove ti trovi</strong>; <code>ls</code> mostra <strong>che cosa c’è in quella cartella</strong>. Nell’elenco cerca <code>raw_fastqc</code>, <code>materials</code>, <code>tools</code> e <code>README.md</code>. Se non li trovi, apri il terminale dalla cartella del corso come indicato sopra.</p>
+<p><strong>Prova tu.</strong> Individua <code>raw_fastqc</code> nell’elenco mostrato da <code>ls</code> e nella finestra della cartella del corso.</p>
+<h3 id="b.-comandi-opzioni-e-argomenti" class="anchored">1B. Comandi, opzioni e argomenti</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> raw_fastqc</span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> <span class="at">-lh</span> raw_fastqc</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Il secondo comando mostra più informazioni sugli stessi file.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -304,12 +316,12 @@ LAB 01 · Terminale Linux e browser
 </tr>
 </tbody>
 </table>
-<p>Le opzioni brevi <code>-l</code> e <code>-h</code> possono stare insieme come <code>-lh</code>. <strong>Gli spazi separano le parti</strong>: <code>ls-lh</code> sarebbe un nome diverso. Linux distingue maiuscole e minuscole: <code>raw_fastqc</code> e <code>Raw_fastqc</code> sono nomi differenti.</p>
-<p>Un’opzione può richiedere un valore. In <code>head -n 5 README.md</code>, <code>-n</code> è l’opzione, <code>5</code> il numero di righe da mostrare e <code>README.md</code> il file da leggere. Fra poco lo proveremo.</p>
-<p><strong>Prova tu.</strong> Prima di eseguirlo, spiega che cosa prevedi di vedere con <code>ls -lh materials</code>. Confronta la risposta con la previsione. Perché questo comando non elenca i FASTQ?</p>
+<p>Le opzioni brevi <code>-l</code> e <code>-h</code> possono essere combinate in <code>-lh</code>.</p>
+<p>Un’opzione può richiedere un valore. In <code>head -n 5 README.md</code>, <code>-n</code> è l’opzione, <code>5</code> il numero di righe da mostrare e <code>README.md</code> il file da leggere.</p>
+<p><strong>Prova tu.</strong> Modifica il comando per visualizzare il contenuto della cartella <code>materials</code> con le stesse opzioni. Verifica con <code>pwd</code> se la cartella corrente è cambiata.</p>
 <details class="lesson-solution">
-<summary>Controlla il ragionamento</summary>
-<p>Hai cambiato l’argomento, quindi <code>ls</code> elenca <code>materials</code>, mantenendo le stesse opzioni. Cambiare l’argomento non sposta il terminale in quella cartella: <code>pwd</code> continua a mostrare la cartella del corso.</p>
+<summary>Soluzione</summary>
+<p><code>ls -lh materials</code> mostra il contenuto di <code>materials</code> senza cambiare la cartella corrente.</p>
 </details>
 <table class="caption-top table">
 <colgroup>
@@ -333,7 +345,7 @@ LAB 01 · Terminale Linux e browser
 </tr>
 <tr class="odd">
 <td><kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>V</kbd></td>
-<td>Incolla in molti terminali Linux</td>
+<td>Incolla nel terminale</td>
 </tr>
 <tr class="even">
 <td><kbd>Ctrl</kbd> + <kbd>C</kbd></td>
@@ -346,20 +358,20 @@ LAB 01 · Terminale Linux e browser
 </tbody>
 </table>
 <h3 id="c.-cartelle-e-percorsi" class="anchored">1C. Cartelle e percorsi</h3>
-<p>Una <strong>cartella</strong>, detta anche directory, contiene file e altre cartelle. Il <strong>percorso</strong> specifica come raggiungerla. <code>cd</code>, da <em>change directory</em>, cambia la cartella corrente del terminale.</p>
-<p><strong>Terminale Linux · parti dalla cartella del corso.</strong></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> raw_fastqc</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="bu">pwd</span></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span></span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ..</span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="bu">pwd</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
-<p><code>cd raw_fastqc</code> entra nella cartella dei dati; <code>cd ..</code> risale di un livello. Se <code>cd</code> riesce, di solito non stampa niente. Verifica lo spostamento con <code>pwd</code>.</p>
+<p>Una <strong>cartella</strong>, detta anche directory, contiene file e altre cartelle. Il <strong>percorso</strong> o <strong>path</strong> specifica come raggiungerla. <code>cd</code>, da <em>change directory</em>, cambia la cartella corrente del terminale.</p>
+<p><strong>Parti dalla cartella del corso.</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> raw_fastqc</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="bu">pwd</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ..</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="bu">pwd</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>cd raw_fastqc</code> entra nella cartella dei dati; <code>cd ..</code> risale di un livello. Verifica lo spostamento con <code>pwd</code>.</p>
+<div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<img src="figures/lab01/lab01_percorsi.svg" alt="Dalla cartella del corso si raggiungono raw_fastqc, materials, tools e results. Da raw_fastqc, due punti risalgono alla cartella del corso." class="figure-img">
-<figcaption>
-Il terminale ha una cartella corrente. Un percorso relativo viene interpretato a partire da quella posizione.
-</figcaption>
+<p><img src="figures/lab01/file_system_structure.png" class="img-fluid figure-img" style="width:80.0%"></p>
+<figcaption>Struttura gerarchica del filesystem Linux (fonte: AstroBioMike)</figcaption>
 </figure>
+</div>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -401,91 +413,99 @@ Il terminale ha una cartella corrente. Un percorso relativo viene interpretato a
 </tr>
 </tbody>
 </table>
-<p><strong>Prova tu.</strong> Dalla cartella del corso entra in <code>figures</code>. Da lì raggiungi <code>raw_fastqc</code> con <strong>un solo comando</strong>. Prima indica con il dito il tragitto nella figura.</p>
+<p><strong>Prova tu.</strong> Dalla cartella del corso entra in <code>figures</code>. Da lì raggiungi <code>raw_fastqc</code> con <strong>un solo comando</strong>.</p>
 <details class="lesson-hint">
-<summary>Un indizio</summary>
+<summary>Suggerimento</summary>
 <p>Devi prima risalire al corso e poi entrare nella cartella dei dati. Le parti di un percorso sono separate da <code>/</code>.</p>
 </details>
 <details class="lesson-solution">
-<summary>Soluzione da provare nel terminale</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> figures</span>
-<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ../raw_fastqc</span>
-<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="bu">pwd</span></span>
-<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ..</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
-<p>L’ultimo comando ti riporta al corso. <code>ls raw_fastqc</code>, lanciato mentre sei già dentro <code>raw_fastqc</code>, cercherebbe una seconda cartella con quel nome al suo interno.</p>
+<summary>Soluzione</summary>
+<p>Partendo da <code>figures</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ../raw_fastqc</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="bu">pwd</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> ..</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>L’ultimo comando ti riporta al corso.</p>
 </details>
-<p>Prima di proseguire, torna nella cartella principale del corso con <code>cd ..</code> se sei ancora in una sottocartella; controlla con <code>pwd</code> e <code>ls</code>. Devi vedere <code>raw_fastqc</code> e <code>materials</code>.</p>
-<p>Per conservare il percorso del corso useremo una sola <strong>variabile</strong>: un nome a cui associamo un valore. <code>PWD</code> contiene già il percorso corrente; <code>$PWD</code> ne legge il valore.</p>
-<p><strong>Terminale Linux · controlla di essere nella cartella del corso.</strong></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="bu">pwd</span></span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="va">COURSE_DIR</span><span class="op">=</span><span class="st">"</span><span class="va">$PWD</span><span class="st">"</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Nell’assegnazione non ci sono spazi intorno a <code>=</code>. Da questo momento <code>cd “$COURSE_DIR”</code> ti riporta al corso da qualunque cartella <strong>nello stesso terminale</strong>. Le virgolette mantengono il percorso unito anche se contiene spazi.</p>
+<p>Torna nella cartella del corso. Controlla con <code>pwd</code> e <code>ls</code>: devono essere presenti <code>raw_fastqc</code> e <code>materials</code>.</p>
+<h3 id="variabili" class="anchored">Variabili</h3>
+<p>Una <strong>variabile</strong> è un nome associato a un valore. La variabile <code>PWD</code> contiene il percorso della directory corrente. Con <code>$PWD</code> accedi al suo valore.</p>
+<p>Controlla con <code>pwd</code> di essere nella cartella del corso, poi salva il percorso nella variabile <code>COURSE_DIR</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="bu">pwd</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="va">COURSE_DIR</span><span class="op">=</span><span class="st">"</span><span class="va">$PWD</span><span class="st">"</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Non inserire spazi intorno a <code>=</code>. Ora puoi tornare nella cartella del corso con <code>cd "$COURSE_DIR"</code> da qualsiasi directory, nello stesso terminale. Le virgolette servono a mantenere unito il percorso anche se contiene spazi.</p>
 <div data-quiz="">
 <fieldset>
 <legend>Sei dentro <code>raw_fastqc</code> e vuoi vedere il contenuto della cartella <code>materials</code> del corso senza spostarti. Quale comando usi?</legend>
 <label><input type="radio" name="l01-percorsi" data-correct="false" data-feedback-it="Questo percorso cerca materials dentro raw_fastqc. Prima devi risalire di un livello."> <code>ls materials</code></label><br>
 <label><input type="radio" name="l01-percorsi" data-correct="true" data-feedback-it="Esatto: .. risale alla cartella del corso; /materials indica poi la cartella da elencare. ls non cambia la posizione corrente."> <code>ls ../materials</code></label><br>
 <label><input type="radio" name="l01-percorsi" data-correct="false" data-feedback-it="La barra iniziale parte dalla radice del computer. La cartella materials del corso non è /materials."> <code>ls /materials</code></label>
-<button type="button" data-check-answer="">Verifica il ragionamento</button>
+<button type="button" data-check-answer="">Verifica</button>
 <p data-quiz-feedback="" role="status" aria-live="polite"></p>
 </fieldset>
 </div>
-<h3 id="d.-leggere-selezionare-e-salvare-file" class="anchored">1D. Leggere, selezionare e salvare file</h3>
-<p><strong>Terminale Linux · cartella del corso.</strong></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="st">"</span><span class="va">$COURSE_DIR</span><span class="st">"</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span> <span class="at">-n</span> 5 README.md</span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> raw_fastqc/<span class="pp">*</span>_R1_<span class="pp">*</span>.fastq.gz</span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> raw_fastqc/<span class="pp">*</span>_R2_<span class="pp">*</span>.fastq.gz</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
-<p><code>head</code> legge l’inizio di un file di testo. L’asterisco <code>*</code> è un <strong>carattere jolly</strong>: corrisponde a una parte del nome, anche vuota. Qui serve per selezionare i file R1 o R2 senza scrivere tutti i nomi. Ogni campione ha due file, uno per ciascuna direzione di lettura.</p>
-<p>Ora crea lo spazio per il tuo lavoro. <code>mkdir -p</code> crea la cartella e gli eventuali livelli mancanti; se esiste già, la riusa.</p>
-<p><strong>Terminale Linux · cartella del corso.</strong></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> results/lab01</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> materials/lab01/scheda_lavoro.md results/lab01/scheda_lavoro.md</span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> results/lab01</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
-<p><code>cp</code> copia un file: il primo percorso è la <strong>sorgente</strong>, il secondo la <strong>destinazione</strong>. Apri la copia <code>results/lab01/scheda_lavoro.md</code> con l’editor di testo dal gestore file. Puoi scriverci le risposte; salva con <kbd>Ctrl</kbd> + <kbd>S</kbd>. La copia originale resta disponibile in <code>materials</code>. Ripetere <code>cp</code> sovrascrive la copia di lavoro: dopo averci scritto, non ripetere questa riga.</p>
-<p><strong>Terminale Linux · cartella del corso.</strong></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> <span class="at">-1</span> raw_fastqc/<span class="pp">*</span>.fastq.gz <span class="op">&gt;</span> results/lab01/elenco_fastq.txt</span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> results/lab01/elenco_fastq.txt</span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="fu">wc</span> <span class="at">-l</span> results/lab01/elenco_fastq.txt</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
-<p><code>ls -1</code> contiene il <strong>numero uno</strong>, non la lettera l: produce un nome per riga. <code>&gt;</code> scrive l’output nel file indicato e lo sostituisce se esiste. <code>cat</code> legge tutto il piccolo elenco; <code>wc -l</code> ne conta le righe. Dovresti ottenere <strong>4</strong>.</p>
+<h3 id="d.-gestione-dei-file" class="anchored">1D. Gestione dei file</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="st">"</span><span class="va">$COURSE_DIR</span><span class="st">"</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span> <span class="at">-n</span> 5 README.md</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> raw_fastqc/<span class="pp">*</span>_R1_<span class="pp">*</span>.fastq.gz</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> raw_fastqc/<span class="pp">*</span>_R2_<span class="pp">*</span>.fastq.gz</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>head</code> legge l’inizio di un file di testo. L’asterisco <code>*</code> è un <strong>carattere jolly</strong>: corrisponde a una parte del nome, anche vuota. Qui serve per selezionare i file R1 o R2 senza scrivere tutti i nomi. Per ciascun campione sono presenti due file: uno per le reads R1 e uno per le reads R2.</p>
+<p>Ora crea la directory in cui salverai i risultati:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> results/lab01</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Se la directory <code>results</code> non esiste, il comando restituisce un errore. Se <code>lab01</code> esiste già, lo segnala. Prova ora lo stesso comando con l’opzione <code>-p</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> results/lab01</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>-p</code> crea anche le directory intermedie mancanti e non restituisce un errore se la directory esiste già.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cp</span> materials/lab01/scheda_lavoro.md results/lab01/scheda_lavoro.md</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> results/lab01</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>cp</code> copia un file: il primo percorso è la <strong>sorgente</strong>, il secondo la <strong>destinazione</strong>.</p>
+<p>Apri la copia con <code>nano</code>, un semplice editor di testo che funziona direttamente nel terminale.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">nano</span> results/lab01/scheda_lavoro.md</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Puoi spostarti nel testo con le frecce della tastiera e scrivere direttamente le tue risposte.</p>
+<p>Per salvare usa <kbd>Ctrl</kbd> + <kbd>O</kbd>, poi premi <kbd>Invio</kbd> per confermare il nome del file. Con <kbd>Ctrl</kbd> + <kbd>X</kbd> torni al terminale; con <kbd>Ctrl</kbd> + <kbd>W</kbd> puoi cercare una parola nel testo.</p>
+<p>Nella parte inferiore dell’editor trovi un riepilogo dei comandi disponibili. Il simbolo <code>^</code> indica il tasto <kbd>Ctrl</kbd>.</p>
+<p>La scheda originale resta in <code>materials</code>. Non ripetere <code>cp</code> dopo aver scritto le risposte: sovrascriveresti la tua copia. Per riaprire la scheda da qualsiasi directory usa <code>nano "$COURSE_DIR/results/lab01/scheda_lavoro.md"</code>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> <span class="at">-1</span> raw_fastqc/<span class="pp">*</span>.fastq.gz <span class="op">&gt;</span> results/lab01/elenco_fastq.txt</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> results/lab01/elenco_fastq.txt</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="fu">wc</span> <span class="at">-l</span> results/lab01/elenco_fastq.txt</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>ls -1</code> contiene il <strong>numero uno</strong>, non la lettera l: produce un nome per riga. <code>&gt;</code> scrive l’output nel file indicato e lo sostituisce se esiste. <code>cat</code> mostra il contenuto del file; <code>wc -l</code> conta le righe terminate da un carattere di fine riga. Il risultato è <strong>4</strong>.</p>
 <p>Per leggere un FASTQ compresso occorre decomprimerne il contenuto. Non usare <code>head</code> direttamente su <code>.gz</code>: vedresti i byte compressi.</p>
-<p><strong>Terminale Linux · cartella del corso.</strong></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">gzip</span> <span class="at">-dc</span> raw_fastqc/S1_10_L001_R1_001.fastq.gz <span class="kw">|</span> <span class="fu">head</span> <span class="at">-n</span> 4</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">gzip</span> <span class="at">-dc</span> raw_fastqc/S1_10_L001_R1_001.fastq.gz <span class="kw">|</span> <span class="fu">head</span> <span class="at">-n</span> 4</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p><code>gzip -d</code> decomprime; <code>-c</code> manda il testo in uscita e lascia intatto il file originale. La barra <code>|</code>, chiamata <strong>pipe</strong>, passa il testo a <code>head</code>, che ne mostra soltanto quattro righe. Non è necessario creare un secondo file non compresso.</p>
 <figure class="figure">
 <img src="figures/lab01/lab01_fastq_record.svg" alt="Un record FASTQ contiene identificativo, sequenza, separatore più e caratteri di qualità. Sequenza e qualità hanno la stessa lunghezza." class="figure-img">
 <figcaption>
-Struttura di un record FASTQ, illustrata su 12 basi per renderla leggibile. Nei file dell’aula le reads sono lunghe 301 basi.
+Struttura di un record FASTQ: identificativo, sequenza, separatore (+) e punteggi di qualità.
 </figcaption>
 </figure>
-<p><strong>Prova tu.</strong> Modifica il comando per leggere <strong>due record di S1 R2</strong>. Quante righe devi chiedere? Confronta il primo identificativo con quello di S1 R1: la parte che identifica la coppia è comune; il campo che distingue i mate cambia.</p>
+<p><strong>Esercizio.</strong> Visualizza le prime due reads R2 del campione S1. Modifica il nome del file e il numero di righe da mostrare con <code>head</code>. Confronta poi la prima riga (identificativo) della prima read R2 con quella della prima read R1.</p>
 <details class="lesson-solution">
-<summary>Soluzione e controllo</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">gzip</span> <span class="at">-dc</span> raw_fastqc/S1_10_L001_R2_001.fastq.gz <span class="kw">|</span> <span class="fu">head</span> <span class="at">-n</span> 8</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Ogni record occupa quattro righe: due record richiedono otto righe. Il suffisso del nome del file e gli identificativi supportano l’appaiamento. Guardare due record è un controllo a campione, non una verifica di tutto il file.</p>
+<summary>Soluzione</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">gzip</span> <span class="at">-dc</span> raw_fastqc/S1_10_L001_R2_001.fastq.gz <span class="kw">|</span> <span class="fu">head</span> <span class="at">-n</span> 8</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Ogni read è rappresentata da quattro righe nel FASTQ: per due reads occorrono otto righe. Le reads R1 e R2 della stessa coppia condividono l’identificativo del frammento, mentre il campo che indica R1 o R2 è diverso.</p>
 </details>
-<h3 id="e.-esercizio-autonomo-e-ambiente-di-lavoro" class="anchored">1E. Esercizio autonomo e ambiente di lavoro</h3>
-<p>Prova questa consegna senza ricopiare i blocchi precedenti: dalla cartella del corso salva un elenco dei soli R2 in <code>results/lab01/elenco_R2.txt</code>, leggilo e conta le righe. Se un comando dà errore, individua prima la cartella corrente e poi il nome del file.</p>
+<h3 id="e.-esercizio" class="anchored">1E. Esercizio</h3>
+<p>Dalla cartella del corso salva un elenco dei soli file R2 in <code>results/lab01/elenco_R2.txt</code>. Visualizza il contenuto del file e conta le righe usando i comandi già visti.</p>
 <details class="lesson-solution">
-<summary>Confronta i tuoi comandi</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="st">"</span><span class="va">$COURSE_DIR</span><span class="st">"</span></span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> <span class="at">-1</span> raw_fastqc/<span class="pp">*</span>_R2_<span class="pp">*</span>.fastq.gz <span class="op">&gt;</span> results/lab01/elenco_R2.txt</span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> results/lab01/elenco_R2.txt</span>
-<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="fu">wc</span> <span class="at">-l</span> results/lab01/elenco_R2.txt</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Il risultato atteso è due righe. I due file sono i mate R2 di S1 e S2, non due coppie complete.</p>
+<summary>Soluzione</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="st">"</span><span class="va">$COURSE_DIR</span><span class="st">"</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> <span class="at">-1</span> raw_fastqc/<span class="pp">*</span>_R2_<span class="pp">*</span>.fastq.gz <span class="op">&gt;</span> results/lab01/elenco_R2.txt</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> results/lab01/elenco_R2.txt</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a><span class="fu">wc</span> <span class="at">-l</span> results/lab01/elenco_R2.txt</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Il risultato atteso è di due righe: un file R2 per S1 e uno per S2.</p>
 </details>
-<p>Un <strong>ambiente Conda</strong> raccoglie i programmi e le loro dipendenze. È già installato: attivarlo li rende disponibili in questo terminale. Lo script del corso prepara inoltre i comandi didattici. Non cambia la cartella dei dati.</p>
-<p><strong>Terminale Linux · cartella del corso.</strong></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> activate micromol-aula</span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="bu">source</span> tools/classroom-replay/activate.sh</span>
-<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="fu">man</span> ampwrap</span>
-<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="bu">command</span> <span class="at">-v</span> fastqc</span>
-<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="bu">command</span> <span class="at">-v</span> ampwrap</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Per leggere il manuale di un programma usa <code>man nome-programma</code>. Premi <kbd>q</kbd> per tornare al terminale. Con <code>–help</code> puoi vedere rapidamente la sintassi.</p>
-<p><code>source</code> applica le istruzioni del file al terminale corrente; <code>command -v</code> mostra quale eseguibile verrà usato. <code>fastqc</code> deve provenire dall’ambiente Conda e <code>ampwrap</code> dalla cartella del corso. Se non compaiono, controlla l’attivazione dell’ambiente prima di continuare.</p>
-<p><strong>Confronto a coppie.</strong> Una persona indica comando, opzioni e argomento di <code>ls -lh raw_fastqc</code>; l’altra spiega la differenza tra leggere un file e cambiarlo. Scambiatevi i ruoli. Salva la scheda e fare una breve pausa prima dei report.</p>
+<h3 id="f.-attivazione-dellambiente-conda" class="anchored">1F. Attivazione dell’ambiente Conda</h3>
+<p>Un <strong>ambiente Conda</strong> contiene i programmi e le librerie software necessarie al loro funzionamento. Attiva quello predisposto per il corso:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> activate micromol-aula</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="bu">source</span> tools/classroom-replay/activate.sh</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Il primo comando attiva l’ambiente Conda; <code>source</code> configura la shell corrente per utilizzare anche i programmi didattici del corso.</p>
+<h3 id="g.-come-trovare-informazioni-sui-comandi" class="anchored">1G. Come trovare informazioni sui comandi</h3>
+<p>Se non conosci un comando o non ricordi le sue opzioni, puoi consultare il manuale con <code>man</code> oppure usare l’opzione <code>--help</code>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">man</span> ls</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>man ls</code> apre il manuale di <code>ls</code>. Usa le frecce per scorrere il testo e premi <kbd>q</kbd> per uscire.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> <span class="at">--help</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>ls --help</code> mostra direttamente nel terminale le opzioni del comando e la loro funzione. Non tutti i programmi dispongono di un manuale o supportano <code>--help</code>. Per i comandi integrati in Bash, come <code>cd</code>, puoi usare <code>help cd</code>.</p>
+<p>Prima di passare al controllo qualità, salva le risposte nella tua scheda di lavoro.</p>
 <details class="lesson-hint">
-<summary>Se qualcosa non funziona</summary>
+<summary>Errori comuni</summary>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -527,22 +547,22 @@ Struttura di un record FASTQ, illustrata su 12 basi per renderla leggibile. Nei 
 <section class="lesson-chapter" aria-labelledby="qc">
 <h2 id="qc" class="anchored">
 <ol start="2" type="1">
-<li>Che qualità hanno le letture?
+<li>FastQC e MultiQC
 </li></ol></h2>
 
 <details class="mission-card">
 <summary>FASTQ, FastQC e MultiQC</summary>
 <div class="mission-body">
-<h3 id="capire-il-controllo" class="anchored">Capire il controllo</h3>
-<p>R1 e R2 sono due letture delle estremità dello stesso frammento. Non sono due campioni biologici. I caratteri dell’ultima riga FASTQ codificano una qualità per ogni base. Un punteggio Phred più alto indica una probabilità di errore stimata più bassa: <strong>Q20 corrisponde all’1%, Q30 allo 0,1% per base</strong>.</p>
-<p><strong>FastQC</strong> esamina ciascun file e produce un report. <strong>MultiQC</strong> legge quei report e li riunisce in una pagina. Nessuno dei due esegue il filtraggio delle reads.</p>
-<p>Nel grafico <em>Per base sequence quality</em>, l’asse orizzontale è la posizione nella read; quello verticale è il punteggio di qualità. Il box riassume la distribuzione dei punteggi a quella posizione. Osserva dove cambia la distribuzione, non solo il simbolo PASS o FAIL.</p>
-<h3 id="avviare-i-programmi" class="anchored">Avviare i programmi</h3>
-<p><strong>Terminale Linux · cartella del corso, ambiente attivo.</strong></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="st">"</span><span class="va">$COURSE_DIR</span><span class="st">"</span></span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> results/lab01/fastqc</span>
-<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="ex">fastqc</span> <span class="at">-t</span> 2 <span class="at">--outdir</span> results/lab01/fastqc raw_fastqc/<span class="pp">*</span>.fastq.gz</span>
-<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="ex">multiqc</span> <span class="at">--no-version-check</span> results/lab01/fastqc <span class="at">-o</span> results/lab01/multiqc</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<h3 id="controllo-qualità-delle-reads" class="anchored">Controllo qualità delle reads</h3>
+<p>Il punteggio <strong>Phred</strong> indica la qualità di una base sequenziata: Q20 corrisponde a una probabilità di errore dell’1%, Q30 dello 0,1%. Più alto è il punteggio, minore è la probabilità stimata di errore.</p>
+<p>FastQC e MultiQC permettono di valutare la qualità delle reads, ma non le filtrano né modificano i file FASTQ.</p>
+<p>Nel grafico <em>Per base sequence quality</em>, l’asse orizzontale è la posizione nella read; quello verticale è il punteggio di qualità. Il boxplot riassume la distribuzione dei punteggi di qualità delle reads per ciascuna posizione o intervallo di posizioni. I risultati PASS, WARN e FAIL indicano rispettivamente un controllo superato, un avviso e un controllo non superato.</p>
+<h3 id="esecuzione-di-fastqc-e-multiqc" class="anchored">Esecuzione di FastQC e MultiQC</h3>
+<p><strong>Dalla cartella del corso, con l’ambiente Conda attivo.</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="st">"</span><span class="va">$COURSE_DIR</span><span class="st">"</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> results/lab01/fastqc</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="ex">fastqc</span> <span class="at">-t</span> 2 <span class="at">--outdir</span> results/lab01/fastqc raw_fastqc/<span class="pp">*</span>.fastq.gz</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="ex">multiqc</span> <span class="at">--no-version-check</span> results/lab01/fastqc <span class="at">-o</span> results/lab01/multiqc</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -557,7 +577,7 @@ Struttura di un record FASTQ, illustrata su 12 basi per renderla leggibile. Nei 
 <tbody>
 <tr class="odd">
 <td><code>-t 2</code> in FastQC</td>
-<td>Usa al massimo due thread</td>
+<td>Permette di analizzare fino a due file contemporaneamente</td>
 </tr>
 <tr class="even">
 <td><code>–outdir results/lab01/fastqc</code></td>
@@ -573,7 +593,7 @@ Struttura di un record FASTQ, illustrata su 12 basi per renderla leggibile. Nei 
 </tr>
 <tr class="odd">
 <td><code>-o results/lab01/multiqc</code></td>
-<td>Indica dove scrivere il riepilogo</td>
+<td>Indica dove scrivere l’output</td>
 </tr>
 <tr class="even">
 <td><code>–no-version-check</code></td>
@@ -581,73 +601,31 @@ Struttura di un record FASTQ, illustrata su 12 basi per renderla leggibile. Nei 
 </tr>
 </tbody>
 </table>
-<p>Aspetta il completamento prima di aprire il report. Nel gestore file entra in <code>results/lab01/multiqc</code> e apri <strong>multiqc_report.html</strong> nel browser con un doppio clic. Il report è un file locale; non devi caricarlo su un sito. Se MultiQC segnala che l’output esiste già, usa <code>results/lab01/multiqc_secondo</code> come nuova cartella.</p>
-<h3 id="leggere-insieme-s1-poi-analizzare-s2" class="anchored">Leggere insieme S1, poi analizzare S2</h3>
-<p>Nel report individua la tabella generale e il modulo FastQC. Cerca i quattro nomi completi e controlla che non manchi un mate. Per il conteggio esatto puoi aprire anche il singolo report HTML in <code>results/lab01/fastqc</code>, se MultiQC arrotonda il valore.</p>
+<p>Aspetta il completamento prima di aprire il report. Apri la cartella del corso, poi le cartelle <code>results</code>, <code>lab01</code> e <code>multiqc</code>. Fai doppio clic sul file <strong>multiqc_report.html</strong> per aprirlo nel browser. Se MultiQC segnala che l’output esiste già, usa <code>results/lab01/multiqc_secondo</code> come nuova cartella.</p>
+<h3 id="qualità-di-r1-e-r2" class="anchored">Qualità di R1 e R2</h3>
+<p>Nel report individua la tabella generale e il modulo FastQC. Controlla che siano presenti R1 e R2 di entrambi i campioni. Per il conteggio esatto puoi aprire anche il singolo report HTML in <code>results/lab01/fastqc</code>, se MultiQC arrotonda il valore.</p>
 <figure class="figure">
 <img src="figures/lab01/fastqc_s1_r1_base_quality.png" alt="Grafico FastQC della qualità per posizione per le reads S1 R1." class="figure-img"> <img src="figures/lab01/fastqc_s1_r2_base_quality.png" alt="Grafico FastQC della qualità per posizione per le reads S1 R2, da confrontare con R1." class="figure-img">
 <figcaption>
-Report dei file d’aula: S1 R1 sopra, S1 R2 sotto. Confronta prima gli assi, poi le ultime posizioni. Le immagini si possono ingrandire.
+Qualità delle reads del campione S1: R1 (sopra) e R2 (sotto).
 </figcaption>
 </figure>
-<p>Osserva prima i due grafici di <strong>S1</strong>. Cerca il punto in cui la qualità di R2 peggiora. Poi completa nella scheda i due file di <strong>S2</strong>: numero di reads, lunghezza, esito di <em>Per base sequence quality</em> e tratto del grafico in cui la qualità peggiora. Scrivi il nome del modulo da cui hai ricavato ogni informazione.</p>
-<details class="lesson-solution">
-<summary>Valori di controllo</summary>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Campione</th>
-<th style="text-align: right;">R1</th>
-<th style="text-align: right;">R2</th>
-<th style="text-align: right;">Lunghezza</th>
-<th>Qualità per base</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>S1</td>
-<td style="text-align: right;">148.934 reads</td>
-<td style="text-align: right;">148.934 reads</td>
-<td style="text-align: right;">301 bp</td>
-<td>R1 PASS, R2 FAIL</td>
-</tr>
-<tr class="even">
-<td>S2</td>
-<td style="text-align: right;">189.638 reads</td>
-<td style="text-align: right;">189.638 reads</td>
-<td style="text-align: right;">301 bp</td>
-<td>R1 PASS, R2 FAIL</td>
-</tr>
-</tbody>
-</table>
-<p>I conteggi uguali sono compatibili con letture appaiate. La verifica del pairing richiede anche identificativi e ordine coerenti. I numeri si riferiscono ai file in <code>raw_fastqc</code>.</p>
-</details>
-<h3 id="decidere-che-cosa-controllare" class="anchored">Decidere che cosa controllare</h3>
-<div data-quiz="">
-<fieldset>
-<legend>S1 R2 ha un calo di qualità verso la fine. Quale decisione è sostenuta dal report?</legend>
-<label><input type="radio" name="l01-qc" data-correct="false" data-feedback-it="Un simbolo FAIL non giustifica da solo l'eliminazione dell'intero campione. Occorre localizzare il problema e valutarne l'effetto sul passaggio successivo."> Escludere subito S1 dall'analisi</label><br>
-<label><input type="radio" name="l01-qc" data-correct="false" data-feedback-it="La qualità di R1 non rende affidabili le basi di R2. I due profili devono essere esaminati entrambi."> Ignorare R2 perché R1 è PASS</label><br>
-<label><input type="radio" name="l01-qc" data-correct="true" data-feedback-it="Sì: valuta il tratto di bassa qualità e la lunghezza che rimarrebbe per unire i mate. Il report orienta questa verifica; non decide da solo il taglio."> Valutare il tratto da tagliare e la sovrapposizione che rimarrebbe</label>
-<button type="button" data-check-answer="">Verifica il ragionamento</button>
-<p data-quiz-feedback="" role="status" aria-live="polite"></p>
-</fieldset>
-</div>
-<p>Un segnale di composizione non uniforme ha un significato diverso da un calo di qualità: qui abbiamo amplificato una regione specifica. Non aspettarti tutte le proprietà di una libreria genomica casuale. Per ciascun avviso chiediti <strong>che cosa misura il modulo</strong> e <strong>che tipo di libreria stai analizzando</strong>.</p>
+<p>Osserva i grafici di S1 e individua le posizioni in cui la qualità delle reads R2 diminuisce. Ripeti il confronto per S2 nel report MultiQC. Completa la tabella FastQC della scheda di lavoro.</p>
+<p>Quali reads hanno una qualità peggiore nelle ultime posizioni, R1 o R2?</p>
 </div>
 </details>
 </section>
 <section class="lesson-chapter" aria-labelledby="ampwrap">
 <h2 id="ampwrap" class="anchored">
 <ol start="3" type="1">
-<li>Dalle letture alle varianti con AmpWrap
+<li>Preprocessing con AmpWrap
 </li></ol></h2>
 
 <details class="mission-card">
-<summary>Avviare il workflow e seguirne i risultati</summary>
+<summary>Workflow e report di AmpWrap</summary>
 <div class="mission-body">
-<h3 id="che-cosa-farà-lanalisi" class="anchored">Che cosa farà l’analisi</h3>
-<p>AmpWrap coordina programmi che elaborano i dati di metabarcoding. Il prodotto finale comprende una tabella di <strong>ASV</strong>, le varianti di sequenza inferite, e una tabella di assegnazioni tassonomiche.</p>
+<h3 id="workflow-di-ampwrap" class="anchored">Workflow di AmpWrap</h3>
+<p>AmpWrap coordina diversi programmi per eseguire i passaggi necessari all’analisi di metabarcoding, a partire dai file FASTQ. Il risultato finale comprende una tabella con i conteggi delle <strong>ASV</strong> per ciascun campione e una tabella con le relative assegnazioni tassonomiche.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -656,283 +634,91 @@ Report dei file d’aula: S1 R1 sopra, S1 R2 sotto. Confronta prima gli assi, po
 <thead>
 <tr class="header">
 <th>Passaggio</th>
-<th>Domanda a cui risponde</th>
+<th>Descrizione</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td>Rimozione dei primer</td>
-<td>Quale parte della lettura appartiene alla regione da analizzare?</td>
+<td>Identificazione e rimozione delle sequenze dei primer dalle reads</td>
 </tr>
 <tr class="even">
-<td>Filtraggio e taglio</td>
-<td>Quali letture e quali tratti hanno qualità sufficiente?</td>
+<td>Filtraggio e trimming</td>
+<td>Rimozione delle reads di bassa qualità e taglio delle estremità meno affidabili</td>
 </tr>
 <tr class="odd">
-<td>Inferenza delle ASV con DADA2</td>
-<td>Quali differenze di sequenza sono supportate dal modello degli errori?</td>
+<td>Denoising (DADA2)</td>
+<td>Inferenza delle varianti di sequenza di R1 e R2 separatamente, mediante un modello statistico degli errori</td>
 </tr>
 <tr class="even">
-<td>Unione di R1 e R2</td>
-<td>I due mate consentono di ricostruire la stessa regione?</td>
+<td>Unione di R1 e R2 (merging)</td>
+<td>Ricostruzione della sequenza dell’amplicone attraverso la sovrapposizione delle reads forward e reverse (dopo il reverse complement di R2)</td>
 </tr>
 <tr class="odd">
 <td>Rimozione delle chimere</td>
-<td>Sono presenti sequenze compatibili con combinazioni di altre sequenze?</td>
+<td>Identificazione ed eliminazione delle sequenze chimeriche generate durante la PCR</td>
 </tr>
 <tr class="even">
 <td>Assegnazione tassonomica</td>
-<td>A quali gruppi del database è possibile assegnare le varianti?</td>
+<td>Classificazione delle ASV mediante un database tassonomico di riferimento</td>
 </tr>
 </tbody>
 </table>
-<p>Una <strong>chimera</strong> può formarsi durante la PCR dall’unione di tratti provenienti da sequenze differenti. Non è una nuova specie. Allo stesso modo, una ASV non equivale automaticamente a una specie: è una variante della regione sequenziata.</p>
-<p>Per unire le reads deve rimanere una porzione comune. Tagliare di più può eliminare basi poco affidabili, ma riduce la lunghezza disponibile.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/ampwrap/Fig1.jpg" class="img-fluid figure-img" style="width:100.0%"></p>
+<figcaption>Workflow di AmpWrap</figcaption>
+</figure>
+</div>
+<p>Una <strong>chimera</strong> può formarsi durante la PCR dall’unione di tratti provenienti da sequenze differenti.</p>
+<p>Il merging richiede una sovrapposizione sufficiente tra R1 e R2. Un trimming più aggressivo può eliminare basi di bassa qualità, ma riduce la regione disponibile per la sovrapposizione.</p>
 <figure class="figure">
 <img src="figures/lab01/lab01_overlap.svg" alt="Esempio su una regione di 400 basi: R1 di 250 e R2 di 200 si sovrappongono per 50 basi; R1 di 220 e R2 di 170 lasciano un tratto non coperto di 10 basi." class="figure-img">
-<figcaption>
-Esempio geometrico su una regione di 400 bp, dopo la rimozione dei primer. Serve a ragionare sulla sovrapposizione; non rappresenta le lunghezze scelte nel run d’aula.
-</figcaption>
 </figure>
-<h3 id="lanciare-ampwrap" class="anchored">Lanciare AmpWrap</h3>
-<p>Il dataset d’aula ha una configurazione preparata. Leggi l’help per riconoscere ingresso e uscita, poi avvia il comando.</p>
-<p><strong>Terminale Linux · cartella del corso, ambiente attivo.</strong></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="st">"</span><span class="va">$COURSE_DIR</span><span class="st">"</span></span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="ex">ampwrap</span> short <span class="at">--help</span></span>
-<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="ex">ampwrap</span> short <span class="at">-i</span> raw_fastqc <span class="at">-o</span> results/lab01/ampwrap</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
-<p><code>short</code> seleziona il percorso per reads corte; <code>-i</code> indica la cartella di ingresso e <code>-o</code> quella in cui troverai l’output. I messaggi mostrano il percorso dell’elaborazione. Attendi il ritorno del prompt e controlla il contenuto.</p>
-<p><strong>Terminale Linux · parti dalla cartella del corso ed entra nei risultati.</strong></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> results/lab01/ampwrap/results</span>
-<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="bu">pwd</span></span>
-<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span></span>
-<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> final_report.txt</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<h3 id="esecuzione-di-ampwrap" class="anchored">Esecuzione di AmpWrap</h3>
+<p><strong>Dalla cartella del corso, con l’ambiente attivo.</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="st">"</span><span class="va">$COURSE_DIR</span><span class="st">"</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="ex">ampwrap</span> short <span class="at">--help</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="ex">ampwrap</span> short <span class="at">-i</span> raw_fastqc <span class="at">-o</span> results/lab01/ampwrap</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>short</code> seleziona il workflow per le short reads; <code>-i</code> indica la directory di input e <code>-o</code> quella di output. In questa esercitazione il comando restituisce i risultati di un run di AmpWrap già eseguito.</p>
+<p>Entra nella cartella dei risultati:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> results/lab01/ampwrap/results</span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a><span class="bu">pwd</span></span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span></span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> final_report.txt</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Nella cartella devono comparire <code>final_report.txt</code>, <code>ASVs_counts.tsv</code> e <code>ASVs_taxonomy.tsv</code>. Se ripeti il lancio, scegli un nuovo output, per esempio <code>results/lab01/ampwrap_secondo</code>, e modifica di conseguenza il percorso del successivo <code>cd</code>.</p>
-<p>Nel report trova i parametri di taglio, le statistiche e il database tassonomico. I passaggi dell’analisi sono riportati da sinistra a destra. Le colonne <code>dadaF</code> e <code>dadaR</code> descrivono i due mate alla stessa fase: <strong>non sono passaggi consecutivi da sottrarre tra loro</strong>.</p>
-<h3 id="un-calcolo-guidato-e-uno-autonomo" class="anchored">Un calcolo guidato e uno autonomo</h3>
-<p>Per S1 il report riporta <strong>146.658</strong> in <code>raw_reads</code> e <strong>116.023</strong> in <code>nonchim</code>. La percentuale finale si calcola così:</p>
-<p class="lesson-formula">
-<strong>Ritenzione complessiva = 100 × conteggio finale / conteggio iniziale dello stesso report</strong>
-</p>
-<p>Con la calcolatrice del PC: <code>100 × 116023 / 146658 = 79,1%</code>, arrotondato a una cifra decimale. Questa percentuale risponde a una domanda precisa: quanta parte del conteggio iniziale del run è ancora presente alla fine?</p>
-<p><strong>Nota sui due conteggi iniziali.</strong> I FASTQ controllati prima e il report AmpWrap preparato riportano conteggi iniziali differenti. Le percentuali di questa attività usano esclusivamente <code>raw_reads</code> del report AmpWrap. I file disponibili non documentano un confronto completo fra le due fasi: non attribuire quella differenza a uno specifico filtro.</p>
-<p>Ora lavora su <strong>S2</strong>, senza aprire la soluzione:</p>
-<ol type="1">
-<li>Trascrivi <code>raw_reads</code>, <code>cutadapt</code>, <code>filtered</code>, <code>merged</code> e <code>nonchim</code>.</li>
-<li>Calcola le differenze fra questi conteggi. Tra <code>filtered</code> e <code>merged</code> sono compresi inferenza delle varianti e unione dei mate.</li>
-<li>Calcola <code>100 × nonchim / raw_reads</code>.</li>
-<li>Calcola <code>100 × nonchim / merged</code> e spiega che cosa cambia nel denominatore.</li>
-<li>Confronta quest’ultimo valore con quello di S1.</li>
-</ol>
-<details class="lesson-hint">
-<summary>Un indizio sul denominatore</summary>
-<p>Per la ritenzione complessiva parti dal conteggio iniziale. Per valutare il passaggio da letture unite a non chimeriche parti da <code>merged</code>. Le due percentuali non misurano la stessa cosa.</p>
-</details>
-<details class="lesson-solution">
-<summary>Calcoli e interpretazione</summary>
-<table class="caption-top table">
-<thead>
-<tr class="header">
-<th>Fase</th>
-<th style="text-align: right;">S1</th>
-<th style="text-align: right;">S2</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td><code>raw_reads</code></td>
-<td style="text-align: right;">146.658</td>
-<td style="text-align: right;">186.498</td>
-</tr>
-<tr class="even">
-<td><code>cutadapt</code></td>
-<td style="text-align: right;">146.658</td>
-<td style="text-align: right;">186.498</td>
-</tr>
-<tr class="odd">
-<td><code>filtered</code></td>
-<td style="text-align: right;">131.181</td>
-<td style="text-align: right;">168.218</td>
-</tr>
-<tr class="even">
-<td><code>merged</code></td>
-<td style="text-align: right;">125.561</td>
-<td style="text-align: right;">147.837</td>
-</tr>
-<tr class="odd">
-<td><code>nonchim</code></td>
-<td style="text-align: right;">116.023</td>
-<td style="text-align: right;">140.695</td>
-</tr>
-</tbody>
-</table>
-<p>Per S2 le differenze successive nell’elenco sono <strong>0, 18.280, 20.381 e 7.142</strong>. La ritenzione complessiva è <strong>75,4%</strong>, contro <strong>79,1%</strong> di S1. Fra le letture già unite, S2 conserva <strong>95,2%</strong>, contro <strong>92,4%</strong> di S1. Si può quindi avere una ritenzione complessiva inferiore ma una perdita minore durante il solo passaggio di rimozione delle chimere.</p>
-<p>Le percentuali stampate tra parentesi nel report fanno riferimento al conteggio iniziale. Non sono percentuali calcolate ogni volta sulla colonna precedente.</p>
-</details>
-<h3 id="interpretare-prima-di-passare-alle-tabelle" class="anchored">Interpretare prima di passare alle tabelle</h3>
-<div data-quiz="">
-<fieldset>
-<legend>Vuoi misurare la frazione di letture unite di S2 che resta dopo la rimozione delle chimere. Quale calcolo scegli?</legend>
-<label><input type="radio" name="l01-ritenzione" data-correct="true" data-feedback-it="Corretto: 140695 / 147837 × 100 = circa 95,2%. Il denominatore comprende soltanto le letture già unite."> <code>100 × 140695 / 147837</code></label><br>
-<label><input type="radio" name="l01-ritenzione" data-correct="false" data-feedback-it="Questo misura la ritenzione complessiva del run, pari a circa 75,4%. È corretto per un'altra domanda."> <code>100 × 140695 / 186498</code></label><br>
-<label><input type="radio" name="l01-ritenzione" data-correct="false" data-feedback-it="Le 189638 letture appartengono al conteggio FastQC. Non sono il denominatore del passaggio merged → nonchim del report AmpWrap."> <code>100 × 140695 / 189638</code></label>
-<button type="button" data-check-answer="">Verifica il ragionamento</button>
-<p data-quiz-feedback="" role="status" aria-live="polite"></p>
-</fieldset>
-</div>
-<p>Nella scheda scrivi una frase con <strong>valore, denominatore e significato</strong>. Poi confrontala con quella del vicino: una percentuale senza denominatore non permette di capire quale parte del workflow stai valutando.</p>
+<p>Nel report individua i parametri di trimming per R1 e R2, le statistiche del denoising e il database tassonomico utilizzato.</p>
+<h3 id="report-di-ampwrap" class="anchored">Report di AmpWrap</h3>
+<p>Per S1 e S2 confronta i conteggi nelle colonne <code>raw_reads</code>, <code>cutadapt</code>, <code>filtered</code>, <code>merged</code> e <code>nonchim</code>. Le colonne <code>dadaF</code> e <code>dadaR</code> riportano i risultati del denoising di R1 e R2, eseguito separatamente. Dopo il merging ogni sequenza corrisponde a una coppia di reads unita. Usa i conteggi iniziali del report AmpWrap, che non coincidono con quelli dei FASTQ analizzati con FastQC.</p>
+<p><strong>In quale passaggio si osserva la maggiore riduzione dei conteggi in S1 e S2?</strong> La differenza tra <code>filtered</code> e <code>merged</code> comprende sia il denoising sia il merging.</p>
 </div>
 </details>
 </section>
 <section class="lesson-chapter" aria-labelledby="asv">
 <h2 id="asv" class="anchored">
 <ol start="4" type="1">
-<li>Che cosa raccontano le tabelle ASV?
+<li>Tabelle ASV e tassonomia
 </li></ol></h2>
 
 <details class="mission-card">
-<summary>Collegare conteggi e tassonomia</summary>
+<summary>Conteggi e assegnazione tassonomica</summary>
 <div class="mission-body">
-<h3 id="leggere-la-struttura" class="anchored">Leggere la struttura</h3>
-<p>Un file <code>.tsv</code> è una tabella di testo con campi separati da tabulazioni. Nella tabella dei conteggi ogni riga rappresenta una ASV e ogni colonna un campione; nella tabella tassonomica lo stesso identificativo collega la variante ai ranghi assegnati.</p>
-<p><strong>Terminale Linux · <code>results/lab01/ampwrap/results</code>.</strong></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span> <span class="at">-n</span> 5 ASVs_counts.tsv</span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span> <span class="at">-n</span> 5 ASVs_taxonomy.tsv</span>
-<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="fu">wc</span> <span class="at">-l</span> ASVs_counts.tsv</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Le intestazioni originali hanno un campo in meno rispetto alle righe: <code>S1</code> e <code>S2</code> etichettano i conteggi, mentre la colonna iniziale contiene gli ID delle ASV senza una propria etichetta. Leggi quindi la riga <code>ASV_1 33874 0</code> come <strong>ASV_1, 33.874 reads in S1, zero in S2</strong>.</p>
-<p><code>wc -l</code> restituisce <strong>1.671 righe</strong>: una è l’intestazione, dunque la tabella contiene <strong>1.670 ASV</strong>. Questo non significa 1.670 ASV osservate in ciascun campione, perché alcuni conteggi sono zero.</p>
-<h3 id="un-esempio-guidato" class="anchored">Un esempio guidato</h3>
-<p>Per cercare una riga introduciamo <code>grep</code>. L’opzione <code>-w</code> richiede una parola intera: <code>ASV_3</code> non deve trovare anche <code>ASV_36</code>. Il primo argomento è l’ID da cercare, poi vengono i due file.</p>
-<p><strong>Terminale Linux · cartella dei risultati AmpWrap.</strong></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-w</span> ASV_36 ASVs_counts.tsv ASVs_taxonomy.tsv</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Con due file, <code>grep</code> scrive anche da quale file proviene ciascuna riga. Per <strong>ASV_36</strong> trovi <strong>1.056</strong> reads in S1 e <strong>4</strong> in S2; il genere assegnato è <em>Synechococcus CC9902</em>.</p>
-<p>Per confrontare le frazioni, usa i totali della tabella dei conteggi: <strong>116.023 per S1</strong> e <strong>140.695 per S2</strong>, che qui coincidono con <code>nonchim</code> del report. Ottieni circa <strong>0,91%</strong> e <strong>0,003%</strong>. I conteggi della tabella originale includono ancora le varianti assegnate a organelli: stai descrivendo questa tabella, prima di ulteriori filtri.</p>
-<h3 id="ora-scegli-e-collega-le-evidenze" class="anchored">Ora scegli e collega le evidenze</h3>
-<p>Ripeti la ricerca sostituendo soltanto l’ID. Compila la scheda per <strong>ASV_58</strong>, <strong>ASV_3</strong> e <strong>ASV_5</strong>:</p>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 50%">
-<col style="width: 50%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>Da annotare</th>
-<th>Dove cercarlo</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>Conteggio in S1 e in S2</td>
-<td><code>ASVs_counts.tsv</code></td>
-</tr>
-<tr class="even">
-<td>Rango più specifico assegnato e relativo nome</td>
-<td><code>ASVs_taxonomy.tsv</code></td>
-</tr>
-<tr class="odd">
-<td>Eventuali zeri</td>
-<td>Tabella dei conteggi</td>
-</tr>
-<tr class="even">
-<td>Eventuali <code>NA</code></td>
-<td>Tabella tassonomica</td>
-</tr>
-</tbody>
-</table>
-<p>Calcola poi le percentuali di ASV_58 nei due campioni. La direzione del confronto è la stessa di ASV_36?</p>
-<p><strong>Zero e NA rispondono a domande diverse.</strong> Uno zero significa che nessuna read è stata assegnata a quella ASV in quel campione in questa tabella. Non dimostra l’assenza biologica dell’organismo. <code>NA</code> in tassonomia significa che a quel rango non è stata assegnata un’etichetta.</p>
-<details class="lesson-solution">
-<summary>Risultati di controllo</summary>
-<table class="caption-top table">
-<colgroup>
-<col style="width: 21%">
-<col style="width: 28%">
-<col style="width: 28%">
-<col style="width: 21%">
-</colgroup>
-<thead>
-<tr class="header">
-<th>ASV</th>
-<th style="text-align: right;">S1</th>
-<th style="text-align: right;">S2</th>
-<th>Rango più specifico assegnato</th>
-</tr>
-</thead>
-<tbody>
-<tr class="odd">
-<td>ASV_58</td>
-<td style="text-align: right;">88</td>
-<td style="text-align: right;">592</td>
-<td>Genere: <em>Ruegeria</em></td>
-</tr>
-<tr class="even">
-<td>ASV_3</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">10.450</td>
-<td>Famiglia: <em>Mitochondria</em>; genere <code>NA</code></td>
-</tr>
-<tr class="odd">
-<td>ASV_5</td>
-<td style="text-align: right;">0</td>
-<td style="text-align: right;">9.124</td>
-<td>Genere: <em>Mastigocoleus BC008</em></td>
-</tr>
-</tbody>
-</table>
-<p>ASV_58 rappresenta circa <strong>0,076% di S1</strong> e <strong>0,421% di S2</strong>. Ha quindi una frazione maggiore in S2, mentre ASV_36 ha una frazione maggiore in S1.</p>
-<p>Il database colloca ASV_3 in una linea tassonomica che include <em>Mitochondria</em>. Se l’obiettivo è descrivere la comunità batterica escludendo gli organelli, occorre identificare e filtrare queste assegnazioni prima di calcolare gli indici. Non basta leggere la sola etichetta più alta, <code>Bacteria</code>.</p>
-</details>
-<div data-quiz="">
-<fieldset>
-<legend>ASV_3 ha conteggio 10.450 in S2, famiglia <em>Mitochondria</em> e genere <code>NA</code>. Che cosa scrivi nel quaderno?</legend>
-<label><input type="radio" name="l01-na" data-correct="false" data-feedback-it="NA riguarda l'assegnazione al rango genere, non il numero di letture. S2 contiene 10450 reads assegnate a questa ASV."> La variante non è stata rilevata in S2</label><br>
-<label><input type="radio" name="l01-na" data-correct="true" data-feedback-it="Esatto: la variante è osservata, il genere non è assegnato e l'etichetta Mitochondria richiede attenzione prima dell'analisi della comunità batterica."> La variante è osservata; l'assegnazione indica un possibile contributo mitocondriale da trattare nel filtraggio</label><br>
-<label><input type="radio" name="l01-na" data-correct="false" data-feedback-it="Un'assegnazione mancante non dimostra una specie nuova. Le reads possono non consentire un'identificazione a quel rango o il database può non rappresentare adeguatamente la sequenza."> È stata identificata una nuova specie batterica</label>
-<button type="button" data-check-answer="">Verifica il ragionamento</button>
-<p data-quiz-feedback="" role="status" aria-live="polite"></p>
-</fieldset>
-</div>
-<h3 id="confrontare-i-campioni-e-chiudere-il-quaderno" class="anchored">Confrontare i campioni e chiudere il quaderno</h3>
-<figure class="figure">
-<img src="figures/lab01/asv_observed_by_sample.svg" alt="ASV con almeno una read: 319 in S1 e 1377 in S2, prima di ulteriori filtri tassonomici." class="figure-img">
-<figcaption>
-Numero di ASV con almeno una read in ciascun campione, calcolato dalla tabella d’aula. La somma può superare il numero di righe, perché una ASV può essere presente in entrambi i campioni.
-</figcaption>
-</figure>
-<p>S2 mostra più ASV osservate. Ha anche un totale di reads differente e comprende assegnazioni a organelli. Prima di attribuire la differenza a una proprietà della comunità, bisogna decidere il filtraggio, valutare la profondità di sequenziamento e considerare il disegno di campionamento. Due campioni dimostrativi non bastano per un confronto statistico fra gruppi.</p>
-<div data-quiz="">
-<fieldset>
-<legend>ASV_58 ha una percentuale maggiore in S2. Quale conclusione puoi sostenere con queste sole tabelle?</legend>
-<label><input type="radio" name="l01-relativa" data-correct="false" data-feedback-it="Le tabelle riportano reads del marcatore, non un conteggio assoluto delle cellule. Una frazione maggiore non basta a dimostrare più cellule per volume."> In S2 ci sono sicuramente più cellule di quel taxon per millilitro</label><br>
-<label><input type="radio" name="l01-relativa" data-correct="false" data-feedback-it="Una differenza fra due campioni non dimostra un effetto ambientale, e qui mancano gruppi replicati e un test pertinente."> La differenza è statisticamente significativa</label><br>
-<label><input type="radio" name="l01-relativa" data-correct="true" data-feedback-it="Corretto: puoi confrontare la frazione di reads assegnata alla variante. Quantità assolute e cause biologiche richiedono altre misure e un disegno appropriato."> Una frazione maggiore delle reads della tabella è assegnata ad ASV_58 in S2</label>
-<button type="button" data-check-answer="">Verifica il ragionamento</button>
-<p data-quiz-feedback="" role="status" aria-live="polite"></p>
-</fieldset>
-</div>
-<p>Completa la scheda con <strong>quattro frasi brevi</strong>: una osservazione FastQC riferita al modulo; una percentuale AmpWrap con il denominatore; un confronto ASV con la sua assegnazione; una domanda che i soli dati di oggi lasciano aperta. Per ogni frase indica il file o il report da cui proviene.</p>
-<p><strong>Terminale Linux · per tornare alla cartella del corso.</strong></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="st">"</span><span class="va">$COURSE_DIR</span><span class="st">"</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Nella prossima lezione userai R per lavorare su tabelle e metadati di un transetto atlantico con più campioni.</p>
+<h3 id="struttura-delle-tabelle" class="anchored">Struttura delle tabelle</h3>
+<p>Un file <code>.tsv</code> è una tabella di testo con campi separati da tabulazioni. Nella tabella dei conteggi ogni riga di dati rappresenta una ASV e le colonne S1 e S2 riportano i conteggi nei due campioni. Nella tabella tassonomica lo stesso identificativo ASV permette di associare ciascuna variante ai ranghi tassonomici assegnati.</p>
+<p>Esegui i comandi nella directory <code>results/lab01/ampwrap/results</code>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb30"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span> <span class="at">-n</span> 5 ASVs_counts.tsv</span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span> <span class="at">-n</span> 5 ASVs_taxonomy.tsv</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Esercizio.</strong> Quante ASV sono state inferite complessivamente nei due campioni? Usa i comandi già visti e osserva la struttura della tabella.</p>
+<h3 id="ricerca-di-una-asv-con-grep" class="anchored">Ricerca di una ASV con grep</h3>
+<p><code>grep</code> cerca in un file le righe che contengono il testo specificato. L’opzione <code>-w</code> richiede una corrispondenza con una parola intera: cercando <code>ASV_1</code> non verrà selezionata anche <code>ASV_16</code>. Dopo le opzioni si indicano il testo da cercare e il nome del file.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-w</span> ASV_1 ASVs_taxonomy.tsv</span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-w</span> ASV_1 ASVs_counts.tsv</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<h3 id="esercizio-sulle-asv" class="anchored">Esercizio sulle ASV</h3>
+<p>Ripeti la ricerca per <code>ASV_2</code> e <code>ASV_3</code>. In quali campioni sono presenti? Qual è il rango tassonomico più specifico assegnato a ciascuna ASV?</p>
 </div>
 </details>
 </section>
-<details class="lesson-methods">
-<summary>Metodi, dati e fonti</summary>
-<p>I quattro FASTQ in <code>raw_fastqc</code> sono dati di sequenziamento del corso. FastQC e MultiQC vengono eseguiti sui file locali. Il comando AmpWrap predisposto per l’aula riproduce il lancio e copia risultati già calcolati nella cartella scelta; non ricalcola DADA2. I conteggi iniziali di questo run preparato differiscono da quelli dei FASTQ disponibili: per la ritenzione si usa il denominatore interno a <code>final_report.txt</code>, senza attribuire la differenza a passaggi non documentati.</p>
-<p>Le soluzioni numeriche derivano da <code>short_test_output/results/final_report.txt</code>, <code>ASVs_counts.tsv</code> e <code>ASVs_taxonomy.tsv</code>. Il run documenta SILVA 138 e assegnazione a specie disattivata. Le figure sul FASTQ, sui percorsi e sulla sovrapposizione sono schemi originali del corso; i profili FastQC e il grafico delle ASV descrivono i file indicati.</p>
-<ul>
-<li><a href="https://www.gnu.org/software/bash/manual/html_node/index.html">Manuale Bash, GNU</a>.</li>
-<li><a href="https://www.bioinformatics.babraham.ac.uk/projects/fastqc/Help/3%20Analysis%20Modules/2%20Per%20Base%20Sequence%20Quality.html">FastQC: qualità per base, Babraham Bioinformatics</a>.</li>
-<li><a href="https://www.bioinformatics.babraham.ac.uk/projects/fastqc/Help/3%20Analysis%20Modules/4%20Per%20Base%20Sequence%20Content.html">FastQC: composizione per posizione</a>.</li>
-<li><a href="https://docs.seqera.io/multiqc/getting_started/running_multiqc">MultiQC: esecuzione e cartelle di output</a>.</li>
-<li><a href="https://github.com/LDoni/AmpWrap">AmpWrap: documentazione del progetto</a>.</li>
-<li><a href="https://benjjneb.github.io/dada2/tutorial.html">DADA2: tutorial degli sviluppatori</a>.</li>
-</ul>
-</details>
 </div>
-<nav class="lesson-nav" aria-label="Lezioni">
-<a href="index.html">Tutte le lezioni</a> <a class="next-class" href="lab-02-atlantic-microbiome.html">Lezione 2 · R e microbioma atlantico</a>
-</nav>
 
 
 
@@ -1425,7 +1211,7 @@ document.documentElement.lang = 'it';
   <div class="nav-footer">
     <div class="nav-footer-left">
 <p>Microbiologia Molecolare · 2026/2027</p>
-</div>
+</div>   
     <div class="nav-footer-center">
       &nbsp;
     <div class="toc-actions"><ul><li><a href="https://github.com/LDoni/Microbiologia_Molecolare_2026_2027/blob/main/lab-01-fastq-asv.qmd" class="toc-action"><i class="bi bi-github"></i>Mostra il codice</a></li><li><a href="https://github.com/LDoni/Microbiologia_Molecolare_2026_2027/issues/new" class="toc-action"><i class="bi empty"></i>Segnala un problema</a></li></ul></div></div>
@@ -1434,9 +1220,9 @@ document.documentElement.lang = 'it';
     <li class="nav-item compact">
     <a class="nav-link" href="https://github.com/LDoni/Microbiologia_Molecolare_2026_2027">
       <i class="bi bi-github" role="img">
-</i>
+</i> 
     </a>
-  </li>
+  </li>  
 </ul>
     </div>
   </div>
