@@ -64,7 +64,7 @@ else
 fi
 
 replay_bin="$project_root/tools/classroom-replay/student-bin"
-for tool in ampwrap spades.py quast.py; do
+for tool in ampwrap spades.py quast.py phage-annotate defense-scan; do
   if [[ "$(type -P "$tool")" != "$replay_bin/$tool" ]]; then
     fail "Expected the classroom replay for $tool under $replay_bin."
     continue
@@ -92,6 +92,23 @@ if [[ ! -s scripts/lab02/analyze_lab02.R || ! -s materials/Sea4Blue/analysis_gui
   fail 'One or more LAB 02 R scripts are missing.'
 fi
 
+for path in Microbiologia_Molecolare.Rproj scripts/start-rstudio.sh \
+  materials/lab01/scheda_lavoro.md materials/lab02/lezione02.R \
+  materials/lab02/funzioni_sea4blue.R materials/lab02/verifica_lab02.R \
+  materials/lab03/registro_campioni.csv materials/lab03/analisi_guidata.R \
+  materials/lab03/workflow/demo_R1.fastq materials/lab03/workflow/demo_R2.fastq \
+  materials/lab04/lab04_guidato.R materials/lab04/verifica_lab04.R \
+  materials/lab04/scheda_caso.md materials/lab04/caso/placche_B01.csv \
+  materials/lab04/caso/referto_genomi.csv materials/lab04/caso/risposte_ospiti.csv \
+  materials/lab04/caso/difese_ospiti.csv materials/lab04/caso/PROVENIENZA.md \
+  tools/classroom-replay/fixtures/lab04/manifest.json \
+  materials/lab04/genomes/phages/PA.fasta materials/lab04/genomes/phages/PB.fasta \
+  materials/lab04/genomes/phages/PC.fasta materials/lab04/genomes/bacteria/B01.fasta \
+  materials/lab04/genomes/bacteria/B02.fasta materials/lab04/genomes/bacteria/B03.fasta \
+  materials/lab04/genomes/bacteria/B04.fasta; do
+  [[ -s "$path" ]] || fail "Materiale della revisione italiana assente: $path"
+done
+
 for directory in results/lab01/fastqc results/lab01/multiqc results/lab02 results/lab03/fastqc results/lab04; do
   if mkdir -p -- "$directory" && probe="$(mktemp "$directory/.classroom-write.XXXXXXXX")"; then
     rm -- "$probe" || fail "Could not remove the write test in $directory."
@@ -101,7 +118,8 @@ for directory in results/lab01/fastqc results/lab01/multiqc results/lab02 result
   fi
 done
 
-for directory in results/lab03/spades results/lab03/quast; do
+for directory in results/lab01/ampwrap results/lab03/spades results/lab03/assembly results/lab03/quast \
+  results/lab04/annotazione_fagi results/lab04/annotazione_batteri; do
   if [[ -e "$directory" ]]; then
     printf '[NOTE] %s already exists. Choose a new output directory to repeat this replay.\n' "$directory"
   fi

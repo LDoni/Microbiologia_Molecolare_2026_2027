@@ -1,3 +1,5 @@
+> Rapporto della versione precedente. Per le modifiche e le verifiche della revisione italiana del 3 dicembre 2026 leggere `docs/revisione_italiano_2026_12_03.md`. Questo rapporto non certifica il collaudo dei nuovi file.
+
 # Classroom installation report
 
 All four labs have the required student files in the staged checkout. The checkout needs the Conda environment from `env/practical-classes.yml`. LAB 02 and LAB 04 also use RStudio Desktop. The GUI was unavailable on the test machine, so the R checks were performed with `Rscript`.

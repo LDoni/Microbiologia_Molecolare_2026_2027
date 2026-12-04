@@ -6,8 +6,9 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
+<meta name="description" content="Come lanciare il comando d’aula e interpretare conteggi, ASV e tassonomia.">
 
-<title>Pretrattamento con AmpWrap – Molecular Microbiology 2026/2027</title>
+<title>AmpWrap: guida ai risultati – Microbiologia Molecolare 2026/2027</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -109,9 +110,6 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   }
 }</script>
 <style>html{ scroll-behavior: smooth; }</style>
-<script src="site_libs/quarto-diagram/mermaid.min.js"></script>
-<script src="site_libs/quarto-diagram/mermaid-init.js"></script>
-<link href="site_libs/quarto-diagram/mermaid.css" rel="stylesheet">
 
 
 <link rel="stylesheet" href="styles.css">
@@ -125,7 +123,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
-    <span class="navbar-title">Molecular Microbiology</span>
+    <span class="navbar-title">Microbiologia Molecolare</span>
     </a>
   </div>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Attiva/disattiva la navigazione" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
@@ -134,32 +132,55 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-practical-classes" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Practical Classes</span>
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-lezioni-pratiche" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Lezioni pratiche</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-practical-classes">
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-lezioni-pratiche">
         <li>
     <a class="dropdown-item" href="./lab-01-fastq-asv.html">
- <span class="dropdown-text">LAB 01 · Linux and AmpWrap</span></a>
+ <span class="dropdown-text">LAB 01 · Linux e AmpWrap</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./lab-02-atlantic-microbiome.html">
- <span class="dropdown-text">LAB 02 · R and the Atlantic Microbiome</span></a>
+ <span class="dropdown-text">LAB 02 · R e SEA4BLUE</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./lab-03-interactive-investigation.html">
- <span class="dropdown-text">LAB 03 · Genomic Outbreak Investigation</span></a>
+ <span class="dropdown-text">LAB 03 · Un’indagine con i genomi</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./lab-04-virtual-experiment.html">
- <span class="dropdown-text">LAB 04 · Phage–Host Interactions</span></a>
+ <span class="dropdown-text">LAB 04 · Fagi e CRISPR</span></a>
   </li>  
     </ul>
   </li>
   <li class="nav-item">
     <a class="nav-link" href="./programma.html">
-<span class="menu-text">Course overview</span></a>
+<span class="menu-text">Programma e avvio</span></a>
   </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-schede-rapide" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Schede rapide</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-schede-rapide">
+        <li>
+    <a class="dropdown-item" href="./bash.html">
+ <span class="dropdown-text">Linux</span></a>
+  </li>
+        <li>
+    <a class="dropdown-item" href="./intro-r.html">
+ <span class="dropdown-text">R e RStudio</span></a>
+  </li>
+        <li>
+    <a class="dropdown-item" href="./ampwrap.html">
+ <span class="dropdown-text">AmpWrap e file di output</span></a>
+  </li>
+        <li>
+    <a class="dropdown-item" href="./biostatistica.html">
+ <span class="dropdown-text">Interpretare le analisi in R</span></a>
+  </li>
+    </ul>
+  </li>
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
@@ -176,9 +197,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <h2 id="toc-title">In questa pagina</h2>
    
   <ul>
-  <li><a href="#ampwrap-nella-lezione-pratica" id="toc-ampwrap-nella-lezione-pratica" class="nav-link active" data-scroll-target="#ampwrap-nella-lezione-pratica">AmpWrap nella lezione pratica</a></li>
-  <li><a href="#ampwrap-in-the-practical-class" id="toc-ampwrap-in-the-practical-class" class="nav-link" data-scroll-target="#ampwrap-in-the-practical-class">AmpWrap in the practical class</a></li>
-  <li><a href="#workflow-ampwrap" id="toc-workflow-ampwrap" class="nav-link" data-scroll-target="#workflow-ampwrap">Workflow AmpWrap</a></li>
+  <li><a href="#tre-unità-da-tenere-distinte" id="toc-tre-unità-da-tenere-distinte" class="nav-link active" data-scroll-target="#tre-unità-da-tenere-distinte">Tre unità da tenere distinte</a></li>
+  <li><a href="#avviare-il-comando-del-corso" id="toc-avviare-il-comando-del-corso" class="nav-link" data-scroll-target="#avviare-il-comando-del-corso">Avviare il comando del corso</a></li>
+  <li><a href="#quali-passaggi-separano-fastq-e-asv" id="toc-quali-passaggi-separano-fastq-e-asv" class="nav-link" data-scroll-target="#quali-passaggi-separano-fastq-e-asv">Quali passaggi separano FASTQ e ASV?</a></li>
+  <li><a href="#il-contenuto-della-cartella-dei-risultati" id="toc-il-contenuto-della-cartella-dei-risultati" class="nav-link" data-scroll-target="#il-contenuto-della-cartella-dei-risultati">Il contenuto della cartella dei risultati</a></li>
+  <li><a href="#leggere-una-percentuale-di-ritenzione" id="toc-leggere-una-percentuale-di-ritenzione" class="nav-link" data-scroll-target="#leggere-una-percentuale-di-ritenzione">Leggere una percentuale di ritenzione</a></li>
+  <li><a href="#collegare-conteggi-e-tassonomia" id="toc-collegare-conteggi-e-tassonomia" class="nav-link" data-scroll-target="#collegare-conteggi-e-tassonomia">Collegare conteggi e tassonomia</a></li>
+  <li><a href="#metodi-e-documentazione" id="toc-metodi-e-documentazione" class="nav-link" data-scroll-target="#metodi-e-documentazione">Metodi e documentazione</a></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/LDoni/Microbiologia_Molecolare_2026_2027/blob/main/ampwrap.qmd" class="toc-action"><i class="bi bi-github"></i>Mostra il codice</a></li><li><a href="https://github.com/LDoni/Microbiologia_Molecolare_2026_2027/issues/new" class="toc-action"><i class="bi empty"></i>Segnala un problema</a></li></ul></div></nav>
 </nav>
@@ -191,10 +216,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Pretrattamento con AmpWrap</h1>
-<p class="subtitle lead">Metabarcoding 16S rRNA</p>
+<h1 class="title">AmpWrap: guida ai risultati</h1>
+<p class="subtitle lead">Ingresso, passaggi e tabelle della lezione 1</p>
 </div>
 
+<div>
+  <div class="description">
+    Come lanciare il comando d’aula e interpretare conteggi, ASV e tassonomia.
+  </div>
+</div>
 
 
 <div class="quarto-title-meta">
@@ -210,130 +240,251 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 <p class="lesson-parent">
-<a href="lab-01-fastq-asv.html#ampwrap"><span class="lang-it">← Lezione 1 · Linux e AmpWrap</span><span class="lang-en">← Class 1 · Linux and AmpWrap</span></a>
+<a href="lab-01-fastq-asv.html#ampwrap">Torna all’attività guidata della lezione 1</a>
 </p>
-<section id="ampwrap-nella-lezione-pratica" class="level2 lang-block lang-it">
-<h2 class="anchored" data-anchor-id="ampwrap-nella-lezione-pratica">AmpWrap nella lezione pratica</h2>
-<p>In aula FastQC e MultiQC lavorano sui FASTQ del test. Il comando AmpWrap del corso mostra i percorsi degli output dello stesso test.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">ampwrap</span> short</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Esegui il comando <code>cd</code> indicato nell’output e leggi il report con <code>cat final_report.txt</code>. Cerca i conteggi prima e dopo filtraggio, unione delle coppie e rimozione delle chimere. Dividi il conteggio dopo un passaggio per quello prima dello stesso passaggio. Moltiplica per 100 per ottenere la percentuale trattenuta.</p>
-<p>Apri la tabella delle ASV per contare le varianti e il file della tassonomia per vedere a quali gruppi sono state assegnate. Annota da quale file hai ricavato ogni valore.</p>
+<p>AmpWrap coordina l’analisi di ampliconi: sequenze ottenute amplificando una regione bersaglio, come una porzione del gene dell’rRNA 16S. La tabella finale descrive le varianti di quella regione nei campioni.</p>
+<section id="tre-unità-da-tenere-distinte" class="level2">
+<h2 class="anchored" data-anchor-id="tre-unità-da-tenere-distinte">Tre unità da tenere distinte</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Unità</th>
+<th>Che cosa rappresenta</th>
+<th>Esempio nella lezione</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Read</td>
+<td>Una lettura prodotta dal sequenziatore</td>
+<td>Una sequenza di 301 basi in un FASTQ</td>
+</tr>
+<tr class="even">
+<td>ASV</td>
+<td>Una variante di sequenza inferita dopo l’elaborazione</td>
+<td><code>ASV_36</code>, con conteggi in S1 e S2</td>
+</tr>
+<tr class="odd">
+<td>Assegnazione tassonomica</td>
+<td>Un’etichetta ricavata confrontando la variante con un database</td>
+<td>Il genere assegnato ad ASV_36</td>
+</tr>
+</tbody>
+</table>
+<p>Più reads possono essere assegnate alla stessa ASV. Una ASV non corrisponde necessariamente a una specie, e il conteggio di reads non è un conteggio diretto di cellule.</p>
 </section>
-<section id="ampwrap-in-the-practical-class" class="level2 lang-block lang-en">
-<h2 class="anchored" data-anchor-id="ampwrap-in-the-practical-class">AmpWrap in the practical class</h2>
-<p>In class, FastQC and MultiQC run on the test FASTQ files. The classroom AmpWrap command displays the paths to the outputs of the same test.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">ampwrap</span> short</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Run the <code>cd</code> command shown in the output and read the report with <code>cat final_report.txt</code>. Find the counts before and after filtering, read merging and chimera removal. Divide the count after a step by the count before that same step. Multiply by 100 to obtain the percentage retained.</p>
-<p>Open the ASV table to count variants and the taxonomy file to see which groups the variants were assigned to. Record which file you used for each value.</p>
+<section id="avviare-il-comando-del-corso" class="level2">
+<h2 class="anchored" data-anchor-id="avviare-il-comando-del-corso">Avviare il comando del corso</h2>
+<p>Apri il terminale dalla cartella del corso. L’ambiente è già installato sulla postazione.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> activate micromol-aula</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="bu">source</span> tools/classroom-replay/activate.sh</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="ex">ampwrap</span> short <span class="at">--help</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="ex">ampwrap</span> short <span class="at">-i</span> raw_fastqc <span class="at">-o</span> results/lab01/ampwrap</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Argomento</th>
+<th>Funzione</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>short</code></td>
+<td>Seleziona il percorso per reads corte</td>
+</tr>
+<tr class="even">
+<td><code>-i raw_fastqc</code></td>
+<td>Indica la cartella con i FASTQ d’aula</td>
+</tr>
+<tr class="odd">
+<td><code>-o results/lab01/ampwrap</code></td>
+<td>Sceglie la cartella in cui scrivere l’output</td>
+</tr>
+<tr class="even">
+<td><code>–help</code></td>
+<td>Mostra l’uso del comando predisposto</td>
+</tr>
+</tbody>
+</table>
+<p>Dopo il completamento, entra nella cartella dei risultati.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> results/lab01/ampwrap/results</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> final_report.txt</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Se la cartella di output è già stata usata, scegli un nome nuovo, per esempio <code>results/lab01/ampwrap_secondo</code>. Modifica anche il percorso del successivo <code>cd</code>.</p>
 </section>
-<section id="workflow-ampwrap" class="level2">
-<h2 class="anchored" data-anchor-id="workflow-ampwrap">Workflow AmpWrap</h2>
-<div class="cell" data-layout-align="default">
-<div class="cell-output-display">
-<div>
-<p></p><figure class="figure"><p></p>
-<div>
-
-<pre class="mermaid mermaid-js">flowchart LR
-  A[FASTQ] --&gt; B[FastQC]
-  B --&gt; C[MultiQC]
-  C --&gt; D[Cutadapt]
-  D --&gt; E[FastQC]
-  E --&gt; F[MultiQC]
-  F --&gt; G[FIGARO]
-  G --&gt; H[DADA2]
-  H --&gt; I[ASV table]
-  H --&gt; J[Representative sequences]
-  H --&gt; K[Tracking report]
-</pre>
-</div>
-<p></p></figure><p></p>
-</div>
-</div>
-</div>
-<p><img src="figures/ampwrap/Fig1.jpg" class="img-fluid" alt="Workflow AmpWrap"></p>
-<p><a href="https://github.com/LDoni/AmpWrap">Documentazione AmpWrap / AmpWrap documentation</a></p>
+<section id="quali-passaggi-separano-fastq-e-asv" class="level2">
+<h2 class="anchored" data-anchor-id="quali-passaggi-separano-fastq-e-asv">Quali passaggi separano FASTQ e ASV?</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Passaggio</th>
+<th>Operazione</th>
+<th>Che cosa controllare</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Controllo qualità</td>
+<td>FastQC descrive i file; MultiQC raccoglie i report</td>
+<td>Conteggi, lunghezze e qualità per posizione</td>
+</tr>
+<tr class="even">
+<td>Rimozione dei primer</td>
+<td>Cutadapt cerca le sequenze dei primer</td>
+<td>Che i primer previsti e il dataset siano coerenti</td>
+</tr>
+<tr class="odd">
+<td>Taglio e filtraggio</td>
+<td>Riduce i tratti di qualità insufficiente e scarta letture che non passano i criteri</td>
+<td>Quante letture restano e quanta lunghezza è disponibile</td>
+</tr>
+<tr class="even">
+<td>Inferenza delle varianti</td>
+<td>DADA2 usa un modello degli errori per inferire ASV</td>
+<td>Conteggi dei due mate dopo il denoising</td>
+</tr>
+<tr class="odd">
+<td>Unione dei mate</td>
+<td>Ricostruisce la regione comune a R1 e R2</td>
+<td>Che rimanga una sovrapposizione coerente</td>
+</tr>
+<tr class="even">
+<td>Rimozione delle chimere</td>
+<td>Elimina varianti compatibili con combinazioni di altre sequenze</td>
+<td>Conteggio dopo la rimozione</td>
+</tr>
+<tr class="odd">
+<td>Tassonomia</td>
+<td>Assegna i ranghi supportati dal confronto col database</td>
+<td>Versione del database e ranghi non assegnati</td>
+</tr>
+</tbody>
+</table>
+<p>FastQC e MultiQC producono descrizioni dei dati. Non tagliano le reads. <code>dadaF</code> e <code>dadaR</code> sono i conteggi dei due mate alla stessa fase: non vanno interpretati come due passaggi successivi.</p>
+<figure class="figure">
+<img src="figures/lab01/lab01_overlap.svg" alt="Esempio del compromesso tra taglio e sovrapposizione dei mate su una regione di 400 basi." class="figure-img">
+<figcaption>
+Esempio geometrico: dopo il taglio deve rimanere una porzione comune. La scelta effettiva dipende anche dalla qualità e dalla lunghezza della regione bersaglio.
+</figcaption>
+</figure>
+</section>
+<section id="il-contenuto-della-cartella-dei-risultati" class="level2">
+<h2 class="anchored" data-anchor-id="il-contenuto-della-cartella-dei-risultati">Il contenuto della cartella dei risultati</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>File</th>
+<th>Che cosa contiene</th>
+<th>Prima lettura utile</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>final_report.txt</code></td>
+<td>Parametri, conteggi, database e informazioni sul run</td>
+<td><code>cat final_report.txt</code></td>
+</tr>
+<tr class="even">
+<td><code>read-count-tracking.tsv</code></td>
+<td>Conteggi delle fasi in formato tabellare</td>
+<td><code>head -n 5 read-count-tracking.tsv</code></td>
+</tr>
+<tr class="odd">
+<td><code>ASVs_counts.tsv</code></td>
+<td>Conteggi per ASV e campione</td>
+<td><code>head -n 5 ASVs_counts.tsv</code></td>
+</tr>
+<tr class="even">
+<td><code>ASVs_taxonomy.tsv</code></td>
+<td>Ranghi assegnati alle stesse ASV</td>
+<td><code>head -n 5 ASVs_taxonomy.tsv</code></td>
+</tr>
+</tbody>
+</table>
+<p>Nelle due tabelle ASV originali, gli ID compaiono nella prima colonna ma non hanno una propria etichetta nell’intestazione. La riga dei conteggi è quindi <code>ID, S1, S2</code>.</p>
+<p>Il report documenta <strong>SILVA 138</strong> e assegnazione a specie disattivata. Il rango più basso disponibile non è sempre il genere: <code>NA</code> indica un’assegnazione mancante per quel rango.</p>
+</section>
+<section id="leggere-una-percentuale-di-ritenzione" class="level2">
+<h2 class="anchored" data-anchor-id="leggere-una-percentuale-di-ritenzione">Leggere una percentuale di ritenzione</h2>
+<p>Nel run preparato i conteggi sono:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 20%">
+<col style="width: 26%">
+<col style="width: 26%">
+<col style="width: 26%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Campione</th>
+<th style="text-align: right;"><code>raw_reads</code></th>
+<th style="text-align: right;"><code>merged</code></th>
+<th style="text-align: right;"><code>nonchim</code></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>S1</td>
+<td style="text-align: right;">146.658</td>
+<td style="text-align: right;">125.561</td>
+<td style="text-align: right;">116.023</td>
+</tr>
+<tr class="even">
+<td>S2</td>
+<td style="text-align: right;">186.498</td>
+<td style="text-align: right;">147.837</td>
+<td style="text-align: right;">140.695</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Ritenzione complessiva:</strong> <code>100 × nonchim / raw_reads</code>.</p>
+<p><strong>Ritenzione dopo l’unione:</strong> <code>100 × nonchim / merged</code>.</p>
+<p>Per S2 ottieni rispettivamente <strong>75,4%</strong> e <strong>95,2%</strong>. La prima include le perdite lungo il percorso del report; la seconda considera soltanto il passaggio dalle letture unite alle non chimeriche. Le percentuali stampate nel report sono riferite al conteggio iniziale.</p>
+<p>I conteggi FastQC dei file disponibili sono diversi: <strong>148.934</strong> e <strong>189.638</strong> reads per mate. Per le percentuali del run usa i suoi conteggi interni; i materiali disponibili non consentono di attribuire la differenza iniziale a un determinato filtro.</p>
+</section>
+<section id="collegare-conteggi-e-tassonomia" class="level2">
+<h2 class="anchored" data-anchor-id="collegare-conteggi-e-tassonomia">Collegare conteggi e tassonomia</h2>
+<p><strong>Terminale Linux · cartella dei risultati AmpWrap.</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-w</span> ASV_36 ASVs_counts.tsv ASVs_taxonomy.tsv</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>L’ID collega due informazioni diverse: quante reads sono state assegnate e quale tassonomia è stata assegnata alla variante. Per ASV_36 trovi <strong>1.056</strong> e <strong>4</strong> reads; il genere riportato è <em>Synechococcus CC9902</em>.</p>
+<p>La somma della tabella dei conteggi è <strong>116.023 per S1</strong> e <strong>140.695 per S2</strong>. La frazione di ASV_36 è quindi circa <strong>0,91%</strong> e <strong>0,003%</strong>. Questi sono valori relativi alla tabella di reads, non abbondanze cellulari assolute.</p>
+<p>Uno zero nei conteggi e un <code>NA</code> tassonomico non sono equivalenti. Prima di calcolare gli indici ecologici, occorre decidere anche come trattare le assegnazioni a organelli.</p>
+</section>
+<section id="metodi-e-documentazione" class="level2">
+<h2 class="anchored" data-anchor-id="metodi-e-documentazione">Metodi e documentazione</h2>
+<p>Il comando AmpWrap dell’aula riproduce il lancio e copia output già calcolati nella cartella richiesta. Non esegue un nuovo run DADA2 e non è adatto a testare altri dataset o nuovi parametri. Il controllo FastQC/MultiQC viene invece eseguito sui FASTQ locali.</p>
+<p>Le cifre sopra provengono dai file in <code>short_test_output/results</code>. Per il programma completo e i suoi parametri, consulta la <a href="https://github.com/LDoni/AmpWrap">documentazione ufficiale AmpWrap</a> e il <a href="https://benjjneb.github.io/dada2/tutorial.html">tutorial DADA2</a>. Il corso non richiede una nuova installazione durante la lezione.</p>
 
 
 </section>
 
 </main> <!-- /main -->
-<div class="lang-switch" role="group" aria-label="Lingua / Language">
-  <button class="lang-toggle is-active" type="button" data-lang="it" aria-label="Italiano" aria-pressed="true">IT</button>
-  <button class="lang-toggle" type="button" data-lang="en" aria-label="English" aria-pressed="false">EN</button>
-</div>
-
+<!-- Italian classroom edition. Existing translated resources remain in source history. -->
 <script>
-document.addEventListener("DOMContentLoaded", () => {
-  const root = document.documentElement;
-  const switcher = document.querySelector(".lang-switch");
-  document.querySelector(".quarto-navbar-tools")?.append(switcher);
-  const buttons = Array.from(switcher.querySelectorAll(".lang-toggle"));
-  if (!buttons.length) return;
-
-  const stored = localStorage.getItem("molecular-microbiology-lang");
-
-  function setLang(lang) {
-    root.classList.remove("lang-it", "lang-en");
-    root.classList.add(`lang-${lang}`);
-    root.lang = lang;
-    localStorage.setItem("molecular-microbiology-lang", lang);
-    buttons.forEach((button) => {
-      const active = button.dataset.lang === lang;
-      button.classList.toggle("is-active", active);
-      button.setAttribute("aria-pressed", String(active));
-    });
-  }
-
-  setLang(stored === "en" ? "en" : "it");
-
-  buttons.forEach((button) => {
-    button.addEventListener("click", () => setLang(button.dataset.lang));
-  });
-});
+document.documentElement.classList.remove('lang-en');
+document.documentElement.classList.add('lang-it');
+document.documentElement.lang = 'it';
 </script>
 <script src="lab-components.js" defer=""></script>
-<script>
-(function () {
-  "use strict";
-  const translations = {
-    "Practical Classes": ["Lezioni pratiche", "Practical Classes"],
-    "Course overview": ["Programma del corso", "Course overview"],
-    "LAB 01 · Linux and AmpWrap": ["LAB 01 · Linux e AmpWrap", "LAB 01 · Linux and AmpWrap"],
-    "LAB 02 · R and the Atlantic Microbiome": ["LAB 02 · R e biostatistica del microbioma atlantico", "LAB 02 · R and the Atlantic Microbiome"],
-    "LAB 03 · Genomic Outbreak Investigation": ["LAB 03 · Indagine genomica di un focolaio", "LAB 03 · Genomic Outbreak Investigation"],
-    "LAB 04 · Phage–Host Interactions": ["LAB 04 · Interazioni fago–ospite", "LAB 04 · Phage–Host Interactions"]
-  };
-  function localize() {
-    const index = document.documentElement.classList.contains("lang-en") ? 1 : 0;
-    const brand = document.querySelector(".navbar-title");
-    if (brand) brand.textContent = ["Microbiologia Molecolare", "Molecular Microbiology"][index];
-    document.querySelectorAll(".navbar a.nav-link, .navbar .dropdown-item").forEach(function (el) {
-      const labelNode = el.querySelector(".menu-text") || el;
-      const label = el.dataset.mmNavKey || labelNode.textContent.trim();
-      let key = label;
-      if (!translations[key]) {
-        key = Object.keys(translations).find(k => translations[k].includes(label));
-      }
-      if (!key) return;
-      el.dataset.mmNavKey = key;
-      if (labelNode !== el) {
-        labelNode.textContent = translations[key][index];
-      } else {
-        const text = Array.from(el.childNodes).find(n => n.nodeType === Node.TEXT_NODE && n.textContent.trim());
-        if (text) text.textContent = " " + translations[key][index] + " ";
-      }
-    });
-  }
-  document.addEventListener("DOMContentLoaded", function () {
-    localize();
-    new MutationObserver(localize).observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ["class"]
-    });
-  });
-})();
-</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
@@ -814,7 +965,7 @@ document.addEventListener("DOMContentLoaded", () => {
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>Molecular Microbiology · 2026/2027</p>
+<p>Microbiologia Molecolare · 2026/2027</p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;

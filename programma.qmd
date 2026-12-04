@@ -1,51 +1,88 @@
 ---
-title: "Programma e obiettivi"
+title: "Programma e avvio"
+toc: true
 ---
 
-::: {.lang-block .lang-it}
-## Obiettivi formativi
+## Le quattro lezioni
 
-Al termine delle quattro lezioni pratiche sarete in grado di:
+Il percorso pratico comprende **quattro incontri**, all'interno del corso di 24 incontri. Ogni lezione si apre con un'introduzione alla domanda biologica, ai file e agli strumenti che useremo. Le prime due introducono Linux e R da zero; le successive li riutilizzano su domande microbiologiche diverse.
 
-- descrivere il flusso dal campionamento alla tabella di ASV;
-- riconoscere i principali rischi sperimentali e bioinformatici;
-- orientarvi nel terminale e negli output di AmpWrap;
-- importare e ispezionare un oggetto `phyloseq`;
-- scegliere una trasformazione coerente con la domanda;
-- interpretare diversità alfa e beta, PCoA e PERMANOVA;
-- confrontare dati genomici ed epidemiologici in un’indagine di focolaio;
-- leggere una matrice di interazioni fago–ospite.
+| Lezione | Strumenti | Domanda | Prodotto finale |
+|---|---|---|---|
+| [1. Linux e AmpWrap](lab-01-fastq-asv.qmd) | Terminale Linux, FastQC, MultiQC, interfaccia AmpWrap d'aula | Come passiamo dalle reads a conteggi e tassonomia? | Scheda QC, percentuali e confronto di ASV |
+| [2. R e SEA4BLUE](lab-02-atlantic-microbiome.qmd) | RStudio e dati SEA4BLUE | Le comunità cambiano lungo il transetto? | Script, grafici e interpretazione dei test |
+| [3. Un'indagine con i genomi](lab-03-interactive-investigation.qmd) | Terminale, report di assembly, R e figure | Quali isolati sono più compatibili con il gruppo clinico? | Tabella di confronti e rapporto motivato |
+| [4. Un fago per questo batterio?](lab-04-virtual-experiment.qmd) | Immagini, terminale Linux, annotazione e RStudio | Il candidato scelto dà lo stesso esito su tutti gli isolati? | Referti, grafici e scheda del caso |
 
-## Le quattro lezioni pratiche
+## Prima della lezione
 
-| Giorno | Durata | Attività |
-|---|---:|---|
-| [1. Linux e AmpWrap](lab-01-fastq-asv.qmd) | 150 min | Comandi base del terminale, controllo qualità con FastQC e MultiQC, simulazione AmpWrap e lettura degli output. |
-| [2. R e biostatistica del microbioma atlantico](lab-02-atlantic-microbiome.qmd) | 150 min | Basi di R applicate ai dati atlantici, diversità microbica, PCoA e PERMANOVA. |
-| [3. Indagine genomica di un focolaio](lab-03-interactive-investigation.qmd) | 150 min | Confronto tra isolati e valutazione delle ipotesi usando distanze genomiche e dati epidemiologici. |
-| [4. Interazioni fago–ospite](lab-04-virtual-experiment.qmd) | 150 min | Lettura della matrice di interazioni fago–ospite e interpretazione dei risultati sperimentali. |
-:::
+Sui PC sono già presenti la cartella del corso, l'ambiente <code>micromol-aula</code> e RStudio. I dataset e i programmi necessari sono disponibili localmente.
 
-::: {.lang-block .lang-en}
-## Learning goals
+Sul tuo PC devi trovare:
 
-By the end of the four practical classes you should be able to:
+- la cartella del corso, solitamente chiamata <code>Microbiologia_Molecolare_2026_2027</code>;
+- il file <code>Microbiologia_Molecolare.Rproj</code> nella cartella principale;
+- un terminale Linux e RStudio;
+- il collegamento al sito delle lezioni.
 
-- describe the flow from sampling to an ASV table;
-- recognize the main experimental and bioinformatic risks;
-- navigate the terminal and read AmpWrap outputs;
-- import and inspect a `phyloseq` object;
-- choose a transformation that matches the question;
-- interpret alpha and beta diversity, PCoA and PERMANOVA;
-- compare genomic and epidemiological data in an outbreak investigation;
-- read a phage–host interaction matrix.
+Se manca uno di questi elementi, segnala il problema all'inizio: non serve cercare un altro dataset o avviare un'installazione.
 
-## The four practical classes
+## In quale programma devo scrivere?
 
-| Day | Duration | Activities |
-|---|---:|---|
-| [1. Linux and AmpWrap](lab-01-fastq-asv.qmd) | 150 min | Basic terminal commands, quality checks with FastQC and MultiQC, and running the AmpWrap simulation to read its outputs. |
-| [2. R and the Atlantic Microbiome](lab-02-atlantic-microbiome.qmd) | 150 min | R basics applied to Atlantic microbiome data, microbial diversity, PCoA and PERMANOVA. |
-| [3. Genomic Outbreak Investigation](lab-03-interactive-investigation.qmd) | 150 min | Comparing isolates and evaluating hypotheses using genomic distances and epidemiological data. |
-| [4. Phage–Host Interactions](lab-04-virtual-experiment.qmd) | 150 min | Reading a phage–host interaction matrix and interpreting the experimental results. |
-:::
+| Ambiente | A che cosa serve | Esempio |
+|---|---|---|
+| Browser | Leggere istruzioni, figure, report HTML e feedback | Aprire la pagina del laboratorio |
+| Gestore file | Trovare cartelle, aprire script e report | Entrare in <code>results/lab01/</code> |
+| Terminale Linux | Muoversi nelle cartelle e avviare programmi | <code>ls</code>, <code>fastqc</code>, <code>ampwrap</code> |
+| Script in RStudio | Scrivere e conservare i comandi R | <code>campioni &lt;- read.csv(...)</code> |
+| Console R | Vedere l'esecuzione e i risultati | <code>head(campioni)</code> |
+
+Non copiare il simbolo del prompt, come <code>$</code> o <code>&gt;</code>. I blocchi delle lezioni contengono già soltanto ciò che devi eseguire.
+
+## Avvio quotidiano
+
+### Per Linux e i programmi da terminale
+
+Apri il terminale dalla cartella del corso e scrivi:
+
+~~~bash
+conda activate micromol-aula
+source tools/classroom-replay/activate.sh
+pwd
+~~~
+
+Questa operazione va ripetuta quando apri un nuovo terminale. <code>pwd</code> deve indicare la cartella del corso. Nella lezione 1 vedrai in dettaglio che cosa fanno questi comandi.
+
+### Per RStudio
+
+Dal terminale con l'ambiente attivo:
+
+~~~bash
+bash scripts/start-rstudio.sh
+~~~
+
+Lo script apre RStudio con l'R dell'ambiente attivo. Il progetto tiene i percorsi relativi alla cartella principale. Nella Console di R controlla:
+
+~~~r
+getwd()
+file.exists("Microbiologia_Molecolare.Rproj")
+~~~
+
+Il secondo risultato deve essere <code>TRUE</code>. Non aprire per queste lezioni il vecchio progetto annidato nella cartella SEA4BLUE: useremo sempre quello principale.
+
+## Come lavoreremo
+
+La lezione alterna spiegazione, esempio guidato, prova autonoma e confronto. Se lavorate in coppia, cambiate chi usa tastiera e mouse. Prima di aprire una soluzione, scrivete una previsione o una spiegazione: anche un errore può far emergere quale passaggio non era chiaro.
+
+Le attività seguono l'ordine della pagina. Gli approfondimenti segnalati come facoltativi non servono per concludere il percorso principale.
+
+Salva i tuoi file sotto <code>results/lab01/</code>, <code>results/lab02/</code>, <code>results/lab03/</code> o <code>results/lab04/</code>. I dataset originali devono restare disponibili per ripetere l'attività.
+
+## Che cosa dovresti saper fare alla fine
+
+- Individuare un file e spiegare la differenza tra un comando, un'opzione e un argomento.
+- Riconoscere FASTQ, FASTA e tabelle di conteggi.
+- Avviare un programma con input e output definiti e ritrovare i risultati.
+- Aprire uno script R, importare una tabella e modificare una selezione o un grafico.
+- Interpretare una percentuale conoscendone il denominatore.
+- Collegare una conclusione alle osservazioni che la sostengono, indicando ciò che resta da verificare.

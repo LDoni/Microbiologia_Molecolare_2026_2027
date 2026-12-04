@@ -1,3 +1,5 @@
+> Rapporto della versione precedente. Per le modifiche e le verifiche della revisione italiana del 3 dicembre 2026 leggere `docs/revisione_italiano_2026_12_03.md`. Questo rapporto non certifica il collaudo dei nuovi file.
+
 # Final classroom readiness · Molecular Microbiology 2026/2027
 
 Reviewed on 3 December 2026. Status applies to the **local release candidate**. GitHub `main` was at `980233f` and GitHub Pages at `579d3c4` during the review. The published package still needs the classroom additions. No commit, push, deployment or history rewrite was performed.

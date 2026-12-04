@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="590" viewBox="0 0 1100 590" role="img" aria-labelledby="title desc">
+<title id="title">I quattro spazi di lavoro di RStudio</title>
+<desc id="desc">Lo script conserva i comandi; Ctrl e Invio li manda alla Console. Environment mostra gli oggetti creati. Files permette di trovare i file e Plots mostra i grafici.</desc>
+<style>text{font-family:Arial,sans-serif;fill:#17354b}.h{font-size:21px;font-weight:700}.t{font-size:17px}.code{font-family:monospace;font-size:19px}.muted{fill:#4e6272}.small{font-size:15px}</style>
+<rect width="1100" height="590" rx="18" fill="#f2f6f9"/>
+<text x="28" y="38" class="h">RStudio: dove scrivere, dove leggere la risposta</text>
+<rect x="24" y="60" width="624" height="218" rx="12" fill="white" stroke="#b8cad5"/>
+<text x="43" y="91" class="h">1 · Source: il tuo script .R</text>
+<path d="M25 108H647" stroke="#dbe5ed"/>
+<text x="44" y="143" class="code">reads &lt;- c(120, 90, 150)</text>
+<text x="44" y="175" class="code">mean(reads)</text>
+<rect x="42" y="198" width="584" height="55" rx="8" fill="#e9f4f3"/>
+<text x="56" y="222" class="t">Scrivi e salva qui. Ctrl+Invio esegue la riga</text>
+<text x="56" y="244" class="t">o le righe che hai selezionato.</text>
+<rect x="24" y="296" width="624" height="229" rx="12" fill="white" stroke="#b8cad5"/>
+<text x="43" y="328" class="h">2 · Console: comandi eseguiti e risposte</text>
+<path d="M25 344H647" stroke="#dbe5ed"/>
+<text x="44" y="379" class="code">&gt; mean(reads)</text>
+<text x="44" y="411" class="code">[1] 120</text>
+<text x="44" y="443" class="code">&gt;</text>
+<text x="44" y="483" class="t">Il simbolo &gt; indica che R aspetta un comando.</text>
+<rect x="668" y="60" width="408" height="218" rx="12" fill="white" stroke="#b8cad5"/>
+<text x="689" y="91" class="h">3 · Environment: oggetti in memoria</text>
+<path d="M669 108H1075" stroke="#dbe5ed"/>
+<text x="689" y="148" class="code">reads   120 90 150</text>
+<text x="689" y="201" class="t">Un oggetto compare dopo</text>
+<text x="689" y="225" class="t">che hai eseguito l'assegnazione.</text>
+<rect x="668" y="296" width="408" height="229" rx="12" fill="white" stroke="#b8cad5"/>
+<text x="689" y="328" class="h">4 · Files / Plots / Help</text>
+<path d="M669 344H1075" stroke="#dbe5ed"/>
+<text x="689" y="381" class="t">Files: cartelle e file del progetto</text>
+<text x="689" y="419" class="t">Plots: grafici prodotti da R</text>
+<text x="689" y="457" class="t">Help: documentazione delle funzioni</text>
+<text x="28" y="561" class="small muted">Schema orientativo: i pannelli possono essere disposti diversamente. La Console R è distinta dal Terminale Linux.</text>
+</svg>

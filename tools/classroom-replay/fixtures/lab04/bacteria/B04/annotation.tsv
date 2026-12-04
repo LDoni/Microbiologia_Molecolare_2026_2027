@@ -1,0 +1,5 @@
+sample_id	feature_id	category	annotation
+B04	B04_M01	replicazione	Replicazione del DNA
+B04	B04_M02	traduzione	Sintesi delle proteine
+B04	B04_M03	metabolismo	Funzioni del metabolismo centrale
+B04	B04_M04	difesa	Sistema CRISPR-Cas

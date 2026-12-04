@@ -1,1130 +1,228 @@
 ---
-title: "Bash essenziale per il metabarcoding"
-subtitle: "Guida al terminale e ai file per la lezione 1"
-description: "Terminale, percorsi, organizzazione dei file, controllo dei FASTQ compressi, pipe, log e ambienti Conda."
+title: "Linux e Bash: scheda di consultazione"
+subtitle: "I comandi usati nelle lezioni, con esempi sui file del corso"
+description: "Guida iniziale a terminale, percorsi, file, FASTQ compressi e ambiente d'aula."
 ---
 
-<p class="lesson-parent"><a href="lab-01-fastq-asv.html#bash"><span class="lang-it">← Lezione 1 · Linux e AmpWrap</span><span class="lang-en">← Class 1 · Linux and AmpWrap</span></a></p>
-<p><span class="lang-it">Guida di consultazione. In aula segui i comandi della lezione 1.</span><span class="lang-en">Reference guide. In class, follow the commands in class 1.</span></p>
+<p class="lesson-parent"><a href="lab-01-fastq-asv.html#bash">Torna al crash course della lezione 1</a></p>
 
-::: {.lang-it}
-Bash non è una lista di comandi da imparare a memoria. È un modo preciso e riproducibile per dire al computer **dove sono i dati**, **quale programma deve usarli** e **dove devono finire i risultati**.
+Questa pagina serve quando vuoi ritrovare un comando o risolvere un errore. **Per la lezione guidata parti da [LAB 01](lab-01-fastq-asv.html)**: lì ogni operazione viene introdotta prima di essere usata.
 
-Lavoreremo su un piccolo progetto di esempio con file FASTQ compressi, organizzato come un'analisi reale.
+## Il terminale in cinque parole
 
-## Obiettivi della lezione
+| Termine | Significato |
+|---|---|
+| Linux | Il sistema operativo del PC dell'aula |
+| Terminale | La finestra in cui scrivi comandi e leggi le risposte |
+| Shell, in questo corso Bash | Il programma che interpreta i comandi |
+| Prompt | La riga in attesa del prossimo comando, spesso terminata da <code>$</code> |
+| Cartella corrente | Il punto del filesystem da cui vengono interpretati i percorsi relativi |
 
-Alla fine della lezione sarai in grado di:
+Un programma può lavorare senza mostrare subito una risposta. Quando il prompt ritorna puoi digitare il comando successivo. **Il prompt non si copia**: nei blocchi qui sotto ci sono soltanto i comandi.
 
-- riconoscere terminale, shell, prompt, comando, opzione e argomento;
-- orientarti nel filesystem con `pwd`, `ls` e `cd`;
-- creare e organizzare cartelle con `mkdir`, `cp` e `mv`;
-- ispezionare file di testo e file `FASTQ.gz` senza aprirli interamente;
-- selezionare più file con i wildcard e collegare comandi con una pipe;
-- salvare output e messaggi di errore in un log;
-- attivare l'ambiente Conda del corso e trovare l'help di un programma.
+## Prima di eseguire un blocco
 
-## Scaletta indicativa
+Apri il gestore file nella cartella del corso e scegli **Apri nel terminale**. Controlla:
 
-| Minuti | Argomento |
-|---:|---|
-| 0–5 | Terminale, Bash e anatomia di un comando |
-| 5–15 | Directory, percorsi e navigazione |
-| 15–25 | Creare, copiare e spostare file e cartelle |
-| 25–37 | Ispezionare testo e FASTQ compressi |
-| 37–50 | Wildcard, pipe, redirezioni e log |
-| 50–55 | Conda e help dei programmi |
-| 55–60 | Esercizio finale |
+~~~bash
+pwd
+ls
+~~~
 
-::: {.callout-note title="Come usare questa pagina"}
-Durante la lezione segui le sezioni dalla 1 alla 7. La scheda rapida e la diagnosi degli errori restano come riferimento per le esercitazioni successive. Il blocco di preparazione va eseguito una sola volta.
-:::
+Devi vedere, fra gli altri, <code>raw_fastqc</code>, <code>materials</code>, <code>tools</code> e <code>README.md</code>. Salva il percorso corrente:
 
-## Prima di iniziare
+~~~bash
+COURSE_DIR="$PWD"
+~~~
 
-Apri il **terminale Ubuntu**. Su Windows deve essere il terminale della distribuzione Ubuntu in WSL2, non PowerShell.
+<code>COURSE_DIR</code> è una variabile scelta per ricordare il percorso; <code>$PWD</code> legge quello attuale. Le virgolette gestiscono anche eventuali spazi nel nome. Per tornare al corso nello stesso terminale:
 
-Nei blocchi di codice di questa pagina sono riportati soltanto i comandi da digitare. Non aggiungere simboli come `$` o `>` davanti al comando.
+~~~bash
+cd "$COURSE_DIR"
+~~~
 
-::: {.callout-important title="Regola fondamentale"}
-Esegui un blocco alla volta e leggi sempre l'output prima di continuare.
-:::
+In un nuovo terminale la variabile non è già definita: riapri la cartella del corso e ripeti l'assegnazione.
 
-### Cinque tasti che userai spesso
+## Comando, opzioni e argomenti
+
+L'esempio <code>ls -lh raw_fastqc</code> contiene:
+
+| Elemento | Ruolo |
+|---|---|
+| <code>ls</code> | L'azione da eseguire |
+| <code>-l</code> e <code>-h</code>, riunite in <code>-lh</code> | Opzioni che cambiano la presentazione |
+| <code>raw_fastqc</code> | La cartella da elencare |
+
+In <code>head -n 5 README.md</code>, <code>5</code> è il valore dell'opzione <code>-n</code>, mentre <code>README.md</code> è il file. Spazi, maiuscole e minuscole contano.
+
+Molti programmi offrono <code>--help</code>. Per i comandi interni di Bash, come <code>cd</code>, puoi usare <code>help</code>:
+
+~~~bash
+ls --help
+help cd
+~~~
+
+Non serve ricordare tutte le opzioni. Cerca quella che risolve il compito che stai svolgendo.
+
+## Muoversi fra le cartelle
+
+**Terminale Linux · parti dalla cartella del corso.**
+
+~~~bash
+cd raw_fastqc
+pwd
+ls
+cd ..
+pwd
+~~~
+
+| Comando | Effetto |
+|---|---|
+| <code>pwd</code> | Mostra il percorso completo della cartella corrente |
+| <code>ls</code> | Elenca il contenuto della cartella corrente |
+| <code>ls materials</code> | Elenca <code>materials</code> senza entrarci |
+| <code>cd materials</code> | Entra nella cartella <code>materials</code> |
+| <code>cd ..</code> | Risale di un livello |
+| <code>cd -</code> | Torna alla cartella precedente |
+| <code>cd</code>, senza argomenti | Torna alla cartella personale |
+
+Un percorso **assoluto** comincia dalla radice <code>/</code>. Un percorso **relativo** parte dalla cartella corrente. Se sei in <code>figures</code>, il percorso dei dati è <code>../raw_fastqc</code>.
+
+<figure>
+<img src="figures/lab01/lab01_percorsi.svg" alt="Cartelle del corso e significato del percorso relativo ../materials da raw_fastqc.">
+<figcaption>Il riferimento di un percorso relativo è la cartella corrente, non la posizione della pagina web.</figcaption>
+</figure>
+
+## Selezionare più file
+
+**Terminale Linux · cartella del corso.**
+
+~~~bash
+ls raw_fastqc/*.fastq.gz
+ls raw_fastqc/*_R1_*.fastq.gz
+ls raw_fastqc/*_R2_*.fastq.gz
+~~~
+
+L'asterisco <code>*</code> indica zero o più caratteri nel nome. Il primo comando seleziona i quattro FASTQ compressi; il secondo i due R1; il terzo i due R2.
+
+Il programma riceve i nomi dei file che corrispondono al modello. Se vedi un errore che contiene ancora un asterisco, controlla il percorso e il modello: potrebbe non esistere alcun file corrispondente.
+
+## Creare cartelle e copiare file piccoli
+
+**Terminale Linux · cartella del corso.**
+
+~~~bash
+mkdir -p results/lab01
+cp materials/lab01/scheda_lavoro.md results/lab01/scheda_lavoro.md
+ls -lh results/lab01
+~~~
+
+<code>mkdir -p</code> crea gli eventuali livelli mancanti e accetta una cartella già esistente. <code>cp</code> copia dalla sorgente alla destinazione. L'originale non cambia; se la destinazione esiste, la copia può sostituirla. Dopo aver compilato la scheda, non ricopiare il modello sul tuo lavoro.
+
+Non è necessario copiare i grandi FASTQ. Li leggiamo dalla cartella di ingresso e scriviamo i risultati sotto <code>results</code>.
+
+## Leggere testo senza modificare il file
+
+**Terminale Linux · cartella del corso.**
+
+~~~bash
+head -n 5 README.md
+~~~
+
+| Comando | Uso |
+|---|---|
+| <code>head -n 5 file</code> | Prime cinque righe |
+| <code>cat file</code> | Contenuto completo di un file piccolo |
+| <code>wc -l file</code> | Numero di caratteri di fine riga; nei file tabellari del corso corrisponde al numero di righe |
+| <code>grep -w ASV_36 file</code> | Righe che contengono l'ID come parola intera |
+
+Nelle tabelle con intestazione, sottrai una riga per contare i record. Non confondere numero di righe, numero di reads e numero di campioni: dipendono dal file che stai leggendo.
+
+### File FASTQ compressi e pipe
+
+**Terminale Linux · cartella del corso.**
+
+~~~bash
+gzip -dc raw_fastqc/S1_10_L001_R1_001.fastq.gz | head -n 8
+~~~
+
+<code>gzip -d</code> decomprime e <code>-c</code> invia il testo in uscita, lasciando intatto il file originale. La pipe <code>|</code> manda quell'uscita a <code>head</code>. Qui visualizzi due record FASTQ, ognuno di quattro righe.
+
+Se vuoi controllare il numero di righe del file intero:
+
+~~~bash
+gzip -dc raw_fastqc/S1_10_L001_R1_001.fastq.gz | wc -l
+~~~
+
+Per il file S1 R1 dell'aula ottieni **595.736 righe**. Con quattro righe per record corrispondono a **148.934 reads**. È un controllo sul file disponibile, non un'ulteriore fase di filtraggio.
+
+### Ricerca di una ASV
+
+**Terminale Linux · cartella dei risultati AmpWrap prodotti nella lezione.**
+
+~~~bash
+grep -w ASV_36 ASVs_counts.tsv ASVs_taxonomy.tsv
+~~~
+
+<code>-w</code> evita che, cercando <code>ASV_3</code>, vengano trovati anche <code>ASV_30</code> e <code>ASV_36</code>. In queste tabelle gli ID sono nella prima colonna. La ricerca riguarda le righe intere; per strutture più complesse useremo le colonne di una tabella in R.
+
+## Salvare l'output in un file
+
+**Terminale Linux · cartella del corso.**
+
+~~~bash
+ls -1 raw_fastqc/*.fastq.gz > results/lab01/elenco_fastq.txt
+cat results/lab01/elenco_fastq.txt
+wc -l results/lab01/elenco_fastq.txt
+~~~
+
+<code>-1</code> contiene il numero uno: un nome per riga. <code>&gt;</code> salva il testo nel file indicato e lo sostituisce se esiste. Il file di questo esempio contiene quattro righe.
+
+La pipe e la redirezione hanno destinazioni diverse:
+
+| Simbolo | Dove manda il testo |
+|---|---|
+| <code>\|</code> | All'ingresso del comando successivo |
+| <code>&gt;</code> | Nel file indicato |
+
+Il simbolo <code>&gt;</code> può anche comparire come prompt di continuazione, quando Bash aspetta la fine di una riga incompleta. In quel caso non è un comando già eseguito: controlla virgolette e parentesi.
+
+## Attivare i programmi del corso
+
+**Terminale Linux · cartella del corso. Ripeti in ogni nuovo terminale.**
+
+~~~bash
+conda activate micromol-aula
+source tools/classroom-replay/activate.sh
+command -v fastqc
+command -v ampwrap
+~~~
+
+Conda è già installato. L'attivazione seleziona l'ambiente; <code>source</code> carica la configurazione dei comandi didattici nella sessione corrente. <code>command -v</code> mostra quale programma verrebbe lanciato. I dettagli sul replay sono nella sezione metodi della lezione.
+
+Per l'analisi segui i comandi in [LAB 01](lab-01-fastq-asv.html#qc) e la [scheda AmpWrap](ampwrap.html). Non occorre installare altri programmi durante l'esercitazione.
+
+## Quando qualcosa non funziona
+
+| Situazione | Che cosa fare |
+|---|---|
+| <code>No such file or directory</code> | Leggi <code>pwd</code>, poi <code>ls</code>. Verifica nome, maiuscole e livello del percorso |
+| <code>command not found</code> | Controlla la scrittura del comando; per i programmi scientifici controlla l'ambiente |
+| <code>Permission denied</code> | Verifica di lavorare nella tua copia scrivibile. Non aggiungere <code>sudo</code>: controlla i permessi della cartella |
+| <code>File exists</code> o cartella di output non vuota | Per un nuovo run scegli un nuovo nome, senza cancellare i risultati precedenti |
+| Non vedi output dopo <code>cd</code> o <code>mkdir</code> | Può essere normale. Verifica con <code>pwd</code> o <code>ls</code> |
+| La riga sembra bloccata dopo una virgoletta | <kbd>Ctrl</kbd> + <kbd>C</kbd>, poi riscrivi la riga completa |
+| Vuoi ripetere correggendo un nome | Usa <kbd>↑</kbd> e modifica soltanto la parte necessaria |
+
+## Tasti utili
 
 | Tasto | Effetto |
 |---|---|
-| `Tab` | completa nomi di file e cartelle; premuto due volte mostra le possibilità |
-| `Freccia su` | recupera i comandi precedenti |
-| `Ctrl+C` | interrompe il comando corrente o annulla una riga incompleta |
-| `Ctrl+L` | pulisce visivamente il terminale senza cancellare i file |
-| `q` | esce da programmi di consultazione come `less` e `man` |
-
----
-
-## 0. Preparare il progetto di esercitazione
-
-Questa preparazione richiede circa un minuto. Copia e incolla l'intero blocco seguente. Crea un progetto nella tua home Linux e quattro piccoli FASTQ compressi. Non è necessario comprendere ora ogni carattere del blocco: i costrutti utilizzati verranno incontrati durante la lezione.
-
-```bash
-mkdir -p "$HOME/microbiome-bash-lab"/{input,metadata,output,logs,notes}
-cd "$HOME/microbiome-bash-lab"
-
-printf '@sample_A_read_1/1\nACGTACGTACGT\n+\nIIIIIIIIIIII\n@sample_A_read_2/1\nTGCATGCATGCA\n+\nIIIIIIIIIIII\n' \
-  | gzip > input/sample_A_R1.fastq.gz
-
-printf '@sample_A_read_1/2\nTACGTACGTACG\n+\nIIIIIIIIIIII\n@sample_A_read_2/2\nCATGCATGCATG\n+\nIIIIIIIIIIII\n' \
-  | gzip > input/sample_A_R2.fastq.gz
-
-printf '@sample_B_read_1/1\nAAAACCCCGGGG\n+\nIIIIIIIIIIII\n@sample_B_read_2/1\nTTTTGGGGCCCC\n+\nIIIIIIIIIIII\n' \
-  | gzip > input/sample_B_R1.fastq.gz
-
-printf '@sample_B_read_1/2\nCCCCGGGGTTTT\n+\nIIIIIIIIIIII\n@sample_B_read_2/2\nGGGGCCCCAAAA\n+\nIIIIIIIIIIII\n' \
-  | gzip > input/sample_B_R2.fastq.gz
-
-printf 'sample\tgroup\nsample_A\tcontrol\nsample_B\ttreatment\n' \
-  > metadata/samples.tsv
-
-printf 'Progetto creato in: %s\n' "$PWD"
-ls -R
-```
-
-La struttura risultante è:
-
-```text
-microbiome-bash-lab/
-├── input/       # dati grezzi: non modificarli
-├── metadata/    # informazioni sui campioni
-├── output/      # risultati delle analisi
-├── logs/        # registrazione dei comandi e dei messaggi
-└── notes/       # appunti e copie di lavoro
-```
-
-::: {.callout-tip title="Buona pratica"}
-Conserva i dati originali in `input/` e scrivi risultati e file temporanei altrove. Un workflow è più facile da controllare quando input e output non sono mescolati.
-:::
-
----
-
-## 1. Terminale, shell e Bash
-
-Il **terminale** è la finestra in cui scriviamo. La **shell** interpreta ciò che scriviamo. **Bash** è la shell usata in questa lezione.
-
-Una riga del terminale può assomigliare a questa:
-
-```text
-(metabarcoding-phd) nomeutente@computer:~/microbiome-bash-lab$
-```
-
-Le parti principali sono:
-
-- `(metabarcoding-phd)`: ambiente Conda attivo;
-- `nomeutente@computer`: utente e computer;
-- `~/microbiome-bash-lab`: directory corrente;
-- `$`: il terminale è pronto a ricevere un comando.
-
-Il prompt è mostrato dal terminale: **non va ricopiato**.
-
-### Anatomia di un comando
-
-La struttura più comune è:
-
-```text
-comando [opzioni] [argomenti]
-```
-
-Esempio:
-
-```bash
-ls -lh input/
-```
-
-| Parte | Ruolo |
-|---|---|
-| `ls` | comando: elenca il contenuto di una directory |
-| `-l` | opzione: usa un elenco dettagliato |
-| `-h` | opzione: mostra dimensioni leggibili, per esempio KB o MB |
-| `input/` | argomento: la directory su cui deve lavorare `ls` |
-
-Gli spazi separano le parti del comando. Bash distingue maiuscole e minuscole: `Input`, `input` e `INPUT` sono tre nomi diversi.
-
-Prova tre comandi semplici:
-
-```bash
-date
-whoami
-echo "Sto usando Bash"
-```
-
-Le righe che iniziano con `#` sono commenti e non vengono eseguite:
-
-```bash
-# Questo è un commento
-echo "Questo invece viene eseguito"
-```
-
-### Non serve memorizzare tutto
-
-Molti programmi mostrano una guida con `--help` o `-h`:
-
-```bash
-ls --help | less
-```
-
-Scorri con le frecce e premi `q` per uscire. Per i comandi di sistema è spesso disponibile anche il manuale:
-
-```bash
-man ls
-```
-
----
-
-## 2. Dove sono? Che cosa c'è qui? Come mi sposto?
-
-Tre comandi rispondono alle domande fondamentali:
-
-| Domanda | Comando |
-|---|---|
-| Dove sono? | `pwd` |
-| Che cosa c'è qui? | `ls` |
-| Come mi sposto? | `cd` |
-
-Torna all'inizio del progetto e osserva la directory:
-
-```bash
-cd "$HOME/microbiome-bash-lab"
-pwd
-ls
-ls -lah
-ls -lh input/
-```
-
-`pwd` significa *print working directory*. Dovrebbe mostrare un percorso che termina con:
-
-```text
-/microbiome-bash-lab
-```
-
-Con `ls -lah`:
-
-- `-l` mostra dettagli;
-- `-a` include gli elementi nascosti, i cui nomi iniziano con `.`;
-- `-h` mostra dimensioni leggibili.
-
-### Percorsi assoluti e relativi
-
-Un **percorso** è l'indirizzo di un file o di una directory.
-
-| Simbolo | Significato |
-|---|---|
-| `/` | radice del filesystem |
-| `~` oppure `$HOME` | home dell'utente corrente |
-| `.` | directory corrente |
-| `..` | directory superiore |
-
-Un percorso **assoluto** parte da `/` o dalla home:
-
-```text
-/home/nomeutente/microbiome-bash-lab/input/sample_A_R1.fastq.gz
-```
-
-Un percorso **relativo** parte dalla directory in cui ci troviamo:
-
-```text
-input/sample_A_R1.fastq.gz
-```
-
-Il percorso relativo funziona soltanto quando la posizione corrente è quella prevista. Per questo `pwd` è uno dei migliori strumenti di controllo.
-
-### Esercizio guidato di navigazione
-
-```bash
-cd "$HOME/microbiome-bash-lab"
-pwd
-
-cd input
-pwd
-ls -lh
-
-cd ..
-pwd
-
-cd metadata
-pwd
-
-cd -
-pwd
-```
-
-`cd -` torna alla directory precedente. `cd` senza argomenti torna alla home:
-
-```bash
-cd
-pwd
-```
-
-Ora torna al progetto usando il completamento con `Tab`: inizia a scrivere `cd ~/micro` e premi `Tab`.
-
-```bash
-cd "$HOME/microbiome-bash-lab"
-```
-
-::: {.callout-tip title="Abitudine utile"}
-Prima di lanciare un'analisi esegui sempre `pwd` e `ls -lh`. Molti errori derivano semplicemente dal trovarsi nella directory sbagliata.
-:::
-
----
-
-## 3. Creare, copiare, spostare e rinominare
-
-### Creare directory con `mkdir`
-
-Crea due sottodirectory per i risultati:
-
-```bash
-cd "$HOME/microbiome-bash-lab"
-mkdir -p output/qc output/tables
-ls -R output
-```
-
-L'opzione `-p` crea anche eventuali directory intermedie e non produce errore se la directory esiste già.
-
-### Copiare con `cp`
-
-La forma generale è:
-
-```text
-cp origine destinazione
-```
-
-Crea una copia dei metadata nella directory degli appunti:
-
-```bash
-cp -i metadata/samples.tsv notes/samples_copy.tsv
-ls -lh notes/
-```
-
-`-i` significa *interactive*: se il file di destinazione esiste già, `cp` chiede conferma prima di sovrascriverlo.
-
-### Spostare o rinominare con `mv`
-
-`mv` usa la stessa logica di origine e destinazione. Se origine e destinazione sono nella stessa directory, il file viene rinominato:
-
-```bash
-mv -i notes/samples_copy.tsv notes/samples_backup.tsv
-ls -lh notes/
-```
-
-Per spostarlo in una directory mantenendo lo stesso nome, indica soltanto la directory come destinazione:
-
-```bash
-mv -i notes/samples_backup.tsv output/qc/
-ls -lh output/qc/
-```
-
-### Sicurezza: cancellare non equivale al cestino
-
-Il comando `rm` cancella normalmente i file in modo permanente. Non è necessario usarlo in questa esercitazione.
-
-::: {.callout-warning title="Prima di cancellare qualsiasi cosa"}
-Controlla `pwd`, controlla `ls`, completa il nome con `Tab` e non usare `sudo` come tentativo generico di risolvere un errore. Evita soprattutto comandi ricorsivi copiati senza comprenderli.
-:::
-
-Anche `cp` e `mv` possono sovrascrivere file. Durante l'apprendimento è prudente usare `cp -i` e `mv -i`.
-
----
-
-## 4. Ispezionare file di testo e FASTQ compressi
-
-In bioinformatica molti file sono troppo grandi per essere aperti interamente. Conviene prima osservarne una piccola parte.
-
-### File di testo
-
-Il file `metadata/samples.tsv` è una tabella di testo separata da tabulazioni:
-
-```bash
-cd "$HOME/microbiome-bash-lab"
-head -n 3 metadata/samples.tsv
-tail -n 2 metadata/samples.tsv
-wc -l metadata/samples.tsv
-```
-
-| Comando | Funzione |
-|---|---|
-| `head -n 3` | mostra le prime 3 righe |
-| `tail -n 2` | mostra le ultime 2 righe |
-| `wc -l` | conta le righe |
-
-Per consultare un file in modo interattivo:
-
-```bash
-less metadata/samples.tsv
-```
-
-Dentro `less`:
-
-- usa le frecce o `Page Up`/`Page Down` per spostarti;
-- digita `/sample_B` e premi Invio per cercare;
-- premi `n` per andare all'occorrenza successiva;
-- premi `q` per uscire.
-
-`cat` stampa tutto il contenuto di un file ed è adatto soltanto a file piccoli:
-
-```bash
-cat metadata/samples.tsv
-```
-
-### Riconoscere i file compressi
-
-```bash
-file input/sample_A_R1.fastq.gz
-ls -lh input/*.fastq.gz
-```
-
-Un file `.fastq.gz` è un FASTQ compresso con gzip. Non usare `cat` direttamente: vedresti dati compressi illeggibili.
-
-`gzip -cd` decomprime verso il terminale senza modificare il file originale. Collegandolo a `head`, osserviamo soltanto le prime otto righe:
-
-```bash
-gzip -cd input/sample_A_R1.fastq.gz | head -n 8
-```
-
-Un record FASTQ occupa quattro righe:
-
-```text
-@identificativo_della_lettura
-SEQUENZA
-+
-QUALITA
-```
-
-Otto righe corrispondono quindi a due letture. Possiamo verificarlo così:
-
-```bash
-gzip -cd input/sample_A_R1.fastq.gz | wc -l
-```
-
-Nel piccolo file di esercizio il risultato è `8`. Per file reali è preferibile usare un programma che comprenda direttamente il formato FASTQ, per esempio SeqKit:
-
-```bash
-conda activate metabarcoding-phd
-seqkit stats input/*.fastq.gz
-```
-
-### Controllo rapido delle coppie R1/R2
-
-I file paired-end devono avere un file `R1` e un file `R2` per ciascun campione.
-
-```bash
-ls input/*_R1.fastq.gz
-ls input/*_R2.fastq.gz
-
-ls input/*_R1.fastq.gz | wc -l
-ls input/*_R2.fastq.gz | wc -l
-```
-
-In questa esercitazione devono esserci due file `R1` e due file `R2`.
-
-::: {.callout-note title="File compressi e conteggio delle righe"}
-`wc -l file.fastq.gz` non conta le letture: lavora sui dati binari compressi. Prima bisogna decomprimere verso lo standard output oppure usare un programma come SeqKit.
-:::
-
----
-
-## 5. Wildcard, pipe, redirezioni e log
-
-Questi operatori permettono di lavorare su molti file e di combinare comandi semplici.
-
-### Wildcard: selezionare più file
-
-L'asterisco `*` rappresenta zero o più caratteri.
-
-```bash
-ls input/*.fastq.gz
-ls input/sample_A_*
-ls input/*_R1.fastq.gz
-```
-
-Interpretazione:
-
-| Espressione | Seleziona |
-|---|---|
-| `input/*.fastq.gz` | tutti i FASTQ compressi in `input/` |
-| `input/sample_A_*` | tutti i file il cui nome inizia con `sample_A_` |
-| `input/*_R1.fastq.gz` | tutti i file forward `R1` |
-
-Bash espande il wildcard prima di avviare il comando. Prima di usare un wildcard con comandi che modificano file, controlla sempre la selezione con `ls`.
-
-Il punto interrogativo `?` rappresenta esattamente un carattere. Nel nostro esempio:
-
-```bash
-ls input/sample_?_R1.fastq.gz
-```
-
-seleziona `sample_A_R1.fastq.gz` e `sample_B_R1.fastq.gz`.
-
-### Pipe: usare l'output di un comando come input del successivo
-
-La pipe è il simbolo `|`:
-
-```text
-comando_1 | comando_2
-```
-
-L'output di `comando_1` non viene stampato direttamente: diventa l'input di `comando_2`.
-
-Abbiamo già usato una pipe:
-
-```bash
-gzip -cd input/sample_A_R1.fastq.gz | head -n 8
-```
-
-Altri esempi:
-
-```bash
-ls input/*.fastq.gz | wc -l
-seqkit stats input/*.fastq.gz | less
-```
-
-Il primo conta i file selezionati. Il secondo permette di consultare l'output di SeqKit con `less`.
-
-### Redirezione: scrivere l'output in un file
-
-Il simbolo `>` salva l'output in un file invece di mostrarlo sul terminale:
-
-```bash
-ls input/*.fastq.gz > logs/input-files.txt
-head logs/input-files.txt
-```
-
-::: {.callout-warning title="Attenzione alla sovrascrittura"}
-`>` crea il file se non esiste, ma lo **sovrascrive** se esiste già.
-:::
-
-Il simbolo `>>` aggiunge l'output in fondo a un file esistente:
-
-```bash
-date > logs/session.log
-ls input/*.fastq.gz >> logs/session.log
-cat logs/session.log
-```
-
-### `tee`: mostrare e salvare nello stesso momento
-
-`tee` copia l'output sia sul terminale sia in un file:
-
-```bash
-seqkit stats input/*.fastq.gz | tee logs/seqkit-stats.log
-```
-
-Molti programmi inviano alcuni messaggi su un secondo canale chiamato **standard error**. Per salvare in un unico log sia l'output normale sia i messaggi di errore:
-
-```bash
-seqkit stats input/*.fastq.gz 2>&1 | tee logs/seqkit-stats.log
-```
-
-- `2>&1` unisce standard error e standard output;
-- `| tee ...` mostra tutto e ne salva una copia.
-
-Questa è una struttura molto utile per i workflow:
-
-```text
-comando_con_opzioni 2>&1 | tee logs/nome-analisi.log
-```
-
-Dopo l'esecuzione, controlla il log:
-
-```bash
-head logs/seqkit-stats.log
-tail logs/seqkit-stats.log
-```
-
-::: {.callout-tip title="Perché conservare i log?"}
-I log permettono di ricostruire ciò che è successo, individuare errori e condividere l'esatto messaggio prodotto dal programma.
-:::
-
----
-
-## 6. Ambiente Conda e help dei programmi
-
-Un ambiente Conda mantiene insieme versioni compatibili dei programmi necessari per il corso.
-
-Mostra gli ambienti disponibili:
-
-```bash
-conda env list
-```
-
-Attiva l'ambiente del corso:
-
-```bash
-conda activate metabarcoding-phd
-```
-
-Il nome dell'ambiente dovrebbe comparire all'inizio del prompt. Controlla il percorso dell'ambiente e il programma che verrà eseguito:
-
-```bash
-echo "$CONDA_PREFIX"
-command -v seqkit
-seqkit version
-```
-
-`command -v` risponde alla domanda: “quale eseguibile userà Bash quando scrivo questo nome?”. Il percorso dovrebbe trovarsi dentro l'ambiente `metabarcoding-phd`.
-
-Per scoprire le opzioni di un programma:
-
-```bash
-seqkit stats --help | less
-```
-
-Per vedere gli ultimi comandi eseguiti:
-
-```bash
-history | tail -n 10
-```
-
-Per uscire dall'ambiente:
-
-```bash
-conda deactivate
-```
-
-Durante il corso, riattivalo prima di usare AmpWrap o gli altri programmi bioinformatici:
-
-```bash
-conda activate metabarcoding-phd
-```
-
----
-
-## 7. Esercizio finale: controllo di un progetto prima del workflow
-
-Senza guardare subito la soluzione, prova a:
-
-1. tornare nella directory `microbiome-bash-lab` partendo da qualunque posizione;
-2. mostrare il percorso corrente;
-3. creare la directory `output/qc` senza errore anche se esiste già;
-4. elencare soltanto i file `R1`;
-5. mostrare i primi due record di `sample_B_R1.fastq.gz`;
-6. copiare `samples.tsv` dentro `output/qc/` senza sovrascrivere in silenzio;
-7. attivare l'ambiente del corso;
-8. produrre le statistiche di tutti i FASTQ, mostrandole sul terminale e salvandole in `logs/fastq-stats.log`;
-9. controllare le ultime righe del log.
-
-Risultati attesi:
-
-- quattro FASTQ totali;
-- due file `R1` e due file `R2`;
-- due letture in ciascun piccolo file di esempio;
-- un file `output/qc/samples.tsv`;
-- un file `logs/fastq-stats.log`.
-
-::: {.callout-note collapse="true" title="Mostra una possibile soluzione"}
-
-```bash
-cd "$HOME/microbiome-bash-lab"
-pwd
-
-mkdir -p output/qc
-
-ls -lh input/*_R1.fastq.gz
-
-gzip -cd input/sample_B_R1.fastq.gz | head -n 8
-
-cp -i metadata/samples.tsv output/qc/
-
-conda activate metabarcoding-phd
-seqkit stats input/*.fastq.gz 2>&1 | tee logs/fastq-stats.log
-
-tail -n 5 logs/fastq-stats.log
-```
-
-Controlli aggiuntivi:
-
-```bash
-ls input/*.fastq.gz | wc -l
-ls input/*_R1.fastq.gz | wc -l
-ls input/*_R2.fastq.gz | wc -l
-ls -lh output/qc/ logs/
-```
-
-:::
-
----
-
-## Routine di controllo prima di lanciare AmpWrap
-
-Questa sequenza riduce molti errori comuni:
-
-```bash
-conda activate metabarcoding-phd
-cd "$HOME/microbiome-bash-lab"
-
-pwd
-ls -lh input/
-ls input/*_R1.fastq.gz | wc -l
-ls input/*_R2.fastq.gz | wc -l
-seqkit stats input/*.fastq.gz
-
-mkdir -p output logs
-```
-
-Solo dopo questi controlli si lancia il workflow, salvando un log completo:
-
-```text
-comando_ampwrap_con_le_opzioni 2>&1 | tee logs/ampwrap.log
-```
-
-Non copiare letteralmente l'ultima riga: è uno schema. Nel modulo successivo verrà sostituita con il comando AmpWrap completo e con i parametri appropriati per i dati del corso.
-
----
-
-## Errori comuni e diagnosi rapida
-
-| Messaggio o situazione | Che cosa fare |
-|---|---|
-| `No such file or directory` | esegui `pwd`, poi `ls -lah`; controlla maiuscole/minuscole e usa `Tab` |
-| `command not found` | controlla l'ortografia, attiva Conda e prova `command -v nome_comando` |
-| `Permission denied` | controlla il percorso e i permessi con `ls -l`; non usare subito `sudo` |
-| il terminale mostra soltanto `>` e aspetta | probabilmente manca una virgoletta o il comando è incompleto; premi `Ctrl+C` |
-| compaiono caratteri illeggibili aprendo un `.gz` | non usare `cat`; usa `gzip -cd file.fastq.gz | head` |
-| `less` occupa tutto lo schermo | premi `q` |
-| un comando continua troppo a lungo | premi `Ctrl+C`, poi rileggi comando e log |
-| un percorso contiene spazi | racchiudilo tra virgolette; nei nuovi progetti preferisci `_` o `-` |
-
-### La routine dei 30 secondi
-
-Quando qualcosa non funziona:
-
-```bash
-pwd
-ls -lah
-ls -lah percorso/che/ti/aspetti
-command -v nome_programma
-```
-
-Poi rileggi il messaggio di errore dall'inizio. Il messaggio spesso indica il file, il percorso o l'opzione che ha causato il problema.
-
----
-
-## Scheda rapida dei comandi
-
-| Comando o simbolo | Uso essenziale |
-|---|---|
-| `pwd` | mostra la directory corrente |
-| `ls -lah` | elenca contenuto, dettagli, file nascosti e dimensioni leggibili |
-| `cd percorso` | entra in una directory |
-| `cd ..` | sale di un livello |
-| `cd` oppure `cd ~` | torna alla home |
-| `cd -` | torna alla directory precedente |
-| `mkdir -p percorso` | crea una directory e gli eventuali livelli mancanti |
-| `cp -i origine destinazione` | copia chiedendo conferma prima di sovrascrivere |
-| `mv -i origine destinazione` | sposta o rinomina chiedendo conferma |
-| `head -n N file` | mostra le prime `N` righe |
-| `tail -n N file` | mostra le ultime `N` righe |
-| `less file` | consulta un file; esci con `q` |
-| `wc -l file` | conta le righe |
-| `file nomefile` | identifica il tipo di file |
-| `gzip -cd file.gz` | decomprime verso lo standard output senza modificare l'originale |
-| `*` | wildcard: zero o più caratteri |
-| `?` | wildcard: un carattere |
-| `comando1 \| comando2` | passa l'output del primo comando al secondo |
-| `>` | scrive e sovrascrive un file |
-| `>>` | aggiunge in fondo a un file |
-| `2>&1` | unisce messaggi di errore e output normale |
-| `tee file.log` | mostra l'output e lo salva |
-| `command -v programma` | mostra quale eseguibile verrà usato |
-| `programma --help` | mostra l'help del programma |
-| `Ctrl+C` | interrompe o annulla |
-| `Tab` | completa e verifica nomi e percorsi |
-
----
-
-## Che cosa non abbiamo coperto
-
-In un'ora non è realistico affrontare bene scripting, cicli `for`, variabili complesse, `grep`, `awk`, `sed`, permessi, accesso a server remoti e gestione dei processi. Questi argomenti diventano utili dopo aver consolidato navigazione, percorsi, pipe e log.
-
-Per approfondire:
-
-- [Unix Crash Course · Happy Belly Bioinformatics](https://astrobiomike.github.io/unix/)
-- [GNU Bash Reference Manual](https://www.gnu.org/software/bash/manual/)
-- [GNU Coreutils Manual](https://www.gnu.org/software/coreutils/manual/)
-- [SeqKit documentation](https://bioinf.shenwei.me/seqkit/)
-
-La struttura didattica di questa lezione prende ispirazione dal percorso introduttivo di Happy Belly Bioinformatics, adattandolo agli obiettivi e ai file tipici di un workflow di metabarcoding.
-:::
-
-::: {.lang-en}
-Bash is not a list of commands to memorize. It is a precise and reproducible way to tell the computer **where the data are**, **which program should use them**, and **where the results should go**.
-
-This lesson takes about **60 minutes** and is designed for people who have never used a terminal before. We work on a small example project with compressed FASTQ files, organized like a real analysis.
-
-## Lesson goals
-
-By the end of the lesson, you should be able to:
-
-- recognize terminal, shell, prompt, command, option, and argument;
-- move around the filesystem with `pwd`, `ls`, and `cd`;
-- create and organize folders with `mkdir`, `cp`, and `mv`;
-- inspect text files and compressed `FASTQ.gz` files without opening them fully;
-- select multiple files with wildcards and connect commands with a pipe;
-- save output and error messages to a log file;
-- activate the course Conda environment and find program help.
-
-## Suggested timing
-
-| Minutes | Topic |
-|---:|---|
-| 0–5 | Terminal, Bash, and command anatomy |
-| 5–15 | Directories, paths, and navigation |
-| 15–25 | Creating, copying, and moving files/folders |
-| 25–37 | Inspecting text and compressed FASTQ files |
-| 37–50 | Wildcards, pipes, redirection, and logs |
-| 50–55 | Conda and program help |
-| 55–60 | Final exercise |
-
-::: {.callout-note title="How to use this page"}
-Follow sections 1 to 7 in order. The quick reference and the error checklist are meant to stay nearby during practice. The preparation block only needs to be run once.
-:::
-
-## Before you start
-
-Open the **Ubuntu terminal**. On Windows, use the Ubuntu terminal in WSL2, not PowerShell.
-
-The code blocks below contain only the commands you should type. Do not add `$` or `>` before a command.
-
-::: {.callout-important title="One rule matters most"}
-Run one block at a time and always read the output before continuing.
-:::
-
-### Five keys you will use often
-
-| Key | Effect |
-|---|---|
-| `Tab` | completes file and folder names; pressing it twice shows alternatives |
-| `Up arrow` | recalls previous commands |
-| `Ctrl+C` | stops the current command or cancels an incomplete line |
-| `Ctrl+L` | clears the terminal view without deleting files |
-| `q` | exits viewers such as `less` and `man` |
-
----
-
-## 0. Prepare the practice project
-
-This setup takes about one minute. Copy and paste the whole block. It creates a project in your Linux home folder and four small compressed FASTQ files. You do not need to understand every character yet.
-
-```bash
-mkdir -p "$HOME/microbiome-bash-lab"/{input,metadata,output,logs,notes}
-cd "$HOME/microbiome-bash-lab"
-
-printf '@sample_A_read_1/1\nACGTACGTACGT\n+\nIIIIIIIIIIII\n@sample_A_read_2/1\nTGCATGCATGCA\n+\nIIIIIIIIIIII\n' \
-  | gzip > input/sample_A_R1.fastq.gz
-
-printf '@sample_A_read_1/2\nTACGTACGTACG\n+\nIIIIIIIIIIII\n@sample_A_read_2/2\nCATGCATGCATG\n+\nIIIIIIIIIIII\n' \
-  | gzip > input/sample_A_R2.fastq.gz
-
-printf '@sample_B_read_1/1\nAAAACCCCGGGG\n+\nIIIIIIIIIIII\n@sample_B_read_2/1\nTTTTGGGGCCCC\n+\nIIIIIIIIIIII\n' \
-  | gzip > input/sample_B_R1.fastq.gz
-
-printf '@sample_B_read_1/2\nCCCCGGGGTTTT\n+\nIIIIIIIIIIII\n@sample_B_read_2/2\nGGGGCCCCAAAA\n+\nIIIIIIIIIIII\n' \
-  | gzip > input/sample_B_R2.fastq.gz
-
-printf 'sample\tgroup\nsample_A\tcontrol\nsample_B\ttreatment\n' \
-  > metadata/samples.tsv
-
-printf 'Project created in: %s\n' "$PWD"
-ls -R
-```
-
-The resulting structure is:
-
-```text
-microbiome-bash-lab/
-├── input/       # raw data: do not modify them
-├── metadata/    # information about samples
-├── output/      # analysis results
-├── logs/        # command and error logs
-└── notes/       # notes and working copies
-```
-
-::: {.callout-tip title="Good practice"}
-Keep the original data in `input/` and write results and temporary files somewhere else. A workflow is easier to control when input and output are not mixed together.
-:::
-
----
-
-## 1. Terminal, shell, and Bash
-
-The **terminal** is the window where we type. The **shell** interprets what we type. **Bash** is the shell used in this lesson.
-
-A terminal line can look like this:
-
-```text
-(metabarcoding-phd) username@computer:~/microbiome-bash-lab$
-```
-
-The main parts are:
-
-- `(metabarcoding-phd)`: active Conda environment;
-- `username@computer`: user and computer;
-- `~/microbiome-bash-lab`: current directory;
-- `$`: the terminal is ready for a command.
-
-The prompt is shown by the terminal: **do not type it again**.
-
-### Command anatomy
-
-The most common structure is:
-
-```text
-command [options] [arguments]
-```
-
-Example:
-
-```bash
-ls -lh input/
-```
-
-| Part | Role |
-|---|---|
-| `ls` | command: list a directory |
-| `-l` | option: long listing |
-| `-h` | option: human-readable sizes |
-| `input/` | argument: the directory to inspect |
-
-Spaces separate parts of the command. Bash is case-sensitive: `Input`, `input`, and `INPUT` are different names.
-
-Try three simple commands:
-
-```bash
-date
-whoami
-echo "I am using Bash"
-```
-
-Lines starting with `#` are comments and are not executed:
-
-```bash
-# This is a comment
-echo "This one is executed"
-```
-
-### You do not need to memorize everything
-
-Many programs show a guide with `--help` or `-h`:
-
-```bash
-ls --help | less
-```
-
-Scroll with the arrows and press `q` to exit. For system commands, a manual page is often available:
-
-```bash
-man ls
-```
-
----
-
-## 2. Where am I? What is here? How do I move?
-
-Three commands answer the basic questions:
-
-| Question | Command |
-|---|---|
-| Where am I? | `pwd` |
-| What is here? | `ls` |
-| How do I move? | `cd` |
-
-Go back to the project root and inspect the directory:
-
-```bash
-cd "$HOME/microbiome-bash-lab"
-pwd
-ls
-ls -lah
-ls -lh input/
-```
-
-### Absolute and relative paths
-
-A **path** is the address of a file or directory.
-
-| Symbol | Meaning |
-|---|---|
-| `/` | filesystem root |
-| `~` or `$HOME` | your home directory |
-| `.` | current directory |
-| `..` | parent directory |
-
-An **absolute path** starts from `/` or the home folder:
-
-```text
-/home/username/microbiome-bash-lab/input/sample_A_R1.fastq.gz
-```
-
-A **relative path** starts from the current directory:
-
-```text
-input/sample_A_R1.fastq.gz
-```
-
-Relative paths only work if you are in the expected directory. That is why `pwd` is such an important check.
-
-### Guided navigation exercise
-
-```bash
-cd "$HOME/microbiome-bash-lab"
-pwd
-cd input
-pwd
-ls
-cd ..
-pwd
-cd -
-pwd
-```
-
-### Create, copy, move, and rename
-
-Create a directory:
-
-```bash
-mkdir results
-mkdir -p output/fastqc
-```
-
-Copy a file:
-
-```bash
-cp metadata/samples.tsv notes/samples_backup.tsv
-```
-
-Move or rename:
-
-```bash
-mv notes/samples_backup.tsv notes/samples_info.tsv
-```
-
-Safer versions ask for confirmation before overwriting:
-
-```bash
-cp -i metadata/samples.tsv notes/samples_info.tsv
-mv -i notes/samples_info.tsv notes/samples.tsv
-```
-
-### Inspect text and compressed FASTQ files
-
-Look at the first lines of a text file:
-
-```bash
-head -n 5 metadata/samples.tsv
-```
-
-Count lines:
-
-```bash
-wc -l metadata/samples.tsv
-```
-
-Identify a file:
-
-```bash
-file input/sample_A_R1.fastq.gz
-```
-
-Read a compressed FASTQ without modifying it:
-
-```bash
-gzip -cd input/sample_A_R1.fastq.gz | head
-```
-
-### Wildcards, pipes, redirection, and logs
-
-Use wildcards to select multiple files:
-
-```bash
-ls input/*.fastq.gz
-```
-
-Pass the output of one command to the next:
-
-```bash
-gzip -cd input/sample_A_R1.fastq.gz | head -n 8
-```
-
-Write output to a file:
-
-```bash
-ls -lh input/ > logs/input_listing.txt
-```
-
-Show and save at the same time:
-
-```bash
-ls -lh input/ | tee logs/input_listing.txt
-```
-
-### Conda and program help
-
-```bash
-conda activate metabarcoding-phd
-command -v seqkit
-seqkit --help | head
-```
-
-## Final exercise
-
-Check a project before starting the AmpWrap workflow:
-
-```bash
-cd "$HOME/microbiome-bash-lab"
-ls input
-ls metadata
-wc -l metadata/samples.tsv
-```
-
-## Quick command sheet
-
-| Command | Use |
-|---|---|
-| `pwd` | print the current directory |
-| `ls -lah` | list files, hidden items, and readable sizes |
-| `cd path` | move into a directory |
-| `cd ..` | go up one level |
-| `cd` or `cd ~` | go back home |
-| `cd -` | return to the previous directory |
-| `mkdir -p path` | create a directory and missing parent folders |
-| `cp -i source dest` | copy and ask before overwriting |
-| `mv -i source dest` | move or rename and ask before overwriting |
-| `head -n N file` | show the first `N` lines |
-| `tail -n N file` | show the last `N` lines |
-| `less file` | inspect a file; exit with `q` |
-| `wc -l file` | count lines |
-| `file filename` | identify the file type |
-| `gzip -cd file.gz` | decompress to standard output without changing the original |
-| `*` | wildcard: zero or more characters |
-| `?` | wildcard: one character |
-| `command1 \| command2` | send the first command's output to the second |
-| `>` | write and overwrite a file |
-| `>>` | append to a file |
-| `2>&1` | merge error and normal output |
-| `tee file.log` | show and save output |
-| `command -v program` | show which executable will be used |
-| `program --help` | display program help |
-| `Ctrl+C` | stop or cancel |
-| `Tab` | complete and verify names and paths |
-
-## What we did not cover
-
-In one hour it is not realistic to go deep into scripting, `for` loops, complex variables, `grep`, `awk`, `sed`, permissions, remote servers, and process management. Those topics become useful after navigation, paths, pipes, and logs are solid.
-
-For further reading:
-
-- [Unix Crash Course · Happy Belly Bioinformatics](https://astrobiomike.github.io/unix/)
-- [GNU Bash Reference Manual](https://www.gnu.org/software/bash/manual/)
-- [GNU Coreutils Manual](https://www.gnu.org/software/coreutils/manual/)
-- [SeqKit documentation](https://bioinf.shenwei.me/seqkit/)
-
-The teaching structure of this lesson is inspired by the introductory path from Happy Belly Bioinformatics, adapted to the goals and files typical of a metabarcoding workflow.
-:::
+| <kbd>Tab</kbd> | Completa file e cartelle; due pressioni mostrano le possibilità |
+| <kbd>↑</kbd> | Recupera la riga precedente |
+| <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>V</kbd> | Incolla in molti terminali Linux |
+| <kbd>Ctrl</kbd> + <kbd>C</kbd> | Interrompe un comando o annulla la riga incompleta |
+| <kbd>Ctrl</kbd> + <kbd>L</kbd> | Ripulisce lo schermo |
+| <kbd>q</kbd> | Esce da un visualizzatore come <code>less</code> o dal manuale <code>man</code>, se li apri |
+
+Per consultare la documentazione completa: [Bash Reference Manual, GNU](https://www.gnu.org/software/bash/manual/html_node/index.html) e [GNU Coreutils](https://www.gnu.org/software/coreutils/manual/coreutils.html).

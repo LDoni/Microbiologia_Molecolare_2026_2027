@@ -1,66 +1,756 @@
 ---
-pagetitle: "Indagine genomica di un focolaio"
+pagetitle: "LAB03 · Un'indagine con i genomi"
 toc: false
 page-layout: full
+section-divs: false
 title-block-style: none
 ---
 
-# <span class="lang-it">Indagine genomica di un focolaio</span><span class="lang-en">Genomic Outbreak Investigation</span>
+# LAB03 · Un'indagine con i genomi
 
-<p><span class="lang-it">Giorno 3 · 150 minuti. Clicca le figure per ingrandirle.</span><span class="lang-en">Day 3 · 150 minutes. Click figures to enlarge.</span></p>
+<p class="lesson-lead">Due persone hanno mangiato nello stesso ristorante. Gli isolati raccolti da pazienti, alimenti e superfici si assomigliano davvero? Useremo i file di sequenziamento, le statistiche degli assembly e le distanze genomiche per valutare le ipotesi.</p>
 
-<p><span class="lang-it">Apri i CSV indicati dalle attività nella cartella del corso. Puoi leggerli con un foglio di calcolo o un editor di testo.</span><span class="lang-en">Open the CSV files indicated in the activities from the course folder. You can use a spreadsheet or a text editor.</span></p>
+<div class="lesson-overview">
+Terminale Linux e RStudio · Lavoro a coppie
+<p>Al termine saprai riconoscere gli input e gli output di un'analisi genomica, leggere un report di assembly e costruire una conclusione che distingua osservazioni e interpretazione.</p>
+</div>
 
+## Prima di cominciare: un'indagine genomica ed epidemiologica
+
+Un'indagine confronta isolati ottenuti da campioni differenti. La sola identificazione della specie non basta a stabilire una relazione tra i campioni. Il sequenziamento produce reads; un assembly le rappresenta attraverso sequenze continue chiamate contig. Le metriche di qualità descrivono il risultato, mentre il confronto delle posizioni genomiche permette di misurare differenze fra isolati.
+
+| Strumento o risultato | Che cosa osserverai |
+|---|---|
+| FastQC e MultiQC | Qualità e caratteristiche dei file FASTQ |
+| SPAdes | Il passaggio illustrativo dalle reads ai contig |
+| QUAST | Numero di contig, lunghezza totale, N50 e contenuto GC |
+| Matrice core-SNP | Differenze nelle posizioni confrontabili fra coppie di isolati |
+| Albero filogenetico | Rappresentazione delle relazioni tra isolati |
+
+Le informazioni genomiche non identificano da sole l'origine di una contaminazione. Per questo apriremo anche il registro dei campioni e le informazioni sui pasti. L'obiettivo è trovare la pista più compatibile con le evidenze del fascicolo.
+
+## Preparare la postazione
+
+Il sito contiene istruzioni, figure e domande. I comandi vanno eseguiti nel **terminale Linux del PC**; i blocchi R nello **script aperto in RStudio**. Tutti i file sono già nella cartella del corso. Mantieni aperto il gestore file: servirà per aprire i report HTML e vedere dove vengono scritti i risultati.
+
+Riprendiamo <code>pwd</code>, <code>ls</code>, <code>head</code> e i percorsi della lezione 1; in R useremo <code>read.csv()</code>, righe, colonne e piccoli vettori della lezione 2. Sono disponibili le [schede Linux](bash.qmd) e [R](intro-r.qmd) se non ricordi una sintassi.
+
+Apri <code>materials/lab03/scheda_indagine.md</code> in un editor di testo e salva una copia in <code>results/lab03/</code>, oppure usa un quaderno. Chi usa la tastiera nella coppia cambia dopo la pausa.
+
+
+```{=html}
 <div data-investigation="03">
+```
 
-<details class="mission-card" data-evidence="0" open>
-<summary><span class="lang-it">1. Il fascicolo del caso</span><span class="lang-en">1. The case file</span><span class="mission-duration">15 min</span></summary>
+
+
+```{=html}
+<details class="mission-card" open>
+```
+
+
+```{=html}
+<summary>1. Aprire il fascicolo</summary>
+```
+
+
+```{=html}
 <div class="mission-body">
-<p><span class="lang-it">Dopo un pasto nello stesso ristorante, due persone segnalano sintomi gastrointestinali. Sono disponibili isolati da pazienti, alimenti e superfici. Formula due ipotesi dal registro senza attribuire ancora una fonte.</span><span class="lang-en">After a meal at the same restaurant, two people report gastrointestinal symptoms. Patient, food and surface isolates are available. Form two hypotheses from the register without assigning a source yet.</span></p><code class="lesson-file">downloads/lab03/case_samples.csv</code><p class="mm-decision-task" data-mm-revision="1"><strong><span class="lang-it">Da verificare:</span><span class="lang-en">Your task:</span></strong> <span class="lang-it">Quali campioni sono clinici, alimentari o ambientali? Prima di conoscere le distanze, elenca un campione candidato e una spiegazione alternativa.</span><span class="lang-en">Which samples are clinical, food or environmental? Before inspecting distances, name one candidate sample and one alternative explanation.</span></p>
-</div>
+```
+
+
+### Il caso e la domanda
+
+Dopo un pasto nello stesso ristorante, due persone segnalano disturbi gastrointestinali. Il laboratorio ha isolato *E. coli* da campioni dei pazienti e da alcuni alimenti e punti dell'ambiente. Il pasto è il **giorno 0**. Il registro indica il momento del prelievo, non quello in cui è avvenuta un'eventuale contaminazione.
+
+Un **isolato** è la popolazione microbica ottenuta da un campione e considerata separatamente nelle analisi. Il nome della specie è un primo livello di identificazione: due isolati di *E. coli* possono avere genomi differenti. Il confronto genomico ci aiuta a distinguere isolati più o meno simili.
+
+**Domanda di lavoro:** quale candidato è più compatibile con gli isolati dei due pazienti, alla luce delle informazioni disponibili?
+
+### Leggere il registro
+| ID | Provenienza | Prelievo |
+|---|---|---|
+| P01 | Paziente A | Giorno 4 |
+| P02 | Paziente B | Giorno 5 |
+| F01 | Ingrediente refrigerato pronto al consumo, usato nell'insalata; stesso lotto | Giorno 5 |
+| F02 | Salsa fredda dello stesso servizio | Giorno 5 |
+| E01 | Banco di preparazione degli alimenti | Giorno 5 |
+| E02 | Maniglia della porta del bagno | Giorno 5 |
+| E03 | Scarico del lavello della cucina | Giorno 5 |
+| C01, C02, C03 | Isolati esterni di confronto | Archivio |
+
+Il registro completo è in <code>materials/lab03/registro_campioni.csv</code>. Gli isolati di archivio aiutano a dare un contesto al confronto; non sono prelievi fatti al ristorante.
+
+### Formulare ipotesi
+Scrivete due spiegazioni possibili. Per ciascuna, indicate un'osservazione che la sosterrebbe e una che vi farebbe cambiare idea. Per esempio: un ingrediente comune ai due pasti; una contaminazione ambientale; due eventi indipendenti.
+
+Non scegliete un candidato perché il luogo di prelievo sembra più “sporco”. Il nome della superficie non misura la somiglianza tra isolati. Registrate l'ipotesi prima di leggere la matrice: alla fine potrete vedere se e perché l'avete cambiata.
+
+
+```{=html}
+<details class="lesson-hint">
+```
+
+
+```{=html}
+<summary>Un indizio</summary>
+```
+
+
+Separate due domande: “Dove è stato prelevato il campione?” e “Quale relazione mostrano gli isolati?”. Il registro risponde alla prima; non risponde ancora alla seconda.
+
+
+```{=html}
 </details>
+```
 
-<details class="mission-card" data-evidence="1">
-<summary><span class="lang-it">2. Dalle reads ai genomi</span><span class="lang-en">2. From reads to genomes</span><span class="mission-duration">35 min</span></summary>
+
+
+```{=html}
+<div class="quiz-card" data-quiz>
+<fieldset>
+<legend>Il campione E02 proviene dalla maniglia del bagno. Quale conclusione puoi trarre dal solo registro?</legend>
+<label><input type="radio" name="l3-origine" data-feedback-it="Il luogo di prelievo non stabilisce la direzione o l'origine della contaminazione."> E02 è necessariamente l'origine dei casi.</label>
+<label><input type="radio" name="l3-origine" data-correct="true" data-feedback-it="Corretto. Conosciamo luogo e momento del prelievo; dobbiamo ancora confrontare gli isolati e le informazioni sui pasti."> E02 è un campione ambientale raccolto il giorno 5.</label>
+<label><input type="radio" name="l3-origine" data-feedback-it="Gli isolati possono appartenere alla stessa specie pur avendo genomi molto diversi."> E02 è identico agli isolati clinici perché appartiene alla stessa specie.</label>
+</fieldset>
+<button type="button" data-check-answer>Verifica il ragionamento</button>
+<p data-quiz-feedback role="status"></p>
+</div>
+```
+
+
+### Confrontare le proposte
+Ascoltate l'ipotesi di un'altra coppia. Quale dato vorreste vedere per primo? Annotate la richiesta senza ancora cercare “la soluzione”.
+
+
+```{=html}
+</div>
+```
+
+
+```{=html}
+</details>
+```
+
+
+
+```{=html}
+<details class="mission-card">
+```
+
+
+```{=html}
+<summary>2. Dalle reads ai contig</summary>
+```
+
+
+```{=html}
 <div class="mission-body">
-<p><span class="lang-it">Apri il terminale nella cartella del corso. Incolla un comando alla volta e premi Invio. I due FASTQ sintetici con etichetta E03 rappresentano il campione E03 nell’esercizio. FastQC li analizza, mentre il comando SPAdes in aula scrive un esempio FASTA sintetico in <code>results/lab03/spades/</code>.</span><span class="lang-en">Open the terminal in the course folder. Paste one command at a time and press Enter. The two synthetic FASTQ files labelled E03 represent sample E03 in this exercise. FastQC analyses them, while the classroom SPAdes command writes a synthetic FASTA example to <code>results/lab03/spades/</code>.</span></p><pre><code>conda activate micromol-aula
+```
+
+
+### Che cosa stiamo ricostruendo?
+Nella lezione 1 avevamo letture di un marcatore amplificato. Qui introduciamo il flusso usato per il sequenziamento del genoma di un isolato.
+
+La macchina produce frammenti di sequenza, le **reads**. Nel sequenziamento **paired-end**, R1 e R2 sono le due letture delle estremità dello stesso frammento di DNA: due file per un campione, non due campioni. Un assemblatore cerca relazioni tra molte reads per ricostruire sequenze più lunghe, i **contig**. Conoscere tutti i dettagli dell'algoritmo non serve per riconoscere input, output e significato del risultato.
+
+<figure>
+<img src="figures/lab03/teaching/reads_contig_semplice.svg" alt="Tre reads di otto basi, con sovrapposizioni di quattro basi, ricostruiscono una regione continua di sedici basi.">
+<figcaption>Uno schema essenziale dell'assemblaggio. Le lettere sono un esempio illustrativo. Nei dati reali le ripetizioni, la copertura e gli errori possono impedire di collegare tutte le regioni in un solo contig.</figcaption>
+</figure>
+
+| File | Che cosa contiene | Che cosa cercherai |
+|---|---|---|
+| FASTQ | Sequenze delle reads e qualità di ogni base | Un record di quattro righe |
+| FASTA | Sequenze, per esempio i contig ricostruiti | Un'intestazione che inizia con <code>&gt;</code>, seguita dalla sequenza |
+| Report HTML o TSV | Statistiche dei file analizzati | Conteggi, lunghezze e indicatori di qualità |
+
+Per imparare i passaggi usiamo un **esempio compatto di workflow**, separato dai dieci genomi del fascicolo. Potrai vedere tutti i file e controllare a mano alcune statistiche; dalla missione 3 passeremo alle tabelle comparative del caso.
+
+### Preparare il terminale
+<p class="work-location">Terminale Linux · cartella principale del corso</p>
+
+Apri il terminale dalla cartella del corso. Questi comandi attivano gli strumenti predisposti e creano le cartelle dei report:
+
+~~~bash
+pwd
+conda activate micromol-aula
 source tools/classroom-replay/activate.sh
-mkdir -p results/lab03/fastqc
-fastqc --outdir results/lab03/fastqc tools/classroom-replay/fixtures/lab03/E03_R1.fq tools/classroom-replay/fixtures/lab03/E03_R2.fq
-spades.py -1 tools/classroom-replay/fixtures/lab03/E03_R1.fq -2 tools/classroom-replay/fixtures/lab03/E03_R2.fq -o results/lab03/spades</code></pre><p><span class="lang-it">Dal gestore file apri i report HTML in <code>results/lab03/fastqc/</code> e individua <code>contigs.fasta</code> in <code>results/lab03/spades/</code>. Se i file d’aula mancano, puoi proseguire dal CSV QUAST nella missione successiva.</span><span class="lang-en">In the file manager, open the HTML reports in <code>results/lab03/fastqc/</code> and find <code>contigs.fasta</code> in <code>results/lab03/spades/</code>. If the classroom files are unavailable, continue with the QUAST CSV in the next mission.</span></p><p class="mm-decision-task" data-mm-revision="1"><strong><span class="lang-it">Da verificare:</span><span class="lang-en">Your task:</span></strong> <span class="lang-it">Apri il report QC di E03, verifica dove sono finiti i contig e spiega perché il report QC di E03 non descrive la qualità dei campioni P01 e P02.</span><span class="lang-en">Inspect the E03 QC report, locate its contigs and explain why the E03 QC report cannot be used to assess P01 and P02.</span></p>
-</div>
-</details>
+mkdir -p results/lab03/fastqc results/lab03/multiqc
+ls materials/lab03/workflow
+~~~
 
-<details class="mission-card" data-evidence="2">
-<summary><span class="lang-it">3. Qualità e identità</span><span class="lang-en">3. Genome quality and identity</span><span class="mission-duration">30 min</span></summary>
+<code>source</code> carica le impostazioni nell'attuale terminale. <code>mkdir -p</code> crea le cartelle se mancano. Non è necessario reinstallare i programmi.
+
+Leggi un record di R1 e il suo compagno R2:
+
+~~~bash
+head -n 4 materials/lab03/workflow/demo_R1.fastq
+head -n 4 materials/lab03/workflow/demo_R2.fastq
+~~~
+
+I nomi condividono la stessa parte identificativa e terminano con <code>/1</code> e <code>/2</code>. Qui i file non sono compressi: <code>head</code> può leggerli direttamente.
+
+### Controllare le reads
+~~~bash
+fastqc --outdir results/lab03/fastqc materials/lab03/workflow/demo_R1.fastq materials/lab03/workflow/demo_R2.fastq
+multiqc results/lab03/fastqc -o results/lab03/multiqc
+~~~
+
+FastQC scrive un report per file; MultiQC li riunisce. Apri <code>results/lab03/multiqc/multiqc_report.html</code> nel browser dal gestore file. Guarda **Basic Statistics** e **Per base sequence quality** nei report FastQC se vuoi il dettaglio.
+
+Annota:
+
+- quante reads ci sono in ciascun file;
+- quanti campioni rappresenta questa coppia;
+- la lunghezza delle reads;
+- se la qualità varia lungo la sequenza.
+
+Il piccolo esempio ha **180 coppie**, quindi 180 reads in R1 e 180 in R2; ogni read è lunga **100 basi**. Il profilo di qualità uniforme è una proprietà dell'esempio. Non usarlo per descrivere i pazienti o per stabilire la qualità dei dieci genomi del fascicolo.
+
+### Richiamare l'assemblaggio e riconoscere il risultato
+~~~bash
+spades.py --help
+spades.py -1 materials/lab03/workflow/demo_R1.fastq -2 materials/lab03/workflow/demo_R2.fastq -o results/lab03/assembly
+ls results/lab03/assembly
+head -n 5 results/lab03/assembly/contigs.fasta
+~~~
+
+| Parte del comando | Significato |
+|---|---|
+| <code>spades.py</code> | Programma richiamato dall'ambiente d'aula |
+| <code>-1</code> e <code>-2</code> | File R1 e R2 appaiati |
+| <code>-o</code> | Cartella in cui scrivere il risultato |
+| <code>contigs.fasta</code> | File delle sequenze ottenute, da usare nel passaggio successivo |
+
+Individua il primo carattere dell'intestazione. Il file ha ancora le righe delle qualità? Qual è la differenza rispetto al FASTQ?
+
+
+```{=html}
+<details class="lesson-solution">
+```
+
+
+```{=html}
+<summary>Controlla il tuo lavoro</summary>
+```
+
+
+L'intestazione FASTA inizia con <code>&gt;</code>. La sequenza può continuare su più righe: cinque righe stampate da <code>head</code> non corrispondono necessariamente a cinque contig. Il FASTA non contiene la stringa di qualità di ogni read. Nel FASTQ quattro righe descrivono una lettura, nel FASTA un'intestazione introduce una sequenza.
+
+Se <code>results/lab03/assembly</code> esiste già, scegli <code>results/lab03/assembly_prova2</code> e usa lo stesso percorso nel comando QUAST. L'interfaccia protegge le cartelle già esistenti.
+
+
+```{=html}
+</details>
+```
+
+
+
+```{=html}
+<div class="quiz-card" data-quiz>
+<fieldset>
+<legend>FastQC riporta 180 reads in R1 e 180 in R2. Quale descrizione è corretta?</legend>
+<label><input type="radio" name="l3-pairs" data-correct="true" data-feedback-it="Corretto. I due file sono i mate dello stesso campione: 180 coppie, 360 letture complessive."> Un campione, 180 coppie, 360 letture complessive.</label>
+<label><input type="radio" name="l3-pairs" data-feedback-it="R1 e R2 indicano le due estremità lette, non due campioni indipendenti."> Due campioni, ciascuno con 180 coppie.</label>
+<label><input type="radio" name="l3-pairs" data-feedback-it="Una coppia richiede una read R1 e la corrispondente R2: non sommare i mate per contare le coppie."> Un campione, 360 coppie.</label>
+</fieldset>
+<button type="button" data-check-answer>Verifica</button><p data-quiz-feedback role="status"></p>
+</div>
+```
+
+
+### Prima di continuare
+Uno dei due componenti della coppia indica i file in ingresso; l'altro trova l'output nel gestore file. Spiegate perché il file da passare a QUAST sarà un FASTA e non il report HTML di FastQC.
+
+
+```{=html}
+</div>
+```
+
+
+```{=html}
+</details>
+```
+
+
+
+```{=html}
+<details class="mission-card">
+```
+
+
+```{=html}
+<summary>3. Che cosa dice la qualità di un assembly?</summary>
+```
+
+
+```{=html}
 <div class="mission-body">
-<p><span class="lang-it">Obiettivo: distinguere continuità e correttezza. Confronta QUAST e MLST prima di passare agli SNP.</span><span class="lang-en">Objective: distinguish contiguity and correctness. Compare QUAST and MLST before examining SNPs.</span></p><pre><code>quast.py -o results/lab03/quast results/lab03/spades/contigs.fasta</code></pre><p><span class="lang-it">Il comando riproduce la tabella del caso. Le statistiche della tabella non sono calcolate dal piccolo FASTA sintetico. Apri <code>results/lab03/quast/report.tsv</code> dal gestore file oppure consulta il CSV qui sotto.</span><span class="lang-en">The command replays the case table. Its statistics are independent of the small synthetic FASTA. Open <code>results/lab03/quast/report.tsv</code> from the file manager or use the CSV below.</span></p><code class="lesson-file">downloads/lab03/case_quast_summary.csv</code> · <code class="lesson-file">downloads/lab03/case_mlst_summary.csv</code><a href="figures/lab03/case/case_genome_lengths.svg" target="_blank"><img alt="Genome lengths / Lunghezze genomiche" src="figures/lab03/case/case_genome_lengths.svg"></a><p class="mm-decision-task" data-mm-revision="1"><strong><span class="lang-it">Da verificare:</span><span class="lang-en">Your task:</span></strong> <span class="lang-it">Dal CSV QUAST confronta la lunghezza di P01 (5.528.136 bp) ed E03 (5.523.849 bp): calcola la differenza. Distingui continuità (1 contig per entrambi) da accuratezza, che non è verificata dal solo N50.</span><span class="lang-en">Using the QUAST CSV compare P01 length (5,528,136 bp) and E03 length (5,523,849 bp): calculate their difference. Distinguish contiguity (one contig each) from accuracy, which N50 alone does not establish.</span></p>
-</div>
-</details>
+```
 
-<details class="mission-card" data-evidence="3">
-<summary><span class="lang-it">4. Evidenza genomica</span><span class="lang-en">4. Following genomic evidence</span><span class="mission-duration">45 min</span></summary>
+
+### Misurare l'assembly dell'esempio
+<p class="work-location">Terminale Linux · cartella principale del corso</p>
+
+~~~bash
+quast.py -o results/lab03/quast results/lab03/assembly/contigs.fasta
+cat results/lab03/quast/report.tsv
+~~~
+
+Apri anche <code>results/lab03/quast/report.html</code> nel browser. Il report si riferisce ai tre contig dell'esempio appena scritto.
+
+| Metrica | Significato | Valore dell'esempio |
+|---|---|---:|
+| Numero di contig | Sequenze continue rappresentate | 3 |
+| Lunghezza totale | Somma delle lunghezze dei contig | 2.600 bp |
+| Contig maggiore | La sequenza continua più lunga | 1.200 bp |
+| N50 | Lunghezza del contig che porta la somma ordinata ad almeno metà della lunghezza totale | 800 bp |
+| L50 | Numero di contig necessari per raggiungere quel punto | 2 |
+| GC | Percentuale di G e C nella sequenza | 49,85% |
+
+**Ricostruisci N50 a mano.** I contig misurano 1.200, 800 e 600 bp, già in ordine decrescente. Metà di 2.600 è 1.300. Con il primo contig non ci arrivi; aggiungendo il secondo raggiungi 2.000. Perciò N50 è **800**, non 1.300, non la media delle lunghezze.
+
+
+```{=html}
+<div class="quiz-card" data-quiz>
+<fieldset>
+<legend>Un assembly ha tre contig di 1.200, 800 e 600 bp. Perché N50 vale 800 bp?</legend>
+<label><input type="radio" name="l3-n50" data-feedback-it="N50 non è la media delle lunghezze: la media qui sarebbe circa 867 bp."> È la lunghezza media dei tre contig.</label>
+<label><input type="radio" name="l3-n50" data-feedback-it="La metà del totale è 1.300 bp: è la soglia da raggiungere sommando, non il valore N50."> È metà della lunghezza totale.</label>
+<label><input type="radio" name="l3-n50" data-correct="true" data-feedback-it="Corretto. Ordinati i contig, il secondo porta la somma oltre metà del totale; la sua lunghezza è 800 bp."> È la lunghezza del contig con cui la somma raggiunge almeno metà del totale.</label>
+</fieldset>
+<button type="button" data-check-answer>Verifica</button><p data-quiz-feedback role="status"></p>
+</div>
+```
+
+
+### Sono arrivati i risultati dal centro di sequenziamento
+Il centro ha inviato le statistiche degli isolati. Apri <code>downloads/lab03/case_quast_summary.csv</code>. Questa è la tabella **dei genomi del fascicolo**, distinta dal report del piccolo esempio.
+
+Puoi leggerla direttamente nel terminale con il comando che conosci già:
+
+~~~bash
+cat downloads/lab03/case_quast_summary.csv
+~~~
+
+In questo file le virgole separano le colonne; la prima riga ne contiene i nomi.
+
+Tutti e dieci gli assembly del fascicolo hanno un contig. Non possiamo quindi usarli per scegliere un “assembly frammentato”. Possiamo invece leggere le lunghezze e capire che cosa misurano.
+
+Trova P01 ed E03:
+
+| Isolato | Lunghezza totale | Numero di contig | N50 |
+|---|---:|---:|---:|
+| P01 | 5.528.136 bp | 1 | 5.528.136 bp |
+| E03 | 5.523.849 bp | 1 | 5.523.849 bp |
+
+Calcola la differenza di lunghezza. Poi rispondi: avere un solo contig dimostra che un assembly non contenga errori? Due assembly lunghi uguali devono avere anche la stessa sequenza?
+
+
+```{=html}
+<details class="lesson-solution">
+```
+
+
+```{=html}
+<summary>Controlla il tuo lavoro</summary>
+```
+
+
+La differenza è **4.287 bp**. Con un solo contig N50 coincide con la sua lunghezza. Queste metriche descrivono la continuità dell'assembly, ma non dimostrano l'assenza di errori o l'identità delle sequenze. Due testi possono avere lo stesso numero di lettere e parole diverse; anche due sequenze della stessa lunghezza possono differire in molte posizioni.
+
+
+```{=html}
+</details>
+```
+
+
+### Per approfondire: una prima tipizzazione con MLST (facoltativo)
+**MLST** confronta gli alleli di un insieme definito di geni. La combinazione degli alleli identifica un **sequence type**, abbreviato ST. È una classificazione utile, ma riguarda una parte limitata del genoma.
+
+Apri <code>downloads/lab03/case_mlst_summary.csv</code>. Cerca la colonna <code>sequence_type</code>: nove isolati hanno ST11. Per C02 compare <code>-</code> e l'allele <code>recA(~2)</code>, che non è un'identificazione esatta dello stesso allele.
+
+~~~bash
+cat downloads/lab03/case_mlst_summary.csv
+~~~
+
+**Provate in coppia:** se tutti i candidati avessero lo stesso ST, riuscireste a scegliere quale sia più vicino ai pazienti? Quale tipo di confronto vorreste aggiungere?
+
+
+```{=html}
+<details class="lesson-solution">
+```
+
+
+```{=html}
+<summary>Controlla il tuo lavoro</summary>
+```
+
+
+Lo stesso ST non implica che l'intero genoma sia identico. Il confronto delle differenze in un insieme molto più ampio di posizioni può distinguere isolati che MLST colloca nello stesso tipo. C02 va descritto come senza assegnazione esatta in questa tabella, non forzato a ST11.
+
+
+```{=html}
+</details>
+```
+
+
+### Pausa
+Lascia aperti report e cartelle. Al rientro cambiate chi usa la tastiera e aprite RStudio.
+
+
+```{=html}
+</div>
+```
+
+
+```{=html}
+</details>
+```
+
+
+
+```{=html}
+<details class="mission-card">
+```
+
+
+```{=html}
+<summary>4. Misurare le differenze tra gli isolati</summary>
+```
+
+
+```{=html}
 <div class="mission-body">
-<p><span class="lang-it">Obiettivo: confrontare distanze e supporti. Leggi la matrice e confronta i due alberi: IQ-TREE riporta bootstrap; Gubbins ha valori di ramo, con scala e filtraggio diversi.</span><span class="lang-en">Objective: compare distances and support. Read the matrix and compare both trees: IQ-TREE reports bootstrap support; Gubbins has branch values with different filtering and scale.</span></p><code class="lesson-file">downloads/lab03/case_snp_distances.csv</code><a target="_blank" href="figures/lab03/case/case_distance_heatmap.svg"><img src="figures/lab03/case/case_distance_heatmap.svg" alt="SNP distances / Distanze SNP"></a><a target="_blank" href="figures/lab03/case/case_tree_comparison.svg"><img src="figures/lab03/case/case_tree_comparison.svg" alt="Original and filtered trees / Alberi originale e filtrato"></a><p class="mm-decision-task" data-mm-revision="1"><strong><span class="lang-it">Da verificare:</span><span class="lang-en">Your task:</span></strong> <span class="lang-it">Ordina P02, F01 ed E01 in base alla distanza da P01; poi confronta P02-F01 e P01-F01. Quale limite presenta un risultato pari a zero core-SNP?</span><span class="lang-en">Rank P02, F01 and E01 by distance to P01; then compare P02-F01 and P01-F01. What limitation applies to a zero core-SNP result?</span></p>
-</div>
-</details>
+```
 
-<details class="mission-card" data-evidence="4">
-<summary><span class="lang-it">5. Rapporto finale</span><span class="lang-en">5. Final investigation report</span><span class="mission-duration">25 min</span></summary>
+
+### Che cosa conta uno SNP?
+Un **SNP** è una differenza in una singola posizione di una sequenza allineata. Per confrontare isolati dobbiamo stabilire quali posizioni siano omologhe e abbastanza affidabili da poter essere confrontate.
+
+Qui useremo una matrice di distanze **core-SNP** già preparata. Il “core confrontato” è l'insieme di posizioni utilizzabili nei genomi inclusi, dopo i filtri dell'analisi. La distanza conta le differenze in quell'insieme. Se cambia l'insieme dei campioni, il riferimento o il filtraggio, può cambiare anche la distanza riportata.
+
+Perciò **0 core-SNP significa zero differenze nelle posizioni confrontate**. Non certifica che due genomi completi siano identici in ogni base o nel repertorio di geni.
+
+### Aprire la matrice in RStudio
+Apri <code>Microbiologia_Molecolare.Rproj</code> dalla cartella principale. Poi apri lo script <code>materials/lab03/analisi_guidata.R</code> e usa File → Save As per salvarne una copia in <code>results/lab03/analisi_guidata.R</code>. Come nella lezione 2, usa **Ctrl+Invio** per eseguire una riga per volta. In questa missione puoi iniziare dalla sezione 4 dello script.
+
+<p class="work-location">Script R in RStudio · progetto principale del corso</p>
+
+~~~r
+getwd()
+dist <- read.csv("downloads/lab03/case_snp_distances.csv",
+                 row.names = 1, check.names = FALSE)
+dim(dist)
+rownames(dist)
+colnames(dist)
+~~~
+
+<code>row.names = 1</code> usa la prima colonna del file come nome delle righe; così puoi cercare un isolato per il suo ID. <code>check.names = FALSE</code> mantiene i nomi delle colonne.
+
+Il risultato di <code>dim(dist)</code> è <code>10 10</code>: dieci righe e dieci colonne. Ogni cella confronta l'isolato della riga con quello della colonna.
+
+~~~r
+dist["P01", "F01"]
+dist["F01", "P01"]
+dist["P01", "P01"]
+~~~
+
+Prima di eseguire le ultime due righe, prevedi i risultati. La matrice è simmetrica; sulla diagonale un isolato è confrontato con sé stesso.
+
+### Leggere i confronti
+Prima di guardare la figura, stampa tutta la riga di P01:
+
+~~~r
+dist["P01", ]
+~~~
+
+Lo spazio vuoto dopo la virgola mantiene tutte le colonne. Escludi P01 stesso e indica i due isolati con la distanza più piccola. Scrivi gli ID prima di passare al dettaglio: adesso sei tu a scegliere che cosa confrontare.
+
+<figure>
+<img src="figures/lab03/teaching/distanze_snp_it.svg" alt="Matrice delle distanze SNP dei dieci isolati e dettaglio di P01, P02, F01 ed E01. P01 dista 2 da P02 e F01; P02 e F01 distano 0.">
+<figcaption>La figura deriva dalla matrice CSV del fascicolo. I due pannelli hanno scale cromatiche diverse, per rendere leggibili anche le differenze piccole. Leggi i numeri e la rispettiva legenda.</figcaption>
+</figure>
+
+Confronta la tua scelta con il dettaglio della figura. Per leggere insieme i due pazienti, F01 ed E01, crea questo vettore e usalo per righe e colonne:
+
+~~~r
+gruppo <- c("P01", "P02", "F01", "E01")
+dist[gruppo, gruppo]
+~~~
+
+Compila la tabella della scheda di lavoro, poi modifica i nomi tra virgolette per cercare le distanze di E02 e F02 da P01. Non serve imparare un'altra funzione: stai riusando la stessa selezione.
+
+| Confronto da leggere | Domanda |
+|---|---|
+| P01 con P02 | Quanto sono simili i due isolati clinici? |
+| P01 con F01 | Il candidato alimentare è vicino al primo paziente? |
+| P02 con F01 | Il confronto col secondo paziente cambia la proposta? |
+| P01 con E01 | Il banco è ugualmente vicino? |
+| P01 con E02 e F02 | I nomi delle fonti avevano guidato una previsione diversa? |
+
+
+```{=html}
+<details class="lesson-hint">
+```
+
+
+```{=html}
+<summary>Un indizio</summary>
+```
+
+
+In <code>dist["P01", "F01"]</code>, il primo ID sceglie la riga, il secondo la colonna. Per cercare E02 cambia soltanto il secondo ID. Non usare il valore sulla diagonale.
+
+
+```{=html}
+</details>
+```
+
+
+
+```{=html}
+<details class="lesson-solution">
+```
+
+
+```{=html}
+<summary>Controlla i valori</summary>
+```
+
+
+P01–P02: **2**; P01–F01: **2**; P02–F01: **0**; P01–E01: **15**; P01–E02: **50**; P01–F02: **234**. F01 è il candidato più vicino ai due isolati clinici tra quelli considerati. I numeri non indicano da soli chi abbia contaminato che cosa.
+
+
+```{=html}
+</details>
+```
+
+
+### Discutere una frase troppo forte
+Un collega scrive: “P02 e F01 hanno distanza zero, quindi il paziente ha certamente contratto l'infezione mangiando F01”.
+
+Riscrivete la frase conservando il risultato misurato e togliendo il passaggio che i dati non dimostrano. Poi proponete un'informazione indipendente che aiuterebbe a valutarla.
+
+
+```{=html}
+<div class="quiz-card" data-quiz>
+<fieldset>
+<legend>P02 e F01 distano 0 core-SNP. Quale frase descrive il risultato?</legend>
+<label><input type="radio" name="l3-zero" data-feedback-it="La matrice non confronta necessariamente tutte le basi e tutti i geni presenti nei genomi."> I due genomi sono identici in ogni posizione e in ogni gene.</label>
+<label><input type="radio" name="l3-zero" data-correct="true" data-feedback-it="Corretto. Il risultato riguarda le posizioni incluse nel confronto; i dati sui pasti e sui tempi servono per valutare la relazione epidemiologica."> Non sono state osservate differenze nelle posizioni incluse in questo confronto.</label>
+<label><input type="radio" name="l3-zero" data-feedback-it="Una distanza è simmetrica: non contiene una direzione di trasmissione."> La matrice dimostra una trasmissione da F01 a P02.</label>
+</fieldset>
+<button type="button" data-check-answer>Verifica</button><p data-quiz-feedback role="status"></p>
+</div>
+```
+
+
+
+```{=html}
+</div>
+```
+
+
+```{=html}
+</details>
+```
+
+
+
+```{=html}
+<details class="mission-card">
+```
+
+
+```{=html}
+<summary>5. Per approfondire: che cosa aggiunge un albero? (facoltativo)</summary>
+```
+
+
+```{=html}
 <div class="mission-body">
-<p><span class="lang-it">Nuova testimonianza. Entrambi avevano mangiato F01 e solo P01 aveva consumato F02. Mancano dati sistematici sugli altri clienti. I campioni ambientali sono stati raccolti giorni dopo.</span><span class="lang-en">New interview evidence. Both people ate F01 and only P01 consumed F02. Systematic data on other diners are unavailable. Environmental samples were collected days later.</span></p>
-<p><span class="lang-it">Scrivi un rapporto di 120–180 parole con ipotesi, due evidenze quantitative, un limite e un dato epidemiologico necessario. Confronta la tua conclusione con un’ipotesi alternativa.</span><span class="lang-en">In 120–180 words, write a hypothesis, two quantitative observations, one limitation and a needed epidemiological observation. Compare your scientific conclusion with an alternative hypothesis.</span></p><p class="mm-decision-task" data-mm-revision="1"><strong><span class="lang-it">Da verificare:</span><span class="lang-en">Your task:</span></strong> <span class="lang-it">Integra le distanze, la filogenesi e i nuovi dati sui pasti. Indica la fonte più compatibile, una spiegazione alternativa e quali dati servirebbero per verificare la direzione della contaminazione.</span><span class="lang-en">Integrate the distances, phylogeny and new meal-exposure records. State the most compatible candidate, an alternative explanation and the information needed to investigate contamination direction.</span></p>
-</div>
+```
+
+
+### Leggere rami, gruppi e supporti
+Una matrice riporta confronti a coppie. Un albero filogenetico riassume una ricostruzione delle relazioni tra le sequenze. Le estremità sono gli isolati; i nodi collegano gruppi. L'ordine verticale dei nomi non è una scala di “pericolosità” o un ordine cronologico.
+
+Alcuni nodi dell'albero originale hanno un valore di **supporto bootstrap**. Esprime il sostegno a quel raggruppamento nella procedura usata, non la probabilità che un alimento abbia causato i casi. Un ramo molto sostenuto non sostituisce le informazioni sui pasti.
+
+<figure>
+<img src="figures/lab03/teaching/alberi_confronto_it.svg" alt="Due alberi topologici dei dieci isolati e del riferimento REF, prima e dopo il filtro per ricombinazione. P01, P02 e F01 restano vicini.">
+<figcaption>Rappresentazione dei Newick forniti nel fascicolo. Qui la lunghezza grafica dei rami serve alla leggibilità e non misura distanze. I numeri di supporto sono mostrati solo per l'albero originale, che li contiene. <strong>REF</strong> è il riferimento analitico, non un undicesimo prelievo del ristorante.</figcaption>
+</figure>
+
+### Perché ci sono due alberi?
+Una regione di DNA può essere acquisita tramite **ricombinazione**, portando molte differenze insieme. Un'analisi che vuole ricostruire la storia di discendenza può identificare regioni candidate e confrontare il risultato dopo averle escluse.
+
+Nel fascicolo trovi un albero originale e uno ottenuto dopo questo filtraggio. Il confronto serve a vedere quali raggruppamenti restano e quali relazioni sono sensibili alle scelte analitiche. Non basta chiamare il secondo albero “corretto” per considerare ogni sua relazione certa.
+
+### Lavorare sulla figura
+1. Trova P01, P02 e F01 in entrambi i pannelli. Il gruppo ravvicinato si conserva?
+2. Trova E01. È indistinguibile da P02 e F01 nella matrice della missione 4?
+3. Individua C01, C02 e C03. Il loro gruppo resta riconoscibile?
+4. Cerca E02 e F02. La relazione rappresentata tra questi isolati resta uguale?
+5. Puoi riportare la distanza P01–F01 della matrice precedente come distanza *dopo* il filtraggio?
+
+
+```{=html}
+<details class="lesson-solution">
+```
+
+
+```{=html}
+<summary>Controlla il tuo lavoro</summary>
+```
+
+
+Il gruppo P01/P02/F01 e il gruppo C01/C02/C03 restano riconoscibili. E01 resta vicino al primo gruppo, ma le distanze nella matrice non sono zero: 15 da P01, 17 da P02 e F01. La posizione relativa di E02 e F02 cambia. La matrice usata nella missione 4 riguarda il confronto originale; non abbiamo qui una nuova matrice filtrata da cui leggere le nuove distanze. Non si può trasferire automaticamente un numero dall'una all'altra analisi.
+
+
+```{=html}
 </details>
+```
 
-<details><summary><span class="lang-it">Metodi e provenienza</span><span class="lang-en">Methods and provenance</span></summary><p><span class="lang-it">Le FASTQ e l’esempio FASTA sono sintetici. FastQC analizza le FASTQ e il replay QUAST mostra la tabella comparativa del caso. I dati del caso sono didattici: gli alias delle figure identificano i campioni del registro.</span><span class="lang-en">The FASTQ files and the example FASTA are synthetic. FastQC analyses the FASTQ files and the QUAST replay shows the case comparison table. Case metadata are educational; figure aliases identify samples in the register.</span></p></details>
 
+
+```{=html}
+<div class="quiz-card" data-quiz>
+<fieldset>
+<legend>Il nodo che unisce P02 e F01 ha supporto 95 nell'albero originale. Che cosa indica?</legend>
+<label><input type="radio" name="l3-bootstrap" data-feedback-it="Il numero al nodo è un supporto al raggruppamento, non la probabilità che F01 abbia causato i casi."> F01 ha il 95% di probabilità di essere la fonte dei casi.</label>
+<label><input type="radio" name="l3-bootstrap" data-feedback-it="Quel numero non conta le differenze: la distanza P02–F01 nella matrice è zero."> I due isolati differiscono per 95 SNP.</label>
+<label><input type="radio" name="l3-bootstrap" data-correct="true" data-feedback-it="Corretto. Si riferisce al sostegno per il gruppo nell'analisi filogenetica; non stabilisce fonte o direzione della contaminazione."> La procedura filogenetica sostiene quel raggruppamento con il valore riportato.</label>
+</fieldset>
+<button type="button" data-check-answer>Verifica</button><p data-quiz-feedback role="status"></p>
 </div>
+```
 
-<nav class="lesson-nav" aria-label="Lezioni / Classes">
-<a href="index.html"><span class="lang-it">Tutte le lezioni</span><span class="lang-en">All classes</span></a>
-<a class="next-class" href="lab-04-virtual-experiment.html"><span class="lang-it">Lezione 4 · Interazioni fago–ospite</span><span class="lang-en">Class 4 · Phage–Host Interactions</span></a>
+
+
+```{=html}
+</div>
+```
+
+
+```{=html}
+</details>
+```
+
+
+
+```{=html}
+<details class="mission-card">
+```
+
+
+```{=html}
+<summary>6. Integrare le informazioni e scrivere il rapporto</summary>
+```
+
+
+```{=html}
+<div class="mission-body">
+```
+
+
+### Arrivano le informazioni sui pasti
+Il colloquio con i due pazienti aggiunge questi elementi:
+
+- entrambi hanno consumato l'ingrediente F01;
+- soltanto P01 ha consumato la salsa F02;
+- gli alimenti e le superfici sono stati campionati dopo il pasto;
+- mancano informazioni sistematiche sui pasti e sui sintomi degli altri clienti.
+
+Le nuove informazioni sono coerenti con alcune ipotesi più che con altre. Da sole non dicono quanto spesso F01 sia stato consumato da clienti rimasti sani.
+
+### Scrivere
+Completa il fascicolo con quattro informazioni:
+
+- la proposta più compatibile con i dati;
+- due risultati numerici letti nelle tabelle;
+- una spiegazione alternativa ancora possibile;
+- un'informazione indipendente che vorresti acquisire.
+
+Indica il candidato e i valori che hai trovato, quindi confrontali con le informazioni sui pasti.
+
+### Scambio tra coppie
+Confronta la pista scelta con un'altra coppia: avete trovato le stesse distanze? Quale informazione sui pasti ha contribuito alla scelta?
+
+
+```{=html}
+<details class="lesson-solution">
+```
+
+
+```{=html}
+<summary>Confronta con una conclusione possibile</summary>
+```
+
+
+F01 è il candidato alimentare più compatibile con gli isolati clinici nel pannello: dista 2 core-SNP da P01 e 0 da P02. Il gruppo resta riconoscibile nei due alberi e l'ingrediente è stato consumato da entrambi i pazienti. Questi elementi sostengono l'ipotesi di un collegamento comune, ma non dimostrano da soli fonte e direzione della contaminazione. Una fonte non campionata potrebbe avere contaminato sia l'ingrediente sia altri punti dell'ambiente. Inoltre, i prelievi sono successivi al pasto. Servono informazioni sui consumi e sui sintomi degli altri clienti, sulla provenienza del lotto e sui tempi di lavorazione per valutare meglio le spiegazioni alternative.
+
+
+```{=html}
+</details>
+```
+
+
+### Chiudere il laboratorio
+Mostra alla persona accanto il file di output di un programma e una cella della matrice. Se hai consultato l'albero, indica anche un gruppo. Per ciascuno, spiega che cosa rappresenta. Chiudi salvando il testo e lo script, senza salvare un ambiente R contenente oggetti non documentati.
+
+
+```{=html}
+</div>
+```
+
+
+```{=html}
+</details>
+```
+
+
+
+```{=html}
+<details class="methods-note">
+```
+
+
+```{=html}
+<summary>Metodi, dati e fonti</summary>
+```
+
+
+La storia e i metadati del ristorante sono costruiti per l'esercitazione. Le tabelle comparative e i Newick sono quelli forniti nel fascicolo del corso; il pannello comprende genomi di riferimento e controlli digitali derivati. Non vengono ricalcolati SNP o alberi durante la lezione.
+
+L'esempio <code>materials/lab03/workflow/</code> contiene sequenze artificiali prive di un accession biologico: tre contig di 1.200, 800 e 600 bp e 180 coppie di reads ricavate da quei contig. FastQC e MultiQC analizzano effettivamente i file. Il comando d'aula <code>spades.py</code> restituisce i contig predisposti; <code>quast.py</code> restituisce statistiche verificate sulle stesse sequenze, senza eseguire QUAST completo. Gli script e il manifest permettono di ricostruire l'esempio. Questi risultati non vengono attribuiti agli isolati del fascicolo.
+
+Le figure delle distanze e degli alberi sono ridisegnate dai CSV e dai Newick locali; lo schema reads/contig è un'illustrazione originale.
+
+Fonti per i concetti e i programmi:
+
+- [QUAST: definizione delle metriche](https://quast.sourceforge.net/docs/manual.html).
+- [Snippy: allineamenti core e file di output](https://github.com/tseemann/snippy).
+- [IQ-TREE: interpretare i supporti dell'albero](https://iqtree.github.io/doc/Frequently-Asked-Questions).
+- [Gubbins: metodo e documentazione](https://github.com/nickjcroucher/gubbins).
+- [NCBI Pathogen Detection: relazione tra confronto genomico e indagine](https://www.ncbi.nlm.nih.gov/pathogens/pathogens_help/).
+
+
+```{=html}
+</details>
+```
+
+
+
+```{=html}
+</div>
+```
+
+
+<nav class="lesson-nav" aria-label="Lezioni">
+<a href="lab-02-atlantic-microbiome.qmd">Lezione 2 · R e SEA4BLUE</a>
+<a class="next-class" href="lab-04-virtual-experiment.qmd">Lezione 4 · Fagi e CRISPR</a>
 </nav>
-
-<script src="lab-investigation.js?v=2"></script>
-

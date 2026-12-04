@@ -1,9 +1,115 @@
 ---
-title: "Analisi biostatistica / Biostatistics"
+title: "SEA4BLUE: guida alla lettura dei risultati"
+subtitle: "Campioni, diversità e confronto tra zone"
 toc: true
-page-layout: full
+toc-depth: 2
 ---
 
-<p class="lesson-parent"><a href="lab-02-atlantic-microbiome.html#sea4blue"><span class="lang-it">← Lezione 2 · R e biostatistica del microbioma atlantico</span><span class="lang-en">← Class 2 · R and the Atlantic Microbiome</span></a></p>
+[Torna alla lezione pratica LAB 02](lab-02-atlantic-microbiome.html)
 
-{{< include _sea4blue.qmd >}}
+Questa scheda approfondisce il significato delle analisi eseguite nella lezione. Il percorso operativo, il crash course R e i blocchi da eseguire in ordine sono in **LAB 02**. Tutti i risultati descritti qui si riferiscono ai file `data-curation/lab02/` e al dataset `materials/Sea4Blue/phyloseq.rds`.
+
+## Che cosa contiene SEA4BLUE?
+
+Il dataset iniziale contiene **17 campioni e 1.312 ASV**: 15 campioni ambientali del transetto atlantico, un controllo negativo e un positivo. I metadati collegano gli ID analitici `sa1`, `sa2` e così via ai nomi di campionamento, alla posizione e al giorno di navigazione.
+
+<figure>
+<img src="figures/biostatistica/02-transect.png" alt="Stazioni SEA4BLUE lungo l'Atlantico settentrionale nelle zone ANW, ANC e ANE">
+<figcaption>Transetto dal <a href="https://ebosi.github.io/phd-microbiome-2026/biostatistica.html">corso SEA4BLUE originale</a>. La linea collega le stazioni in ordine di campionamento; non indica una corrente marina misurata.</figcaption>
+</figure>
+
+L'oggetto `phyloseq` tiene insieme conteggi, assegnazioni tassonomiche e metadati. Gli identificativi devono corrispondere: due tabelle con 15 righe non sono automaticamente nello stesso ordine.
+
+**Controllo dei metadati:** sa9 ha giorno di navigazione 4 e data `26/06/2022`, mentre sa1 al giorno 1 ha data `23/05/2022`. Manteniamo il valore originale e segnaliamo l'incongruenza per la verifica sul registro. Nelle figure del percorso corrente l'ordinamento segue `NavigationDay`.
+
+## Profondità e controlli
+
+La **profondità di sequenziamento** è il numero di letture che contribuisce a un campione nella tabella considerata. Specificare la fase conta: un totale prima del filtraggio può essere diverso da quello dopo il filtraggio.
+
+<figure>
+<img src="figures/lab02/lab02_profondita_it.svg" alt="Profondità dei campioni ambientali e dei controlli SEA4BLUE">
+<figcaption>Conteggi della tabella iniziale. Il controllo negativo sa16 ha 43 reads e il positivo sa17 ne ha 43.179.</figcaption>
+</figure>
+
+Un segnale nel negativo richiede di verificare le sequenze e il contesto sperimentale; il numero da solo non ne identifica l'origine. Un positivo serve a controllare la procedura e non è una replica del transetto. I controlli si esaminano prima di separarli dal confronto ecologico.
+
+Un campione con più reads può rivelare più ASV rare. Perciò la differenza di ricchezza osservata va letta insieme alla profondità e ai filtri, senza attribuirla automaticamente alla comunità biologica.
+
+## Filtri usati nella lezione
+
+La funzione `filtra_sea4blue()` applica le stesse scelte documentate in `scripts/lab02/analyze_lab02.R`:
+
+1. Esclude le ASV assegnate alla famiglia `Mitochondria` o all'ordine `Chloroplast`, mantenendo le assegnazioni mancanti a quei ranghi.
+2. Esclude le ASV con un solo conteggio totale nel dataset a questo punto della procedura.
+3. Separa i campioni senza zona, che in questo dataset sono i due controlli.
+4. Rimuove le ASV rimaste a conteggio totale zero.
+
+Il risultato contiene **15 campioni e 1.219 ASV**. Cambiare l'ordine o le soglie può cambiare il risultato; per confrontare due analisi occorre conoscere queste scelte.
+
+La ricchezza e Shannon sono calcolati sui **conteggi filtrati**. Le abbondanze relative usate per composizione e Bray-Curtis si ottengono dividendo per il totale di ciascun campione. Nel percorso corrente non calcoliamo la ricchezza su conteggi CSS arrotondati.
+
+## Diversità alfa e composizione
+
+La **ricchezza osservata** conta le ASV con almeno una read nel campione. Non identifica necessariamente specie e non stima tutte le ASV che rileveremmo con campionamento illimitato. **Shannon** tiene conto anche della distribuzione delle abbondanze.
+
+<figure>
+<img src="figures/lab02/lab02_diversita_it.svg" alt="Ricchezza osservata e indice di Shannon nei campioni SEA4BLUE filtrati">
+<figcaption>La stessa coppia di campioni può avere ricchezze diverse ma Shannon simile.</figcaption>
+</figure>
+
+| Campione | ASV osservate | Shannon | Alteromonas (%) |
+|---|---:|---:|---:|
+| sa4 | 205 | 3,700 | 4,01 |
+| sa6 | 271 | 3,694 | 0,52 |
+
+Questa coppia mostra perché un indice alfa non sostituisce la composizione. Due comunità possono avere un valore simile dell'indice pur contenendo gruppi o proporzioni diversi.
+
+<figure>
+<img src="figures/lab02/lab02_composizione_it.svg" alt="Composizione relativa per genere nei campioni SEA4BLUE">
+<figcaption>Ogni barra somma al 100%. «Altri» aggrega gruppi diversi e assegnazioni mancanti al livello di genere.</figcaption>
+</figure>
+
+Le percentuali sono **relative alla libreria**. Se una frazione cresce, non sappiamo da questa sola misura se quel gruppo è aumentato in termini assoluti o se sono diminuiti gli altri. Per parlare di cellule per millilitro servono misure ulteriori.
+
+## Bray-Curtis e PCoA
+
+Bray-Curtis misura la dissimilarità dei profili di abbondanza. Qui le righe della matrice sono campioni, le colonne ASV e ogni riga somma a uno. Distanza 0 indica profili uguali; distanza 1 indica nessuna ASV positiva condivisa.
+
+La **PCoA** rappresenta le distanze con coordinate. Il grafico mostra due assi: la vicinanza nel piano è un'approssimazione delle relazioni complessive e va verificata nella matrice quando serve un confronto quantitativo.
+
+<figure>
+<img src="figures/lab02/lab02_pcoa_it.svg" alt="PCoA di Bray-Curtis con ID e zone dei campioni SEA4BLUE">
+<figcaption>Coordinate archiviate in `pcoa_bray_coordinates.csv`. Il calcolo usa `cmdscale(..., add = TRUE)`, cioè la correzione di Cailliez.</figcaption>
+</figure>
+
+Riflettere un asse può cambiare il lato su cui compare un gruppo senza cambiare le relazioni tra campioni. Gli assi non rappresentano direttamente una variabile ambientale. Non si può leggere la distanza in SNP da una PCoA del microbioma: il dato di partenza e la distanza sono diversi.
+
+## PERMANOVA e dispersione
+
+Nel modello della lezione il predittore è `Zone` e la risposta è la matrice di distanze. Con 999 permutazioni e seed 42, il report conservato riporta:
+
+| Risultato | Valore |
+|---|---:|
+| R² PERMANOVA | 0,487205 |
+| p-value PERMANOVA | 0,001 |
+| p-value del test di dispersione per permutazione | 0,090 |
+
+R² descrive la frazione di variazione delle distanze associata al raggruppamento nel modello; non è una percentuale di organismi. Il p-value non misura la grandezza dell'effetto né la probabilità che l'ipotesi nulla sia vera.
+
+La dispersione riguarda la variabilità entro i gruppi. Un risultato non significativo per questo test non prova che le dispersioni siano uguali, soprattutto con pochi campioni. La PERMANOVA può risentire sia delle differenze di posizione sia delle differenze di dispersione: i due risultati vanno letti insieme.
+
+**Una conclusione proporzionata ai dati:** la composizione è associata alla zona nel dataset analizzato. La zona coincide però con una porzione del viaggio; posizione, tempo e condizioni ambientali possono covariare. Le permutazioni libere usate nell'esercizio presuppongono una scambiabilità che un transetto con dipendenza spaziale o temporale può non soddisfare. Il confronto è esplorativo: non identifica una causa geografica.
+
+## Approfondimenti facoltativi
+
+**Rarefazione.** Una curva di rarefazione mostra come cresce il numero di ASV rilevate campionando un numero crescente di reads dalla libreria. La sua forma aiuta a discutere la copertura; un plateau non dimostra che tutte le sequenze biologicamente presenti siano state osservate. La rarefazione non fa parte dei comandi obbligatori della lezione.
+
+**RDA.** Un'analisi vincolata richiede una domanda, variabili esplicative appropriate e trasformazioni coerenti con il dato. La ricchezza calcolata dalla stessa matrice delle comunità non è una misura ambientale indipendente: usarla come predittore richiede una motivazione diversa dal testare un effetto esterno. Per questo la lezione obbligatoria si chiude con PCoA, PERMANOVA e dispersione, senza aggiungere un modello RDA automatico.
+
+**Disegno di campionamento.** Prima di un'analisi conclusiva occorrerebbe verificare i metadati, la dipendenza tra osservazioni e se eventuali permutazioni vincolate sono giustificate dal disegno. La scelta non si ricava soltanto da un p-value.
+
+## Provenienza e documentazione
+
+Dati e risultati: `materials/Sea4Blue/`, `data-curation/lab02/`, `scripts/lab02/analyze_lab02.R`. Figure italiane: `materials/lab02/genera_figure.py`; non sostituiscono le tabelle da cui sono ricavate.
+
+Riferimenti metodologici: [phyloseq](https://joey711.github.io/phyloseq/), [vegan: adonis2](https://vegandevs.github.io/vegan/reference/adonis.html), [vegan: betadisper](https://vegandevs.github.io/vegan/reference/betadisper.html), [R: cmdscale](https://stat.ethz.ch/R-manual/R-devel/library/stats/html/cmdscale.html).

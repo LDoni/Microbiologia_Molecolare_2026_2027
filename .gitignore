@@ -82,3 +82,14 @@ Miniforge3-Linux-x86_64.sh
 /Rplots.pdf
 /.conda/
 /micromol_revision_*.zip
+/MicroMol_revisione_completa_*.zip
+
+# Revised classroom examples and small local reports.
+!/materials/lab03/workflow/*.fastq
+!/materials/lab03/workflow/report.html
+/review-preview/
+
+# Local backups made when integrating a reviewed source package.
+/revision-backup-*/
+# Instructor notes and answers stay in the local review copy.
+/docs/guida_docente_150min.md

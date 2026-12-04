@@ -1,34 +1,6 @@
-<div class="lang-switch" role="group" aria-label="Lingua / Language">
-  <button class="lang-toggle is-active" type="button" data-lang="it" aria-label="Italiano" aria-pressed="true">IT</button>
-  <button class="lang-toggle" type="button" data-lang="en" aria-label="English" aria-pressed="false">EN</button>
-</div>
-
+<!-- Italian classroom edition. Existing translated resources remain in source history. -->
 <script>
-document.addEventListener("DOMContentLoaded", () => {
-  const root = document.documentElement;
-  const switcher = document.querySelector(".lang-switch");
-  document.querySelector(".quarto-navbar-tools")?.append(switcher);
-  const buttons = Array.from(switcher.querySelectorAll(".lang-toggle"));
-  if (!buttons.length) return;
-
-  const stored = localStorage.getItem("molecular-microbiology-lang");
-
-  function setLang(lang) {
-    root.classList.remove("lang-it", "lang-en");
-    root.classList.add(`lang-${lang}`);
-    root.lang = lang;
-    localStorage.setItem("molecular-microbiology-lang", lang);
-    buttons.forEach((button) => {
-      const active = button.dataset.lang === lang;
-      button.classList.toggle("is-active", active);
-      button.setAttribute("aria-pressed", String(active));
-    });
-  }
-
-  setLang(stored === "en" ? "en" : "it");
-
-  buttons.forEach((button) => {
-    button.addEventListener("click", () => setLang(button.dataset.lang));
-  });
-});
+document.documentElement.classList.remove('lang-en');
+document.documentElement.classList.add('lang-it');
+document.documentElement.lang = 'it';
 </script>

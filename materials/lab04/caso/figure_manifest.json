@@ -1,0 +1,22 @@
+{
+  "kind": "original_teaching_schematics",
+  "case_provenance": "materials/lab04/caso/PROVENIENZA.md",
+  "files": [
+    {
+      "path": "figures/lab04/caso_placche_B01.svg",
+      "sha256": "faf615076756868a8a19aa009fab4d116c00f6b429d98c0ea58fc606f439ce56"
+    },
+    {
+      "path": "figures/lab04/caso_PB_ospiti.svg",
+      "sha256": "991490d342174ded2bf49e420eae33030dbad2d009b7d8982d5fc1a862d5298c"
+    },
+    {
+      "path": "figures/lab04/caso_genomi.svg",
+      "sha256": "09cbb2ec4603f8f38cb547f3c238a62c3e294e98473d432c6542a22d095274c4"
+    },
+    {
+      "path": "figures/lab04/caso_difese.svg",
+      "sha256": "bf95606b214e9dbffdbcc6989a32b8af8e7a386098444ddfb4155c2c68a9dd1c"
+    }
+  ]
+}

@@ -1,0 +1,4 @@
+sample_id	feature_id	category	annotation
+B01	B01_M01	replicazione	Replicazione del DNA
+B01	B01_M02	traduzione	Sintesi delle proteine
+B01	B01_M03	metabolismo	Funzioni del metabolismo centrale

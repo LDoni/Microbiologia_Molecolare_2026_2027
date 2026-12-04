@@ -13,37 +13,47 @@ project:
     - intro-r.qmd
     - biostatistica.qmd
   resources:
-    - lab-investigation.js
-    - lab-community-config.js
+    - lab-components.js
     - figures/lab01/*
     - figures/lab02/*.svg
     - figures/lab03/case/*.svg
+    - figures/lab03/teaching/*.svg
     - figures/lab04/*.svg
 
 website:
-  title: "Molecular Microbiology 2026/2027"
+  title: "Microbiologia Molecolare 2026/2027"
   site-url: "https://ldoni.github.io/Microbiologia_Molecolare_2026_2027/"
   repo-url: "https://github.com/LDoni/Microbiologia_Molecolare_2026_2027"
   repo-actions: [source, issue]
   navbar:
-    title: "Molecular Microbiology"
+    title: "Microbiologia Molecolare"
     pinned: true
     background: primary
     left:
-      - text: "Practical Classes"
+      - text: "Lezioni pratiche"
         menu:
-          - text: "LAB 01 · Linux and AmpWrap"
+          - text: "LAB 01 · Linux e AmpWrap"
             href: lab-01-fastq-asv.qmd
-          - text: "LAB 02 · R and the Atlantic Microbiome"
+          - text: "LAB 02 · R e SEA4BLUE"
             href: lab-02-atlantic-microbiome.qmd
-          - text: "LAB 03 · Genomic Outbreak Investigation"
+          - text: "LAB 03 · Un'indagine con i genomi"
             href: lab-03-interactive-investigation.qmd
-          - text: "LAB 04 · Phage–Host Interactions"
+          - text: "LAB 04 · Fagi e CRISPR"
             href: lab-04-virtual-experiment.qmd
-      - text: "Course overview"
+      - text: "Programma e avvio"
         href: programma.qmd
+      - text: "Schede rapide"
+        menu:
+          - text: "Linux"
+            href: bash.qmd
+          - text: "R e RStudio"
+            href: intro-r.qmd
+          - text: "AmpWrap e file di output"
+            href: ampwrap.qmd
+          - text: "Interpretare le analisi in R"
+            href: biostatistica.qmd
   page-footer:
-    left: "Molecular Microbiology · 2026/2027"
+    left: "Microbiologia Molecolare · 2026/2027"
     right:
       - icon: github
         href: "https://github.com/LDoni/Microbiologia_Molecolare_2026_2027"
@@ -55,7 +65,6 @@ format:
     include-after-body:
       - includes/lang-switch.html
       - includes/lab-components.html
-      - includes/nav-localization.html
     toc: true
     toc-location: left
     code-copy: true

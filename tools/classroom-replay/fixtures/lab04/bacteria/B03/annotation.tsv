@@ -1,0 +1,5 @@
+sample_id	feature_id	category	annotation
+B03	B03_M01	replicazione	Replicazione del DNA
+B03	B03_M02	traduzione	Sintesi delle proteine
+B03	B03_M03	metabolismo	Funzioni del metabolismo centrale
+B03	B03_M04	difesa	Sistema restrizione-modificazione

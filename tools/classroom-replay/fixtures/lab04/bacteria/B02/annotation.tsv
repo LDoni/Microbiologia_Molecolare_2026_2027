@@ -1,0 +1,5 @@
+sample_id	feature_id	category	annotation
+B02	B02_M01	replicazione	Replicazione del DNA
+B02	B02_M02	traduzione	Sintesi delle proteine
+B02	B02_M03	metabolismo	Funzioni del metabolismo centrale
+B02	B02_M04	difesa	Sistema CRISPR-Cas

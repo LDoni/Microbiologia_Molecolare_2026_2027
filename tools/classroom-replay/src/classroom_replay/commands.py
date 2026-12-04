@@ -52,10 +52,29 @@ def _lab03_demo_dir() -> Path:
 
 
 def _matches(path: Path, fixture: Path) -> bool:
-    return path.is_file() and digest(path) == digest(fixture)
+    return path.is_file() and fixture.is_file() and digest(path) == digest(fixture)
+
+
+def _workflow_matches(path: Path, name: str) -> bool:
+    manifest = project_root() / "materials/lab03/workflow/provenance.json"
+    if not path.is_file() or not manifest.is_file():
+        return False
+    expected = json.loads(manifest.read_text())["sha256"].get(name)
+    return expected is not None and digest(path) == expected
 
 
 def lab03_spades(r1, r2, outdir, duration):
+    workflow = project_root() / "materials/lab03/workflow"
+    if _workflow_matches(Path(r1), "demo_R1.fastq") and _workflow_matches(Path(r2), "demo_R2.fastq"):
+        destination = Path(outdir).resolve()
+        safe_output(destination)
+        show(["Lettura della coppia FASTQ", "Preparazione dei contig", "Scrittura del risultato"], duration)
+        destination.mkdir()
+        shutil.copy2(workflow / "contigs.fasta", destination / "contigs.fasta")
+        shutil.copy2(workflow / "provenance.json", destination / "provenance.json")
+        (destination / "spades.log").write_text("Classroom replay: copied the three known artificial contigs. SPAdes was not executed.\n")
+        print(f"Completato. Contig: {destination / 'contigs.fasta'}")
+        return
     fixture = _lab03_demo_dir()
     demo_pair = _matches(Path(r1), fixture / "E03_R1.fq") and _matches(Path(r2), fixture / "E03_R2.fq")
     if demo_pair:
@@ -78,9 +97,19 @@ def lab03_spades(r1, r2, outdir, duration):
 
 def lab03_quast(contigs, outdir, duration):
     path = Path(contigs)
+    workflow = project_root() / "materials/lab03/workflow"
+    if _workflow_matches(path, "contigs.fasta"):
+        destination = Path(outdir).resolve()
+        safe_output(destination)
+        show(["Verifica del FASTA", "Preparazione delle metriche dei tre contig", "Scrittura del report"], duration)
+        destination.mkdir()
+        for name in ["report.tsv", "report.html", "provenance.json"]:
+            shutil.copy2(workflow / name, destination / name)
+        print(f"Completato. Report: {destination / 'report.html'}")
+        return
     demo_contigs = _matches(path, _lab03_demo_dir() / "contigs.fasta")
     if demo_contigs:
-        source = project_root() / "downloads/lab03/case_quast_summary.csv"
+        raise ValidationError("Il vecchio FASTA di formato non descrive gli isolati del caso. Usa materials/lab03/workflow/demo_R1.fastq e demo_R2.fastq per l'attività aggiornata.")
     else:
         manifest = project_root() / "ecoli_outbreak/classroom_data/lab03_read_manifest.json"
         if not manifest.is_file():

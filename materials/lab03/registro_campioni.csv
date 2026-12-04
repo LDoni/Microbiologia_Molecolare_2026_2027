@@ -1,0 +1,11 @@
+sample_id,origine,descrizione,prelievo
+P01,paziente,Paziente A,giorno 4
+P02,paziente,Paziente B,giorno 5
+F01,alimento,Ingrediente refrigerato per insalata pronto al consumo dello stesso lotto,giorno 5
+E01,ambiente,Banco di preparazione degli alimenti,giorno 5
+E02,ambiente,Maniglia della porta del bagno,giorno 5
+F02,alimento,Salsa fredda dello stesso servizio,giorno 5
+E03,ambiente,Scarico del lavello della cucina,giorno 5
+C01,confronto,Isolato esterno 1,archivio
+C02,confronto,Isolato esterno 2,archivio
+C03,confronto,Isolato esterno 3,archivio

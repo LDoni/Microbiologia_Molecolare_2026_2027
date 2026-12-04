@@ -1,54 +1,116 @@
 ---
-title: "Pretrattamento con AmpWrap"
-subtitle: "Metabarcoding 16S rRNA"
+title: "AmpWrap: guida ai risultati"
+subtitle: "Ingresso, passaggi e tabelle della lezione 1"
+description: "Come lanciare il comando d'aula e interpretare conteggi, ASV e tassonomia."
 ---
 
-<p class="lesson-parent"><a href="lab-01-fastq-asv.html#ampwrap"><span class="lang-it">← Lezione 1 · Linux e AmpWrap</span><span class="lang-en">← Class 1 · Linux and AmpWrap</span></a></p>
+<p class="lesson-parent"><a href="lab-01-fastq-asv.html#ampwrap">Torna all'attività guidata della lezione 1</a></p>
 
-::: {.lang-block .lang-it}
-## AmpWrap nella lezione pratica
+AmpWrap coordina l'analisi di ampliconi: sequenze ottenute amplificando una regione bersaglio, come una porzione del gene dell'rRNA 16S. La tabella finale descrive le varianti di quella regione nei campioni.
 
-In aula FastQC e MultiQC lavorano sui FASTQ del test. Il comando AmpWrap del corso mostra i percorsi degli output dello stesso test.
+## Tre unità da tenere distinte
 
-```bash
-ampwrap short
-```
+| Unità | Che cosa rappresenta | Esempio nella lezione |
+|---|---|---|
+| Read | Una lettura prodotta dal sequenziatore | Una sequenza di 301 basi in un FASTQ |
+| ASV | Una variante di sequenza inferita dopo l'elaborazione | <code>ASV_36</code>, con conteggi in S1 e S2 |
+| Assegnazione tassonomica | Un'etichetta ricavata confrontando la variante con un database | Il genere assegnato ad ASV_36 |
 
-Esegui il comando `cd` indicato nell’output e leggi il report con `cat final_report.txt`. Cerca i conteggi prima e dopo filtraggio, unione delle coppie e rimozione delle chimere. Dividi il conteggio dopo un passaggio per quello prima dello stesso passaggio. Moltiplica per 100 per ottenere la percentuale trattenuta.
+Più reads possono essere assegnate alla stessa ASV. Una ASV non corrisponde necessariamente a una specie, e il conteggio di reads non è un conteggio diretto di cellule.
 
-Apri la tabella delle ASV per contare le varianti e il file della tassonomia per vedere a quali gruppi sono state assegnate. Annota da quale file hai ricavato ogni valore.
-:::
+## Avviare il comando del corso
 
-::: {.lang-block .lang-en}
-## AmpWrap in the practical class
+Apri il terminale dalla cartella del corso. L'ambiente è già installato sulla postazione.
 
-In class, FastQC and MultiQC run on the test FASTQ files. The classroom AmpWrap command displays the paths to the outputs of the same test.
+~~~bash
+conda activate micromol-aula
+source tools/classroom-replay/activate.sh
+ampwrap short --help
+ampwrap short -i raw_fastqc -o results/lab01/ampwrap
+~~~
 
-```bash
-ampwrap short
-```
+| Argomento | Funzione |
+|---|---|
+| <code>short</code> | Seleziona il percorso per reads corte |
+| <code>-i raw_fastqc</code> | Indica la cartella con i FASTQ d'aula |
+| <code>-o results/lab01/ampwrap</code> | Sceglie la cartella in cui scrivere l'output |
+| <code>--help</code> | Mostra l'uso del comando predisposto |
 
-Run the `cd` command shown in the output and read the report with `cat final_report.txt`. Find the counts before and after filtering, read merging and chimera removal. Divide the count after a step by the count before that same step. Multiply by 100 to obtain the percentage retained.
+Dopo il completamento, entra nella cartella dei risultati.
 
-Open the ASV table to count variants and the taxonomy file to see which groups the variants were assigned to. Record which file you used for each value.
-:::
+~~~bash
+cd results/lab01/ampwrap/results
+ls
+cat final_report.txt
+~~~
 
-## Workflow AmpWrap
+Se la cartella di output è già stata usata, scegli un nome nuovo, per esempio <code>results/lab01/ampwrap_secondo</code>. Modifica anche il percorso del successivo <code>cd</code>.
 
-```{mermaid}
-flowchart LR
-  A[FASTQ] --> B[FastQC]
-  B --> C[MultiQC]
-  C --> D[Cutadapt]
-  D --> E[FastQC]
-  E --> F[MultiQC]
-  F --> G[FIGARO]
-  G --> H[DADA2]
-  H --> I[ASV table]
-  H --> J[Representative sequences]
-  H --> K[Tracking report]
-```
+## Quali passaggi separano FASTQ e ASV?
 
-![](figures/ampwrap/Fig1.jpg){fig-alt="Workflow AmpWrap"}
+| Passaggio | Operazione | Che cosa controllare |
+|---|---|---|
+| Controllo qualità | FastQC descrive i file; MultiQC raccoglie i report | Conteggi, lunghezze e qualità per posizione |
+| Rimozione dei primer | Cutadapt cerca le sequenze dei primer | Che i primer previsti e il dataset siano coerenti |
+| Taglio e filtraggio | Riduce i tratti di qualità insufficiente e scarta letture che non passano i criteri | Quante letture restano e quanta lunghezza è disponibile |
+| Inferenza delle varianti | DADA2 usa un modello degli errori per inferire ASV | Conteggi dei due mate dopo il denoising |
+| Unione dei mate | Ricostruisce la regione comune a R1 e R2 | Che rimanga una sovrapposizione coerente |
+| Rimozione delle chimere | Elimina varianti compatibili con combinazioni di altre sequenze | Conteggio dopo la rimozione |
+| Tassonomia | Assegna i ranghi supportati dal confronto col database | Versione del database e ranghi non assegnati |
 
-[Documentazione AmpWrap / AmpWrap documentation](https://github.com/LDoni/AmpWrap)
+FastQC e MultiQC producono descrizioni dei dati. Non tagliano le reads. <code>dadaF</code> e <code>dadaR</code> sono i conteggi dei due mate alla stessa fase: non vanno interpretati come due passaggi successivi.
+
+<figure>
+<img src="figures/lab01/lab01_overlap.svg" alt="Esempio del compromesso tra taglio e sovrapposizione dei mate su una regione di 400 basi.">
+<figcaption>Esempio geometrico: dopo il taglio deve rimanere una porzione comune. La scelta effettiva dipende anche dalla qualità e dalla lunghezza della regione bersaglio.</figcaption>
+</figure>
+
+## Il contenuto della cartella dei risultati
+
+| File | Che cosa contiene | Prima lettura utile |
+|---|---|---|
+| <code>final_report.txt</code> | Parametri, conteggi, database e informazioni sul run | <code>cat final_report.txt</code> |
+| <code>read-count-tracking.tsv</code> | Conteggi delle fasi in formato tabellare | <code>head -n 5 read-count-tracking.tsv</code> |
+| <code>ASVs_counts.tsv</code> | Conteggi per ASV e campione | <code>head -n 5 ASVs_counts.tsv</code> |
+| <code>ASVs_taxonomy.tsv</code> | Ranghi assegnati alle stesse ASV | <code>head -n 5 ASVs_taxonomy.tsv</code> |
+
+Nelle due tabelle ASV originali, gli ID compaiono nella prima colonna ma non hanno una propria etichetta nell'intestazione. La riga dei conteggi è quindi <code>ID, S1, S2</code>.
+
+Il report documenta **SILVA 138** e assegnazione a specie disattivata. Il rango più basso disponibile non è sempre il genere: <code>NA</code> indica un'assegnazione mancante per quel rango.
+
+## Leggere una percentuale di ritenzione
+
+Nel run preparato i conteggi sono:
+
+| Campione | <code>raw_reads</code> | <code>merged</code> | <code>nonchim</code> |
+|---|---:|---:|---:|
+| S1 | 146.658 | 125.561 | 116.023 |
+| S2 | 186.498 | 147.837 | 140.695 |
+
+**Ritenzione complessiva:** <code>100 × nonchim / raw_reads</code>.
+
+**Ritenzione dopo l'unione:** <code>100 × nonchim / merged</code>.
+
+Per S2 ottieni rispettivamente **75,4%** e **95,2%**. La prima include le perdite lungo il percorso del report; la seconda considera soltanto il passaggio dalle letture unite alle non chimeriche. Le percentuali stampate nel report sono riferite al conteggio iniziale.
+
+I conteggi FastQC dei file disponibili sono diversi: **148.934** e **189.638** reads per mate. Per le percentuali del run usa i suoi conteggi interni; i materiali disponibili non consentono di attribuire la differenza iniziale a un determinato filtro.
+
+## Collegare conteggi e tassonomia
+
+**Terminale Linux · cartella dei risultati AmpWrap.**
+
+~~~bash
+grep -w ASV_36 ASVs_counts.tsv ASVs_taxonomy.tsv
+~~~
+
+L'ID collega due informazioni diverse: quante reads sono state assegnate e quale tassonomia è stata assegnata alla variante. Per ASV_36 trovi **1.056** e **4** reads; il genere riportato è *Synechococcus CC9902*.
+
+La somma della tabella dei conteggi è **116.023 per S1** e **140.695 per S2**. La frazione di ASV_36 è quindi circa **0,91%** e **0,003%**. Questi sono valori relativi alla tabella di reads, non abbondanze cellulari assolute.
+
+Uno zero nei conteggi e un <code>NA</code> tassonomico non sono equivalenti. Prima di calcolare gli indici ecologici, occorre decidere anche come trattare le assegnazioni a organelli.
+
+## Metodi e documentazione
+
+Il comando AmpWrap dell'aula riproduce il lancio e copia output già calcolati nella cartella richiesta. Non esegue un nuovo run DADA2 e non è adatto a testare altri dataset o nuovi parametri. Il controllo FastQC/MultiQC viene invece eseguito sui FASTQ locali.
+
+Le cifre sopra provengono dai file in <code>short_test_output/results</code>. Per il programma completo e i suoi parametri, consulta la [documentazione ufficiale AmpWrap](https://github.com/LDoni/AmpWrap) e il [tutorial DADA2](https://benjjneb.github.io/dada2/tutorial.html). Il corso non richiede una nuova installazione durante la lezione.

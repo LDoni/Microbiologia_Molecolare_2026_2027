@@ -41,7 +41,7 @@ def main(argv: list[str] | None = None, command: str | None = None) -> int:
     command = command or sys.argv[0].split("/")[-1]
     try:
         ns = parser(command).parse_args(argv)
-        duration = float(os.environ.get("CLASSROOM_REPLAY_DURATION", "0"))
+        duration = float(os.environ.get("CLASSROOM_REPLAY_DURATION", "12"))
         if command == "iqtree2":
             replay("iqtree2", ns.s, ns.prefix, {"model": ns.m, "bootstrap": ns.B, "threads": ns.T}, duration)
         elif command == "run_gubbins.py":
@@ -52,7 +52,7 @@ def main(argv: list[str] | None = None, command: str | None = None) -> int:
         elif command == "spades.py": lab03_spades(ns.r1, ns.r2, ns.o, duration)
         else: lab03_quast(ns.contigs, ns.o, duration)
         return 0
-    except ValidationError as error:
+    except (ValidationError, ValueError, OSError) as error:
         print(f"{command}: error: {error}", file=sys.stderr)
         return 2
 

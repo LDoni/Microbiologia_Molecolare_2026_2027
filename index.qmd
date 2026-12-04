@@ -1,54 +1,78 @@
 ---
-pagetitle: "Microbiologia Molecolare"
+pagetitle: "Microbiologia Molecolare · Lezioni pratiche"
 page-layout: full
 title-block-style: none
 toc: false
 ---
 
-::::: {.course-home}
-
-:::: {.lang-block .lang-it}
-::: {.hero}
-[Anno accademico 2026/2027]{.course-context}
+<div class="course-home">
+<div class="hero">
+<p class="course-context">Anno accademico 2026/2027</p>
 
 # Microbiologia Molecolare
 
-[Inizia dalla lezione 1](lab-01-fastq-asv.qmd){.btn .course-start}
-:::
+Quattro lezioni pratiche per imparare a usare Linux e R, leggere dati microbiologici e sostenere una conclusione con le osservazioni.
 
-## Lezioni pratiche
+<p><a class="btn course-start" href="lab-01-fastq-asv.qmd">Inizia dalla lezione 1</a></p>
+</div>
 
-1. [**Linux e AmpWrap**](lab-01-fastq-asv.qmd)<br>
-   Usa i comandi base del terminale per lanciare AmpWrap in simulazione e leggere i risultati.
-2. [**R e biostatistica del microbioma atlantico**](lab-02-atlantic-microbiome.qmd)<br>
-   Impara i comandi base di R e usali per analizzare le comunità del dataset SEA4BLUE.
-3. [**Indagine genomica di un focolaio**](lab-03-interactive-investigation.qmd)<br>
-   Incrocia le distanze genomiche con il registro dei campioni e le testimonianze.
-4. [**Interazioni fago–ospite**](lab-04-virtual-experiment.qmd)<br>
-   Leggi una matrice di interazioni fago–ospite e discuti quali conclusioni ammettono i dati.
+## Da dove partiamo
 
-::::
+Non serve avere già usato Linux o R. Nelle prime due lezioni impari i comandi e li applichi subito ai file del corso. Nelle due successive riprendi gli stessi strumenti per confrontare genomi e interpretare interazioni tra fagi e batteri.
 
-:::: {.lang-block .lang-en}
-::: {.hero}
-[Academic year 2026/2027]{.course-context}
+Ogni lezione comincia con le idee biologiche che useremo, poi passa ai file e alle osservazioni. Le istruzioni si leggono nel browser; il lavoro si svolge nel terminale Linux e in RStudio. I programmi e i dati sono già disponibili sui PC.
 
-# Molecular Microbiology
+<div class="course-grid">
+<section class="course-card">
+<span class="card-number">LEZIONE 01</span>
+<h2>Linux e AmpWrap</h2>
+<p>Dal primo comando alle reads: impari a muoverti nelle cartelle, controlli i FASTQ e interpreti i risultati di un'analisi di metabarcoding.</p>
+<p><strong>Alla fine:</strong> sai trovare input e output, leggere un report e collegare conteggi e tassonomia.</p>
+<p><a href="lab-01-fastq-asv.qmd">Apri la lezione 1</a></p>
+</section>
+<section class="course-card">
+<span class="card-number">LEZIONE 02</span>
+<h2>R e il microbioma atlantico</h2>
+<p>Impari a scrivere uno script, importare una tabella e fare un grafico. Poi esplori le comunità microbiche del transetto SEA4BLUE.</p>
+<p><strong>Alla fine:</strong> sai distinguere composizione, diversità e risultati dei test statistici.</p>
+<p><a href="lab-02-atlantic-microbiome.qmd">Apri la lezione 2</a></p>
+</section>
+<section class="course-card">
+<span class="card-number">LEZIONE 03</span>
+<h2>Un'indagine con i genomi</h2>
+<p>Leggi il fascicolo di un ristorante, segui il percorso dalle reads ai contig e confronti isolati clinici, alimentari e ambientali.</p>
+<p><strong>Alla fine:</strong> sai interpretare metriche di assembly, distanze SNP e raggruppamenti filogenetici.</p>
+<p><a href="lab-03-interactive-investigation.qmd">Apri la lezione 3</a></p>
+</section>
+<section class="course-card">
+<span class="card-number">LEZIONE 04</span>
+<h2>Un fago per questo batterio?</h2>
+<p>Osservi le placche, lanci l'annotazione dei fagi dal terminale e leggi il referto. Poi confronti altri isolati e cerchi i sistemi di difesa nei loro genomi.</p>
+<p><strong>Alla fine:</strong> sai usare immagini, tabelle e referti per motivare una scelta e capire quali domande restano aperte.</p>
+<p><a href="lab-04-virtual-experiment.qmd">Apri la lezione 4</a></p>
+</section>
+</div>
 
-[Start class 1](lab-01-fastq-asv.qmd){.btn .course-start}
-:::
+<div class="course-checklist">
 
-## Practical classes
+## Come usare il materiale
 
-1. [**Linux and AmpWrap**](lab-01-fastq-asv.qmd)<br>
-   Use basic terminal commands to run the AmpWrap simulation and read its results.
-2. [**R and the Atlantic Microbiome**](lab-02-atlantic-microbiome.qmd)<br>
-   Learn basic R commands and use them to analyse the communities in the SEA4BLUE dataset.
-3. [**Genomic Outbreak Investigation**](lab-03-interactive-investigation.qmd)<br>
-   Compare genomic distances with the sample register and interviews.
-4. [**Phage–Host Interactions**](lab-04-virtual-experiment.qmd)<br>
-   Read a phage–host interaction matrix and discuss what the data support.
+1. Apri la lezione e la cartella del corso sul PC.
+2. Leggi la spiegazione, poi esegui il blocco nel programma indicato.
+3. Prova a modificare l'esempio e confronta il risultato con la previsione.
+4. Rispondi alle domande e apri le soluzioni dopo aver provato.
 
-::::
+Le risposte interattive danno un feedback immediato. Non richiedono un nome e non registrano punteggi. Per conservare il lavoro, salva script e appunti nella cartella locale <code>results/</code>.
 
-:::::
+</div>
+
+## Schede da tenere a portata di mano
+
+- [Linux: comandi, percorsi e messaggi di errore](bash.qmd).
+- [R e RStudio: oggetti, tabelle, script e grafici](intro-r.qmd).
+- [AmpWrap: flusso di analisi e file prodotti](ampwrap.qmd).
+- [Biostatistica: leggere grafici e test](biostatistica.qmd).
+
+[Programma, obiettivi e avvio della postazione](programma.qmd)
+
+</div>

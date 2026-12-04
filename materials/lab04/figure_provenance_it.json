@@ -1,0 +1,49 @@
+{
+  "description": "Provenienza figure LAB04 italiane e input locali. Nessun input scientifico modificato.",
+  "sources": [
+    {
+      "url": "https://zenodo.org/records/11061100",
+      "kind": "data",
+      "version": "2",
+      "license": "CC BY 4.0"
+    },
+    {
+      "url": "https://doi.org/10.1038/s41467-024-48675-6",
+      "kind": "interpretazione dei test"
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3486085/#T2",
+      "kind": "estratto tabella 2, DMS3 originale e JBD18; nessuna immagine copiata"
+    }
+  ],
+  "files": [
+    {
+      "path": "data-curation/lab04/lab04_host_range_verified.csv",
+      "sha256": "830cacac69b2f82cf9381a8cc3aba25078a8410f5b7fe4230692c8488f659397"
+    },
+    {
+      "path": "data-curation/lab04/derived/phage_genome_inventory.csv",
+      "sha256": "6aea442bb5c15da7c51d9a9b848518eb89f61ddfa3cd74c42831021ce9f06091"
+    },
+    {
+      "path": "data-curation/lab04/derived/two_phage_coverage.csv",
+      "sha256": "32f20e609bb787736ed2a1fd6cf02f12eb62dd206288a684b01f4cbb02c1613b"
+    },
+    {
+      "path": "figures/lab04/lab04_test_schema_it.svg",
+      "sha256": "19507306d42eb6268802bda5e93caed4d24a13d5d7537c137ccf22b8dd75ce40"
+    },
+    {
+      "path": "figures/lab04/lab04_crispr_schema_it.svg",
+      "sha256": "aed649636cca65f10fcf3da03ae326a23642eb2d742d9380421142b51709eeb6"
+    },
+    {
+      "path": "figures/lab04/lab04_matrice_it.svg",
+      "sha256": "266c54756ab86502bcc6026cda817f3d6ac0de667b7184a6bd3ad3b0ff4b9b37"
+    },
+    {
+      "path": "figures/lab04/lab04_genomi_it.svg",
+      "sha256": "8fe20c33fae7b5f68e519530f256ce2c2ad3436d1741cab2d7b40ec658e7e36e"
+    }
+  ]
+}

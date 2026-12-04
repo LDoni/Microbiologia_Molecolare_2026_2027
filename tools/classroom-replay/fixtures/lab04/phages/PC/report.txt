@@ -1,0 +1,7 @@
+Campione: PC
+Referto: annotazione funzionale del fago
+Funzioni riportate: struttura delle particelle; replicazione del DNA; lisi
+Modulo di lisogenia: non rilevato
+Annotazione principale: struttura replicazione e lisi
+Dettagli: annotation.tsv
+Riepilogo: referto_genomi.csv

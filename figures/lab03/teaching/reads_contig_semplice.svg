@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 580" role="img" aria-labelledby="title desc">
+<title id="title">Dalle reads a un contig</title>
+<desc id="desc">Tre letture di otto basi si sovrappongono per quattro basi e ricostruiscono una sequenza continua di sedici basi.</desc>
+<rect width="980" height="580" rx="20" fill="#f5f9fb"/>
+<style>text{font-family:Arial,sans-serif;fill:#173248}.base{font-family:monospace;font-size:23px;text-anchor:middle}.label{font-size:23px;font-weight:bold}.note{font-size:17px}</style>
+<text x="32" y="43" class="label" font-size="23" font-family="Arial, sans-serif" font-weight="bold" text-anchor="start" fill="#173248">Dalle reads a un contig</text>
+<text x="32" y="78" class="note" font-size="17" font-family="Arial, sans-serif" font-weight="normal" text-anchor="start" fill="#173248">Le sequenze sovrapposte aiutano a ricostruire una regione continua.</text>
+<text x="32" y="132" class="label" font-size="23" font-family="Arial, sans-serif" font-weight="bold" text-anchor="start" fill="#173248">1. Reads</text>
+<rect x="261" y="103" width="280" height="38" rx="6" fill="#bde7e8"/>
+<text x="280" y="130" class="base" font-size="23" font-family="monospace" font-weight="normal" text-anchor="middle" fill="#173248">A</text>
+<text x="315" y="130" class="base" font-size="23" font-family="monospace" font-weight="normal" text-anchor="middle" fill="#173248">C</text>
+<text x="350" y="130" class="base" font-size="23" font-family="monospace" font-weight="normal" text-anchor="middle" fill="#173248">G</text>
+<text x="385" y="130" class="base" font-size="23" font-family="monospace" font-weight="normal" text-anchor="middle" fill="#173248">T</text>
+<text x="420" y="130" class="base" font-size="23" font-family="monospace" font-weight="normal" text-anchor="middle" fill="#173248">T</text>
+<text x="455" y="130" class="base" font-size="23" font-family="monospace" font-weight="normal" text-anchor="middle" fill="#173248">A</text>
+<text x="490" y="130" class="base" font-size="23" font-family="monospace" font-weight="normal" text-anchor="middle" fill="#173248">G</text>
+<text x="525" y="130" class="base" font-size="23" font-family="monospace" font-weight="normal" text-anchor="middle" fill="#173248">C</text>
+<rect x="551" y="143" width="280" height="38" rx="6" fill="#ffdca4"/>
+<text x="570" y="170" class="base" font-size="23" font-family="monospace" font-weight="normal" text-anchor="middle" fill="#173248">T</text>
+<text x="605" y="170" class="base" font-size="23" font-family="monospace" font-weight="normal" text-anchor="middle" fill="#173248">A</text>
+<text x="640" y="170" class="base" font-size="23" font-family="monospace" font-weight="normal" text-anchor="middle" fill="#173248">G</text>
+<text x="675" y="170" class="base" font-size="23" font-family="monospace" font-weight="normal" text-anchor="middle" fill="#173248">C</text>
+<text x="710" y="170" class="base" font-size="23" font-family="monospace" font-weight="normal" text-anchor="middle" fill="#173248">C</text>
+<text x="745" y="170" class="base" font-size="23" font-family="monospace" font-weight="normal" text-anchor="middle" fill="#173248">G</text>
+<text x="780" y="170" class="base" font-size="23" font-family="monospace" font-weight="normal" text-anchor="middle" fill="#173248">A</text>
+<text x="815" y="170" class="base" font-size="23" font-family="monospace" font-weight="normal" text-anchor="middle" fill="#173248">T</text>
+<rect x="291" y="183" width="280" height="38" rx="6" fill="#d9d3f0"/>
+<text x="310" y="210" class="base" font-size="23" font-family="monospace" font-weight="normal" text-anchor="middle" fill="#173248">C</text>
+<text x="345" y="210" class="base" font-size="23" font-family="monospace" font-weight="normal" text-anchor="middle" fill="#173248">G</text>
+<text x="380" y="210" class="base" font-size="23" font-family="monospace" font-weight="normal" text-anchor="middle" fill="#173248">A</text>
+<text x="415" y="210" class="base" font-size="23" font-family="monospace" font-weight="normal" text-anchor="middle" fill="#173248">T</text>
+<text x="450" y="210" class="base" font-size="23" font-family="monospace" font-weight="normal" text-anchor="middle" fill="#173248">T</text>
+<text x="485" y="210" class="base" font-size="23" font-family="monospace" font-weight="normal" text-anchor="middle" fill="#173248">C</text>
+<text x="520" y="210" class="base" font-size="23" font-family="monospace" font-weight="normal" text-anchor="middle" fill="#173248">G</text>
+<text x="555" y="210" class="base" font-size="23" font-family="monospace" font-weight="normal" text-anchor="middle" fill="#173248">A</text>
+<text x="32" y="304" class="label" font-size="23" font-family="Arial, sans-serif" font-weight="bold" text-anchor="start" fill="#173248">2. Sovrapposizioni</text>
+<rect x="261" y="253" width="280" height="38" rx="6" fill="#bde7e8"/>
+<text x="280" y="280" class="base" font-size="23" font-family="monospace" font-weight="normal" text-anchor="middle" fill="#173248">A</text>
+<text x="315" y="280" class="base" font-size="23" font-family="monospace" font-weight="normal" text-anchor="middle" fill="#173248">C</text>
+<text x="350" y="280" class="base" font-size="23" font-family="monospace" font-weight="normal" text-anchor="middle" fill="#173248">G</text>
+<text x="385" y="280" class="base" font-size="23" font-family="monospace" font-weight="normal" text-anchor="middle" fill="#173248">T</text>
+<text x="420" y="280" class="base" font-size="23" font-family="monospace" font-weight="normal" text-anchor="middle" fill="#173248">T</text>
+<text x="455" y="280" class="base" font-size="23" font-family="monospace" font-weight="normal" text-anchor="middle" fill="#173248">A</text>
+<text x="490" y="280" class="base" font-size="23" font-family="monospace" font-weight="normal" text-anchor="middle" fill="#173248">G</text>
+<text x="525" y="280" class="base" font-size="23" font-family="monospace" font-weight="normal" text-anchor="middle" fill="#173248">C</text>
+<rect x="401" y="296" width="280" height="38" rx="6" fill="#ffdca4"/>
+<text x="420" y="323" class="base" font-size="23" font-family="monospace" font-weight="normal" text-anchor="middle" fill="#173248">T</text>
+<text x="455" y="323" class="base" font-size="23" font-family="monospace" font-weight="normal" text-anchor="middle" fill="#173248">A</text>
+<text x="490" y="323" class="base" font-size="23" font-family="monospace" font-weight="normal" text-anchor="middle" fill="#173248">G</text>
+<text x="525" y="323" class="base" font-size="23" font-family="monospace" font-weight="normal" text-anchor="middle" fill="#173248">C</text>
+<text x="560" y="323" class="base" font-size="23" font-family="monospace" font-weight="normal" text-anchor="middle" fill="#173248">C</text>
+<text x="595" y="323" class="base" font-size="23" font-family="monospace" font-weight="normal" text-anchor="middle" fill="#173248">G</text>
+<text x="630" y="323" class="base" font-size="23" font-family="monospace" font-weight="normal" text-anchor="middle" fill="#173248">A</text>
+<text x="665" y="323" class="base" font-size="23" font-family="monospace" font-weight="normal" text-anchor="middle" fill="#173248">T</text>
+<rect x="541" y="339" width="280" height="38" rx="6" fill="#d9d3f0"/>
+<text x="560" y="366" class="base" font-size="23" font-family="monospace" font-weight="normal" text-anchor="middle" fill="#173248">C</text>
+<text x="595" y="366" class="base" font-size="23" font-family="monospace" font-weight="normal" text-anchor="middle" fill="#173248">G</text>
+<text x="630" y="366" class="base" font-size="23" font-family="monospace" font-weight="normal" text-anchor="middle" fill="#173248">A</text>
+<text x="665" y="366" class="base" font-size="23" font-family="monospace" font-weight="normal" text-anchor="middle" fill="#173248">T</text>
+<text x="700" y="366" class="base" font-size="23" font-family="monospace" font-weight="normal" text-anchor="middle" fill="#173248">T</text>
+<text x="735" y="366" class="base" font-size="23" font-family="monospace" font-weight="normal" text-anchor="middle" fill="#173248">C</text>
+<text x="770" y="366" class="base" font-size="23" font-family="monospace" font-weight="normal" text-anchor="middle" fill="#173248">G</text>
+<text x="805" y="366" class="base" font-size="23" font-family="monospace" font-weight="normal" text-anchor="middle" fill="#173248">A</text>
+<text x="32" y="462" class="label" font-size="23" font-family="Arial, sans-serif" font-weight="bold" text-anchor="start" fill="#173248">3. Contig</text>
+<rect x="261" y="435" width="560" height="38" rx="6" fill="#a9d8cd"/>
+<text x="280" y="462" class="base" font-size="23" font-family="monospace" font-weight="normal" text-anchor="middle" fill="#173248">A</text>
+<text x="315" y="462" class="base" font-size="23" font-family="monospace" font-weight="normal" text-anchor="middle" fill="#173248">C</text>
+<text x="350" y="462" class="base" font-size="23" font-family="monospace" font-weight="normal" text-anchor="middle" fill="#173248">G</text>
+<text x="385" y="462" class="base" font-size="23" font-family="monospace" font-weight="normal" text-anchor="middle" fill="#173248">T</text>
+<text x="420" y="462" class="base" font-size="23" font-family="monospace" font-weight="normal" text-anchor="middle" fill="#173248">T</text>
+<text x="455" y="462" class="base" font-size="23" font-family="monospace" font-weight="normal" text-anchor="middle" fill="#173248">A</text>
+<text x="490" y="462" class="base" font-size="23" font-family="monospace" font-weight="normal" text-anchor="middle" fill="#173248">G</text>
+<text x="525" y="462" class="base" font-size="23" font-family="monospace" font-weight="normal" text-anchor="middle" fill="#173248">C</text>
+<text x="560" y="462" class="base" font-size="23" font-family="monospace" font-weight="normal" text-anchor="middle" fill="#173248">C</text>
+<text x="595" y="462" class="base" font-size="23" font-family="monospace" font-weight="normal" text-anchor="middle" fill="#173248">G</text>
+<text x="630" y="462" class="base" font-size="23" font-family="monospace" font-weight="normal" text-anchor="middle" fill="#173248">A</text>
+<text x="665" y="462" class="base" font-size="23" font-family="monospace" font-weight="normal" text-anchor="middle" fill="#173248">T</text>
+<text x="700" y="462" class="base" font-size="23" font-family="monospace" font-weight="normal" text-anchor="middle" fill="#173248">T</text>
+<text x="735" y="462" class="base" font-size="23" font-family="monospace" font-weight="normal" text-anchor="middle" fill="#173248">C</text>
+<text x="770" y="462" class="base" font-size="23" font-family="monospace" font-weight="normal" text-anchor="middle" fill="#173248">G</text>
+<text x="805" y="462" class="base" font-size="23" font-family="monospace" font-weight="normal" text-anchor="middle" fill="#173248">A</text>
+<text x="32" y="527" class="note" font-size="17" font-family="Arial, sans-serif" font-weight="normal" text-anchor="start" fill="#173248">Qui bastano tre frammenti. Nei dati reali, ripetizioni e regioni poco coperte</text>
+<text x="32" y="552" class="note" font-size="17" font-family="Arial, sans-serif" font-weight="normal" text-anchor="start" fill="#173248">possono lasciare l'assembly suddiviso in più contig. Schema, non dati del caso.</text>
+</svg>

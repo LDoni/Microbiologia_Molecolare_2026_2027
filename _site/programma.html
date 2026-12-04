@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Programma e obiettivi – Molecular Microbiology 2026/2027</title>
+<title>Programma e avvio – Microbiologia Molecolare 2026/2027</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -25,6 +25,41 @@ ul.task-list li input[type="checkbox"] {
   width: 0.8em;
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
 </style>
 
@@ -87,7 +122,7 @@ ul.task-list li input[type="checkbox"] {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
-    <span class="navbar-title">Molecular Microbiology</span>
+    <span class="navbar-title">Microbiologia Molecolare</span>
     </a>
   </div>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Attiva/disattiva la navigazione" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
@@ -96,32 +131,55 @@ ul.task-list li input[type="checkbox"] {
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-practical-classes" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Practical Classes</span>
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-lezioni-pratiche" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Lezioni pratiche</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-practical-classes">
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-lezioni-pratiche">
         <li>
     <a class="dropdown-item" href="./lab-01-fastq-asv.html">
- <span class="dropdown-text">LAB 01 · Linux and AmpWrap</span></a>
+ <span class="dropdown-text">LAB 01 · Linux e AmpWrap</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./lab-02-atlantic-microbiome.html">
- <span class="dropdown-text">LAB 02 · R and the Atlantic Microbiome</span></a>
+ <span class="dropdown-text">LAB 02 · R e SEA4BLUE</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./lab-03-interactive-investigation.html">
- <span class="dropdown-text">LAB 03 · Genomic Outbreak Investigation</span></a>
+ <span class="dropdown-text">LAB 03 · Un’indagine con i genomi</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./lab-04-virtual-experiment.html">
- <span class="dropdown-text">LAB 04 · Phage–Host Interactions</span></a>
+ <span class="dropdown-text">LAB 04 · Fagi e CRISPR</span></a>
   </li>  
     </ul>
   </li>
   <li class="nav-item">
     <a class="nav-link active" href="./programma.html" aria-current="page">
-<span class="menu-text">Course overview</span></a>
+<span class="menu-text">Programma e avvio</span></a>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-schede-rapide" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Schede rapide</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-schede-rapide">
+        <li>
+    <a class="dropdown-item" href="./bash.html">
+ <span class="dropdown-text">Linux</span></a>
+  </li>
+        <li>
+    <a class="dropdown-item" href="./intro-r.html">
+ <span class="dropdown-text">R e RStudio</span></a>
+  </li>
+        <li>
+    <a class="dropdown-item" href="./ampwrap.html">
+ <span class="dropdown-text">AmpWrap e file di output</span></a>
+  </li>
+        <li>
+    <a class="dropdown-item" href="./biostatistica.html">
+ <span class="dropdown-text">Interpretare le analisi in R</span></a>
   </li>  
+    </ul>
+  </li>
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
@@ -134,7 +192,22 @@ ul.task-list li input[type="checkbox"] {
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
 <!-- sidebar -->
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Sezione">
-    
+    <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">In questa pagina</h2>
+
+  <ul>
+  <li><a href="#le-quattro-lezioni" id="toc-le-quattro-lezioni" class="nav-link active" data-scroll-target="#le-quattro-lezioni">Le quattro lezioni</a></li>
+  <li><a href="#prima-della-lezione" id="toc-prima-della-lezione" class="nav-link" data-scroll-target="#prima-della-lezione">Prima della lezione</a></li>
+  <li><a href="#in-quale-programma-devo-scrivere" id="toc-in-quale-programma-devo-scrivere" class="nav-link" data-scroll-target="#in-quale-programma-devo-scrivere">In quale programma devo scrivere?</a></li>
+  <li><a href="#avvio-quotidiano" id="toc-avvio-quotidiano" class="nav-link" data-scroll-target="#avvio-quotidiano">Avvio quotidiano</a>
+  <ul class="collapse">
+  <li><a href="#per-linux-e-i-programmi-da-terminale" id="toc-per-linux-e-i-programmi-da-terminale" class="nav-link" data-scroll-target="#per-linux-e-i-programmi-da-terminale">Per Linux e i programmi da terminale</a></li>
+  <li><a href="#per-rstudio" id="toc-per-rstudio" class="nav-link" data-scroll-target="#per-rstudio">Per RStudio</a></li>
+  </ul></li>
+  <li><a href="#come-lavoreremo" id="toc-come-lavoreremo" class="nav-link" data-scroll-target="#come-lavoreremo">Come lavoreremo</a></li>
+  <li><a href="#che-cosa-dovresti-saper-fare-alla-fine" id="toc-che-cosa-dovresti-saper-fare-alla-fine" class="nav-link" data-scroll-target="#che-cosa-dovresti-saper-fare-alla-fine">Che cosa dovresti saper fare alla fine</a></li>
+  </ul>
+<div class="toc-actions"><ul><li><a href="https://github.com/LDoni/Microbiologia_Molecolare_2026_2027/blob/main/programma.qmd" class="toc-action"><i class="bi bi-github"></i>Mostra il codice</a></li><li><a href="https://github.com/LDoni/Microbiologia_Molecolare_2026_2027/issues/new" class="toc-action"><i class="bi empty"></i>Segnala un problema</a></li></ul></div></nav>
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
@@ -145,7 +218,7 @@ ul.task-list li input[type="checkbox"] {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title">Programma e obiettivi</h1>
+<h1 class="title">Programma e avvio</h1>
 </div>
 
 
@@ -162,186 +235,151 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<div class="lang-block lang-it">
-<section id="obiettivi-formativi" class="level2">
-<h2 class="anchored" data-anchor-id="obiettivi-formativi">Obiettivi formativi</h2>
-<p>Al termine delle quattro lezioni pratiche sarete in grado di:</p>
-<ul>
-<li>descrivere il flusso dal campionamento alla tabella di ASV;</li>
-<li>riconoscere i principali rischi sperimentali e bioinformatici;</li>
-<li>orientarvi nel terminale e negli output di AmpWrap;</li>
-<li>importare e ispezionare un oggetto <code>phyloseq</code>;</li>
-<li>scegliere una trasformazione coerente con la domanda;</li>
-<li>interpretare diversità alfa e beta, PCoA e PERMANOVA;</li>
-<li>confrontare dati genomici ed epidemiologici in un’indagine di focolaio;</li>
-<li>leggere una matrice di interazioni fago–ospite.</li>
-</ul>
-</section>
-<section id="le-quattro-lezioni-pratiche" class="level2">
-<h2 class="anchored" data-anchor-id="le-quattro-lezioni-pratiche">Le quattro lezioni pratiche</h2>
+<section id="le-quattro-lezioni" class="level2">
+<h2 class="anchored" data-anchor-id="le-quattro-lezioni">Le quattro lezioni</h2>
+<p>Il percorso pratico comprende <strong>quattro incontri</strong>, all’interno del corso di 24 incontri. Ogni lezione si apre con un’introduzione alla domanda biologica, ai file e agli strumenti che useremo. Le prime due introducono Linux e R da zero; le successive li riutilizzano su domande microbiologiche diverse.</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
-<th>Giorno</th>
-<th style="text-align: right;">Durata</th>
-<th>Attività</th>
+<th>Lezione</th>
+<th>Strumenti</th>
+<th>Domanda</th>
+<th>Prodotto finale</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
 <td><a href="./lab-01-fastq-asv.html">1. Linux e AmpWrap</a></td>
-<td style="text-align: right;">150 min</td>
-<td>Comandi base del terminale, controllo qualità con FastQC e MultiQC, simulazione AmpWrap e lettura degli output.</td>
+<td>Terminale Linux, FastQC, MultiQC, interfaccia AmpWrap d’aula</td>
+<td>Come passiamo dalle reads a conteggi e tassonomia?</td>
+<td>Scheda QC, percentuali e confronto di ASV</td>
 </tr>
 <tr class="even">
-<td><a href="./lab-02-atlantic-microbiome.html">2. R e biostatistica del microbioma atlantico</a></td>
-<td style="text-align: right;">150 min</td>
-<td>Basi di R applicate ai dati atlantici, diversità microbica, PCoA e PERMANOVA.</td>
+<td><a href="./lab-02-atlantic-microbiome.html">2. R e SEA4BLUE</a></td>
+<td>RStudio e dati SEA4BLUE</td>
+<td>Le comunità cambiano lungo il transetto?</td>
+<td>Script, grafici e interpretazione dei test</td>
 </tr>
 <tr class="odd">
-<td><a href="./lab-03-interactive-investigation.html">3. Indagine genomica di un focolaio</a></td>
-<td style="text-align: right;">150 min</td>
-<td>Confronto tra isolati e valutazione delle ipotesi usando distanze genomiche e dati epidemiologici.</td>
+<td><a href="./lab-03-interactive-investigation.html">3. Un’indagine con i genomi</a></td>
+<td>Terminale, report di assembly, R e figure</td>
+<td>Quali isolati sono più compatibili con il gruppo clinico?</td>
+<td>Tabella di confronti e rapporto motivato</td>
 </tr>
 <tr class="even">
-<td><a href="./lab-04-virtual-experiment.html">4. Interazioni fago–ospite</a></td>
-<td style="text-align: right;">150 min</td>
-<td>Lettura della matrice di interazioni fago–ospite e interpretazione dei risultati sperimentali.</td>
+<td><a href="./lab-04-virtual-experiment.html">4. Un fago per questo batterio?</a></td>
+<td>Immagini, terminale Linux, annotazione e RStudio</td>
+<td>Il candidato scelto dà lo stesso esito su tutti gli isolati?</td>
+<td>Referti, grafici e scheda del caso</td>
 </tr>
 </tbody>
 </table>
 </section>
-</div>
-<div class="lang-block lang-en">
-<section id="learning-goals" class="level2">
-<h2 class="anchored" data-anchor-id="learning-goals">Learning goals</h2>
-<p>By the end of the four practical classes you should be able to:</p>
+<section id="prima-della-lezione" class="level2">
+<h2 class="anchored" data-anchor-id="prima-della-lezione">Prima della lezione</h2>
+<p>Sui PC sono già presenti la cartella del corso, l’ambiente <code>micromol-aula</code> e RStudio. I dataset e i programmi necessari sono disponibili localmente.</p>
+<p>Sul tuo PC devi trovare:</p>
 <ul>
-<li>describe the flow from sampling to an ASV table;</li>
-<li>recognize the main experimental and bioinformatic risks;</li>
-<li>navigate the terminal and read AmpWrap outputs;</li>
-<li>import and inspect a <code>phyloseq</code> object;</li>
-<li>choose a transformation that matches the question;</li>
-<li>interpret alpha and beta diversity, PCoA and PERMANOVA;</li>
-<li>compare genomic and epidemiological data in an outbreak investigation;</li>
-<li>read a phage–host interaction matrix.</li>
+<li>la cartella del corso, solitamente chiamata <code>Microbiologia_Molecolare_2026_2027</code>;</li>
+<li>il file <code>Microbiologia_Molecolare.Rproj</code> nella cartella principale;</li>
+<li>un terminale Linux e RStudio;</li>
+<li>il collegamento al sito delle lezioni.</li>
 </ul>
+<p>Se manca uno di questi elementi, segnala il problema all’inizio: non serve cercare un altro dataset o avviare un’installazione.</p>
 </section>
-<section id="the-four-practical-classes" class="level2">
-<h2 class="anchored" data-anchor-id="the-four-practical-classes">The four practical classes</h2>
+<section id="in-quale-programma-devo-scrivere" class="level2">
+<h2 class="anchored" data-anchor-id="in-quale-programma-devo-scrivere">In quale programma devo scrivere?</h2>
 <table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
 <thead>
 <tr class="header">
-<th>Day</th>
-<th style="text-align: right;">Duration</th>
-<th>Activities</th>
+<th>Ambiente</th>
+<th>A che cosa serve</th>
+<th>Esempio</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><a href="./lab-01-fastq-asv.html">1. Linux and AmpWrap</a></td>
-<td style="text-align: right;">150 min</td>
-<td>Basic terminal commands, quality checks with FastQC and MultiQC, and running the AmpWrap simulation to read its outputs.</td>
+<td>Browser</td>
+<td>Leggere istruzioni, figure, report HTML e feedback</td>
+<td>Aprire la pagina del laboratorio</td>
 </tr>
 <tr class="even">
-<td><a href="./lab-02-atlantic-microbiome.html">2. R and the Atlantic Microbiome</a></td>
-<td style="text-align: right;">150 min</td>
-<td>R basics applied to Atlantic microbiome data, microbial diversity, PCoA and PERMANOVA.</td>
+<td>Gestore file</td>
+<td>Trovare cartelle, aprire script e report</td>
+<td>Entrare in <code>results/lab01/</code></td>
 </tr>
 <tr class="odd">
-<td><a href="./lab-03-interactive-investigation.html">3. Genomic Outbreak Investigation</a></td>
-<td style="text-align: right;">150 min</td>
-<td>Comparing isolates and evaluating hypotheses using genomic distances and epidemiological data.</td>
+<td>Terminale Linux</td>
+<td>Muoversi nelle cartelle e avviare programmi</td>
+<td><code>ls</code>, <code>fastqc</code>, <code>ampwrap</code></td>
 </tr>
 <tr class="even">
-<td><a href="./lab-04-virtual-experiment.html">4. Phage–Host Interactions</a></td>
-<td style="text-align: right;">150 min</td>
-<td>Reading a phage–host interaction matrix and interpreting the experimental results.</td>
+<td>Script in RStudio</td>
+<td>Scrivere e conservare i comandi R</td>
+<td><code>campioni &lt;- read.csv(…)</code></td>
+</tr>
+<tr class="odd">
+<td>Console R</td>
+<td>Vedere l’esecuzione e i risultati</td>
+<td><code>head(campioni)</code></td>
 </tr>
 </tbody>
 </table>
+<p>Non copiare il simbolo del prompt, come <code>$</code> o <code>&gt;</code>. I blocchi delle lezioni contengono già soltanto ciò che devi eseguire.</p>
 </section>
-</div>
+<section id="avvio-quotidiano" class="level2">
+<h2 class="anchored" data-anchor-id="avvio-quotidiano">Avvio quotidiano</h2>
+<section id="per-linux-e-i-programmi-da-terminale" class="level3">
+<h3 class="anchored" data-anchor-id="per-linux-e-i-programmi-da-terminale">Per Linux e i programmi da terminale</h3>
+<p>Apri il terminale dalla cartella del corso e scrivi:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> activate micromol-aula</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="bu">source</span> tools/classroom-replay/activate.sh</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="bu">pwd</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Questa operazione va ripetuta quando apri un nuovo terminale. <code>pwd</code> deve indicare la cartella del corso. Nella lezione 1 vedrai in dettaglio che cosa fanno questi comandi.</p>
+</section>
+<section id="per-rstudio" class="level3">
+<h3 class="anchored" data-anchor-id="per-rstudio">Per RStudio</h3>
+<p>Dal terminale con l’ambiente attivo:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/start-rstudio.sh</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Lo script apre RStudio con l’R dell’ambiente attivo. Il progetto tiene i percorsi relativi alla cartella principale. Nella Console di R controlla:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">getwd</span>()</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">file.exists</span>(<span class="st">"Microbiologia_Molecolare.Rproj"</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Il secondo risultato deve essere <code>TRUE</code>. Non aprire per queste lezioni il vecchio progetto annidato nella cartella SEA4BLUE: useremo sempre quello principale.</p>
+</section>
+</section>
+<section id="come-lavoreremo" class="level2">
+<h2 class="anchored" data-anchor-id="come-lavoreremo">Come lavoreremo</h2>
+<p>La lezione alterna spiegazione, esempio guidato, prova autonoma e confronto. Se lavorate in coppia, cambiate chi usa tastiera e mouse. Prima di aprire una soluzione, scrivete una previsione o una spiegazione: anche un errore può far emergere quale passaggio non era chiaro.</p>
+<p>Le attività seguono l’ordine della pagina. Gli approfondimenti segnalati come facoltativi non servono per concludere il percorso principale.</p>
+<p>Salva i tuoi file sotto <code>results/lab01/</code>, <code>results/lab02/</code>, <code>results/lab03/</code> o <code>results/lab04/</code>. I dataset originali devono restare disponibili per ripetere l’attività.</p>
+</section>
+<section id="che-cosa-dovresti-saper-fare-alla-fine" class="level2">
+<h2 class="anchored" data-anchor-id="che-cosa-dovresti-saper-fare-alla-fine">Che cosa dovresti saper fare alla fine</h2>
+<ul>
+<li>Individuare un file e spiegare la differenza tra un comando, un’opzione e un argomento.</li>
+<li>Riconoscere FASTQ, FASTA e tabelle di conteggi.</li>
+<li>Avviare un programma con input e output definiti e ritrovare i risultati.</li>
+<li>Aprire uno script R, importare una tabella e modificare una selezione o un grafico.</li>
+<li>Interpretare una percentuale conoscendone il denominatore.</li>
+<li>Collegare una conclusione alle osservazioni che la sostengono, indicando ciò che resta da verificare.</li>
+</ul>
 
 
+</section>
 
 </main> <!-- /main -->
-<div class="lang-switch" role="group" aria-label="Lingua / Language">
-  <button class="lang-toggle is-active" type="button" data-lang="it" aria-label="Italiano" aria-pressed="true">IT</button>
-  <button class="lang-toggle" type="button" data-lang="en" aria-label="English" aria-pressed="false">EN</button>
-</div>
-
+<!-- Italian classroom edition. Existing translated resources remain in source history. -->
 <script>
-document.addEventListener("DOMContentLoaded", () => {
-  const root = document.documentElement;
-  const switcher = document.querySelector(".lang-switch");
-  document.querySelector(".quarto-navbar-tools")?.append(switcher);
-  const buttons = Array.from(switcher.querySelectorAll(".lang-toggle"));
-  if (!buttons.length) return;
-
-  const stored = localStorage.getItem("molecular-microbiology-lang");
-
-  function setLang(lang) {
-    root.classList.remove("lang-it", "lang-en");
-    root.classList.add(`lang-${lang}`);
-    root.lang = lang;
-    localStorage.setItem("molecular-microbiology-lang", lang);
-    buttons.forEach((button) => {
-      const active = button.dataset.lang === lang;
-      button.classList.toggle("is-active", active);
-      button.setAttribute("aria-pressed", String(active));
-    });
-  }
-
-  setLang(stored === "en" ? "en" : "it");
-
-  buttons.forEach((button) => {
-    button.addEventListener("click", () => setLang(button.dataset.lang));
-  });
-});
+document.documentElement.classList.remove('lang-en');
+document.documentElement.classList.add('lang-it');
+document.documentElement.lang = 'it';
 </script>
 <script src="lab-components.js" defer=""></script>
-<script>
-(function () {
-  "use strict";
-  const translations = {
-    "Practical Classes": ["Lezioni pratiche", "Practical Classes"],
-    "Course overview": ["Programma del corso", "Course overview"],
-    "LAB 01 · Linux and AmpWrap": ["LAB 01 · Linux e AmpWrap", "LAB 01 · Linux and AmpWrap"],
-    "LAB 02 · R and the Atlantic Microbiome": ["LAB 02 · R e biostatistica del microbioma atlantico", "LAB 02 · R and the Atlantic Microbiome"],
-    "LAB 03 · Genomic Outbreak Investigation": ["LAB 03 · Indagine genomica di un focolaio", "LAB 03 · Genomic Outbreak Investigation"],
-    "LAB 04 · Phage–Host Interactions": ["LAB 04 · Interazioni fago–ospite", "LAB 04 · Phage–Host Interactions"]
-  };
-  function localize() {
-    const index = document.documentElement.classList.contains("lang-en") ? 1 : 0;
-    const brand = document.querySelector(".navbar-title");
-    if (brand) brand.textContent = ["Microbiologia Molecolare", "Molecular Microbiology"][index];
-    document.querySelectorAll(".navbar a.nav-link, .navbar .dropdown-item").forEach(function (el) {
-      const labelNode = el.querySelector(".menu-text") || el;
-      const label = el.dataset.mmNavKey || labelNode.textContent.trim();
-      let key = label;
-      if (!translations[key]) {
-        key = Object.keys(translations).find(k => translations[k].includes(label));
-      }
-      if (!key) return;
-      el.dataset.mmNavKey = key;
-      if (labelNode !== el) {
-        labelNode.textContent = translations[key][index];
-      } else {
-        const text = Array.from(el.childNodes).find(n => n.nodeType === Node.TEXT_NODE && n.textContent.trim());
-        if (text) text.textContent = " " + translations[key][index] + " ";
-      }
-    });
-  }
-  document.addEventListener("DOMContentLoaded", function () {
-    localize();
-    new MutationObserver(localize).observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ["class"]
-    });
-  });
-})();
-</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
@@ -822,11 +860,11 @@ document.addEventListener("DOMContentLoaded", () => {
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>Molecular Microbiology · 2026/2027</p>
+<p>Microbiologia Molecolare · 2026/2027</p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;
-    <div class="toc-actions"><ul><li><a href="https://github.com/LDoni/Microbiologia_Molecolare_2026_2027/blob/main/programma.qmd" class="toc-action"><i class="bi bi-github"></i>Mostra il codice</a></li><li><a href="https://github.com/LDoni/Microbiologia_Molecolare_2026_2027/issues/new" class="toc-action"><i class="bi empty"></i>Segnala un problema</a></li></ul></div></div>
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/LDoni/Microbiologia_Molecolare_2026_2027/blob/main/programma.qmd" class="toc-action"><i class="bi bi-github"></i>Mostra il codice</a></li><li><a href="https://github.com/LDoni/Microbiologia_Molecolare_2026_2027/issues/new" class="toc-action"><i class="bi empty"></i>Segnala un problema</a></li></ul></div></div>
     <div class="nav-footer-right">
       <ul class="footer-items list-unstyled">
     <li class="nav-item compact">

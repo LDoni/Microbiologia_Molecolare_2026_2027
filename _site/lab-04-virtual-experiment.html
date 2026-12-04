@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>Interazioni fago–ospite – Molecular Microbiology 2026/2027</title>
+<title>Un fago per questo batterio? – Microbiologia Molecolare 2026/2027</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -25,6 +25,41 @@ ul.task-list li input[type="checkbox"] {
   width: 0.8em;
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
 </style>
 
@@ -87,7 +122,7 @@ ul.task-list li input[type="checkbox"] {
       <div class="navbar-container container-fluid">
       <div class="navbar-brand-container mx-auto">
     <a class="navbar-brand" href="./index.html">
-    <span class="navbar-title">Molecular Microbiology</span>
+    <span class="navbar-title">Microbiologia Molecolare</span>
     </a>
   </div>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Attiva/disattiva la navigazione" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
@@ -96,32 +131,55 @@ ul.task-list li input[type="checkbox"] {
           <div class="collapse navbar-collapse" id="navbarCollapse">
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-practical-classes" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Practical Classes</span>
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-lezioni-pratiche" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Lezioni pratiche</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-practical-classes">
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-lezioni-pratiche">
         <li>
     <a class="dropdown-item" href="./lab-01-fastq-asv.html">
- <span class="dropdown-text">LAB 01 · Linux and AmpWrap</span></a>
+ <span class="dropdown-text">LAB 01 · Linux e AmpWrap</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./lab-02-atlantic-microbiome.html">
- <span class="dropdown-text">LAB 02 · R and the Atlantic Microbiome</span></a>
+ <span class="dropdown-text">LAB 02 · R e SEA4BLUE</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./lab-03-interactive-investigation.html">
- <span class="dropdown-text">LAB 03 · Genomic Outbreak Investigation</span></a>
+ <span class="dropdown-text">LAB 03 · Un’indagine con i genomi</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./lab-04-virtual-experiment.html">
- <span class="dropdown-text">LAB 04 · Phage–Host Interactions</span></a>
+ <span class="dropdown-text">LAB 04 · Fagi e CRISPR</span></a>
   </li>  
     </ul>
   </li>
   <li class="nav-item">
     <a class="nav-link" href="./programma.html">
-<span class="menu-text">Course overview</span></a>
+<span class="menu-text">Programma e avvio</span></a>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-schede-rapide" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Schede rapide</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-schede-rapide">
+        <li>
+    <a class="dropdown-item" href="./bash.html">
+ <span class="dropdown-text">Linux</span></a>
+  </li>
+        <li>
+    <a class="dropdown-item" href="./intro-r.html">
+ <span class="dropdown-text">R e RStudio</span></a>
+  </li>
+        <li>
+    <a class="dropdown-item" href="./ampwrap.html">
+ <span class="dropdown-text">AmpWrap e file di output</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="./biostatistica.html">
+ <span class="dropdown-text">Interpretare le analisi in R</span></a>
+  </li>
+    </ul>
+  </li>
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
@@ -143,246 +201,370 @@ ul.task-list li input[type="checkbox"] {
 
 
 
-<section id="interazioni-fagoospitephagehost-interactions" class="level1">
-<h1><span class="lang-it">Interazioni fago–ospite</span><span class="lang-en">Phage–Host Interactions</span></h1>
-<p>
-<span class="lang-it">Giorno 4 · 150 minuti. Clicca le figure per ingrandirle.</span><span class="lang-en">Day 4 · 150 minutes. Click figures to enlarge.</span>
+<h1 id="un-fago-per-questo-batterio">Un fago per questo batterio?</h1>
+<p class="lesson-kicker">
+Lezione 4 · Placche, genomi e difese batteriche
 </p>
-<p>
-<span class="lang-it">Prima volta con RStudio? Aprilo sulla cartella del corso. Seleziona la scheda <strong>Console</strong>, incolla il primo blocco di codice e premi Invio. Il simbolo <code>&gt;</code> indica che R è pronto. Se compare <code>+</code>, premi Esc e incolla il blocco completo. Esegui i blocchi in ordine nella stessa sessione: <code>&lt;-</code> salva un risultato con un nome che userai nelle missioni successive. Le figure appaiono nella scheda <strong>Plots</strong>.</span><span class="lang-en">First time with RStudio? Open it in the course folder. Select <strong>Console</strong>, paste the first code block and press Enter. The <code>&gt;</code> prompt means R is ready. If you see <code>+</code>, press Esc and paste the complete block. Run the blocks in order in the same session: <code>&lt;-</code> stores a result under a name you will use later. Figures appear in the <strong>Plots</strong> tab.</span>
-</p>
-<div data-investigation="04">
-<details class="mission-card" data-evidence="0" open="">
-<summary>
-<span class="lang-it">1. Evidenza sperimentale</span><span class="lang-en">1. Experimental evidence</span><span class="mission-duration">20 min</span>
-</summary>
-<div class="mission-body">
-<p>
-<span class="lang-it">Obiettivo: distinguere test positivo, negativo e non effettuato. Ispeziona righe, colonne e legenda della matrice.</span><span class="lang-en">Objective: distinguish positive, negative and untested observations. Inspect matrix rows, columns and legend.</span>
-</p>
-<code class="lesson-file">data-curation/lab04/lab04_host_range_verified.csv</code>
-<p class="mm-decision-task" data-mm-revision="1">
-<strong><span class="lang-it">Da verificare:</span><span class="lang-en">Your task:</span></strong> <span class="lang-it">Distingui il subset 8×8 completo dalla matrice originale, in cui alcune coppie non sono state testate. Scrivi perché una cella non testata non può diventare uno zero.</span><span class="lang-en">Distinguish the fully observed 8×8 subset from the larger original matrix, which contains untested pairs. Explain why missing observations cannot be coded as negative.</span>
-</p>
-</div>
-</details>
-<details class="mission-card" data-evidence="1">
-<summary>
-<span class="lang-it">2. Analisi in RStudio</span><span class="lang-en">2. RStudio analysis</span><span class="mission-duration">35 min</span>
-</summary>
-<div class="mission-body">
-<p>
-<span class="lang-it">In RStudio, imposta la root del progetto come working directory. Esegui il codice e interpreta i conteggi; i missing non sono zeri.</span><span class="lang-en">In RStudio set the project root as working directory. Run the code and interpret counts; missing values are not zeros.</span>
-</p>
-<pre><code>x &lt;- read.csv("data-curation/lab04/lab04_host_range_verified.csv", check.names=FALSE)
-m &lt;- as.matrix(x[-1])
-sum(m == 1, na.rm=TRUE)
-sum(m == 0, na.rm=TRUE)
-sum(is.na(m))
-heatmap(m, Rowv=NA, Colv=NA, scale="none", labRow=x$host_id)
-</code></pre>
-<p class="lesson-guide">
-<a class="lang-it" href="intro-r.html#r-rstudio-console-e-script-r-rstudio-the-console-and-scripts" target="_blank" rel="noopener">Guida RStudio · usare la Console</a><a class="lang-en" href="intro-r.html#r-rstudio-console-e-script-r-rstudio-the-console-and-scripts" target="_blank" rel="noopener">RStudio guide · using the Console</a>
-</p>
-<a target="_blank" href="figures/lab04/lab04_interaction_heatmap.svg"><img src="figures/lab04/lab04_interaction_heatmap.svg" alt="Observed host–phage interactions / Interazioni osservate"></a>
-<pre><code>round(100 * sum(m == 1, na.rm=TRUE) / sum(!is.na(m)), 2)
-pairs &lt;- combn(colnames(m), 2, simplify=FALSE)
-coverage &lt;- vapply(pairs, function(p) {
-  sum(rowSums(m[, p, drop=FALSE] == 1, na.rm=TRUE) &gt; 0)
-}, integer(1))
-max(coverage)
-vapply(pairs[coverage == max(coverage)], paste, character(1), collapse=" + ")</code></pre>
-<p class="mm-decision-task" data-mm-revision="1">
-<strong><span class="lang-it">Da verificare:</span><span class="lang-en">Your task:</span></strong> <span class="lang-it">Calcola la percentuale di interazioni positive e identifica una coppia di fagi con copertura massima. Registra quanti isolati rimangono scoperti.</span><span class="lang-en">Calculate the positive-interaction percentage and identify a maximum-coverage phage pair. Record how many isolates remain uncovered.</span>
-</p>
-</div>
-</details>
-<details class="mission-card" data-evidence="2">
-<summary>
-<span class="lang-it">3. Copertura e genomi</span><span class="lang-en">3. Coverage and genomes</span><span class="mission-duration">30 min</span>
-</summary>
-<div class="mission-body">
-<p>
-<span class="lang-it">Confronta la copertura delle coppie e i match genomici verificati. Non associare sequenze a ID simili senza conferma.</span><span class="lang-en">Compare pair coverage and verified genome matches. Do not assign sequences to similar IDs without confirmation.</span>
-</p>
-<code class="lesson-file">data-curation/lab04/derived/two_phage_coverage.csv</code> · <code class="lesson-file">data-curation/lab04/derived/phage_genome_inventory.csv</code><code class="lesson-file">data-curation/lab04/derived/minimum_covering_cocktails.csv</code>
-<pre><code>pair_table &lt;- read.csv("data-curation/lab04/derived/two_phage_coverage.csv")
-cocktails &lt;- read.csv("data-curation/lab04/derived/minimum_covering_cocktails.csv")
-str(pair_table)
-head(pair_table)
-head(cocktails)</code></pre>
-<figure class="figure">
-<img src="figures/lab04/lab04_pairwise_coverage.svg" alt="Isolati coperti da ciascuna coppia di fagi / Isolates covered by each phage pair" class="figure-img">
-<figcaption>
-<span class="lang-it">Ogni cella indica quanti degli otto isolati risultano coperti da almeno uno dei due fagi, dalla tabella verificata.</span><span class="lang-en">Each cell shows how many of the eight isolates are covered by at least one of the two phages, from the verified table.</span>
-</figcaption>
-</figure>
-<p class="mm-decision-task" data-mm-revision="1">
-<strong><span class="lang-it">Da verificare:</span><span class="lang-en">Your task:</span></strong> <span class="lang-it">Confronta la copertura massima di una coppia (4/8) con quella delle combinazioni minime complete (6 fagi). Spiega perché scegliere i due fagi con la maggiore copertura individuale non garantisce una copertura complementare.</span><span class="lang-en">Compare the best pair (4/8) with minimum complete combinations (six phages). Explain why selecting the two broadest individual host ranges does not guarantee complementary coverage.</span>
-</p>
-</div>
-</details>
-<details class="mission-card" data-evidence="3">
-<summary>
-<span class="lang-it">4. CRISPR-Cas</span><span class="lang-en">4. CRISPR-Cas</span><span class="mission-duration">40 min</span>
-</summary>
-<div class="mission-body">
-<p>
-<span class="lang-it">PA14/DMS3 è un sistema distinto da Klebsiella. Apri la lettura locale indicata sotto e identifica spacer, protospacer, PAM e seed. Distingui DMS3 e DMS3vir.</span><span class="lang-en">PA14/DMS3 is separate from Klebsiella. Open the local reading below and identify spacer, protospacer, PAM and seed. Distinguish DMS3 and DMS3vir.</span>
-</p>
-<p>
-<code class="lesson-file">materials/lab04/cady-2012-reading.md</code> · <a href="https://doi.org/10.1128/JB.01184-12">Cady et al.&nbsp;2012</a>
-</p>
-<figure class="figure">
-<table class="table">
-<caption>
-<span class="lang-it">Saggio di placche con DMS3 originale nel sistema PA14, da Cady et al.&nbsp;(2012), tabella 2.</span><span class="lang-en">Plaque assay with wild-type DMS3 in the PA14 system, from Cady et al.&nbsp;(2012), Table 2.</span>
-</caption>
+<p>Il laboratorio ha ricevuto un isolato batterico, <strong>B01</strong>, e tre preparati fagici: <strong>PA, PB e PC</strong>. Il vostro gruppo deve individuare un candidato da approfondire. Arrivano prima le immagini delle piastre, poi le sequenze da annotare e infine i risultati su altri isolati della stessa specie. Ogni nuova informazione può cambiare la scelta.</p>
+<p><strong>La domanda:</strong> un fago che forma placche su B01 funzionerà anche sugli altri isolati? E che cosa possiamo capire leggendo i loro genomi?</p>
+<h2 id="prima-di-cominciare-che-cosa-cerchiamo" class="anchored">Prima di cominciare: che cosa cerchiamo</h2>
+<p>Un <strong>batteriofago</strong>, o fago, è un virus che infetta cellule batteriche. Nel ciclo litico produce nuove particelle e porta alla lisi della cellula. Su un tappeto di batteri, la diffusione locale dell’infezione può rendere visibili zone più chiare: le <strong>placche di lisi</strong>. Nelle immagini cercheremo queste zone e le confronteremo con il controllo senza fago.</p>
+<p>Alcuni fagi possono anche mantenere il proprio genoma nella cellula, per esempio integrandolo nel cromosoma. Sono detti <strong>temperati</strong>; questa relazione si chiama <strong>lisogenia</strong>. Una placca chiara non basta per escluderla. Per questo, dopo le immagini, lanceremo un programma di <strong>annotazione genomica</strong> e leggeremo il suo referto. L’annotazione associa alle sequenze possibili funzioni; il FASTA contiene invece le sequenze stesse.</p>
+<p>Per la valutazione iniziale del nostro caso cerchiamo un fago che produca placche su B01 e per il quale il referto non segnali un modulo di lisogenia. Questa è una prima selezione: la valutazione di una terapia richiederebbe altre verifiche.</p>
+<p>Anche i batteri hanno difese. I <strong>Defense Systems</strong> comprendono, fra gli altri, sistemi di <strong>restrizione-modificazione</strong>, che distinguono e possono tagliare DNA estraneo, e <strong>CRISPR-Cas</strong>, che riconosce bersagli attraverso una memoria di sequenze. Leggeremo quali sistemi sono segnalati nei genomi e confronteremo questa informazione con il risultato del test su ciascun isolato.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
 <thead>
-<tr>
-<th scope="col">
-<span class="lang-it">Condizione di PA14</span><span class="lang-en">PA14 condition</span>
-</th>
-<th scope="col">
-<span class="lang-it">Placche osservate</span><span class="lang-en">Plaques observed</span>
-</th>
+<tr class="header">
+<th>Che cosa useremo</th>
+<th>Per rispondere a quale domanda</th>
 </tr>
 </thead>
 <tbody>
-<tr>
-<th scope="row">
-<span class="lang-it">CRISPR-Cas intatto</span><span class="lang-en">Intact CRISPR-Cas</span>
-</th>
-<td>
-<span class="lang-it">Sì</span><span class="lang-en">Yes</span>
-</td>
+<tr class="odd">
+<td>Immagini delle piastre</td>
+<td>Su B01 sono presenti placche?</td>
 </tr>
-<tr>
-<th scope="row">
-<span class="lang-it">CRISPR-Cas inattivo</span><span class="lang-en">Inactive CRISPR-Cas</span>
-</th>
-<td>
-<span class="lang-it">Sì</span><span class="lang-en">Yes</span>
-</td>
+<tr class="even">
+<td>Terminale Linux e <code>phage-annotate</code></td>
+<td>Quali funzioni sono riportate nell’annotazione dei fagi?</td>
+</tr>
+<tr class="odd">
+<td>RStudio e una piccola tabella</td>
+<td>Quali isolati danno un risultato positivo allo stesso fago?</td>
+</tr>
+<tr class="even">
+<td>Terminale Linux e <code>defense-scan</code></td>
+<td>Quali sistemi di difesa sono segnalati nei batteri?</td>
 </tr>
 </tbody>
 </table>
+<p>Un programma come <strong>DefenseFinder</strong> individua sistemi conosciuti nel genoma batterico. Nel percorso useremo due comandi del corso, <code>phage-annotate</code> e <code>defense-scan</code>: entrambi ricevono file FASTA e una cartella in cui scrivere i risultati. R servirà poi a importare le tabelle prodotte, selezionare le righe che ci interessano e fare un grafico.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Postazione di lavoro
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Tieni aperti questa pagina, il <strong>terminale Linux</strong> e <strong>RStudio</strong>. Dal terminale aperto nella cartella principale del corso esegui:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> activate micromol-aula</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="bu">source</span> tools/classroom-replay/activate.sh</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> results/lab04</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="bu">pwd</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>conda activate</code> seleziona l’ambiente; <code>source</code> rende disponibili i comandi del corso; <code>mkdir -p</code> crea la cartella dei risultati, se manca. <code>pwd</code> deve indicare la cartella che contiene <code>materials</code>, <code>tools</code> e il progetto RStudio. Se apri un altro terminale, ripeti l’attivazione.</p>
+<p>In RStudio usa il progetto <code>Microbiologia_Molecolare.Rproj</code>. Se RStudio è chiuso, avvialo dal terminale con <code>bash scripts/start-rstudio.sh</code>. Apri <code>materials/lab04/lab04_guidato.R</code> e usa <strong>File → Save As</strong> per salvarne una copia come <code>results/lab04/lab04_appunti.R</code>. Apri anche <code>materials/lab04/scheda_caso.md</code> e salva una copia in <code>results/lab04/</code>: raccoglierà le decisioni del fascicolo.</p>
+<p>I blocchi <strong>Bash</strong> vanno nel terminale Linux; i blocchi <strong>R</strong> nello script di RStudio, eseguiti con <strong>Ctrl+Invio</strong>. Il sito contiene istruzioni, figure e domande.</p>
+</div>
+</div>
+<nav class="chapter-nav" aria-label="Attività della lezione">
+<a href="#lab04-placche">1. Le piastre</a> <a href="#lab04-genoma">2. Il genoma</a> <a href="#lab04-ospiti">3. Gli altri isolati</a> <a href="#lab04-difese">4. Le difese</a> <a href="#lab04-decisione">5. La decisione</a>
+</nav>
+<div data-investigation="04">
+<details class="mission-card" open="" id="lab04-placche">
+<summary>1. Arrivano le immagini delle piastre</summary>
+<div class="mission-body">
+<h3 id="che-cosa-vediamo-su-b01" class="anchored">Che cosa vediamo su B01?</h3>
+<p>Le tre piastre contengono lo stesso isolato batterico. Cambia il preparato fagico. Il controllo senza fago mostra come appare il tappeto batterico senza placche. I controlli dei tre preparati sui rispettivi ospiti di riferimento sono positivi: il laboratorio conferma che tutti e tre i preparati erano attivi.</p>
+<figure class="figure">
+<a href="figures/lab04/caso_placche_B01.svg"><img src="figures/lab04/caso_placche_B01.svg" alt="Pannello schematico di quattro piastre con B01: 12 placche per PA, 9 per PB, nessuna per PC e nessuna nel controllo senza fago." class="figure-img"></a>
 <figcaption>
-<span class="lang-it">Confronta le due condizioni. Che cosa puoi concludere sull’inibizione di DMS3 in questo saggio?</span><span class="lang-en">Compare the two conditions. What can you conclude about DMS3 inhibition in this assay?</span>
+Pannello di osservazione del fascicolo. I cerchi chiari rappresentano le placche; il fondo colorato rappresenta il tappeto batterico.
 </figcaption>
 </figure>
-<p class="mm-decision-task" data-mm-revision="1">
-<strong><span class="lang-it">Da verificare:</span><span class="lang-en">Your task:</span></strong> <span class="lang-it">Distingui il risultato sperimentale pubblicato dalle informazioni che non sono state verificate nelle sequenze. Che cosa può essere discusso senza inventare un match spacer-protospacer?</span><span class="lang-en">Distinguish published experimental results from sequence features that were not independently validated. What can you discuss without inventing a spacer-protospacer match?</span>
-</p>
+<p>Ingrandisci la figura. Nella scheda segna quali preparati mostrano placche e quali no. Per adesso conserva <strong>tutti</strong> i candidati con un esito positivo su B01.</p>
+<div class="formative-question" data-quiz="">
+<fieldset><legend>Quali preparati passano alla lettura del referto genomico per B01?</legend>
+<label><input type="radio" name="lab04-prima-scelta" data-correct="false" data-feedback-it="PA mostra placche, ma anche PB ha un esito positivo. La figura non giustifica l'esclusione di PB."> Solo PA, perché vedo più placche</label><br>
+<label><input type="radio" name="lab04-prima-scelta" data-correct="true" data-feedback-it="PA e PB mostrano placche su B01. Il referto genomico aggiungerà un'informazione diversa per scegliere fra i candidati."> PA e PB</label><br>
+<label><input type="radio" name="lab04-prima-scelta" data-correct="false" data-feedback-it="Il preparato PC è attivo sul suo ospite di controllo, ma su B01 non sono state osservate placche."> Tutti e tre, perché i controlli dei preparati sono positivi</label>
+</fieldset>
+<button type="button" data-check-answer="">Verifica</button><p role="status" aria-live="polite" data-quiz-feedback=""></p>
+</div>
+<h3 id="ritrovare-losservazione-nel-file" class="anchored">Ritrovare l’osservazione nel file</h3>
+<p>Nello script R esegui una riga alla volta con <strong>Ctrl+Invio</strong>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">getwd</span>()</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>placche <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"materials/lab04/caso/placche_B01.csv"</span>)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>placche</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>La tabella deve avere tre righe, una per preparato. Ritrova il valore osservato per PB. Qui il numero serve a controllare la lettura della figura: non lo useremo per calcolare una dose o per stabilire quale preparato sia più efficace.</p>
+<details class="lesson-hint"><summary>R non trova il file?</summary>
+<p><code>getwd()</code> deve indicare la cartella principale del corso. Controlla di aver aperto il progetto <code>Microbiologia_Molecolare.Rproj</code>. Il percorso tra virgolette parte da quella cartella. Per richiamare la tabella basta scrivere <code>placche</code>: non serve importarla di nuovo.</p>
+</details>
+<details class="lesson-solution"><summary>Controlla la scheda delle piastre</summary>
+<p>PA presenta 12 placche, PB 9 e PC nessuna. PA e PB restano fra i candidati iniziali. Non abbiamo ancora usato informazioni sul ciclo del fago o sul suo genoma.</p>
+</details>
 </div>
 </details>
-<details class="mission-card" data-evidence="4">
-<summary>
-<span class="lang-it">5. Proposta motivata</span><span class="lang-en">5. Defensible proposal</span><span class="mission-duration">25 min</span>
-</summary>
+<details class="mission-card" id="lab04-genoma">
+<summary>2. Sono arrivate le sequenze: annotiamo i fagi</summary>
 <div class="mission-body">
-<p>
-<span class="lang-it">Proponi una coppia motivata dai test, esplicita gli isolati non coperti e due verifiche successive. Il risultato in vitro non dimostra efficacia clinica.</span><span class="lang-en">Propose a pair supported by the assays, identify uncovered hosts and two follow-up checks. In vitro results do not establish clinical efficacy.</span>
-</p>
-<p class="mm-decision-task" data-mm-revision="1">
-<strong><span class="lang-it">Da verificare:</span><span class="lang-en">Your task:</span></strong> <span class="lang-it">Presenta due opzioni: una coppia con copertura massima e una combinazione che copre tutto il subset. Confronta numero di fagi, isolati scoperti e limiti dei test in vitro.</span><span class="lang-en">Present two options: a maximum-coverage pair and a combination covering the full subset. Compare phage count, uncovered isolates and limitations of in-vitro testing.</span>
-</p>
+<h3 id="dal-file-fasta-al-referto" class="anchored">Dal file FASTA al referto</h3>
+<p>Il centro di sequenziamento ha consegnato i file FASTA dei tre fagi. Ora cerchiamo le funzioni che ci aiutano a interpretarli. Riprendiamo il formato della lezione precedente: un’intestazione che inizia con <code>&gt;</code> e, nelle righe successive, le basi della sequenza.</p>
+<p><strong>Terminale Linux, cartella del corso:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> materials/lab04/genomes/phages</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span> <span class="at">-n</span> 4 materials/lab04/genomes/phages/PA.fasta</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="ex">phage-annotate</span> <span class="at">--help</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Nell’elenco trovi <code>PA.fasta</code>, <code>PB.fasta</code> e <code>PC.fasta</code>. L’estensione <code>.fasta</code> indica il formato del file; il nome prima del punto collega il file al fago del fascicolo. <code>--help</code> mostra come chiamare il programma e quali opzioni accetta.</p>
+<p>Lancia l’annotazione:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">phage-annotate</span> <span class="at">-i</span> materials/lab04/genomes/phages <span class="at">-o</span> results/lab04/annotazione_fagi</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Parte del comando</th>
+<th>Significato</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>phage-annotate</code></td>
+<td>Programma da avviare</td>
+</tr>
+<tr class="even">
+<td><code>-i materials/lab04/genomes/phages</code></td>
+<td>Cartella di ingresso con i tre FASTA</td>
+</tr>
+<tr class="odd">
+<td><code>-o results/lab04/annotazione_fagi</code></td>
+<td>Nuova cartella in cui scrivere i risultati</td>
+</tr>
+</tbody>
+</table>
+<p>Leggi l’avanzamento nel terminale. Quando ricompare il prompt, trova i file prodotti:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> results/lab04/annotazione_fagi</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span> <span class="at">-n</span> 6 results/lab04/annotazione_fagi/annotation.tsv</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> results/lab04/annotazione_fagi/report.txt</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>annotation.tsv</code> contiene le annotazioni in colonne separate da tabulazioni; <code>report.txt</code> è un riepilogo leggibile. <code>referto_genomi.csv</code> raccoglie i risultati da importare in R. Il file FASTA di ingresso resta nella sua cartella: il programma scrive l’uscita in quella indicata con <code>-o</code>.</p>
+<p>Nella scheda annota <strong>la cartella di ingresso</strong> e <strong>il percorso del referto prodotto</strong>. Nel report cerca PA e PB: quale informazione li distingue?</p>
+<details class="lesson-hint"><summary>Il comando non parte o la cartella esiste già?</summary>
+<p>Se compare <code>command not found</code>, verifica di essere nella cartella del corso e ripeti <code>source tools/classroom-replay/activate.sh</code>. Se il programma segnala che l’output esiste già, apri prima i risultati presenti. Per ripetere l’attività scegli un nuovo nome dopo <code>-o</code>, per esempio <code>results/lab04/annotazione_fagi_2</code>, e usa lo stesso nome quando leggerai i file successivi. Non cancellare i risultati per tentativi.</p>
+</details>
+<h3 id="una-mappa-per-leggere-le-annotazioni" class="anchored">Una mappa per leggere le annotazioni</h3>
+<p>Nella mappa, i blocchi raggruppano funzioni come costruzione delle particelle, replicazione del DNA e lisi della cellula. Cerca il blocco che compare soltanto in uno dei tre fagi e confrontalo con il referto appena aperto.</p>
+<figure class="figure">
+<a href="figures/lab04/caso_genomi.svg"><img src="figures/lab04/caso_genomi.svg" alt="Tre mappe funzionali schematiche dei fagi PA, PB e PC. Tutte mostrano struttura, replicazione e lisi; soltanto PA presenta anche un modulo di lisogenia." class="figure-img"></a>
+<figcaption>
+Mappe funzionali semplificate. I blocchi non rappresentano singoli geni in scala e non indicano coordinate nucleotidiche.
+</figcaption>
+</figure>
+<p><strong>RStudio, script della lezione.</strong> Importa il CSV dalla cartella che hai appena prodotto:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>genomi <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"results/lab04/annotazione_fagi/referto_genomi.csv"</span>)</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>genomi</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>modulo_lisogenia</code> riporta l’esito della ricerca di un insieme di funzioni legate a integrazione e mantenimento del fago. <strong>Rilevato</strong> e <strong>non rilevato</strong> descrivono il referto. La seconda voce non certifica, da sola, che un fago sia adatto a una terapia.</p>
+<p>La prima scelta viene ora aggiornata con due informazioni: il risultato su B01 e il referto. Compila le due righe della scheda relative al genoma.</p>
+<div class="formative-question" data-quiz="">
+<fieldset><legend>Quale candidato porti avanti per B01 secondo i criteri del fascicolo?</legend>
+<label><input type="radio" name="lab04-genoma-scelta" data-correct="false" data-feedback-it="PA produce placche, ma il suo referto segnala un modulo di lisogenia. Il criterio del caso richiede di considerare anche questa informazione."> PA, perché le placche erano più numerose</label><br>
+<label><input type="radio" name="lab04-genoma-scelta" data-correct="true" data-feedback-it="PB produce placche su B01 e il referto non segnala il modulo di lisogenia. È il candidato da approfondire nel fascicolo."> PB, che combina l'esito positivo su B01 con il referto richiesto</label><br>
+<label><input type="radio" name="lab04-genoma-scelta" data-correct="false" data-feedback-it="Il referto di PC non segnala il modulo, ma su B01 manca l'esito positivo. Un'informazione genomica non sostituisce il test sull'isolato."> PC, perché non presenta il modulo di lisogenia</label>
+</fieldset>
+<button type="button" data-check-answer="">Verifica</button><p role="status" aria-live="polite" data-quiz-feedback=""></p>
+</div>
+<p>Torna alle piastre e confronta PA con PB. Entrambi mostrano placche. L’informazione che li distingue per questa decisione è arrivata dal genoma. Nel fascicolo segna <strong>PB: candidato da approfondire</strong>.</p>
 </div>
 </details>
-<details>
-<summary>
-<span class="lang-it">Metodi e provenienza</span><span class="lang-en">Methods and provenance</span>
-</summary>
-<p>
-<span class="lang-it">Matrice PhageHostLearn, Zenodo 11061100 v2, CC BY 4.0. Il subset verificato è completo; nella fonte estesa le celle vuote sono non testate. Le funzioni genomiche non sono state inferite da nomi simili.</span><span class="lang-en">PhageHostLearn matrix, Zenodo 11061100 v2, CC BY 4.0. The verified subset is complete; blanks in the larger source are untested. Genome functions were not inferred from similar names.</span>
-</p>
+<details class="mission-card" id="lab04-ospiti">
+<summary>3. Lo stesso fago, altri isolati</summary>
+<div class="mission-body">
+<h3 id="il-laboratorio-invia-un-secondo-pannello" class="anchored">Il laboratorio invia un secondo pannello</h3>
+<p>Sono disponibili altri tre isolati della stessa specie: B02, B03 e B04. Osserva il risultato di PB su ciascuno, mantenendo B01 come confronto.</p>
+<figure class="figure">
+<a href="figures/lab04/caso_PB_ospiti.svg"><img src="figures/lab04/caso_PB_ospiti.svg" alt="Pannello schematico con il fago PB: placche osservate su B01 e B04, nessuna placca osservata su B02 e B03." class="figure-img"></a>
+<figcaption>
+Lo stesso preparato fagico su quattro isolati. Per ogni coppia registreremo se sono state osservate placche.
+</figcaption>
+</figure>
+<p>Nella scheda scrivi <strong>1</strong> quando vedi placche e <strong>0</strong> quando non ne vedi. Lo zero descrive l’esito del test riportato. Poi controlla i risultati nel file:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>esiti <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"materials/lab04/caso/risposte_ospiti.csv"</span>, <span class="at">row.names =</span> <span class="dv">1</span>)</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>esiti</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(esiti)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>row.names = 1</code> usa la prima colonna del CSV come nome delle righe. Le altre colonne contengono gli esiti dei tre fagi. <code>dim(esiti)</code> restituisce <strong>4 righe e 3 colonne</strong>. Abbiamo una tabella con un isolato per riga e un fago per colonna.</p>
+<h3 id="una-cella-una-domanda" class="anchored">Una cella, una domanda</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>esiti[<span class="st">"B01"</span>, <span class="st">"PB"</span>]</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>esiti[<span class="st">"B02"</span>, <span class="st">"PB"</span>]</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>esiti<span class="sc">$</span>PB</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Nelle parentesi quadre l’ordine è <strong><code>[riga, colonna]</code></strong>. La prima riga legge l’esito di PB su B01; la seconda quello su B02. Con <code>$PB</code> prendiamo tutta la colonna di PB.</p>
+<p><strong>Prova tu.</strong> Modifica una delle prime due righe per leggere B04. Prima di eseguirla, prevedi la risposta guardando la figura. Poi cerca nella tabella un fago che dia un esito positivo su B03.</p>
+<details class="lesson-solution"><summary>Controlla le due letture</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>esiti[<span class="st">"B04"</span>, <span class="st">"PB"</span>]</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>esiti[<span class="st">"B03"</span>, ]</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Il primo risultato è 1. Nella seconda riga abbiamo lasciato vuoto lo spazio delle colonne: R mostra tutti i fagi per B03. L’esito positivo è quello di PC. PC non era un candidato per B01, ma dà un risultato diverso su questo isolato.</p>
+</details>
+<h3 id="un-grafico-da-conservare" class="anchored">Un grafico da conservare</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">barplot</span>(esiti<span class="sc">$</span>PB, <span class="at">names.arg =</span> <span class="fu">rownames</span>(esiti),</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>        <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>), <span class="at">yaxp =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">1</span>),</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>        <span class="at">col =</span> <span class="st">"steelblue"</span>, <span class="at">ylab =</span> <span class="st">"Placche osservate: 1 = sì, 0 = no"</span>,</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>        <span class="at">main =</span> <span class="st">"PB sui quattro isolati"</span>)</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(esiti<span class="sc">$</span>PB)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>barplot()</code> disegna una barra per ogni isolato. <code>rownames(esiti)</code> fornisce i nomi sull’asse orizzontale. <code>ylim</code> imposta i limiti dell’asse verticale; <code>yaxp</code> lascia le due etichette 0 e 1. <code>sum()</code> conta qui gli esiti positivi, perché i valori sono soltanto 0 e 1.</p>
+<p>Trova il grafico in <strong>Plots</strong>, apri <strong>Zoom</strong> e verifica i nomi sotto le barre. Salvalo da <strong>Export → Save as Image</strong> in <code>results/lab04/risposta_PB.png</code>. Cambia il titolo in una tua copia del codice e rieseguila: il grafico si aggiorna, mentre il file già salvato resta quello precedente finché non lo esporti di nuovo.</p>
+<div class="formative-question" data-quiz="">
+<fieldset><legend>Quale risultato inserisci nel fascicolo?</legend>
+<label><input type="radio" name="lab04-ospiti-esito" data-correct="true" data-feedback-it="Le righe B01 e B04 valgono 1; B02 e B03 valgono 0. Il risultato riguarda i quattro isolati testati."> PB forma placche su B01 e B04</label><br>
+<label><input type="radio" name="lab04-ospiti-esito" data-correct="false" data-feedback-it="Il grafico riporta presenza o assenza di placche per isolato, non la frazione di cellule eliminate."> PB elimina il 50% delle cellule di ogni isolato</label><br>
+<label><input type="radio" name="lab04-ospiti-esito" data-correct="false" data-feedback-it="B02 e B03 appartengono alla stessa specie degli altri isolati, ma non mostrano placche con PB."> PB dà lo stesso esito su tutti i batteri della specie</label>
+</fieldset>
+<button type="button" data-check-answer="">Verifica</button><p role="status" aria-live="polite" data-quiz-feedback=""></p>
+</div>
+<h3 id="cambia-il-fago-e-confronta-il-risultato" class="anchored">Cambia il fago e confronta il risultato</h3>
+<p>Duplica il blocco <code>barplot(...)</code> nel tuo script. Sostituisci <code>$PB</code> con <code>$PC</code> e aggiorna il titolo. Esegui il nuovo blocco e salva il grafico come <code>results/lab04/risposta_PC.png</code>. Hai riutilizzato la stessa analisi su un’altra colonna.</p>
+<p>PB e PC hanno lo stesso numero di esiti positivi. <strong>Su quale isolato PC dà un risultato positivo mentre PB non forma placche?</strong> Ritrovalo nella tabella: ci servirà quando il laboratorio aprirà il prossimo fascicolo.</p>
+<details class="lesson-solution"><summary>Confronta i due profili</summary>
+<p>PB è positivo su B01 e B04; PC su B03 e B04. Entrambi hanno due esiti positivi, ma non sono intercambiabili per B01 o per B03. Puoi controllare la riga che li distingue con <code>esiti["B03", ]</code>.</p>
 </details>
 </div>
-<nav class="lesson-nav" aria-label="Lezioni / Classes">
-<a href="index.html"><span class="lang-it">Tutte le lezioni</span><span class="lang-en">All classes</span></a>
-</nav>
-<script src="lab-investigation.js?v=2"></script>
+</details>
+<details class="mission-card" id="lab04-difese">
+<summary>4. Perché i risultati cambiano? Cerchiamo le difese nei batteri</summary>
+<div class="mission-body">
+<h3 id="che-cosa-potrebbe-fermare-il-fago" class="anchored">Che cosa potrebbe fermare il fago</h3>
+<p>Un fago deve prima interagire con la superficie batterica e poi completare l’infezione. Le differenze possono quindi riguardare il riconoscimento della cellula oppure quello che succede al suo interno. La presenza di una difesa è una delle informazioni da confrontare con gli esiti.</p>
+<figure class="figure">
+<a href="figures/lab04/caso_difese.svg"><img src="figures/lab04/caso_difese.svg" alt="Schema concettuale: contatto del fago con la superficie, ingresso del materiale genetico e possibili difese intracellulari. Restrizione-modificazione e CRISPR-Cas agiscono sul riconoscimento del DNA estraneo." class="figure-img"></a>
+<figcaption>
+Due livelli da distinguere: compatibilità con la superficie e difese nella cellula. Lo schema non assegna una causa agli esiti dei singoli isolati.
+</figcaption>
+</figure>
+<p><strong>CRISPR-Cas</strong> usa piccole sequenze di memoria, chiamate <em>spacer</em>, per riconoscere bersagli compatibili. Il genoma può contenere il sistema senza che questo riconosca proprio il fago che stiamo considerando. Per i sistemi di <strong>restrizione-modificazione</strong>, il riconoscimento dipende dalle caratteristiche del DNA. Nella tabella leggeremo soltanto quali sistemi sono segnalati: non la loro attività nel test.</p>
+<h3 id="annotare-i-file-batterici" class="anchored">Annotare i file batterici</h3>
+<p>Sono disponibili anche i FASTA di B01, B02, B03 e B04. Torna al <strong>terminale Linux</strong>, nella cartella del corso. Usiamo la stessa struttura del comando precedente, cambiando programma, ingresso e uscita:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> materials/lab04/genomes/bacteria</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span> <span class="at">-n</span> 4 materials/lab04/genomes/bacteria/B02.fasta</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="ex">defense-scan</span> <span class="at">--help</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="ex">defense-scan</span> <span class="at">-i</span> materials/lab04/genomes/bacteria <span class="at">-o</span> results/lab04/annotazione_batteri</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Prima di premere Invio sull’ultima riga, individua il valore di <code>-i</code> e quello di <code>-o</code>. Il comando deve leggere i file <strong>batterici</strong>, non quelli dei fagi. Al termine apri i risultati:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> results/lab04/annotazione_batteri</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span> <span class="at">-n</span> 8 results/lab04/annotazione_batteri/annotation.tsv</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> results/lab04/annotazione_batteri/defense_systems.tsv</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> results/lab04/annotazione_batteri/report.txt</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>annotation.tsv</code> riporta le funzioni del referto; <code>defense_systems.tsv</code> elenca soltanto i sistemi di difesa segnalati. <code>difese_ospiti.csv</code> riassume tutti e quattro gli isolati, compreso quello senza sistemi segnalati fra i due considerati. Ritrova B02 e B04 nell’elenco e annota nella scheda dove hai scritto questi file.</p>
+<p><strong>RStudio, script della lezione.</strong> Ora importa il riepilogo appena prodotto:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>difese <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"results/lab04/annotazione_batteri/difese_ospiti.csv"</span>, <span class="at">row.names =</span> <span class="dv">1</span>)</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>difese</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Nel referto <strong>1 significa sistema rilevato</strong>, <strong>0 significa sistema non rilevato</strong>. Sono etichette del referto genomico; nella tabella precedente 1 e 0 descrivevano invece le placche. Controlla sempre che cosa rappresenta una colonna.</p>
+<h3 id="il-confronto-che-cambia-linterpretazione" class="anchored">Il confronto che cambia l’interpretazione</h3>
+<p>Leggi le due righe:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>difese[<span class="st">"B02"</span>, ]</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>difese[<span class="st">"B04"</span>, ]</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>esiti[<span class="st">"B02"</span>, <span class="st">"PB"</span>]</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>esiti[<span class="st">"B04"</span>, <span class="st">"PB"</span>]</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Completa nella scheda le colonne delle difese e confrontale con gli esiti. B02 e B04 hanno entrambi CRISPR-Cas nel referto. Il risultato con PB è lo stesso?</p>
+<div class="formative-question" data-quiz="">
+<fieldset><legend>B02 e B04 hanno entrambi CRISPR-Cas. Come interpreti il loro confronto?</legend>
+<label><input type="radio" name="lab04-difese-confronto" data-correct="false" data-feedback-it="Questa conclusione è contraddetta da B04, che presenta sia il sistema nel referto sia placche con PB."> Tutti gli isolati con CRISPR-Cas sono resistenti a PB</label><br>
+<label><input type="radio" name="lab04-difese-confronto" data-correct="false" data-feedback-it="Una differenza fra gli esiti non dimostra che un referto sia sbagliato: il sistema può avere bersagli o attività differenti."> Il referto di B04 deve essere sbagliato</label><br>
+<label><input type="radio" name="lab04-difese-confronto" data-correct="true" data-feedback-it="La sola presenza del sistema non predice l'esito con PB. Il confronto non stabilisce quale meccanismo abbia prodotto l'assenza di placche in B02."> La presenza di CRISPR-Cas, da sola, non spiega l'esito con questo fago</label>
+</fieldset>
+<button type="button" data-check-answer="">Verifica</button><p role="status" aria-live="polite" data-quiz-feedback=""></p>
+</div>
+<details class="lesson-solution"><summary>Controlla il fascicolo completo</summary>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Isolato</th>
+<th>Placche con PB</th>
+<th>CRISPR-Cas rilevato</th>
+<th>Restrizione-modificazione rilevata</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>B01</td>
+<td>Sì</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td>B02</td>
+<td>No</td>
+<td>Sì</td>
+<td>No</td>
+</tr>
+<tr class="odd">
+<td>B03</td>
+<td>No</td>
+<td>No</td>
+<td>Sì</td>
+</tr>
+<tr class="even">
+<td>B04</td>
+<td>Sì</td>
+<td>Sì</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<p>B02 e B04 hanno lo stesso profilo nelle due colonne mostrate, ma un esito diverso con PB. Il referto aiuta a formulare spiegazioni; non dimostra che CRISPR-Cas sia la causa dell’esito di B02. Anche per B03 la presenza del sistema di restrizione-modificazione è un indizio da approfondire, non una spiegazione già verificata.</p>
+</details>
+</div>
+</details>
+<details class="mission-card" id="lab04-decisione">
+<summary>5. Un secondo incarico: adesso il campione è B03</summary>
+<div class="mission-body">
+<p>Il laboratorio chiede di valutare un candidato anche per <strong>B03</strong>. Questa volta hai già tutto il fascicolo: esiti dei test e referti genomici. Usa la stessa logica seguita per B01 e completa la nuova riga della scheda.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>esiti[<span class="st">"B03"</span>, ]</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>genomi</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="formative-question" data-quiz="">
+<fieldset><legend>Quale candidato approfondisci per B03?</legend>
+<label><input type="radio" name="lab04-secondo-incarico" data-correct="false" data-feedback-it="PB era il candidato per B01, ma l'esito della coppia PB-B03 è zero. La scelta va riferita all'isolato."> PB, mantenendo la scelta fatta per B01</label><br>
+<label><input type="radio" name="lab04-secondo-incarico" data-correct="true" data-feedback-it="PC ha un esito positivo su B03 e il suo referto non segnala il modulo di lisogenia considerato. È il candidato da approfondire per questo isolato."> PC, usando l'esito su B03 e il suo referto</label><br>
+<label><input type="radio" name="lab04-secondo-incarico" data-correct="false" data-feedback-it="PA non mostra placche su B03 e il suo referto segnala un modulo di lisogenia."> PA, perché mostrava più placche nella prima figura</label>
+</fieldset>
+<button type="button" data-check-answer="">Verifica</button><p role="status" aria-live="polite" data-quiz-feedback=""></p>
+</div>
+<p>Ora passa a <strong>B04</strong>: leggi la riga con <code>esiti["B04", ]</code> e controlla i due referti corrispondenti.</p>
+<div class="formative-question" data-quiz="">
+<fieldset><legend>Per B04 i dati disponibili permettono di scegliere un solo candidato?</legend>
+<label><input type="radio" name="lab04-b04" data-correct="false" data-feedback-it="PC mostra anch'esso un esito positivo su B04 e soddisfa lo stesso criterio del referto."> Sì, soltanto PB</label><br>
+<label><input type="radio" name="lab04-b04" data-correct="false" data-feedback-it="PB mostra anch'esso un esito positivo su B04 e soddisfa lo stesso criterio del referto."> Sì, soltanto PC</label><br>
+<label><input type="radio" name="lab04-b04" data-correct="true" data-feedback-it="PB e PC restano entrambi candidati secondo i criteri del caso. Questi file non offrono un confronto che giustifichi la superiorità di uno dei due."> Restano PB e PC, senza elementi sufficienti per preferirne uno</label>
+</fieldset>
+<button type="button" data-check-answer="">Verifica</button><p role="status" aria-live="polite" data-quiz-feedback=""></p>
+</div>
+<details class="lesson-solution"><summary>La decisione del gruppo</summary>
+<p><strong>PB</strong> è il candidato da approfondire per B01, <strong>PC</strong> per B03. Per <strong>B04</strong> rimangono entrambi: non serve inventare un vincitore quando i dati non li distinguono. Le decisioni combinano un esito sul batterio interessato e il referto del fago.</p>
+</details>
+<p>Compare infine un nuovo campione, <strong>B05</strong>, della stessa specie. I test non sono ancora disponibili: nel suo fascicolo la scelta rimane in attesa del risultato sulla coppia fago-isolato.</p>
+<p>Salva lo script con <strong>Ctrl+S</strong> e controlla che <code>results/lab04/</code> contenga i due grafici e la tua scheda. Ritrova nel tuo script le righe che hanno importato una tabella, letto una cella e prodotto un grafico.</p>
+</div>
+</details>
+</div>
+<details class="methods-note"><summary>Materiali, metodi e fonti</summary>
+<p>Il fascicolo usa identificativi e dati costruiti per l’esercizio. <code>phage-annotate</code> e <code>defense-scan</code> sono interfacce del corso: verificano gli input e scrivono referti prestabiliti nella cartella richiesta. I FASTA sono sequenze artificiali compatte usate per esercitarsi sui file e sui comandi; non sono genomi biologici né la sorgente di un’annotazione calcolata. Non viene eseguito DefenseFinder. Le immagini sono schemi originali; figure, CSV e soluzioni sono collegati agli stessi valori. La documentazione completa si trova nella copia locale in <code>materials/lab04/caso/PROVENIENZA.md</code>.</p>
+<p>Le fonti seguenti sostengono i concetti biologici, non i valori del fascicolo:</p>
+<ul>
+<li><a href="https://doi.org/10.1128/spectrum.03702-22">Characterization of Temperate LPS-Binding Bordetella avium Phages That Lack Superinfection Immunity</a>: placche e caratterizzazione del ciclo non sono informazioni equivalenti.</li>
+<li><a href="https://doi.org/10.1038/s41467-022-30269-9">Tesson et al., 2022</a>: DefenseFinder e identificazione genomica dei sistemi di difesa.</li>
+<li><a href="https://doi.org/10.1126/science.aar4120">Doron et al., 2018</a>: diversità dei sistemi di difesa contro i fagi.</li>
+</ul>
+</details>
+<p><a href="./index.html">Torna alle quattro lezioni</a></p>
 
 
-</section>
 
 </main> <!-- /main -->
-<div class="lang-switch" role="group" aria-label="Lingua / Language">
-  <button class="lang-toggle is-active" type="button" data-lang="it" aria-label="Italiano" aria-pressed="true">IT</button>
-  <button class="lang-toggle" type="button" data-lang="en" aria-label="English" aria-pressed="false">EN</button>
-</div>
-
+<!-- Italian classroom edition. Existing translated resources remain in source history. -->
 <script>
-document.addEventListener("DOMContentLoaded", () => {
-  const root = document.documentElement;
-  const switcher = document.querySelector(".lang-switch");
-  document.querySelector(".quarto-navbar-tools")?.append(switcher);
-  const buttons = Array.from(switcher.querySelectorAll(".lang-toggle"));
-  if (!buttons.length) return;
-
-  const stored = localStorage.getItem("molecular-microbiology-lang");
-
-  function setLang(lang) {
-    root.classList.remove("lang-it", "lang-en");
-    root.classList.add(`lang-${lang}`);
-    root.lang = lang;
-    localStorage.setItem("molecular-microbiology-lang", lang);
-    buttons.forEach((button) => {
-      const active = button.dataset.lang === lang;
-      button.classList.toggle("is-active", active);
-      button.setAttribute("aria-pressed", String(active));
-    });
-  }
-
-  setLang(stored === "en" ? "en" : "it");
-
-  buttons.forEach((button) => {
-    button.addEventListener("click", () => setLang(button.dataset.lang));
-  });
-});
+document.documentElement.classList.remove('lang-en');
+document.documentElement.classList.add('lang-it');
+document.documentElement.lang = 'it';
 </script>
 <script src="lab-components.js" defer=""></script>
-<script>
-(function () {
-  "use strict";
-  const translations = {
-    "Practical Classes": ["Lezioni pratiche", "Practical Classes"],
-    "Course overview": ["Programma del corso", "Course overview"],
-    "LAB 01 · Linux and AmpWrap": ["LAB 01 · Linux e AmpWrap", "LAB 01 · Linux and AmpWrap"],
-    "LAB 02 · R and the Atlantic Microbiome": ["LAB 02 · R e biostatistica del microbioma atlantico", "LAB 02 · R and the Atlantic Microbiome"],
-    "LAB 03 · Genomic Outbreak Investigation": ["LAB 03 · Indagine genomica di un focolaio", "LAB 03 · Genomic Outbreak Investigation"],
-    "LAB 04 · Phage–Host Interactions": ["LAB 04 · Interazioni fago–ospite", "LAB 04 · Phage–Host Interactions"]
-  };
-  function localize() {
-    const index = document.documentElement.classList.contains("lang-en") ? 1 : 0;
-    const brand = document.querySelector(".navbar-title");
-    if (brand) brand.textContent = ["Microbiologia Molecolare", "Molecular Microbiology"][index];
-    document.querySelectorAll(".navbar a.nav-link, .navbar .dropdown-item").forEach(function (el) {
-      const labelNode = el.querySelector(".menu-text") || el;
-      const label = el.dataset.mmNavKey || labelNode.textContent.trim();
-      let key = label;
-      if (!translations[key]) {
-        key = Object.keys(translations).find(k => translations[k].includes(label));
-      }
-      if (!key) return;
-      el.dataset.mmNavKey = key;
-      if (labelNode !== el) {
-        labelNode.textContent = translations[key][index];
-      } else {
-        const text = Array.from(el.childNodes).find(n => n.nodeType === Node.TEXT_NODE && n.textContent.trim());
-        if (text) text.textContent = " " + translations[key][index] + " ";
-      }
-    });
-  }
-  document.addEventListener("DOMContentLoaded", function () {
-    localize();
-    new MutationObserver(localize).observe(document.documentElement, {
-      attributes: true,
-      attributeFilter: ["class"]
-    });
-  });
-})();
-</script>
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
     const icon = "";
@@ -863,7 +1045,7 @@ document.addEventListener("DOMContentLoaded", () => {
 <footer class="footer">
   <div class="nav-footer">
     <div class="nav-footer-left">
-<p>Molecular Microbiology · 2026/2027</p>
+<p>Microbiologia Molecolare · 2026/2027</p>
 </div>   
     <div class="nav-footer-center">
       &nbsp;

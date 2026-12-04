@@ -1,104 +1,147 @@
-/* Reusable client-side controls for future practical investigations. */
+/* Classroom interactions: feedback, copy and figure zoom.
+ * No accounts, scores, attempt history, browser storage or remote requests.
+ */
 document.addEventListener("DOMContentLoaded", () => {
-  const pageKey = `mm-2026-progress:${location.pathname}`;
-  const items = [...document.querySelectorAll("[data-lab-step]")];
-  const stepIds = [...new Set(items.map((item) => item.dataset.labStep))];
+  "use strict";
 
-  function updateProgress() {
-    if (!items.length) return;
-    const completed = stepIds.filter((id) => items.some((item) => item.dataset.labStep === id && item.classList.contains("is-complete"))).length;
-    const percent = Math.round((completed / stepIds.length) * 100);
-    document.querySelectorAll("[data-lab-progress]").forEach((progress) => {
-      progress.value = percent;
-      progress.setAttribute("aria-valuetext", `${percent}%`);
-    });
-    document.querySelectorAll("[data-lab-progress-label]").forEach((label) => { label.textContent = `${completed}/${stepIds.length}`; });
-    localStorage.setItem(pageKey, JSON.stringify(stepIds.filter((id) => items.some((item) => item.dataset.labStep === id && item.classList.contains("is-complete")))));
-  }
-
-  try {
-    const saved = JSON.parse(localStorage.getItem(pageKey));
-    if (Array.isArray(saved)) items.forEach((item) => item.classList.toggle("is-complete", saved.includes(item.dataset.labStep)));
-  } catch (_) { /* A malformed saved value should not affect the page. */ }
-
-  items.forEach((item) => {
-    item.querySelector("[data-complete-step]")?.setAttribute("aria-pressed", String(item.classList.contains("is-complete")));
-  });
-
-  items.forEach((item) => {
-    const control = item.querySelector("[data-complete-step]");
-    if (!control) return;
-    control.addEventListener("click", () => {
-      const complete = !item.classList.contains("is-complete");
-      items.filter((peer) => peer.dataset.labStep === item.dataset.labStep).forEach((peer) => {
-        peer.classList.toggle("is-complete", complete);
-        peer.querySelector("[data-complete-step]")?.setAttribute("aria-pressed", String(complete));
+  document.querySelectorAll("[data-quiz]").forEach((quiz, index) => {
+    const feedback = quiz.querySelector("[data-quiz-feedback]");
+    const button = quiz.querySelector("[data-check-answer]");
+    if (!feedback || !button) return;
+    feedback.setAttribute("role", "status");
+    feedback.setAttribute("aria-live", "polite");
+    quiz.querySelectorAll('input[type="radio"]').forEach(input => {
+      if (!input.name) input.name = "question-" + index;
+      input.addEventListener("change", () => {
+        feedback.textContent = "";
+        feedback.classList.remove("is-correct", "is-incorrect");
       });
-      updateProgress();
     });
-  });
-
-  document.querySelectorAll("[data-quiz]").forEach((quiz) => {
-    quiz.addEventListener("change", (event) => {
-      const choice = event.target.closest("[data-feedback]");
-      const feedback = quiz.querySelector("[data-quiz-feedback]");
-      if (choice && feedback) feedback.textContent = choice.dataset.feedback;
-    });
-  });
-
-  document.querySelectorAll("[data-check-answer]").forEach((button) => {
-    button.addEventListener("click", () => {
-      const quiz = button.closest("[data-quiz]");
-      const checked = quiz?.querySelector("input:checked");
-      const feedback = quiz?.querySelector("[data-quiz-feedback]");
-      if (!feedback) return;
-      if (!checked) {
-        feedback.textContent = document.documentElement.classList.contains("lang-en") ? "Select an answer first." : "Seleziona prima una risposta.";
+    button.addEventListener("click", event => {
+      event.preventDefault();
+      const choice = quiz.querySelector('input[type="radio"]:checked');
+      feedback.classList.remove("is-correct", "is-incorrect");
+      if (!choice) {
+        feedback.textContent = "Scegli una risposta, poi confronta il tuo ragionamento con il feedback.";
         return;
       }
-      const correct = checked.dataset.correct === "true";
-      const locale = document.documentElement.classList.contains("lang-en") ? "En" : "It";
-      feedback.textContent = checked.dataset[`feedback${locale}`] || (correct ? "Correct." : "Review the evidence and try again.");
-      feedback.classList.toggle("is-correct", correct);
-      feedback.classList.toggle("is-incorrect", !correct);
+      const correct = choice.dataset.correct === "true";
+      feedback.textContent = choice.dataset.feedbackIt || choice.dataset.feedback ||
+        (correct ? "Corretto. Spiega quale osservazione sostiene la risposta." :
+          "Rileggi il dato indicato nella domanda e riprova.");
+      feedback.classList.add(correct ? "is-correct" : "is-incorrect");
     });
   });
 
-  document.querySelectorAll("[data-lab-notes]").forEach((notes) => {
-    const key = `${pageKey}:notes:${notes.dataset.labNotes}`;
-    notes.value = localStorage.getItem(key) || "";
-    notes.addEventListener("input", () => localStorage.setItem(key, notes.value));
+  // Preserve native <details> keyboard interaction and make a long lesson easy to scan.
+  document.querySelectorAll("[data-investigation]").forEach(host => {
+    const cards = [...host.querySelectorAll("details.mission-card")];
+    if (!cards.length) return;
+    const toolbar = document.createElement("div");
+    toolbar.className = "lesson-controls";
+    toolbar.setAttribute("aria-label", "Visualizzazione delle attività");
+    for (const [label, open] of [["Apri tutte le attività", true], ["Chiudi tutte le attività", false]]) {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.textContent = label;
+      button.addEventListener("click", () => cards.forEach(card => { card.open = open; }));
+      toolbar.append(button);
+    }
+    host.prepend(toolbar);
   });
 
-  document.querySelectorAll("[data-reset-lab]").forEach((button) => button.addEventListener("click", () => {
-    localStorage.removeItem(pageKey);
-    document.querySelectorAll("[data-lab-notes]").forEach((notes) => localStorage.removeItem(`${pageKey}:notes:${notes.dataset.labNotes}`));
-    location.reload();
-  }));
+  // Plain Pandoc output and hand-written examples also get a copy button.
+  document.querySelectorAll("main pre").forEach(pre => {
+    const codeBlock = pre.closest(".code-copy-outer-scaffold") || pre.closest(".sourceCode") || pre;
+    if (codeBlock.querySelector(".code-copy-button, [data-copy-code]")) return;
+    const code = pre.querySelector("code");
+    if (!code) return;
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "lesson-copy";
+    button.dataset.copyCode = "";
+    button.textContent = "Copia";
+    button.setAttribute("aria-label", "Copia il blocco di codice");
+    button.addEventListener("click", async () => {
+      const text = code.innerText || code.textContent;
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const field = document.createElement("textarea");
+          field.value = text;
+          field.style.position = "fixed";
+          field.style.opacity = "0";
+          document.body.append(field);
+          field.select();
+          const success = document.execCommand("copy");
+          field.remove();
+          if (!success) throw new Error("copy unavailable");
+        }
+        button.textContent = "Copiato";
+      } catch (_) {
+        button.textContent = "Seleziona e copia";
+      }
+      window.setTimeout(() => { button.textContent = "Copia"; }, 1800);
+    });
+    pre.append(button);
+  });
 
-  const terminalFiles = {
-    "/": ["data/", "reports/", "README.txt"],
-    "/data": ["sample_A_R1.fastq.gz", "sample_A_R2.fastq.gz", "sample_B_R1.fastq.gz", "sample_B_R2.fastq.gz"],
-    "/reports": ["fastqc_summary.html", "multiqc_report.html"]
-  };
-  document.querySelectorAll("[data-virtual-terminal]").forEach((terminal) => {
-    let cwd = "/";
-    const input = terminal.querySelector("input");
-    const output = terminal.querySelector("[data-terminal-output]");
-    const print = (line) => { output.textContent += `${line}\n`; output.scrollTop = output.scrollHeight; };
-    input?.addEventListener("keydown", (event) => {
-      if (event.key !== "Enter") return;
-      const command = input.value.trim(); input.value = ""; print(`student@virtual:${cwd}$ ${command}`);
-      const [program, arg] = command.split(/\s+/, 2);
-      if (program === "pwd") print(cwd);
-      else if (program === "ls") print((terminalFiles[cwd] || []).join("  "));
-      else if (program === "cd") {
-        const target = arg === ".." ? (cwd === "/" ? "/" : "/") : arg?.startsWith("/") ? arg : `${cwd === "/" ? "" : cwd}/${arg || ""}`;
-        if (terminalFiles[target]) { cwd = target; } else print(`cd: ${arg || ""}: No such virtual directory`);
-      } else if (program === "head" && arg?.includes("fastq")) print("@SIMULATED_READ_001\nACGTNACGTNACGT\n+\nFFFFFFFFFFFFFFFF");
-      else if (program === "cat" && arg === "README.txt") print("Teaching simulation: filenames illustrate paired FASTQ inspection; they are not a study dataset.");
-      else print("This browser terminal is a teaching simulation. Supported commands: pwd, ls, cd, head <FASTQ>, cat README.txt.");
+  document.querySelectorAll("main table").forEach(table => {
+    if (table.parentElement.classList.contains("table-scroll")) return;
+    const wrapper = document.createElement("div");
+    wrapper.className = "table-scroll";
+    wrapper.tabIndex = 0;
+    wrapper.setAttribute("role", "region");
+    wrapper.setAttribute("aria-label", table.querySelector("caption")?.textContent || "Tabella, scorrevole se necessario");
+    table.before(wrapper);
+    wrapper.append(table);
+  });
+
+  const dialog = document.createElement("dialog");
+  dialog.className = "figure-dialog";
+  dialog.setAttribute("aria-label", "Figura ingrandita");
+  const close = document.createElement("button");
+  close.type = "button";
+  close.textContent = "Chiudi figura";
+  const image = document.createElement("img");
+  const caption = document.createElement("p");
+  dialog.append(close, image, caption);
+  document.body.append(dialog);
+  close.addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", event => {
+    if (event.target === dialog) {
+      const rect = dialog.getBoundingClientRect();
+      if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom)
+        dialog.close();
+    }
+  });
+  document.querySelectorAll("main figure").forEach(figure => {
+    const sources = [...figure.querySelectorAll("img")];
+    sources.forEach((source, index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "figure-enlarge";
+    button.textContent = sources.length > 1 ? "Ingrandisci immagine " + (index + 1) : "Ingrandisci figura";
+    button.setAttribute("aria-label", "Ingrandisci: " + source.alt);
+    button.addEventListener("click", () => {
+      image.src = source.currentSrc || source.src;
+      image.alt = source.alt;
+      caption.textContent = figure.querySelector("figcaption")?.textContent || source.alt;
+      if (typeof dialog.showModal === "function") dialog.showModal();
+      else window.open(image.src, "_blank", "noopener");
+    });
+    figure.append(button);
     });
   });
-  updateProgress();
+
+  let printState = [];
+  window.addEventListener("beforeprint", () => {
+    printState = [...document.querySelectorAll("main details")].map(node => [node, node.open]);
+    printState.forEach(([node]) => { node.open = true; });
+  });
+  window.addEventListener("afterprint", () => {
+    printState.forEach(([node, open]) => { node.open = open; });
+    printState = [];
+  });
 });

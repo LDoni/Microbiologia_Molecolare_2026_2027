@@ -25,7 +25,7 @@ jobs:
       - name: Verify locally rendered teaching website
         run: |
           test -s _site/index.html
-          test -s _site/lab-investigation.js
+          test -s _site/lab-components.js
           for page in lab-01-fastq-asv lab-02-atlantic-microbiome lab-03-interactive-investigation lab-04-virtual-experiment; do
             test -s "_site/$page.html"
           done

@@ -286,3 +286,90 @@ figure img {
 [hidden] { display:none !important; }
 
 .lesson-file { white-space: normal; overflow-wrap: anywhere; }
+
+/* Italian classroom edition: comfortable reading, explicit work areas and tools. */
+:root { --course-ink:#193548; --course-teal:#087e8b; --course-paper:#f6fafb; }
+body { color:var(--course-ink); line-height:1.65; }
+main.content { width:min(100%, 68rem); margin-inline:auto; padding-inline:clamp(.65rem,2vw,1.8rem); }
+main h1 { font-weight:750; letter-spacing:-.025em; line-height:1.16; margin-bottom:1.2rem; }
+main h2 { margin-top:2rem; }
+main h3 { margin-top:1.75rem; line-height:1.3; font-size:1.25rem; }
+main p, main li { max-width:76ch; }
+.lesson-kicker { color:#12616d; font-weight:700; font-size:.95rem; }
+.lesson-lead { font-size:1.18rem; max-width:68ch; }
+.lesson-overview { background:#edf7f8; padding:1.15rem 1.35rem; border-radius:.6rem; margin-block:1.4rem; }
+.lesson-overview p { margin:.4rem 0 0; }
+.lesson-controls { display:flex; flex-wrap:wrap; gap:.4rem; margin:1.25rem 0; }
+.lesson-controls button, .figure-enlarge { border:1px solid #aac5cf; border-radius:.35rem; background:#fff; color:#155261; padding:.45rem .7rem; font-size:.88rem; }
+.lesson-controls button:hover, .figure-enlarge:hover { background:#e9f4f6; }
+.chapter-nav { margin-block:1.5rem; line-height:1.5; }
+.chapter-nav a { font-size:.94rem; }
+.mission-card { padding:clamp(.8rem,2.1vw,1.5rem); box-shadow:0 2px 6px #19354806; }
+.mission-card > summary { line-height:1.45; }
+.mission-body { padding-top:.35rem; }
+.mission-body > :last-child { margin-bottom:.2rem; }
+.mission-body h3 { color:#115968; }
+.work-location, .command-location, .console-label { border-left:3px solid #20878b; padding:.35rem .7rem; background:#eef7f7; font-size:.9rem; font-weight:650; }
+.lesson-hint, .lesson-solution, .methods-note { margin:1.2rem 0; border:1px solid #d5e0e5; border-radius:.45rem; padding:.8rem 1rem; }
+.lesson-hint { background:#f7fafc; }
+.lesson-solution { background:#f1f8f5; border-color:#c3dfd1; }
+.lesson-hint > summary, .lesson-solution > summary, .methods-note > summary { cursor:pointer; font-weight:650; }
+.lesson-hint[open] > summary, .lesson-solution[open] > summary, .methods-note[open] > summary { margin-bottom:.8rem; }
+.methods-note { color:#486170; font-size:.94rem; margin-top:2rem; }
+[data-quiz] { background:#f3f8fb; border:1px solid #ccdde5; padding:1rem 1.1rem; border-radius:.55rem; margin-block:1.5rem; }
+[data-investigation] [data-quiz] fieldset { border:0; padding:0; margin:0; }
+[data-quiz] legend { font-weight:650; font-size:1.02rem; line-height:1.5; float:none; width:auto; margin-bottom:.8rem; }
+[data-investigation] [data-quiz] label { display:flex; align-items:flex-start; gap:.6rem; line-height:1.5; margin:.4rem 0; padding:.6rem .7rem; border:1px solid #d6e3e8; border-radius:.35rem; background:white; cursor:pointer; }
+[data-quiz] input[type=radio] { flex:0 0 auto; margin-top:.3rem; accent-color:var(--course-teal); }
+[data-quiz] label:has(input:checked) { border-color:#087e8b; background:#ebf8f8; }
+[data-quiz-feedback] { font-weight:550; line-height:1.5; margin-bottom:0; }
+[data-quiz-feedback]:empty { display:none; }
+[data-quiz-feedback].is-incorrect { color:#8d3b20; }
+[data-quiz-feedback].is-correct { color:#176140; }
+main pre { position:relative; border:1px solid #d9e3ea; border-radius:.45rem; padding:1rem; max-width:100%; overflow-x:auto; background:#f4f7f9; }
+main pre code { font-size:.87rem; line-height:1.6; }
+main pre:has(.lesson-copy) { padding-top:2.5rem; }
+.lesson-copy { position:absolute; top:.35rem; right:.4rem; border:1px solid #c6d6df; border-radius:.3rem; background:white; font:500 .78rem system-ui; color:#31566b; padding:.3rem .6rem; }
+[data-investigation] .lesson-copy { font-size:.78rem; padding:.25rem .55rem; margin:0; }
+main figure { margin:1.5rem 0; padding:.7rem; background:#fff; border:1px solid #d8e4e9; border-radius:.6rem; }
+main figure img { max-width:100%; height:auto; box-shadow:none; border-radius:.2rem; }
+main figcaption { color:#466272; font-size:.9rem; line-height:1.55; padding:.75rem .35rem .3rem; }
+.figure-enlarge { margin:.3rem; }
+.figure-dialog { max-width:min(95vw,90rem); max-height:93vh; padding:1rem; border:1px solid #9db8c6; border-radius:.6rem; overflow:auto; }
+.figure-dialog::backdrop { background:#10232fd9; }
+.figure-dialog img { display:block; width:100%; height:auto; max-height:75vh; object-fit:contain; }
+.figure-dialog > button { position:sticky; top:0; margin:0 0 .7rem auto; display:block; padding:.45rem .8rem; border:1px solid #53808e; background:white; border-radius:.3rem; }
+.figure-dialog p { max-width:85ch; font-size:.9rem; }
+.table-scroll { max-width:100%; overflow-x:auto; margin:1.1rem 0; }
+.table-scroll:focus-visible { outline:2px solid #087e8b; outline-offset:3px; }
+.table-scroll table { margin:0; min-width:min(100%,32rem); }
+main table { width:100%; font-size:.94rem; }
+main th { font-weight:650; color:#173f54; background:#edf4f7; }
+main td, main th { padding:.65rem .7rem; vertical-align:top; border-bottom:1px solid #d9e3e9; }
+main code { overflow-wrap:anywhere; }
+main pre code { overflow-wrap:normal; }
+.course-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.2rem; margin:1.5rem 0; }
+.course-card { padding:1.4rem; border:1px solid #cfdee5; border-radius:.65rem; background:#fff; }
+.course-card h2 { margin:.4rem 0 .7rem; font-size:1.4rem; }
+.course-card p { margin-bottom:.6rem; }
+.course-card .card-number { color:#087e8b; font-weight:750; font-size:.88rem; letter-spacing:.06em; }
+.course-card a { font-weight:650; }
+.course-checklist { background:#f5f8fa; border-radius:.5rem; padding:1rem 1.3rem; }
+.course-checklist h2 { margin-top:0; font-size:1.25rem; }
+:focus-visible { outline:3px solid #287b96; outline-offset:3px; }
+@media (max-width:680px) {
+  .course-grid { grid-template-columns:1fr; }
+  .mission-card { border-left-width:.25rem; }
+  main.content { padding-inline:.5rem; }
+  .mission-duration { font-size:.85rem; }
+  main table { font-size:.85rem; }
+  main td,main th { padding:.5rem; }
+  .figure-dialog { max-width:98vw; padding:.6rem; }
+}
+@media print {
+  .navbar,.lesson-controls,.lesson-copy,.figure-enlarge,[data-check-answer],.lesson-nav { display:none!important; }
+  main.content { width:100%; padding:0; }
+  .mission-card { break-inside:auto; box-shadow:none; }
+  pre { white-space:pre-wrap; }
+  figure { break-inside:avoid; }
+}

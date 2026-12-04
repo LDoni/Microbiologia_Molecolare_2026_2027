@@ -1,0 +1,4 @@
+sample_id	feature_id	category	annotation
+PC	PC_M01	struttura	Struttura delle particelle fagiche
+PC	PC_M02	replicazione	Replicazione del DNA
+PC	PC_M03	lisi	Lisi della cellula ospite

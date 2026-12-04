@@ -1,0 +1,8 @@
+Campione: B04
+Referto: annotazione funzionale e sistemi di difesa
+Funzioni generali riportate: replicazione; traduzione; metabolismo
+CRISPR-Cas: rilevato
+Restrizione-modificazione: non rilevato
+Sistemi elencati in defense_systems.tsv: 1
+Dettagli: annotation.tsv e defense_systems.tsv
+Riepilogo: difese_ospiti.csv

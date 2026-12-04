@@ -1,0 +1,6 @@
+sample_id	feature_id	category	annotation
+PA	PA_M01	struttura	Struttura delle particelle fagiche
+PA	PA_M02	replicazione	Replicazione del DNA
+PA	PA_M03	lisi	Lisi della cellula ospite
+PA	PA_M04	lisogenia	Integrazione del DNA fagico
+PA	PA_M05	lisogenia	Regolazione della lisogenia

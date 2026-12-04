@@ -1,0 +1,4 @@
+sample_id	feature_id	category	annotation
+PB	PB_M01	struttura	Struttura delle particelle fagiche
+PB	PB_M02	replicazione	Replicazione del DNA
+PB	PB_M03	lisi	Lisi della cellula ospite
