@@ -8,13 +8,21 @@ import os
 from pathlib import Path
 import shutil
 import sys
+import time
 
 from .fixtures import project_root
-from .progress import show
 from .validation import ValidationError, digest, safe_output
 
 
 def main(argv=None):
+    args = list(sys.argv[1:] if argv is None else argv)
+    if args in ([], ["-h"], ["--help"], ["short", "-h"], ["short", "--help"]):
+        # Offline CLI reference from LDoni/AmpWrap 5721ff3, with portable default paths.
+        workflow = "short" if args[:1] == ["short"] else "main"
+        print(Path(__file__).with_name(f"ampwrap-{workflow}-help.txt").read_text(), end="")
+        print("\nLAB 01 · Replay locale: ampwrap short -i raw_fastqc -o results/lab01/ampwrap")
+        print("Opzione d’aula: ampwrap short --check. Le altre opzioni si riferiscono ad AmpWrap completo.")
+        return 0
     parser = argparse.ArgumentParser(
         prog="ampwrap", description="Interfaccia d'aula AmpWrap: usa i risultati preparati del corso.")
     parser.add_argument("--version", action="version", version="AmpWrap classroom interface 2.0")
@@ -60,13 +68,24 @@ def main(argv=None):
         duration = float(os.environ.get("CLASSROOM_REPLAY_DURATION", "12"))
         if not math.isfinite(duration) or duration < 0 or duration > 60:
             raise ValidationError("CLASSROOM_REPLAY_DURATION deve essere un numero tra 0 e 60.")
-        show(["Lettura dei file e verifica degli abbinamenti", "Caricamento dei parametri del run", "Preparazione delle tabelle di ASV e tassonomia", "Scrittura del report"], duration)
+        rules = ("input_symlink", "dada2_asv_table", "dada2_assign_taxonomy", "track_reads", "reporter")
+        print("AmpWrap short | replay del run di riferimento", flush=True)
+        print("Building DAG of jobs...\nJob stats:\njob                      count")
+        for rule in rules:
+            print(f"{rule:<25}1")
+        print(f"total                    {len(rules)}", flush=True)
+        for job, rule in enumerate(rules, 1):
+            print(f"\nrule {rule}:\n    jobid: {job}", flush=True)
+            time.sleep(duration / len(rules))
+            if job < len(rules):
+                print(f"{job} of {len(rules)} steps ({100 * job // len(rules)}%) done", flush=True)
         shutil.copytree(source, destination)
         (destination / "provenance.json").write_text(json.dumps({
             "mode": "prepared-results-classroom-replay", "input_sha256": hashes,
             "prepared_source": "short_test_output/results", "analysis_executed": False,
             "note": "I FASTQ usati per il QC e il report preparato hanno conteggi iniziali diversi. La ritenzione va calcolata sui raw_reads del report, non sul QC."
         }, ensure_ascii=False, indent=2) + "\n")
+        print(f"{len(rules)} of {len(rules)} steps (100%) done")
         print(f"Completato. Report: {destination / 'results' / 'final_report.txt'}")
         return 0
     except (ValidationError, ValueError, OSError) as exc:

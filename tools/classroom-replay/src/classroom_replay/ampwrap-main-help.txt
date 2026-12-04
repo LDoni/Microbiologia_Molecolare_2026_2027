@@ -1,0 +1,8 @@
+Usage: ampwrap <workflow> [args]
+    workflow: 'short', 'long', or 'db' (required)
+    args:     arguments for the selected workflow
+
+To see workflow-specific help:
+    ampwrap short --help
+    ampwrap long --help
+    ampwrap db --help

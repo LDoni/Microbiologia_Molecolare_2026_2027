@@ -1,0 +1,118 @@
+   █████╗ ███╗   ███╗██████╗                        ██╗
+  ██╔══██╗████╗ ████║██╔══██╗                       ╚██╗
+  ███████║██╔████╔██║██████╔╝█████╗█████╗█████╗█████╗╚██╗
+  ██╔══██║██║╚██╔╝██║██╔═══╝ ╚════╝╚════╝╚════╝╚════╝██╔╝
+  ██║  ██║██║ ╚═╝ ██║██║                            ██╔╝
+  ╚═╝  ╚═╝╚═╝     ╚═╝╚═╝                            ╚═╝
+    ██╗                 ██╗    ██╗██████╗  █████╗ ██████╗
+   ██╔╝                 ██║    ██║██╔══██╗██╔══██╗██╔══██╗
+  ██╔╝█████╗█████╗█████╗██║ █╗ ██║██████╔╝███████║██████╔╝
+  ╚██╗╚════╝╚════╝╚════╝██║███╗██║██╔══██╗██╔══██║██╔═══╝
+   ╚██╗                 ╚███╔███╔╝██║  ██║██║  ██║██║
+    ╚═╝                  ╚══╝╚══╝ ╚═╝  ╚═╝╚═╝  ╚═╝╚═╝
+
+
+Welcome to ampwrap_short
+
+usage: ampwrap short (1.2.0) [-h] [-i INPUT_DIRECTORY [INPUT_DIRECTORY ...]]
+                             [-a FORWARD_PRIMER] [-A REVERSE_PRIMER]
+                             [-o OUTPUT_DIRECTORY] [--db-dir DB_DIR]
+                             [-d DB_CHOICE] [--species]
+                             [--remove-organelle-phyloseq] [-q] [--db-info]
+                             [--bigdata] [-l AMPLEN] [--trim-primers-dada2]
+                             [--dada2-trim-left DADA2_TRIM_LEFT]
+                             [--dada2-trim-right DADA2_TRIM_RIGHT]
+                             [--cutadapt_disable_discard_untrimmed]
+                             [--dada2_params DADA2_PARAMS] [--dry-run-tune]
+                             [--loess_model {auto,vanilla,1,2,3,4}]
+                             [--max-reads-per-sample MAX_READS_PER_SAMPLE]
+                             [--asv-length ASV_LENGTH] [-c CORES]
+                             [--resource-profile RESOURCE_PROFILE]
+
+ampwrap short: process paired-end Illumina amplicon reads and assign taxonomy.
+
+Supported input naming:
+  Custom:    sample_R1.fastq.gz / sample_R2.fastq.gz
+  Illumina:  sample_S1_L001_R1_001.fastq.gz / sample_S1_L001_R2_001.fastq.gz
+
+options:
+  -h, --help            show this help message and exit
+
+required arguments:
+  -i, --input_directory INPUT_DIRECTORY [INPUT_DIRECTORY ...]
+                        Input directory with raw FASTQ files.
+                        Provide multiple paths for multiple runs, for example:
+                          -i path/to/run1 path/to/run2 path/to/run3 (default: None)
+  -a, --forward_primer FORWARD_PRIMER
+                        Forward primer sequence (default: None)
+  -A, --reverse_primer REVERSE_PRIMER
+                        Reverse primer sequence (default: None)
+
+general options:
+  -o, --output_directory OUTPUT_DIRECTORY
+                        Output directory (default: ./ampwrap_short_<YYYYMMDD_HHMMSS>)
+  --db-dir DB_DIR       Directory that stores downloaded taxonomy databases.
+                        Defaults to AMPWRAP_DB_DIR if set, otherwise ~/.ampwrap/db. (default: ~/.ampwrap/db)
+  -d, --db_choice DB_CHOICE
+                        Database for taxonomy assignment.
+                        Choices:
+                          - decipher_silva138
+                          - decipher_gtdb226
+                          - decipher_rdp18
+                          - dada2_silva_genus138
+                          - dada2_RDP_genus19
+                          - dada2_GG2_genus09
+                          - dada2_RefSeq_RDPv16
+                          - dada2_GTDB_r202
+                          - dada2_pr2_5.1.1
+                          - dada2_18S_silva132 (default: dada2_silva_genus138)
+  --species             Add optional 16S species-level assignments with DADA2 addSpecies.
+                        Supported only for dada2_silva_genus138 and dada2_RDP_genus19. (default: False)
+  --remove-organelle-phyloseq
+                        Save an additional phyloseq object filtered for chloroplast and mitochondria taxa.
+                        The original phyloseq object is always retained. (default: False)
+  -q, --quiet           Minimal standard output (default: False)
+  --db-info             Show available databases and exit (default: False)
+  --bigdata             Apply safer defaults for very deep datasets.
+                        Enables the sample-wise streaming DADA2 inference path and limits cores if not specified. (default: False)
+
+denoising and trimming:
+  -l, --amplen AMPLEN   Amplicon length excluding primers.
+                        Required unless --dada2_params provides explicit truncLen and maxEE.
+                        Example: R926 - F515 = 411; pF19 - pR20 = 372 (default: None)
+  --trim-primers-dada2  Trim primers during DADA2 filtering using trimLeft/trimRight.
+                        Defaults to primer lengths for trimLeft and 0,0 for trimRight. (default: False)
+  --dada2-trim-left DADA2_TRIM_LEFT
+                        Comma-separated trimLeft values for forward and reverse reads, e.g. 19,20. (default: None)
+  --dada2-trim-right DADA2_TRIM_RIGHT
+                        Comma-separated trimRight values for forward and reverse reads, e.g. 0,0. (default: None)
+  --cutadapt_disable_discard_untrimmed
+                        Disable cutadapt --discard-untrimmed (default: False)
+  --dada2_params DADA2_PARAMS
+                        Semicolon-separated DADA2 parameters that bypass Figaro.
+                        Required keys: truncLen and maxEE.
+                        Example: 'truncLen=c(240,200);maxEE=c(2,2)' (default: None)
+  --dry-run-tune        Run only Figaro tuning, show first 5 results, then clean up (default: False)
+  --loess_model {auto,vanilla,1,2,3,4}
+                        DADA2 error-learning mode.
+                        'auto' detects binned qualities and selects one shared model for forward/reverse.
+                        'vanilla' keeps standard DADA2. (default: auto)
+  --max-reads-per-sample MAX_READS_PER_SAMPLE
+                        Cap reads per sample before QC/trimming.
+                        Use an integer for a fixed cap. (default: None)
+  --asv-length ASV_LENGTH
+                        ASV length filter applied after chimera removal.
+                        Use 'auto' to keep ASVs around the dominant observed length, or MIN:MAX for an explicit range. (default: None)
+
+execution:
+  -c, --cores CORES     Limit Snakemake cores (default: all)
+  --resource-profile RESOURCE_PROFILE
+                        Per-step CPU profile: safe, balanced, or aggressive. (default: balanced)
+
+Examples:
+  ampwrap short -i reads_dir -a FORWARD -A REVERSE -l 372
+  ampwrap short -i run1 run2 -a FORWARD -A REVERSE -l 372 --trim-primers-dada2
+  ampwrap short -i reads_dir -a FORWARD -A REVERSE \
+    --dada2_params 'truncLen=c(240,200);maxEE=c(2,2)'
+  ampwrap short -i reads_dir -a FORWARD -A REVERSE -l 372 \
+    --loess_model auto --max-reads-per-sample 200000 --cores 4
