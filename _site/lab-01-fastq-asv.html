@@ -205,20 +205,20 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p class="lesson-kicker">
 LAB 01 · Terminale Linux e browser
 </p>
-<p>Due campioni, quattro file di sequenziamento, migliaia di sequenze. <strong>Come arriviamo a una tabella che descrive quali varianti sono state osservate in ciascun campione?</strong> Useremo Linux per trovare i file e avviare i programmi; leggeremo poi i report per capire quali dati vengono conservati e quali informazioni possiamo ricavare.</p>
-<p>Non serve conoscere il terminale. Iniziamo dal primo comando. Alla fine avrai una cartella di lavoro, un controllo qualità dei FASTQ e una breve interpretazione dei risultati AmpWrap.</p>
 <h2 id="prima-di-cominciare-dalle-reads-alle-asv" class="anchored">Prima di cominciare: dalle reads alle ASV</h2>
 <p>Nel metabarcoding si amplifica una regione di DNA condivisa da molti organismi, per esempio una regione del gene dell’rRNA 16S. La sequenza di questo marcatore aiuta a descrivere quali gruppi microbici sono rappresentati nel campione. Una coppia di file FASTQ contiene le letture forward (R1) e reverse (R2) e i punteggi di qualità delle basi.</p>
 <p>Il <strong>preprocessing</strong> trasforma questi file in tabelle utilizzabili: controllo qualità, rimozione dei primer, filtraggio, denoising, unione delle reads quando si sovrappongono, rimozione delle chimere e classificazione tassonomica. Una <strong>ASV</strong> (<em>amplicon sequence variant</em>) rappresenta una variante della regione sequenziata, non necessariamente una specie.</p>
 <table class="caption-top table">
 <colgroup>
-<col style="width: 33%">
-<col style="width: 33%">
-<col style="width: 33%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
 </colgroup>
 <thead>
 <tr class="header">
 <th>Strumento</th>
+<th>A che cosa serve</th>
 <th>Ingresso</th>
 <th>Risultato</th>
 </tr>
@@ -226,22 +226,25 @@ LAB 01 · Terminale Linux e browser
 <tbody>
 <tr class="odd">
 <td>FastQC</td>
+<td>Controlla la qualità delle letture di ogni file, per esempio come varia lungo la sequenza.</td>
 <td>File FASTQ</td>
-<td>Report sulla qualità delle reads</td>
+<td>Un report di qualità per file</td>
 </tr>
 <tr class="even">
 <td>MultiQC</td>
+<td>Riunisce i report FastQC per confrontare campioni e coppie R1/R2 nella stessa pagina.</td>
 <td>Report FastQC</td>
-<td>Confronto dei report in una sola pagina</td>
+<td>Un report comparativo</td>
 </tr>
 <tr class="odd">
 <td>AmpWrap</td>
+<td>Coordina il preprocessing del metabarcoding, l’inferenza delle ASV e l’assegnazione tassonomica.</td>
 <td>FASTQ e configurazione del workflow</td>
 <td>Tabella dei conteggi ASV, tassonomia e report di ritenzione</td>
 </tr>
 </tbody>
 </table>
-<p>Oggi imparerai a orientarti nel terminale Linux e a utilizzare questi strumenti. I comandi sono il mezzo per ottenere i risultati, non l’obiettivo biologico della lezione. Iniziamo dai file già presenti sul PC.</p>
+<p><strong>DADA2 è integrato in AmpWrap.</strong> Usa un modello degli errori di sequenziamento per inferire le ASV. Nell’esercizio AmpWrap riproduce il lancio e apre risultati già calcolati.</p>
 <p>Tieni aperti <strong>questa pagina, il terminale e il gestore file</strong>. Il browser contiene le istruzioni; i comandi si eseguono nel terminale del PC. I dati sono già nella cartella del corso.</p>
 <nav class="chapter-nav" aria-label="Sezioni della lezione">
 <a href="#bash">1. Linux da zero</a> <a href="#qc">2. Controllo qualità</a> <a href="#ampwrap">3. AmpWrap</a> <a href="#asv">4. Tabelle ASV</a> <a href="bash.html">Scheda comandi</a>
@@ -689,7 +692,6 @@ Report dei file d’aula: S1 R1 sopra, S1 R2 sotto. Confronta prima gli assi, po
 Esempio geometrico su una regione di 400 bp, dopo la rimozione dei primer. Serve a ragionare sulla sovrapposizione; non rappresenta le lunghezze scelte nel run d’aula.
 </figcaption>
 </figure>
-<p><strong>Prova a voce.</strong> Perché scegliere due reads di qualità alta ma troppo corte può impedire il completamento dell’analisi? Quale informazione, oltre al grafico FastQC, ti serve?</p>
 <h3 id="lanciare-ampwrap" class="anchored">Lanciare AmpWrap</h3>
 <p>Il dataset d’aula ha una configurazione preparata. Leggi l’help per riconoscere ingresso e uscita, poi avvia il comando.</p>
 <p><strong>Terminale Linux · cartella del corso, ambiente attivo.</strong></p>

@@ -14,7 +14,7 @@ const base = new URL(
 );
 const lessons = [
   { id: '01', cards: 4, file: 'lab-01-fastq-asv.html' },
-  { id: '02', cards: 5, file: 'lab-02-atlantic-microbiome.html' },
+  { id: '02', cards: 2, file: 'lab-02-atlantic-microbiome.html' },
   { id: '03', cards: 6, file: 'lab-03-interactive-investigation.html' },
   { id: '04', cards: 5, file: 'lab-04-virtual-experiment.html' },
 ];

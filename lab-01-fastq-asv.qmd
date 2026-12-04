@@ -10,23 +10,19 @@ title-block-style: none
 
 <p class="lesson-kicker">LAB 01 · Terminale Linux e browser</p>
 
-Due campioni, quattro file di sequenziamento, migliaia di sequenze. **Come arriviamo a una tabella che descrive quali varianti sono state osservate in ciascun campione?** Useremo Linux per trovare i file e avviare i programmi; leggeremo poi i report per capire quali dati vengono conservati e quali informazioni possiamo ricavare.
-
-Non serve conoscere il terminale. Iniziamo dal primo comando. Alla fine avrai una cartella di lavoro, un controllo qualità dei FASTQ e una breve interpretazione dei risultati AmpWrap.
-
 ## Prima di cominciare: dalle reads alle ASV
 
 Nel metabarcoding si amplifica una regione di DNA condivisa da molti organismi, per esempio una regione del gene dell'rRNA 16S. La sequenza di questo marcatore aiuta a descrivere quali gruppi microbici sono rappresentati nel campione. Una coppia di file FASTQ contiene le letture forward (R1) e reverse (R2) e i punteggi di qualità delle basi.
 
 Il **preprocessing** trasforma questi file in tabelle utilizzabili: controllo qualità, rimozione dei primer, filtraggio, denoising, unione delle reads quando si sovrappongono, rimozione delle chimere e classificazione tassonomica. Una **ASV** (*amplicon sequence variant*) rappresenta una variante della regione sequenziata, non necessariamente una specie.
 
-| Strumento | Ingresso | Risultato |
-|---|---|---|
-| FastQC | File FASTQ | Report sulla qualità delle reads |
-| MultiQC | Report FastQC | Confronto dei report in una sola pagina |
-| AmpWrap | FASTQ e configurazione del workflow | Tabella dei conteggi ASV, tassonomia e report di ritenzione |
+| Strumento | A che cosa serve | Ingresso | Risultato |
+|---|---|---|---|
+| FastQC | Controlla la qualità delle letture di ogni file, per esempio come varia lungo la sequenza. | File FASTQ | Un report di qualità per file |
+| MultiQC | Riunisce i report FastQC per confrontare campioni e coppie R1/R2 nella stessa pagina. | Report FastQC | Un report comparativo |
+| AmpWrap | Coordina il preprocessing del metabarcoding, l'inferenza delle ASV e l'assegnazione tassonomica. | FASTQ e configurazione del workflow | Tabella dei conteggi ASV, tassonomia e report di ritenzione |
 
-Oggi imparerai a orientarti nel terminale Linux e a utilizzare questi strumenti. I comandi sono il mezzo per ottenere i risultati, non l'obiettivo biologico della lezione. Iniziamo dai file già presenti sul PC.
+**DADA2 è integrato in AmpWrap.** Usa un modello degli errori di sequenziamento per inferire le ASV. Nell'esercizio AmpWrap riproduce il lancio e apre risultati già calcolati.
 
 Tieni aperti **questa pagina, il terminale e il gestore file**. Il browser contiene le istruzioni; i comandi si eseguono nel terminale del PC. I dati sono già nella cartella del corso.
 
@@ -562,8 +558,6 @@ Per unire le reads deve rimanere una porzione comune. Tagliare di più può elim
 <img src="figures/lab01/lab01_overlap.svg" alt="Esempio su una regione di 400 basi: R1 di 250 e R2 di 200 si sovrappongono per 50 basi; R1 di 220 e R2 di 170 lasciano un tratto non coperto di 10 basi.">
 <figcaption>Esempio geometrico su una regione di 400 bp, dopo la rimozione dei primer. Serve a ragionare sulla sovrapposizione; non rappresenta le lunghezze scelte nel run d'aula.</figcaption>
 </figure>
-
-**Prova a voce.** Perché scegliere due reads di qualità alta ma troppo corte può impedire il completamento dell'analisi? Quale informazione, oltre al grafico FastQC, ti serve?
 
 ### Lanciare AmpWrap
 Il dataset d'aula ha una configurazione preparata. Leggi l'help per riconoscere ingresso e uscita, poi avvia il comando.
