@@ -191,7 +191,7 @@ cd ..
 pwd
 ~~~
 
-<code>cd raw_fastqc</code> entra nella cartella dei dati; <code>cd ..</code> risale di un livello. Se <code>cd</code> riesce, di solito non stampa niente. Verifica lo spostamento con <code>pwd</code>.
+<code>cd raw_fastqc</code> entra nella cartella dei dati; <code>cd ..</code> risale di un livello. Verifica lo spostamento con <code>pwd</code>.
 
 ![Struttura gerarchica del filesystem Linux](https://astrobiomike.github.io/images/file_system_structure.png){width=80% fig-align="center"}
 
@@ -255,9 +255,11 @@ Prima di proseguire, torna nella cartella principale del corso con `cd ..` se se
 Per conservare il percorso del corso useremo una sola **variabile**: un nome a cui associamo un valore. <code>PWD</code> contiene già il percorso corrente; <code>$PWD</code> ne legge il valore.
 
 **Terminale Linux · controlla di essere nella cartella del corso.**
-
+**Variabili**
 ~~~bash
 pwd
+~~~
+~~~bash
 COURSE_DIR="$PWD"
 ~~~
 
@@ -271,7 +273,7 @@ Nell'assegnazione non ci sono spazi intorno a <code>=</code>. Da questo momento 
 <label><input type="radio" name="l01-percorsi" data-correct="false" data-feedback-it="Questo percorso cerca materials dentro raw_fastqc. Prima devi risalire di un livello."> <code>ls materials</code></label><br>
 <label><input type="radio" name="l01-percorsi" data-correct="true" data-feedback-it="Esatto: .. risale alla cartella del corso; /materials indica poi la cartella da elencare. ls non cambia la posizione corrente."> <code>ls ../materials</code></label><br>
 <label><input type="radio" name="l01-percorsi" data-correct="false" data-feedback-it="La barra iniziale parte dalla radice del computer. La cartella materials del corso non è /materials."> <code>ls /materials</code></label>
-<button type="button" data-check-answer>Verifica il ragionamento</button>
+<button type="button" data-check-answer>Verifica</button>
 <p data-quiz-feedback role="status" aria-live="polite"></p>
 </fieldset>
 </div>
@@ -290,17 +292,43 @@ ls raw_fastqc/*_R2_*.fastq.gz
 
 <code>head</code> legge l'inizio di un file di testo. L'asterisco <code>*</code> è un **carattere jolly**: corrisponde a una parte del nome, anche vuota. Qui serve per selezionare i file R1 o R2 senza scrivere tutti i nomi. Ogni campione ha due file, uno per ciascuna direzione di lettura.
 
-Ora crea lo spazio per il tuo lavoro. <code>mkdir -p</code> crea la cartella e gli eventuali livelli mancanti; se esiste già, la riusa.
+Ora crea lo spazio per il tuo lavoro. <code>mkdir -p</code> crea la cartella e gli eventuali livelli mancanti tra cartelle
 
 **Terminale Linux · cartella del corso.**
 
 ~~~bash
+mkdir results/lab01
+~~~
+~~~bash
 mkdir -p results/lab01
+~~~
+~~~bash
 cp materials/lab01/scheda_lavoro.md results/lab01/scheda_lavoro.md
+~~~
+~~~bash
 ls results/lab01
 ~~~
 
-<code>cp</code> copia un file: il primo percorso è la **sorgente**, il secondo la **destinazione**. Apri la copia <code>results/lab01/scheda_lavoro.md</code> con l'editor di testo dal gestore file. Puoi scriverci le risposte; salva con <kbd>Ctrl</kbd> + <kbd>S</kbd>. La copia originale resta disponibile in <code>materials</code>. Ripetere <code>cp</code> sovrascrive la copia di lavoro: dopo averci scritto, non ripetere questa riga.
+<code>cp</code> copia un file: il primo percorso è la **sorgente**, il secondo la **destinazione**.
+
+Apri la copia con <code>nano</code>, un semplice editor di testo che funziona direttamente nel terminale.
+
+```bash
+nano results/lab01/scheda_lavoro.md
+```
+
+Puoi spostarti nel testo con le frecce della tastiera e scrivere direttamente le tue risposte.
+
+I principali comandi di `nano` sono:
+
+- <kbd>Ctrl</kbd> + <kbd>O</kbd>: salva il file
+- <kbd>Invio</kbd>: conferma il nome del file
+- <kbd>Ctrl</kbd> + <kbd>X</kbd>: chiude l'editor e torna al terminale
+- <kbd>Ctrl</kbd> + <kbd>W</kbd>: cerca una parola nel testo
+
+Nella parte inferiore dell'editor trovi un riepilogo dei comandi disponibili. Il simbolo `^` indica il tasto <kbd>Ctrl</kbd>.
+
+La copia originale resta disponibile in <code>materials</code>. Ripetere <code>cp</code> sovrascrive la copia di lavoro: dopo averci scritto, non ripetere questa operazione.
 
 **Terminale Linux · cartella del corso.**
 
