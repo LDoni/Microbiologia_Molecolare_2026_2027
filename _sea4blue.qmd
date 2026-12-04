@@ -1,28 +1,16 @@
-### SEA4BLUE Project
+# SEA4BLUE Project
 
 I campioni SEA4BLUE sono stati raccolti nell'Oceano Atlantico settentrionale, dalla Florida alle Azzorre, lungo un transetto longitudinale, tra maggio e giugno 2022. La raccolta è stata fatta con l'eDNA Citizen Scientist Sampler e il Self-preserving eDNA Filter. Ogni campione corrisponde a circa 8–10 litri di acqua filtrata. I filtri sono stati conservati a temperatura ambiente e il DNA è stato estratto con il kit DNeasy PowerWater di Qiagen.
 
 Il gene 16S rRNA, regione V4, è stato amplificato partendo da 5 ng di DNA per campione.
 
-![](figures/intro/Sea4Blue_page-0001.jpg){fig-align="center" width="86%" fig-alt="Presentazione del progetto Sail4Blue e della strumentazione di sequenziamento."}
+![](figures/intro/Sea4Blue_page-0001.jpg){fig-align="center" width="86%"}
 
-::: {.callout-question title="Cosa osservate?"}
-Quale informazione del transetto vi aiuta a capire il disegno sperimentale?
-:::
-
-![](figures/intro/gel.png){fig-align="center" width="65%" fig-alt="Gel di elettroforesi con corsie numerate, marcatore L e controlli P e N."}
-
-La fonte non identifica le corsie del gel come campioni SEA4BLUE.
-
-::: {.callout-question title="Cosa osservate?"}
-Quale passaggio del workflow di laboratorio vi sembra collegato a questa immagine?
-:::
+![](figures/intro/gel.png){fig-align="center" width="65%"}
 
 ---
 
-### Preprocessing con AmpWrap
-
-Per questa lezione usiamo i risultati del preprocessing SEA4BLUE con AmpWrap, che integra DADA2 per inferire le ASV. La tassonomia è stata assegnata con SILVA.
+## I dati che useremo sono già stati pre-processati con DADA2 e la tassonomia è stata assegnata con Silva DB
 
 Che cosa significa "pre-processing"?
 
@@ -45,18 +33,9 @@ Che cosa serve a `phyloseq`?
 - tabella tassonomica;
 - metadata.
 
-### Analisi in R
+## Analisi in R
 
 Questa pagina è volutamente statica: il codice serve da guida, ma i grafici sono già pronti e mostrati nel flusso della lezione.
-
-| Pacchetto R | A che cosa serve |
-|---|---|
-| `phyloseq` | Riunisce conteggi ASV, tassonomia e metadati e permette di selezionare campioni e varianti. |
-| `dplyr` | Seleziona, raggruppa e riassume le righe delle tabelle. |
-| `ggplot2`, `ggrepel` e `ggside` | Il primo disegna i grafici, il secondo distanzia le etichette sovrapposte e il terzo aggiunge pannelli ai margini del grafico. |
-| `maps` | Fornisce i contorni geografici su cui disegniamo le stazioni del transetto. |
-| `metagenomeSeq` | Calcola la normalizzazione CSS dei conteggi. |
-| `vegan` | Fornisce funzioni per confrontare le comunità, incluse le distanze di Bray–Curtis e l’ordinamento vincolato RDA. |
 
 Il dataset è in `materials/Sea4Blue/`. Apri RStudio dalla cartella del corso.
 
@@ -91,7 +70,7 @@ head(t(otu_table(ps)))
 Verifica con `getwd()` di essere nella radice del clone prima di usare i percorsi qui sopra.
 :::
 
-#### Controllo rapido dell'oggetto `phyloseq`
+### Controllo rapido dell'oggetto `phyloseq`
 
 Se volete capire subito cosa state caricando, guardate queste tre parti dell'oggetto:
 
@@ -106,7 +85,7 @@ head(tax_table(ps))
 head(t(otu_table(ps)))
 ```
 
-#### Mini-esercizio guidato
+### Mini-esercizio guidato
 
 Prima di andare avanti, fate questi tre controlli e rispondete a voce:
 
@@ -116,7 +95,7 @@ Prima di andare avanti, fate questi tre controlli e rispondete a voce:
 
 Se un risultato vi sorprende, fermatevi e verificate il contenuto dell'oggetto invece di andare avanti subito.
 
-### Mappa del transetto
+## Mappa del transetto
 
 Questa è la prima vista utile: mostra i siti di campionamento lungo il transetto e aiuta a leggere tutti i grafici successivi.
 
@@ -154,17 +133,9 @@ ggplot() +
   theme_minimal()
 ```
 
-![](figures/biostatistica/02-transect.png){fig-align="center" width="90%" fig-alt="Mappa delle stazioni del transetto atlantico SEA4BLUE, colorate per zona."}
+![](figures/biostatistica/02-transect.png){fig-align="center" width="90%"}
 
-::: {.callout-question title="Cosa osservate?"}
-Le tre zone sembrano disposte in modo netto o lungo un gradiente continuo?
-:::
-
-::: {.callout-question title="Cosa osservate?"}
-Le tre zone sembrano disposte in modo netto o lungo un gradiente continuo?
-:::
-
-### Profondità di sequenziamento e rarefaction curves
+## Profondità di sequenziamento e rarefaction curves
 
 Qui conviene ragionare in due passaggi: prima guardiamo quante reads ha ogni campione, poi verifichiamo se la profondità di sequenziamento è sufficiente per confrontare i campioni in modo equo.
 
@@ -186,22 +157,18 @@ ggplot(depth_df, aes(x = reorder(SampleName, Reads), y = Reads, fill = Zone)) +
   theme_bw()
 ```
 
-![](figures/biostatistica/01-depth.png){fig-align="center" width="90%" fig-alt="Numero di reads per campione, rappresentato con barre orizzontali."}
-
-::: {.callout-question title="Cosa osservate?"}
-Quali campioni hanno una profondità di sequenziamento più bassa e come li trattereste?
-:::
-
-::: {.callout-question title="Cosa osservate?"}
-Quali campioni hanno una profondità di sequenziamento più bassa e come li trattereste?
-:::
+![](figures/biostatistica/01-depth.png){fig-align="center" width="90%"}
 
 ```r
 # Fissiamo il seed per rendere riproducibile il downsampling
 set.seed(42)
 
+# Prepariamo i dati filtrati e normalizzati
+biostat <- prepare_biostatistics_ps(ps)
+ps_clean <- biostat$ps_clean
+
 # Teniamo solo i campioni con zona assegnata
-ps_rarefaction <- prepare_biostatistics_ps(ps)$ps_clean
+ps_rarefaction <- ps_clean
 
 # Calcoliamo le curve con la funzione helper
 rarefaction_curve_data <- calculate_rarefaction_curves(
@@ -245,24 +212,14 @@ ggplot(
   theme_bw()
 ```
 
-![](figures/biostatistica/03-rarefaction.png){fig-align="center" width="90%" fig-alt="Ricchezza osservata a diverse profondità di sottocampionamento per campione."}
+![](figures/biostatistica/03-rarefaction.png){fig-align="center" width="90%"}
 
-::: {.callout-question title="Cosa osservate?"}
-Le curve raggiungono un plateau simile tra i campioni o no?
-:::
-
-::: {.callout-question title="Cosa osservate?"}
-Le curve raggiungono un plateau simile tra i campioni o no?
-:::
-
-### Normalizzazione
+## Normalizzazione
 
 Qui facciamo i passaggi che servono davvero per la lezione: togliamo i taxa indesiderati, filtriamo i singletons, escludiamo i controlli e applichiamo CSS.
 
 ```r
-# Usiamo una funzione helper per filtrare e normalizzare i dati
-biostat <- prepare_biostatistics_ps(ps)
-ps_clean <- biostat$ps_clean
+# Recuperiamo gli oggetti prodotti dalla funzione helper
 ps_css <- biostat$ps_css
 ps_css_round <- biostat$ps_css_round
 
@@ -272,9 +229,9 @@ phyloseq_obj_css <- ps_css
 phyloseq_obj_css_round <- ps_css_round
 ```
 
-### Alpha diversity
+## Alpha diversity
 
-Prima arrotondiamo i conteggi normalizzati, poi stimiamo la richness e infine la leggiamo lungo il transetto.
+In questa pagina teniamo la stessa logica della lezione originale: prima arrotondiamo i conteggi normalizzati, poi stimiamo la richness e infine la leggiamo lungo il transetto.
 
 ```r
 # Arrotondiamo i conteggi normalizzati per la richness
@@ -305,7 +262,7 @@ ggplot(p1$data, aes(Longitude, value)) +
   ylab("Richness")
 ```
 
-![](figures/biostatistica/05-alpha-richness.png){fig-align="center" width="90%" fig-alt="Ricchezza osservata dopo normalizzazione CSS, per zona e longitudine."}
+![](figures/biostatistica/05-alpha-richness.png){fig-align="center" width="90%"}
 
 ::: {.callout-question title="Cosa osservate?"}
 La richness cambia in modo coerente con la posizione lungo il transetto?
@@ -316,9 +273,9 @@ La richness cambia in modo coerente con la posizione lungo il transetto?
 sample_data(phyloseq_obj_css)$Richness <- p1$data$value
 ```
 
-### Beta diversity
+## Beta diversity
 
-La PCoA rappresenta su pochi assi le distanze di Bray–Curtis tra i campioni.
+Qui ci fermiamo alla PCoA su Bray-Curtis. La lezione originale mostrava anche il controllo sulle dispersioni, ma in questa versione didattica lo togliamo per mantenere il flusso più lineare.
 
 ```r
 # Calcoliamo l'ordinamento Bray-Curtis
@@ -333,13 +290,13 @@ plot_ordination(phyloseq_obj_css, otu.ord, color = "Zone", axes = c(1, 2)) +
   theme_bw()
 ```
 
-![](figures/biostatistica/06-pcoa-bray.png){fig-align="center" width="90%" fig-alt="Ordinamento PCoA di Bray–Curtis con i campioni colorati per zona."}
+![](figures/biostatistica/06-pcoa-bray.png){fig-align="center" width="90%"}
 
 ::: {.callout-question title="Domanda di interpretazione"}
 Guardando alpha e beta diversity insieme, quali campioni vi sembrano più diversi dagli altri lungo il transetto? La differenza osservata sembra dipendere più dalla zona geografica o da un campione particolare?
 :::
 
-### Composizione della comunità e RDA
+## Composizione della comunità e RDA
 
 Prima guardiamo la composizione tassonomica a livello di genere, poi chiudiamo con una RDA vincolata dalla longitudine e dalla richness.
 
@@ -358,15 +315,7 @@ ggplot(data = data_glom, aes(x = Sample, y = Abundance, fill = Genus)) +
   theme(axis.text.x = element_text(angle = 90, vjust = 0.5, hjust = 1), legend.position = "none")
 ```
 
-![](figures/biostatistica/08-composition-all.png){fig-align="center" width="95%" fig-alt="Composizione relativa per genere nei campioni SEA4BLUE."}
-
-::: {.callout-question title="Cosa osservate?"}
-Quali gruppi tassonomici dominano e cambiano di più tra le zone?
-:::
-
-::: {.callout-question title="Cosa osservate?"}
-Quali gruppi tassonomici dominano e cambiano di più tra le zone?
-:::
+![](figures/biostatistica/08-composition-all.png){fig-align="center" width="95%"}
 
 ```r
 # Stesso grafico, ma con i top genera evidenziati
@@ -377,7 +326,7 @@ ggplot(data = data_glom, aes(x = Sample, y = Abundance, fill = Genus)) +
   theme(axis.text.x = element_text(angle = 90, vjust = 0.5, hjust = 1))
 ```
 
-![](figures/biostatistica/08-composition-top.png){fig-align="center" width="95%" fig-alt="Composizione relativa nei campioni con i generi più abbondanti evidenziati."}
+![](figures/biostatistica/08-composition-top.png){fig-align="center" width="95%"}
 
 ```r
 # Prepariamo la tabella minima della richness e calcoliamo la RDA con un helper
@@ -411,12 +360,5 @@ p2 +
   )
 ```
 
-![](figures/biostatistica/09-rda.png){fig-align="center" width="90%" fig-alt="Ordinamento RDA con vettori per longitudine e ricchezza."}
+![](figures/biostatistica/09-rda.png){fig-align="center" width="90%"}
 
-::: {.callout-question title="Cosa osservate?"}
-Le frecce della RDA vi suggeriscono una relazione più forte con la longitudine o con la richness?
-:::
-
-::: {.callout-question title="Cosa osservate?"}
-Le frecce della RDA vi suggeriscono una relazione più forte con la longitudine o con la richness?
-:::
