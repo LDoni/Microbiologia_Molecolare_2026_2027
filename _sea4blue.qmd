@@ -349,6 +349,7 @@ p2 +
   geom_segment(
     aes(xend = RDA1, yend = RDA2, x = 0, y = 0),
     data = arrowdf,
+    inherit.aes = FALSE,
     color = "black",
     arrow = arrowhead,
     linewidth = 1
@@ -356,6 +357,7 @@ p2 +
   geom_text(
     aes(x = 1.7 * RDA1, y = 1.7 * RDA2, label = labels),
     data = arrowdf,
+    inherit.aes = FALSE,
     size = 4
   )
 ```

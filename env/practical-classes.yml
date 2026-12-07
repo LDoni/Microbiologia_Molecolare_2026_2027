@@ -12,6 +12,8 @@ dependencies:
   - r-ggplot2
   - r-dplyr
   - r-readr
+  - r-plyr
+  - r-reshape2
   - r-maps
   - r-ggrepel
   - r-ggside

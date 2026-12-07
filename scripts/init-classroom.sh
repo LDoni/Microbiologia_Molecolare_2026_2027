@@ -51,7 +51,7 @@ else
   if [[ "$(type -P Rscript)" == "$CONDA_PREFIX"/bin/* ]]; then
     Rscript --vanilla - <<'RSCRIPT' || fail 'Install the required R packages from env/practical-classes.yml.'
 packages <- c("phyloseq", "vegan", "ggplot2", "dplyr", "readr", "maps", "ggrepel",
-              "ggside", "metagenomeSeq")
+              "ggside", "metagenomeSeq", "plyr", "reshape2")
 available <- vapply(packages, requireNamespace, logical(1), quietly = TRUE)
 if (!all(available)) {
     stop("Missing or unusable R packages: ", paste(packages[!available], collapse = ", "))
