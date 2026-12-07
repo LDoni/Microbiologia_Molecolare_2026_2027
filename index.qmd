@@ -16,12 +16,6 @@ Quattro lezioni pratiche per imparare a usare Linux e R, leggere dati microbiolo
 <p><a class="btn course-start" href="lab-01-fastq-asv.qmd">Inizia dalla lezione 1</a></p>
 </div>
 
-## Da dove partiamo
-
-Non serve avere già usato Linux o R. Nelle prime due lezioni impari i comandi e li applichi subito ai file del corso. Nelle due successive riprendi gli stessi strumenti per confrontare genomi e interpretare interazioni tra fagi e batteri.
-
-Ogni lezione comincia con le idee biologiche che useremo, poi passa ai file e alle osservazioni. Le istruzioni si leggono nel browser; il lavoro si svolge nel terminale Linux e in RStudio. I programmi e i dati sono già disponibili sui PC.
-
 <div class="course-grid">
 <section class="course-card">
 <span class="card-number">LEZIONE 01</span>
@@ -52,27 +46,5 @@ Ogni lezione comincia con le idee biologiche che useremo, poi passa ai file e al
 <p><a href="lab-04-virtual-experiment.qmd">Apri la lezione 4</a></p>
 </section>
 </div>
-
-<div class="course-checklist">
-
-## Come usare il materiale
-
-1. Apri la lezione e la cartella del corso sul PC.
-2. Leggi la spiegazione, poi esegui il blocco nel programma indicato.
-3. Prova a modificare l'esempio e confronta il risultato con la previsione.
-4. Rispondi alle domande e apri le soluzioni dopo aver provato.
-
-Le risposte interattive danno un feedback immediato. Non richiedono un nome e non registrano punteggi. Per conservare il lavoro, salva script e appunti nella cartella locale <code>results/</code>.
-
-</div>
-
-## Schede da tenere a portata di mano
-
-- [Linux: comandi, percorsi e messaggi di errore](bash.qmd).
-- [R e RStudio: oggetti, tabelle, script e grafici](intro-r.qmd).
-- [AmpWrap: flusso di analisi e file prodotti](ampwrap.qmd).
-- [Biostatistica: leggere grafici e test](biostatistica.qmd).
-
-[Programma, obiettivi e avvio della postazione](programma.qmd)
 
 </div>
