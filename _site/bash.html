@@ -135,7 +135,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-lezioni-pratiche" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Lezioni pratiche</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-lezioni-pratiche">
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-lezioni-pratiche">    
         <li>
     <a class="dropdown-item" href="./lab-01-fastq-asv.html">
  <span class="dropdown-text">LAB 01 · Linux e AmpWrap</span></a>
@@ -155,30 +155,30 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     </ul>
   </li>
   <li class="nav-item">
-    <a class="nav-link" href="./programma.html">
+    <a class="nav-link" href="./programma.html"> 
 <span class="menu-text">Programma e avvio</span></a>
   </li>  
   <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-schede-rapide" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Schede rapide</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-schede-rapide">
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-schede-rapide">    
         <li>
     <a class="dropdown-item" href="./bash.html">
  <span class="dropdown-text">Linux</span></a>
-  </li>
+  </li>  
         <li>
     <a class="dropdown-item" href="./intro-r.html">
  <span class="dropdown-text">R e RStudio</span></a>
-  </li>
+  </li>  
         <li>
     <a class="dropdown-item" href="./ampwrap.html">
  <span class="dropdown-text">AmpWrap e file di output</span></a>
-  </li>
+  </li>  
         <li>
     <a class="dropdown-item" href="./biostatistica.html">
  <span class="dropdown-text">Interpretare le analisi in R</span></a>
-  </li>
+  </li>  
     </ul>
   </li>
 </ul>
@@ -195,7 +195,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Sezione">
     <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">In questa pagina</h2>
-
+   
   <ul>
   <li><a href="#il-terminale-in-cinque-parole" id="toc-il-terminale-in-cinque-parole" class="nav-link active" data-scroll-target="#il-terminale-in-cinque-parole">Il terminale in cinque parole</a></li>
   <li><a href="#prima-di-eseguire-un-blocco" id="toc-prima-di-eseguire-un-blocco" class="nav-link" data-scroll-target="#prima-di-eseguire-un-blocco">Prima di eseguire un blocco</a></li>
@@ -453,7 +453,7 @@ Il riferimento di un percorso relativo è la cartella corrente, non la posizione
 <p><code>gzip -d</code> decomprime e <code>-c</code> invia il testo in uscita, lasciando intatto il file originale. La pipe <code>|</code> manda quell’uscita a <code>head</code>. Qui visualizzi due record FASTQ, ognuno di quattro righe.</p>
 <p>Se vuoi controllare il numero di righe del file intero:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">gzip</span> <span class="at">-dc</span> raw_fastqc/S1_10_L001_R1_001.fastq.gz <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-l</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Per il file S1 R1 dell’aula ottieni <strong>595.736 righe</strong>. Con quattro righe per record corrispondono a <strong>148.934 reads</strong>. È un controllo sul file disponibile, non un’ulteriore fase di filtraggio.</p>
+<p>Per il file S1 R1 dell’aula ottieni <strong>18.620 righe</strong>. Con quattro righe per record corrispondono a <strong>4.655 reads</strong>. È un controllo sul file disponibile, non un’ulteriore fase di filtraggio.</p>
 </section>
 <section id="ricerca-di-una-asv" class="level3">
 <h3 class="anchored" data-anchor-id="ricerca-di-una-asv">Ricerca di una ASV</h3>

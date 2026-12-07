@@ -15,6 +15,7 @@ project:
   resources:
     - lab-components.js
     - figures/lab01/*
+    - figures/ampwrap/Fig1.jpg
     - figures/lab02/*.svg
     - figures/lab03/case/*.svg
     - figures/lab03/teaching/*.svg

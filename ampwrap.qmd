@@ -93,7 +93,7 @@ Nel run preparato i conteggi sono:
 
 Per S2 ottieni rispettivamente **75,4%** e **95,2%**. La prima include le perdite lungo il percorso del report; la seconda considera soltanto il passaggio dalle letture unite alle non chimeriche. Le percentuali stampate nel report sono riferite al conteggio iniziale.
 
-I conteggi FastQC dei file disponibili sono diversi: **148.934** e **189.638** reads per mate. Per le percentuali del run usa i suoi conteggi interni; i materiali disponibili non consentono di attribuire la differenza iniziale a un determinato filtro.
+FastQC analizza un sottoinsieme dei file d’aula: **4.655** coppie per S1 e **5.927** per S2, selezionando la prima coppia e poi una ogni 32. Per la ritenzione di AmpWrap usa i conteggi iniziali del suo report.
 
 ## Collegare conteggi e tassonomia
 

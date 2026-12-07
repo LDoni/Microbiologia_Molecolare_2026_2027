@@ -135,7 +135,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-lezioni-pratiche" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Lezioni pratiche</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-lezioni-pratiche">
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-lezioni-pratiche">    
         <li>
     <a class="dropdown-item" href="./lab-01-fastq-asv.html">
  <span class="dropdown-text">LAB 01 · Linux e AmpWrap</span></a>
@@ -155,30 +155,30 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     </ul>
   </li>
   <li class="nav-item">
-    <a class="nav-link" href="./programma.html">
+    <a class="nav-link" href="./programma.html"> 
 <span class="menu-text">Programma e avvio</span></a>
   </li>  
   <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-schede-rapide" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Schede rapide</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-schede-rapide">
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-schede-rapide">    
         <li>
     <a class="dropdown-item" href="./bash.html">
  <span class="dropdown-text">Linux</span></a>
-  </li>
+  </li>  
         <li>
     <a class="dropdown-item" href="./intro-r.html">
  <span class="dropdown-text">R e RStudio</span></a>
-  </li>
+  </li>  
         <li>
     <a class="dropdown-item" href="./ampwrap.html">
  <span class="dropdown-text">AmpWrap e file di output</span></a>
-  </li>
+  </li>  
         <li>
     <a class="dropdown-item" href="./biostatistica.html">
  <span class="dropdown-text">Interpretare le analisi in R</span></a>
-  </li>
+  </li>  
     </ul>
   </li>
 </ul>
@@ -459,7 +459,7 @@ Esempio geometrico: dopo il taglio deve rimanere una porzione comune. La scelta 
 <p><strong>Ritenzione complessiva:</strong> <code>100 × nonchim / raw_reads</code>.</p>
 <p><strong>Ritenzione dopo l’unione:</strong> <code>100 × nonchim / merged</code>.</p>
 <p>Per S2 ottieni rispettivamente <strong>75,4%</strong> e <strong>95,2%</strong>. La prima include le perdite lungo il percorso del report; la seconda considera soltanto il passaggio dalle letture unite alle non chimeriche. Le percentuali stampate nel report sono riferite al conteggio iniziale.</p>
-<p>I conteggi FastQC dei file disponibili sono diversi: <strong>148.934</strong> e <strong>189.638</strong> reads per mate. Per le percentuali del run usa i suoi conteggi interni; i materiali disponibili non consentono di attribuire la differenza iniziale a un determinato filtro.</p>
+<p>FastQC analizza un sottoinsieme dei file d’aula: <strong>4.655</strong> coppie per S1 e <strong>5.927</strong> per S2, selezionando la prima coppia e poi una ogni 32. Per la ritenzione di AmpWrap usa i conteggi iniziali del suo report.</p>
 </section>
 <section id="collegare-conteggi-e-tassonomia" class="level2">
 <h2 class="anchored" data-anchor-id="collegare-conteggi-e-tassonomia">Collegare conteggi e tassonomia</h2>

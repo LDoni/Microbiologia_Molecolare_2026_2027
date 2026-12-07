@@ -530,7 +530,7 @@ AmpWrap coordina diversi programmi per eseguire i passaggi necessari all'analisi
 | Rimozione delle chimere | Identificazione ed eliminazione delle sequenze chimeriche generate durante la PCR |
 | Assegnazione tassonomica | Classificazione delle ASV mediante un database tassonomico di riferimento |
 
-![Workflow di AmpWrap](figures/ampwrap/Fig1.jpg){width=100% fig-align="center"}
+![Workflow di AmpWrap](figures/ampwrap/Fig1.jpg){width=100% fig-align="center" fig-alt="Schema del workflow AmpWrap, dai dati di sequenziamento alle tabelle dei risultati."}
 
 Una **chimera** può formarsi durante la PCR dall'unione di tratti provenienti da sequenze differenti.
 

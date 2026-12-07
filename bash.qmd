@@ -154,7 +154,7 @@ Se vuoi controllare il numero di righe del file intero:
 gzip -dc raw_fastqc/S1_10_L001_R1_001.fastq.gz | wc -l
 ~~~
 
-Per il file S1 R1 dell'aula ottieni **595.736 righe**. Con quattro righe per record corrispondono a **148.934 reads**. È un controllo sul file disponibile, non un'ulteriore fase di filtraggio.
+Per il file S1 R1 dell'aula ottieni **18.620 righe**. Con quattro righe per record corrispondono a **4.655 reads**. È un controllo sul file disponibile, non un'ulteriore fase di filtraggio.
 
 ### Ricerca di una ASV
 
