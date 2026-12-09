@@ -496,6 +496,108 @@ Quali reads hanno una qualità peggiore nelle ultime posizioni, R1 o R2?
 ```
 
 ```{=html}
+<details class="mission-card">
+```
+
+```{=html}
+<summary>Esercizio aggiuntivo: contare le reads nei FASTQ</summary>
+```
+
+```{=html}
+<div class="mission-body">
+```
+
+FastQC riporta quante reads contiene ciascun file FASTQ. Possiamo verificare direttamente il conteggio con Linux, senza modificare i file.
+
+Ogni read occupa **quattro righe** nel formato FASTQ. Il comando `gzip -dc` legge un file compresso e manda il contenuto all'output; la pipe `|` passa quell'output a `wc -l`, che conta le righe.
+
+**Esempio guidato: S1, R1.** Dalla cartella principale del corso, esegui:
+
+```bash
+gzip -dc raw_fastqc/S1_10_L001_R1_001.fastq.gz | wc -l
+```
+
+Il risultato è `18620` righe. Dividi per quattro: il file contiene **4.655 reads**. In questo comando, `gzip -dc` decomprime il file senza salvarne una copia; `|` collega i due comandi; `wc -l` conta le righe.
+
+**Prova tu.** Ripeti il conteggio per gli altri tre file FASTQ. Poi:
+
+1. verifica che R1 e R2 contengano lo stesso numero di reads per ciascun campione;
+2. calcola il totale delle reads e il numero di coppie per S1 e S2;
+3. confronta i conteggi per file con il report MultiQC.
+
+<details class="lesson-hint">
+<summary>Suggerimento</summary>
+
+Ogni file contiene un mate della coppia. Per ottenere il numero di reads dividi le righe per quattro. Il numero di coppie è uguale al numero di reads in R1 (o R2); il totale delle reads del campione è la somma di R1 e R2.
+
+</details>
+
+```{=html}
+<details class="lesson-solution">
+```
+
+```{=html}
+<summary>Soluzione e interpretazione</summary>
+```
+
+| Campione | File | Righe | Reads |
+|---|---|---:|---:|
+| S1 | R1 | 18.620 | 4.655 |
+| S1 | R2 | 18.620 | 4.655 |
+| S2 | R1 | 23.708 | 5.927 |
+| S2 | R2 | 23.708 | 5.927 |
+
+| Campione | Reads totali (R1 + R2) | Coppie di reads |
+|---|---:|---:|
+| S1 | 9.310 | 4.655 |
+| S2 | 11.854 | 5.927 |
+| Totale | 21.164 | 10.582 |
+
+R1 e R2 sono due letture dello stesso frammento: perciò il numero di coppie corrisponde al conteggio di uno dei due file, mentre il totale delle reads è il doppio. Il conteggio descrive i dati sequenziati, non il numero di cellule o di organismi nel campione. MultiQC riassume i conteggi di ciascun file; eventuali arrotondamenti possono dipendere dalla visualizzazione del report.
+
+### Estensione facoltativa: automatizzare il conteggio
+
+Con molti file, un ciclo `for` ripete lo stesso comando per ciascun FASTQ. La variabile `file` assume a turno il nome di ogni file selezionato da `raw_fastqc/*.fastq.gz`; `$(...)` raccoglie l'output di un comando e `$((...))` esegue un calcolo.
+
+```bash
+for file in raw_fastqc/*.fastq.gz
+do
+    righe=$(gzip -dc "$file" | wc -l)
+    reads=$((righe / 4))
+    echo "$file $reads"
+done
+```
+
+Modifica il comando per salvare i risultati in `results/lab01/conteggio_reads.txt`, collocando `> results/lab01/conteggio_reads.txt` alla fine dell’intero ciclo, dopo `done`. La redirezione `>` sovrascrive un file omonimo già esistente.
+
+<details class="lesson-solution">
+<summary>Soluzione dell'estensione</summary>
+
+```bash
+for file in raw_fastqc/*.fastq.gz
+do
+    righe=$(gzip -dc "$file" | wc -l)
+    reads=$((righe / 4))
+    echo "$file $reads"
+done > results/lab01/conteggio_reads.txt
+```
+
+Apri `results/lab01/conteggio_reads.txt` per verificare che contenga quattro righe, una per file.
+
+</details>
+
+</details>
+```
+
+```{=html}
+</div>
+```
+
+```{=html}
+</details>
+```
+
+```{=html}
 </section>
 ```
 

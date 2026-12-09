@@ -614,6 +614,117 @@ Qualità delle reads del campione S1: R1 (sopra) e R2 (sotto).
 <p>Quali reads hanno una qualità peggiore nelle ultime posizioni, R1 o R2?</p>
 </div>
 </details>
+<details class="mission-card">
+<summary>Esercizio aggiuntivo: contare le reads nei FASTQ</summary>
+<div class="mission-body">
+<p>FastQC riporta quante reads contiene ciascun file FASTQ. Possiamo verificare direttamente il conteggio con Linux, senza modificare i file.</p>
+<p>Ogni read occupa <strong>quattro righe</strong> nel formato FASTQ. Il comando <code>gzip -dc</code> legge un file compresso e manda il contenuto all’output; la pipe <code>|</code> passa quell’output a <code>wc -l</code>, che conta le righe.</p>
+<p><strong>Esempio guidato: S1, R1.</strong> Dalla cartella principale del corso, esegui:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="fu">gzip</span> <span class="at">-dc</span> raw_fastqc/S1_10_L001_R1_001.fastq.gz <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-l</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Il risultato è <code>18620</code> righe. Dividi per quattro: il file contiene <strong>4.655 reads</strong>. In questo comando, <code>gzip -dc</code> decomprime il file senza salvarne una copia; <code>|</code> collega i due comandi; <code>wc -l</code> conta le righe.</p>
+<p><strong>Prova tu.</strong> Ripeti il conteggio per gli altri tre file FASTQ. Poi:</p>
+<ol type="1">
+<li>verifica che R1 e R2 contengano lo stesso numero di reads per ciascun campione;</li>
+<li>calcola il totale delle reads e il numero di coppie per S1 e S2;</li>
+<li>confronta i conteggi per file con il report MultiQC.</li>
+</ol>
+<details class="lesson-hint">
+<summary>
+Suggerimento
+</summary>
+<p>Ogni file contiene un mate della coppia. Per ottenere il numero di reads dividi le righe per quattro. Il numero di coppie è uguale al numero di reads in R1 (o R2); il totale delle reads del campione è la somma di R1 e R2.</p>
+</details>
+<details class="lesson-solution">
+<summary>Soluzione e interpretazione</summary>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Campione</th>
+<th>File</th>
+<th style="text-align: right;">Righe</th>
+<th style="text-align: right;">Reads</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>S1</td>
+<td>R1</td>
+<td style="text-align: right;">18.620</td>
+<td style="text-align: right;">4.655</td>
+</tr>
+<tr class="even">
+<td>S1</td>
+<td>R2</td>
+<td style="text-align: right;">18.620</td>
+<td style="text-align: right;">4.655</td>
+</tr>
+<tr class="odd">
+<td>S2</td>
+<td>R1</td>
+<td style="text-align: right;">23.708</td>
+<td style="text-align: right;">5.927</td>
+</tr>
+<tr class="even">
+<td>S2</td>
+<td>R2</td>
+<td style="text-align: right;">23.708</td>
+<td style="text-align: right;">5.927</td>
+</tr>
+</tbody>
+</table>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Campione</th>
+<th style="text-align: right;">Reads totali (R1 + R2)</th>
+<th style="text-align: right;">Coppie di reads</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>S1</td>
+<td style="text-align: right;">9.310</td>
+<td style="text-align: right;">4.655</td>
+</tr>
+<tr class="even">
+<td>S2</td>
+<td style="text-align: right;">11.854</td>
+<td style="text-align: right;">5.927</td>
+</tr>
+<tr class="odd">
+<td>Totale</td>
+<td style="text-align: right;">21.164</td>
+<td style="text-align: right;">10.582</td>
+</tr>
+</tbody>
+</table>
+<p>R1 e R2 sono due letture dello stesso frammento: perciò il numero di coppie corrisponde al conteggio di uno dei due file, mentre il totale delle reads è il doppio. Il conteggio descrive i dati sequenziati, non il numero di cellule o di organismi nel campione. MultiQC riassume i conteggi di ciascun file; eventuali arrotondamenti possono dipendere dalla visualizzazione del report.</p>
+<h3 id="estensione-facoltativa-automatizzare-il-conteggio" class="anchored">Estensione facoltativa: automatizzare il conteggio</h3>
+<p>Con molti file, un ciclo <code>for</code> ripete lo stesso comando per ciascun FASTQ. La variabile <code>file</code> assume a turno il nome di ogni file selezionato da <code>raw_fastqc/*.fastq.gz</code>; <code>$(...)</code> raccoglie l’output di un comando e <code>$((...))</code> esegue un calcolo.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> file <span class="kw">in</span> raw_fastqc/<span class="pp">*</span>.fastq.gz</span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a><span class="cf">do</span></span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>    <span class="va">righe</span><span class="op">=</span><span class="va">$(</span><span class="fu">gzip</span> <span class="at">-dc</span> <span class="st">"</span><span class="va">$file</span><span class="st">"</span> <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-l</span><span class="va">)</span></span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>    <span class="va">reads</span><span class="op">=</span><span class="va">$((righe</span> <span class="op">/</span> <span class="dv">4</span><span class="va">))</span></span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a>    <span class="bu">echo</span> <span class="st">"</span><span class="va">$file</span><span class="st"> </span><span class="va">$reads</span><span class="st">"</span></span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a><span class="cf">done</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Modifica il comando per salvare i risultati in <code>results/lab01/conteggio_reads.txt</code>, collocando <code>&gt; results/lab01/conteggio_reads.txt</code> alla fine dell’intero ciclo, dopo <code>done</code>. La redirezione <code>&gt;</code> sovrascrive un file omonimo già esistente.</p>
+<details class="lesson-solution">
+<summary>
+Soluzione dell’estensione
+</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> file <span class="kw">in</span> raw_fastqc/<span class="pp">*</span>.fastq.gz</span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a><span class="cf">do</span></span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>    <span class="va">righe</span><span class="op">=</span><span class="va">$(</span><span class="fu">gzip</span> <span class="at">-dc</span> <span class="st">"</span><span class="va">$file</span><span class="st">"</span> <span class="kw">|</span> <span class="fu">wc</span> <span class="at">-l</span><span class="va">)</span></span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a>    <span class="va">reads</span><span class="op">=</span><span class="va">$((righe</span> <span class="op">/</span> <span class="dv">4</span><span class="va">))</span></span>
+<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a>    <span class="bu">echo</span> <span class="st">"</span><span class="va">$file</span><span class="st"> </span><span class="va">$reads</span><span class="st">"</span></span>
+<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a><span class="cf">done</span> <span class="op">&gt;</span> results/lab01/conteggio_reads.txt</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Apri <code>results/lab01/conteggio_reads.txt</code> per verificare che contenga quattro righe, una per file.</p>
+</details>
+</details>
+<pre><code>
+```{=html}
+&lt;/div&gt;</code></pre>
+</div></details>
 </section>
 <section class="lesson-chapter" aria-labelledby="ampwrap">
 <h2 id="ampwrap" class="anchored">
@@ -677,15 +788,15 @@ Qualità delle reads del campione S1: R1 (sopra) e R2 (sotto).
 </figure>
 <h3 id="esecuzione-di-ampwrap" class="anchored">Esecuzione di AmpWrap</h3>
 <p><strong>Dalla cartella del corso, con l’ambiente attivo.</strong></p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="st">"</span><span class="va">$COURSE_DIR</span><span class="st">"</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="ex">ampwrap</span> short <span class="at">--help</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="ex">ampwrap</span> short <span class="at">-i</span> raw_fastqc <span class="at">-o</span> results/lab01/ampwrap</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb30"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> <span class="st">"</span><span class="va">$COURSE_DIR</span><span class="st">"</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="ex">ampwrap</span> short <span class="at">--help</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb32"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="ex">ampwrap</span> short <span class="at">-i</span> raw_fastqc <span class="at">-o</span> results/lab01/ampwrap</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p><code>short</code> seleziona il workflow per le short reads; <code>-i</code> indica la directory di input e <code>-o</code> quella di output. In questa esercitazione il comando restituisce i risultati di un run di AmpWrap già eseguito.</p>
 <p>Entra nella cartella dei risultati:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> results/lab01/ampwrap/results</span>
-<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a><span class="bu">pwd</span></span>
-<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span></span>
-<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> final_report.txt</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb33"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="bu">cd</span> results/lab01/ampwrap/results</span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a><span class="bu">pwd</span></span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span></span>
+<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> final_report.txt</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Nella cartella devono comparire <code>final_report.txt</code>, <code>ASVs_counts.tsv</code> e <code>ASVs_taxonomy.tsv</code>. Se ripeti il lancio, scegli un nuovo output, per esempio <code>results/lab01/ampwrap_secondo</code>, e modifica di conseguenza il percorso del successivo <code>cd</code>.</p>
 <p>Nel report individua i parametri di trimming per R1 e R2, le statistiche del denoising e il database tassonomico utilizzato.</p>
 <h3 id="report-di-ampwrap" class="anchored">Report di AmpWrap</h3>
@@ -706,13 +817,13 @@ Qualità delle reads del campione S1: R1 (sopra) e R2 (sotto).
 <h3 id="struttura-delle-tabelle" class="anchored">Struttura delle tabelle</h3>
 <p>Un file <code>.tsv</code> è una tabella di testo con campi separati da tabulazioni. Nella tabella dei conteggi ogni riga di dati rappresenta una ASV e le colonne S1 e S2 riportano i conteggi nei due campioni. Nella tabella tassonomica lo stesso identificativo ASV permette di associare ciascuna variante ai ranghi tassonomici assegnati.</p>
 <p>Esegui i comandi nella directory <code>results/lab01/ampwrap/results</code>.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb30"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span> <span class="at">-n</span> 5 ASVs_counts.tsv</span>
-<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span> <span class="at">-n</span> 5 ASVs_taxonomy.tsv</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb34"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span> <span class="at">-n</span> 5 ASVs_counts.tsv</span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span> <span class="at">-n</span> 5 ASVs_taxonomy.tsv</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p><strong>Esercizio.</strong> Quante ASV sono state inferite complessivamente nei due campioni? Usa i comandi già visti e osserva la struttura della tabella.</p>
 <h3 id="ricerca-di-una-asv-con-grep" class="anchored">Ricerca di una ASV con grep</h3>
 <p><code>grep</code> cerca in un file le righe che contengono il testo specificato. L’opzione <code>-w</code> richiede una corrispondenza con una parola intera: cercando <code>ASV_1</code> non verrà selezionata anche <code>ASV_16</code>. Dopo le opzioni si indicano il testo da cercare e il nome del file.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-w</span> ASV_1 ASVs_taxonomy.tsv</span>
-<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-w</span> ASV_1 ASVs_counts.tsv</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb35"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-w</span> ASV_1 ASVs_taxonomy.tsv</span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a><span class="fu">grep</span> <span class="at">-w</span> ASV_1 ASVs_counts.tsv</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <h3 id="esercizio-sulle-asv" class="anchored">Esercizio sulle ASV</h3>
 <p>Ripeti la ricerca per <code>ASV_2</code> e <code>ASV_3</code>. In quali campioni sono presenti? Qual è il rango tassonomico più specifico assegnato a ciascuna ASV?</p>
 </div>
