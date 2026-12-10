@@ -228,6 +228,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#alpha-diversity" id="toc-alpha-diversity" class="nav-link" data-scroll-target="#alpha-diversity">Alpha diversity</a></li>
   <li><a href="#beta-diversity" id="toc-beta-diversity" class="nav-link" data-scroll-target="#beta-diversity">Beta diversity</a></li>
   <li><a href="#composizione-della-comunità-e-rda" id="toc-composizione-della-comunità-e-rda" class="nav-link" data-scroll-target="#composizione-della-comunità-e-rda">Composizione della comunità e RDA</a></li>
+  <li><a href="#esercizio-finale-una-distribuzione-a-est-e-una-a-ovest" id="toc-esercizio-finale-una-distribuzione-a-est-e-una-a-ovest" class="nav-link" data-scroll-target="#esercizio-finale-una-distribuzione-a-est-e-una-a-ovest">Esercizio finale: una distribuzione a est e una a ovest</a>
+  <ul class="collapse">
+  <li><a href="#consegna" id="toc-consegna" class="nav-link" data-scroll-target="#consegna">Consegna</a></li>
+  </ul></li>
   </ul></li>
   </ul>
 <div class="toc-actions"><ul><li><a href="https://github.com/LDoni/Microbiologia_Molecolare_2026_2027/blob/main/lab-02-atlantic-microbiome.qmd" class="toc-action"><i class="bi bi-github"></i>Mostra il codice</a></li><li><a href="https://github.com/LDoni/Microbiologia_Molecolare_2026_2027/issues/new" class="toc-action"><i class="bi empty"></i>Segnala un problema</a></li></ul></div></nav>
@@ -881,6 +885,98 @@ Consiglio
 <p><img src="figures/biostatistica/09-rda.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:90.0%"></p>
 </figure>
 </div>
+<h2 id="esercizio-finale-una-distribuzione-a-est-e-una-a-ovest" class="anchored">Esercizio finale: una distribuzione a est e una a ovest</h2>
+<p>Ora osserva la distribuzione geografica di due taxa della tabella tassonomica SEA4BLUE. Il dataset riporta l’etichetta <code>Prochlorococcus MIT9313</code> nel campo <code>Genus</code>; usa il nome così come compare nei dati. Il suffisso <code>MIT9313</code> fa parte dell’etichetta assegnata dal database e <strong>non dimostra</strong> che sia stato identificato quel ceppo. Confrontalo con il genere <em>Marinobacter</em>.</p>
+<p>Usa <code>ps_clean</code>, l’oggetto creato durante la preparazione dei dati prima della normalizzazione CSS. Calcolerai per ogni campione la percentuale di reads assegnate al taxon sul totale delle reads rimaste in quel campione dopo i filtri della lezione:</p>
+<p><strong>Abbondanza relativa (%) = 100 × reads assegnate al taxon ÷ reads totali del campione.</strong></p>
+<h3 id="consegna" class="anchored">Consegna</h3>
+<ol type="1">
+<li>Crea una tabella con campione, zona, longitudine, latitudine e abbondanza relativa dei due taxa.</li>
+<li>Costruisci un grafico della percentuale rispetto alla longitudine, colorando i punti per zona.</li>
+<li>Disegna una mappa del transetto in cui la dimensione dei punti rappresenta l’abbondanza relativa.</li>
+<li>Confronta le medie di ANW (ovest) e ANE (est). Quale taxon è più rappresentato a est? Quale a ovest?</li>
+<li>Scrivi una frase che separi ciò che osservi da ciò che non puoi concludere. L’abbondanza relativa delle reads non è una misura diretta del numero di cellule e, da sola, non dimostra la causa della distribuzione.</li>
+</ol>
+<details class="lesson-hint">
+<summary>
+Suggerimenti
+</summary>
+<ul>
+<li><code>sample_sums(ps_clean)</code> fornisce il totale delle reads per campione.</li>
+<li><code>subset_taxa()</code> seleziona le ASV in base all’etichetta nella colonna <code>Genus</code>; <code>sample_sums()</code> somma le reads di quelle ASV.</li>
+<li>Abbina i conteggi al metadata usando i nomi dei campioni, non la posizione delle righe.</li>
+<li>Usa <code>facet_wrap(~Taxon)</code> per ottenere un pannello per ciascun taxon.</li>
+</ul>
+</details>
+<details class="lesson-solution">
+<summary>
+Soluzione espandibile
+</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Le librerie e ps_clean sono già stati caricati e creati nei passaggi precedenti.</span></span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>totali <span class="ot">&lt;-</span> <span class="fu">sample_sums</span>(ps_clean)</span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>metadata <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(<span class="fu">sample_data</span>(ps_clean))</span>
+<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a>metadata <span class="ot">&lt;-</span> metadata[<span class="fu">names</span>(totali), , drop <span class="ot">=</span> <span class="cn">FALSE</span>]</span>
+<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-6"><a href="#cb30-6" aria-hidden="true" tabindex="-1"></a>calcola_abbondanza <span class="ot">&lt;-</span> <span class="cf">function</span>(etichetta) {</span>
+<span id="cb30-7"><a href="#cb30-7" aria-hidden="true" tabindex="-1"></a>  genere_tax <span class="ot">&lt;-</span> <span class="fu">as</span>(<span class="fu">tax_table</span>(ps_clean), <span class="st">"matrix"</span>)[, <span class="st">"Genus"</span>]</span>
+<span id="cb30-8"><a href="#cb30-8" aria-hidden="true" tabindex="-1"></a>  taxa_selezionati <span class="ot">&lt;-</span> <span class="fu">names</span>(genere_tax)[<span class="sc">!</span><span class="fu">is.na</span>(genere_tax) <span class="sc">&amp;</span> genere_tax <span class="sc">==</span> etichetta]</span>
+<span id="cb30-9"><a href="#cb30-9" aria-hidden="true" tabindex="-1"></a>  ps_taxon <span class="ot">&lt;-</span> <span class="fu">prune_taxa</span>(taxa_selezionati, ps_clean)</span>
+<span id="cb30-10"><a href="#cb30-10" aria-hidden="true" tabindex="-1"></a>  reads_taxon <span class="ot">&lt;-</span> <span class="fu">sample_sums</span>(ps_taxon)</span>
+<span id="cb30-11"><a href="#cb30-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-12"><a href="#cb30-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(</span>
+<span id="cb30-13"><a href="#cb30-13" aria-hidden="true" tabindex="-1"></a>    <span class="at">Campione =</span> <span class="fu">names</span>(totali),</span>
+<span id="cb30-14"><a href="#cb30-14" aria-hidden="true" tabindex="-1"></a>    <span class="at">Taxon =</span> etichetta,</span>
+<span id="cb30-15"><a href="#cb30-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">Abbondanza =</span> <span class="fu">as.numeric</span>(<span class="dv">100</span> <span class="sc">*</span> reads_taxon[<span class="fu">names</span>(totali)] <span class="sc">/</span> totali),</span>
+<span id="cb30-16"><a href="#cb30-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">Longitude =</span> metadata[<span class="fu">names</span>(totali), <span class="st">"Longitude"</span>],</span>
+<span id="cb30-17"><a href="#cb30-17" aria-hidden="true" tabindex="-1"></a>    <span class="at">Latitude =</span> metadata[<span class="fu">names</span>(totali), <span class="st">"Latitude"</span>],</span>
+<span id="cb30-18"><a href="#cb30-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">Zone =</span> metadata[<span class="fu">names</span>(totali), <span class="st">"Zone"</span>]</span>
+<span id="cb30-19"><a href="#cb30-19" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb30-20"><a href="#cb30-20" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb30-21"><a href="#cb30-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-22"><a href="#cb30-22" aria-hidden="true" tabindex="-1"></a>biogeografia <span class="ot">&lt;-</span> <span class="fu">rbind</span>(</span>
+<span id="cb30-23"><a href="#cb30-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">calcola_abbondanza</span>(<span class="st">"Prochlorococcus MIT9313"</span>),</span>
+<span id="cb30-24"><a href="#cb30-24" aria-hidden="true" tabindex="-1"></a>  <span class="fu">calcola_abbondanza</span>(<span class="st">"Marinobacter"</span>)</span>
+<span id="cb30-25"><a href="#cb30-25" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb30-26"><a href="#cb30-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-27"><a href="#cb30-27" aria-hidden="true" tabindex="-1"></a><span class="co"># Tabella riassuntiva per zona</span></span>
+<span id="cb30-28"><a href="#cb30-28" aria-hidden="true" tabindex="-1"></a>biogeografia <span class="sc">|&gt;</span></span>
+<span id="cb30-29"><a href="#cb30-29" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">group_by</span>(Taxon, Zone) <span class="sc">|&gt;</span></span>
+<span id="cb30-30"><a href="#cb30-30" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">summarise</span>(</span>
+<span id="cb30-31"><a href="#cb30-31" aria-hidden="true" tabindex="-1"></a>    <span class="at">Media_percentuale =</span> <span class="fu">mean</span>(Abbondanza),</span>
+<span id="cb30-32"><a href="#cb30-32" aria-hidden="true" tabindex="-1"></a>    <span class="at">Campioni_con_reads =</span> <span class="fu">sum</span>(Abbondanza <span class="sc">&gt;</span> <span class="dv">0</span>),</span>
+<span id="cb30-33"><a href="#cb30-33" aria-hidden="true" tabindex="-1"></a>    <span class="at">.groups =</span> <span class="st">"drop"</span></span>
+<span id="cb30-34"><a href="#cb30-34" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb30-35"><a href="#cb30-35" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-36"><a href="#cb30-36" aria-hidden="true" tabindex="-1"></a><span class="co"># Andamento lungo la longitudine</span></span>
+<span id="cb30-37"><a href="#cb30-37" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(biogeografia, <span class="fu">aes</span>(<span class="at">x =</span> Longitude, <span class="at">y =</span> Abbondanza, <span class="at">color =</span> Zone)) <span class="sc">+</span></span>
+<span id="cb30-38"><a href="#cb30-38" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb30-39"><a href="#cb30-39" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>Taxon, <span class="at">scales =</span> <span class="st">"free_y"</span>) <span class="sc">+</span></span>
+<span id="cb30-40"><a href="#cb30-40" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> zone_colors) <span class="sc">+</span></span>
+<span id="cb30-41"><a href="#cb30-41" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Longitudine"</span>, <span class="at">y =</span> <span class="st">"Abbondanza relativa (%)"</span>, <span class="at">color =</span> <span class="st">"Zona"</span>) <span class="sc">+</span></span>
+<span id="cb30-42"><a href="#cb30-42" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span>
+<span id="cb30-43"><a href="#cb30-43" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-44"><a href="#cb30-44" aria-hidden="true" tabindex="-1"></a><span class="co"># Posizione dei campioni e abbondanza relativa sulla mappa</span></span>
+<span id="cb30-45"><a href="#cb30-45" aria-hidden="true" tabindex="-1"></a>world <span class="ot">&lt;-</span> <span class="fu">map_data</span>(<span class="st">"world"</span>)</span>
+<span id="cb30-46"><a href="#cb30-46" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb30-47"><a href="#cb30-47" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_polygon</span>(</span>
+<span id="cb30-48"><a href="#cb30-48" aria-hidden="true" tabindex="-1"></a>    <span class="at">data =</span> world,</span>
+<span id="cb30-49"><a href="#cb30-49" aria-hidden="true" tabindex="-1"></a>    <span class="fu">aes</span>(<span class="at">x =</span> long, <span class="at">y =</span> lat, <span class="at">group =</span> group),</span>
+<span id="cb30-50"><a href="#cb30-50" aria-hidden="true" tabindex="-1"></a>    <span class="at">fill =</span> <span class="st">"grey90"</span>,</span>
+<span id="cb30-51"><a href="#cb30-51" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"grey60"</span></span>
+<span id="cb30-52"><a href="#cb30-52" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb30-53"><a href="#cb30-53" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(</span>
+<span id="cb30-54"><a href="#cb30-54" aria-hidden="true" tabindex="-1"></a>    <span class="at">data =</span> biogeografia,</span>
+<span id="cb30-55"><a href="#cb30-55" aria-hidden="true" tabindex="-1"></a>    <span class="fu">aes</span>(<span class="at">x =</span> Longitude, <span class="at">y =</span> Latitude, <span class="at">size =</span> Abbondanza, <span class="at">color =</span> Zone),</span>
+<span id="cb30-56"><a href="#cb30-56" aria-hidden="true" tabindex="-1"></a>    <span class="at">alpha =</span> <span class="fl">0.8</span></span>
+<span id="cb30-57"><a href="#cb30-57" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb30-58"><a href="#cb30-58" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>Taxon) <span class="sc">+</span></span>
+<span id="cb30-59"><a href="#cb30-59" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_size_area</span>(<span class="at">max_size =</span> <span class="dv">9</span>, <span class="at">name =</span> <span class="st">"Abbondanza relativa (%)"</span>) <span class="sc">+</span></span>
+<span id="cb30-60"><a href="#cb30-60" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> zone_colors) <span class="sc">+</span></span>
+<span id="cb30-61"><a href="#cb30-61" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_quickmap</span>(<span class="at">xlim =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">85</span>, <span class="sc">-</span><span class="dv">5</span>), <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">20</span>, <span class="dv">45</span>)) <span class="sc">+</span></span>
+<span id="cb30-62"><a href="#cb30-62" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Longitudine"</span>, <span class="at">y =</span> <span class="st">"Latitudine"</span>, <span class="at">color =</span> <span class="st">"Zona"</span>) <span class="sc">+</span></span>
+<span id="cb30-63"><a href="#cb30-63" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Con i dati filtrati della lezione, <code>Prochlorococcus MIT9313</code> ha una media di circa <strong>25,5%</strong> in ANE e <strong>13,1%</strong> in ANW; <em>Marinobacter</em> ha una media di circa <strong>2,40%</strong> in ANW e <strong>0,02%</strong> in ANE. Le medie descrivono questi campioni: non sono un test statistico né una misura assoluta della biomassa.</p>
+</details>
 </div>
 </details>
 </div>

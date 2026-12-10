@@ -364,3 +364,102 @@ p2 +
 
 ![](figures/biostatistica/09-rda.png){fig-align="center" width="90%"}
 
+
+## Esercizio finale: una distribuzione a est e una a ovest
+
+Ora osserva la distribuzione geografica di due taxa della tabella tassonomica SEA4BLUE. Il dataset riporta l'etichetta `Prochlorococcus MIT9313` nel campo `Genus`; usa il nome così come compare nei dati. Il suffisso `MIT9313` fa parte dell'etichetta assegnata dal database e **non dimostra** che sia stato identificato quel ceppo. Confrontalo con il genere *Marinobacter*.
+
+Usa `ps_clean`, l'oggetto creato durante la preparazione dei dati prima della normalizzazione CSS. Calcolerai per ogni campione la percentuale di reads assegnate al taxon sul totale delle reads rimaste in quel campione dopo i filtri della lezione:
+
+**Abbondanza relativa (%) = 100 × reads assegnate al taxon ÷ reads totali del campione.**
+
+### Consegna
+
+1. Crea una tabella con campione, zona, longitudine, latitudine e abbondanza relativa dei due taxa.
+2. Costruisci un grafico della percentuale rispetto alla longitudine, colorando i punti per zona.
+3. Disegna una mappa del transetto in cui la dimensione dei punti rappresenta l'abbondanza relativa.
+4. Confronta le medie di ANW (ovest) e ANE (est). Quale taxon è più rappresentato a est? Quale a ovest?
+5. Scrivi una frase che separi ciò che osservi da ciò che non puoi concludere. L'abbondanza relativa delle reads non è una misura diretta del numero di cellule e, da sola, non dimostra la causa della distribuzione.
+
+<details class="lesson-hint">
+<summary>Suggerimenti</summary>
+
+- `sample_sums(ps_clean)` fornisce il totale delle reads per campione.
+- `subset_taxa()` seleziona le ASV in base all'etichetta nella colonna `Genus`; `sample_sums()` somma le reads di quelle ASV.
+- Abbina i conteggi al metadata usando i nomi dei campioni, non la posizione delle righe.
+- Usa `facet_wrap(~Taxon)` per ottenere un pannello per ciascun taxon.
+
+</details>
+
+<details class="lesson-solution">
+<summary>Soluzione espandibile</summary>
+
+```r
+# Le librerie e ps_clean sono già stati caricati e creati nei passaggi precedenti.
+totali <- sample_sums(ps_clean)
+metadata <- as.data.frame(sample_data(ps_clean))
+metadata <- metadata[names(totali), , drop = FALSE]
+
+calcola_abbondanza <- function(etichetta) {
+  genere_tax <- as(tax_table(ps_clean), "matrix")[, "Genus"]
+  taxa_selezionati <- names(genere_tax)[!is.na(genere_tax) & genere_tax == etichetta]
+  ps_taxon <- prune_taxa(taxa_selezionati, ps_clean)
+  reads_taxon <- sample_sums(ps_taxon)
+
+  data.frame(
+    Campione = names(totali),
+    Taxon = etichetta,
+    Abbondanza = as.numeric(100 * reads_taxon[names(totali)] / totali),
+    Longitude = metadata[names(totali), "Longitude"],
+    Latitude = metadata[names(totali), "Latitude"],
+    Zone = metadata[names(totali), "Zone"]
+  )
+}
+
+biogeografia <- rbind(
+  calcola_abbondanza("Prochlorococcus MIT9313"),
+  calcola_abbondanza("Marinobacter")
+)
+
+# Tabella riassuntiva per zona
+biogeografia |>
+  dplyr::group_by(Taxon, Zone) |>
+  dplyr::summarise(
+    Media_percentuale = mean(Abbondanza),
+    Campioni_con_reads = sum(Abbondanza > 0),
+    .groups = "drop"
+  )
+
+# Andamento lungo la longitudine
+ggplot(biogeografia, aes(x = Longitude, y = Abbondanza, color = Zone)) +
+  geom_point(size = 3) +
+  facet_wrap(~Taxon, scales = "free_y") +
+  scale_color_manual(values = zone_colors) +
+  labs(x = "Longitudine", y = "Abbondanza relativa (%)", color = "Zona") +
+  theme_bw()
+
+# Posizione dei campioni e abbondanza relativa sulla mappa
+world <- map_data("world")
+ggplot() +
+  geom_polygon(
+    data = world,
+    aes(x = long, y = lat, group = group),
+    fill = "grey90",
+    color = "grey60"
+  ) +
+  geom_point(
+    data = biogeografia,
+    aes(x = Longitude, y = Latitude, size = Abbondanza, color = Zone),
+    alpha = 0.8
+  ) +
+  facet_wrap(~Taxon) +
+  scale_size_area(max_size = 9, name = "Abbondanza relativa (%)") +
+  scale_color_manual(values = zone_colors) +
+  coord_quickmap(xlim = c(-85, -5), ylim = c(20, 45)) +
+  labs(x = "Longitudine", y = "Latitudine", color = "Zona") +
+  theme_bw()
+```
+
+Con i dati filtrati della lezione, `Prochlorococcus MIT9313` ha una media di circa **25,5%** in ANE e **13,1%** in ANW; *Marinobacter* ha una media di circa **2,40%** in ANW e **0,02%** in ANE. Le medie descrivono questi campioni: non sono un test statistico né una misura assoluta della biomassa.
+
+</details>
