@@ -8,17 +8,17 @@ title-block-style: none
 
 # LAB03 · Un'indagine con i genomi
 
-<p class="lesson-lead">Due persone si sono sentite male dopo aver mangiato nello stesso ristorante e si sono presentate in ospedale con disturbi gastrointestinali. I Carabinieri dei NAS hanno quindi ispezionato il ristorante e fatto prelevare campioni di alimenti e superfici. Il laboratorio ha isolato ceppi di <em>E. coli</em> sia dai campioni clinici sia da quelli del ristorante. Quali ceppi del ristorante sono più simili a quelli dei pazienti?</p>
+<p class="lesson-lead">Due persone si sono sentite male dopo aver mangiato nello stesso ristorante e si sono rivolte all’ospedale per disturbi gastrointestinali. I Carabinieri dei NAS hanno quindi ispezionato il ristorante e fatto prelevare campioni di alimenti e superfici. Il laboratorio ha isolato ceppi di <em>E. coli</em> sia dai campioni clinici sia da quelli del ristorante. Quali ceppi del ristorante sono più simili a quelli dei pazienti?</p>
 
 ## Gli strumenti dell'indagine
 
 | Strumento o risultato | A che cosa serve |
 |---|---|
 | `fastqc` | Controlla ogni file FASTQ e mostra, fra le altre misure, come cambia la qualità delle basi lungo le letture. |
-| `multiqc` | Riunisce i report di FastQC in una pagina per confrontare i file dei diversi campioni. |
-| `spades.py` | Ricostruisce tratti di genoma, chiamati *contig*, a partire dalle letture. |
-| `quast.py` | Descrive l’assembly misurando quanti contig contiene, la loro lunghezza totale, l’N50 e la percentuale di basi G e C. |
-| `mlst` | Confronta gli alleli di un insieme definito di geni e riporta il sequence type. |
+| `multiqc` | Riunisce i rapporti di FastQC in un’unica pagina per confrontare i campioni. |
+| `spades.py` | Assembla le letture in sequenze più lunghe, chiamate *contig*. |
+| `quast.py` | Valuta l’assemblaggio contando i contig e misurandone lunghezze, N50 e percentuale di basi G e C. |
+| `mlst` | Confronta gli alleli di un gruppo di geni e assegna un tipo di sequenza (*sequence type*, ST). |
 | `snp-finder` | Confronta le posizioni del core genomico e produce la matrice delle distanze SNP tra gli isolati. |
 | `phylo-finder` | Ricostruisce gli alberi filogenetici a partire dalla matrice core-SNP. |
 | Matrice core-SNP | Per ogni coppia di isolati indica in quante posizioni confrontabili del genoma comune le basi differiscono. |
@@ -27,7 +27,7 @@ title-block-style: none
 
 Riprendiamo <code>pwd</code>, <code>ls</code>, <code>head</code> e i percorsi della lezione 1; in R useremo <code>read.csv()</code>, righe, colonne e piccoli vettori della lezione 2. Sono disponibili le [schede Linux](bash.qmd) e [R](intro-r.qmd) se non ricordi una sintassi.
 
-Apri <code>materials/lab03/scheda_indagine.md</code> in un editor di testo e salva una copia in <code>results/lab03/</code>, oppure usa un quaderno. Chi usa la tastiera nella coppia cambia dopo la pausa.
+Apri <code>materials/lab03/scheda_indagine.md</code> in un editor di testo e salva una copia in <code>results/lab03/</code>, oppure usa un quaderno. Dopo la pausa, scambiatevi il turno alla tastiera.
 
 
 ```{=html}
@@ -89,7 +89,7 @@ Il registro completo è in <code>materials/lab03/registro_campioni.csv</code>.
 
 
 ```{=html}
-<summary>2. Dalle reads ai contig</summary>
+<summary>2. Dalle letture ai contig</summary>
 ```
 
 
@@ -98,28 +98,28 @@ Il registro completo è in <code>materials/lab03/registro_campioni.csv</code>.
 ```
 
 
-### Che cosa stiamo ricostruendo?
-Nella lezione 1 avevamo letture di un marcatore amplificato. Qui introduciamo il flusso usato per il sequenziamento del genoma di un isolato.
+### Come si ricostruisce un genoma?
+Nella lezione 1 abbiamo analizzato le letture di un marcatore amplificato. Qui seguiamo il sequenziamento del genoma di un isolato.
 
-La macchina produce frammenti di sequenza, le **reads**. Nel sequenziamento **paired-end**, R1 e R2 sono le due letture delle estremità dello stesso frammento di DNA: due file per un campione, non due campioni. Un assemblatore cerca relazioni tra molte reads per ricostruire sequenze più lunghe, i **contig**. Conoscere tutti i dettagli dell'algoritmo non serve per riconoscere input, output e significato del risultato.
+Il sequenziatore produce frammenti di DNA chiamati **letture** (*reads*). Nel sequenziamento **paired-end**, R1 e R2 leggono le due estremità dello stesso frammento: sono due file dello stesso campione. Un assemblatore mette in relazione molte letture per ricostruire sequenze più lunghe, i **contig**. Per questa attività basta distinguere i file in ingresso dai risultati e capirne il significato.
 
 <figure>
-<img src="figures/lab03/teaching/reads_contig_semplice.svg" alt="Tre reads di otto basi, con sovrapposizioni di quattro basi, ricostruiscono una regione continua di sedici basi.">
+<img src="figures/lab03/teaching/reads_contig_semplice.svg" alt="Tre letture di otto basi, con sovrapposizioni di quattro basi, ricostruiscono una regione continua di sedici basi.">
 <figcaption>Uno schema essenziale dell'assemblaggio. Le lettere sono un esempio illustrativo. Nei dati reali le ripetizioni, la copertura e gli errori possono impedire di collegare tutte le regioni in un solo contig.</figcaption>
 </figure>
 
 | File | Che cosa contiene | Che cosa cercherai |
 |---|---|---|
-| FASTQ | Sequenze delle reads e qualità di ogni base | Un record di quattro righe |
+| FASTQ | Sequenze delle letture e qualità di ogni base | Un record di quattro righe |
 | FASTA | Sequenze, per esempio i contig ricostruiti | Un'intestazione che inizia con <code>&gt;</code>, seguita dalla sequenza |
-| Report HTML o TSV | Statistiche dei file analizzati | Conteggi, lunghezze e indicatori di qualità |
+| Rapporto HTML o TSV | Statistiche dei file analizzati | Conteggi, lunghezze e indicatori di qualità |
 
-Le reads W01 seguono il flusso dal controllo qualità all’assembly. Nelle missioni successive useremo il pannello genomico completo per confrontare i campioni del caso.
+Le letture W01 seguono il flusso dal controllo di qualità all’assemblaggio. Nelle missioni successive useremo il pannello genomico completo per confrontare i campioni del caso.
 
-### Preparare il terminale
+### Preparare il terminale e controllare i file
 <p class="work-location">Terminale Linux · cartella principale del corso</p>
 
-Apri il terminale dalla cartella del corso. Questi comandi attivano gli strumenti predisposti e creano le cartelle dei report:
+Apri il terminale dalla cartella del corso. Questi comandi attivano gli strumenti predisposti e preparano le cartelle in cui salvare i rapporti:
 
 ~~~bash
 pwd
@@ -143,24 +143,24 @@ head -n 4 materials/lab03/workflow/W01_R2.fastq
 
 I nomi condividono la stessa parte identificativa e terminano con <code>/1</code> e <code>/2</code>. Qui i file non sono compressi: <code>head</code> può leggerli direttamente.
 
-### Controllare le reads
+### Controllare la qualità delle letture
 ~~~bash
 fastqc --outdir results/lab03/fastqc materials/lab03/workflow/W01_R1.fastq materials/lab03/workflow/W01_R2.fastq
 multiqc results/lab03/fastqc -o results/lab03/multiqc
 ~~~
 
-FastQC scrive un report per file; MultiQC li riunisce. Apri <code>results/lab03/multiqc/multiqc_report.html</code> nel browser dal gestore file. Guarda **Basic Statistics** e **Per base sequence quality** nei report FastQC se vuoi il dettaglio.
+FastQC crea un rapporto per ogni file; MultiQC li riunisce. Apri <code>results/lab03/multiqc/multiqc_report.html</code> nel browser dal gestore file. Guarda **Basic Statistics** e **Per base sequence quality** nei rapporti FastQC se vuoi il dettaglio.
 
 Annota:
 
-- quante reads ci sono in ciascun file;
+- quante letture contiene ciascun file;
 - quanti campioni rappresenta questa coppia;
-- la lunghezza delle reads;
+- la lunghezza delle letture;
 - se la qualità varia lungo la sequenza.
 
-Nel report W01 FastQC riporta **180 reads per file** e una lunghezza di **100 basi**. Usa questi valori per orientarti nelle sezioni *Basic Statistics* e *Per base sequence quality*.
+Nel rapporto FastQC di W01 risultano **180 letture per file** e una lunghezza di **100 basi**. Usa questi valori per trovare le sezioni *Basic Statistics* e *Per base sequence quality*.
 
-### Richiamare l'assemblaggio e riconoscere il risultato
+### Avviare SPAdes e leggere i contig prodotti
 ~~~bash
 spades.py --help
 spades.py -1 materials/lab03/workflow/W01_R1.fastq -2 materials/lab03/workflow/W01_R2.fastq -o results/lab03/assembly
@@ -170,12 +170,12 @@ head -n 5 results/lab03/assembly/contigs.fasta
 
 | Parte del comando | Significato |
 |---|---|
-| <code>spades.py</code> | Programma richiamato dall'ambiente d'aula |
+| <code>spades.py</code> | Programma eseguito nell'ambiente d'aula |
 | <code>-1</code> e <code>-2</code> | File R1 e R2 appaiati |
 | <code>-o</code> | Cartella in cui scrivere il risultato |
 | <code>contigs.fasta</code> | File delle sequenze ottenute, da usare nel passaggio successivo |
 
-Individua il primo carattere dell'intestazione. Il file ha ancora le righe delle qualità? Qual è la differenza rispetto al FASTQ?
+Individua il primo carattere dell’intestazione. Il file contiene ancora le righe con i valori di qualità? In che cosa differisce dal FASTQ?
 
 
 ```{=html}
@@ -184,7 +184,7 @@ Individua il primo carattere dell'intestazione. Il file ha ancora le righe delle
 
 
 ```{=html}
-<summary>Controlla il tuo lavoro</summary>
+<summary>Verifica la risposta</summary>
 ```
 
 
@@ -202,8 +202,8 @@ Se <code>results/lab03/assembly</code> esiste già, scegli <code>results/lab03/a
 ```{=html}
 <div class="quiz-card" data-quiz>
 <fieldset>
-<legend>FastQC riporta 180 reads in R1 e 180 in R2. Quale descrizione è corretta?</legend>
-<label><input type="radio" name="l3-pairs" data-correct="true" data-feedback-it="Corretto. I due file sono i mate dello stesso campione: 180 coppie, 360 letture complessive."> Un campione, 180 coppie, 360 letture complessive.</label>
+<legend>FastQC riporta 180 letture in R1 e 180 in R2. Quale descrizione è corretta?</legend>
+<label><input type="radio" name="l3-pairs" data-correct="true" data-feedback-it="Corretto. I due file contengono le letture appaiate dello stesso campione: 180 coppie, 360 letture complessive."> Un campione, 180 coppie, 360 letture complessive.</label>
 <label><input type="radio" name="l3-pairs" data-feedback-it="R1 e R2 indicano le due estremità lette, non due campioni indipendenti."> Due campioni, ciascuno con 180 coppie.</label>
 <label><input type="radio" name="l3-pairs" data-feedback-it="Una coppia richiede una read R1 e la corrispondente R2: non sommare i mate per contare le coppie."> Un campione, 360 coppie.</label>
 </fieldset>
@@ -213,7 +213,7 @@ Se <code>results/lab03/assembly</code> esiste già, scegli <code>results/lab03/a
 
 
 ### Prima di continuare
-Uno dei due componenti della coppia indica i file in ingresso; l'altro trova l'output nel gestore file. Spiegate perché il file da passare a QUAST sarà un FASTA e non il report HTML di FastQC.
+A turno, una persona indica i file in ingresso e l’altra individua il risultato nel gestore file. Poi spiegate perché QUAST usa un file FASTA e non il rapporto HTML di FastQC.
 
 
 ```{=html}
@@ -233,7 +233,7 @@ Uno dei due componenti della coppia indica i file in ingresso; l'altro trova l'o
 
 
 ```{=html}
-<summary>3. Che cosa dice la qualità di un assembly?</summary>
+<summary>3. Valutare gli assemblaggi con QUAST</summary>
 ```
 
 
@@ -242,7 +242,7 @@ Uno dei due componenti della coppia indica i file in ingresso; l'altro trova l'o
 ```
 
 
-### Leggere il report QUAST
+### Valutare l’assemblaggio W01 con QUAST
 <p class="work-location">Terminale Linux · cartella principale del corso</p>
 
 ~~~bash
@@ -250,7 +250,7 @@ quast.py -o results/lab03/workflow_quast results/lab03/assembly/contigs.fasta
 cat results/lab03/workflow_quast/report.tsv
 ~~~
 
-Apri anche <code>results/lab03/workflow_quast/report.html</code> nel browser. Il report riassume l'assembly W01 appena prodotto.
+Apri anche <code>results/lab03/workflow_quast/report.html</code> nel browser. Il rapporto riassume l’assemblaggio W01 prodotto da SPAdes.
 
 | Metrica | Significato | Valore osservato |
 |---|---|---:|
@@ -261,13 +261,13 @@ Apri anche <code>results/lab03/workflow_quast/report.html</code> nel browser. Il
 | L50 | Numero di contig necessari per raggiungere quel punto | 2 |
 | GC | Percentuale di G e C nella sequenza | 49,85% |
 
-**Ricostruisci N50 a mano.** I contig misurano 1.200, 800 e 600 bp, già in ordine decrescente. Metà di 2.600 è 1.300. Con il primo contig non ci arrivi; aggiungendo il secondo raggiungi 2.000. Perciò N50 è **800**, non 1.300, non la media delle lunghezze.
+**Calcola N50.** I contig misurano 1.200, 800 e 600 bp, in ordine decrescente. Metà della lunghezza totale (2.600 bp) è 1.300 bp: il primo contig non basta, mentre i primi due sommano 2.000 bp. N50 è quindi **800 bp**: la lunghezza del contig che porta la somma oltre la metà del totale.
 
 
 ```{=html}
 <div class="quiz-card" data-quiz>
 <fieldset>
-<legend>Un assembly ha tre contig di 1.200, 800 e 600 bp. Perché N50 vale 800 bp?</legend>
+<legend>Un assemblaggio ha tre contig di 1.200, 800 e 600 bp. Perché il suo N50 è 800 bp?</legend>
 <label><input type="radio" name="l3-n50" data-feedback-it="N50 non è la media delle lunghezze: la media qui sarebbe circa 867 bp."> È la lunghezza media dei tre contig.</label>
 <label><input type="radio" name="l3-n50" data-feedback-it="La metà del totale è 1.300 bp: è la soglia da raggiungere sommando, non il valore N50."> È metà della lunghezza totale.</label>
 <label><input type="radio" name="l3-n50" data-correct="true" data-feedback-it="Corretto. Ordinati i contig, il secondo porta la somma oltre metà del totale; la sua lunghezza è 800 bp."> È la lunghezza del contig con cui la somma raggiunge almeno metà del totale.</label>
@@ -277,31 +277,27 @@ Apri anche <code>results/lab03/workflow_quast/report.html</code> nel browser. Il
 ```
 
 
-### Esaminare i genomi del caso
-Il fascicolo contiene dieci genomi completi in formato FASTA compresso (`.fasta.gz`). QUAST misura gli assembly del pannello; MLST assegna i sequence type. L'opzione `-o` indica una nuova cartella per i risultati.
+### Confrontare gli assemblaggi del fascicolo con QUAST
+Il fascicolo contiene dieci genomi completi in formato FASTA compresso (`.fasta.gz`). QUAST calcola le metriche per ciascun genoma e raccoglie i risultati in una tabella.
 
 ~~~bash
 ls materials/lab03/caso_ristorante/genomes
 quast.py -o results/lab03/quast materials/lab03/caso_ristorante/genomes/*.fasta.gz
-mlst \
-  -i materials/lab03/caso_ristorante/genomes \
-  -o results/lab03/mlst
 cat results/lab03/quast/case_quast_summary.csv
 ~~~
 
-Il riepilogo si apre anche nel foglio elettronico. Nelle righe trovi gli isolati, nelle colonne le metriche. Il file è un CSV: le virgole separano le colonne e la prima riga ne contiene i nomi. Per rivedere le sintassi, usa <code>man quast.py</code> e <code>man mlst</code>.
+Nel CSV, ogni riga corrisponde a un isolato e ogni colonna a una metrica. Il file si può aprire anche con un foglio elettronico. Per rivedere il comando, consulta `man quast.py`.
 
+Tutti e dieci gli assemblaggi del fascicolo sono formati da un solo contig. QUAST permette qui di confrontarne le dimensioni, ma queste metriche da sole non stabiliscono quale isolato sia più simile a quelli dei pazienti.
 
-Tutti e dieci gli assembly del fascicolo hanno un contig. Non possiamo quindi usarli per scegliere un “assembly frammentato”. Possiamo invece leggere le lunghezze e capire che cosa misurano.
-
-Trova P01 ed E03:
+Cerca P01 ed E03 nella tabella:
 
 | Isolato | Lunghezza totale | Numero di contig | N50 |
 |---|---:|---:|---:|
 | P01 | 5.528.136 bp | 1 | 5.528.136 bp |
 | E03 | 5.523.849 bp | 1 | 5.523.849 bp |
 
-Calcola la differenza di lunghezza. Poi rispondi: avere un solo contig dimostra che un assembly non contenga errori? Due assembly lunghi uguali devono avere anche la stessa sequenza?
+Calcola la differenza di lunghezza. Poi rispondi: un assemblaggio formato da un solo contig è necessariamente privo di errori? Due assemblaggi della stessa lunghezza hanno per forza la stessa sequenza?
 
 
 ```{=html}
@@ -310,11 +306,11 @@ Calcola la differenza di lunghezza. Poi rispondi: avere un solo contig dimostra 
 
 
 ```{=html}
-<summary>Controlla il tuo lavoro</summary>
+<summary>Verifica la risposta</summary>
 ```
 
 
-La differenza è **4.287 bp**. Con un solo contig N50 coincide con la sua lunghezza. Queste metriche descrivono la continuità dell'assembly, ma non dimostrano l'assenza di errori o l'identità delle sequenze. Due testi possono avere lo stesso numero di lettere e parole diverse; anche due sequenze della stessa lunghezza possono differire in molte posizioni.
+La differenza è **4.287 bp**. Con un solo contig N50 coincide con la sua lunghezza. Queste metriche descrivono la continuità dell’assemblaggio, ma non dimostrano l'assenza di errori o l'identità delle sequenze. Due testi possono avere lo stesso numero di lettere e parole diverse; anche due sequenze della stessa lunghezza possono differire in molte posizioni.
 
 
 ```{=html}
@@ -322,17 +318,39 @@ La differenza è **4.287 bp**. Con un solo contig N50 coincide con la sua lunghe
 ```
 
 
-### Per approfondire: una prima tipizzazione con MLST (facoltativo)
-**MLST** confronta gli alleli di un insieme definito di geni. La combinazione degli alleli identifica un **sequence type**, abbreviato ST. È una classificazione utile, ma riguarda una parte limitata del genoma.
+```{=html}
+</div>
+```
 
-Apri <code>results/lab03/mlst/case_mlst_summary.csv</code>. Cerca la colonna <code>sequence_type</code>: nove isolati hanno ST11. Per C02 compare <code>-</code> e l'allele <code>recA(~2)</code>, che non è un'identificazione esatta dello stesso allele.
+```{=html}
+</details>
+```
+
+```{=html}
+<details class="mission-card">
+```
+
+```{=html}
+<summary>4. Tipizzare gli isolati con MLST (facoltativo)</summary>
+```
+
+```{=html}
+<div class="mission-body">
+```
+
+### Che cosa classifica MLST?
+MLST confronta gli alleli di un gruppo definito di geni. La combinazione degli alleli determina il **tipo di sequenza** (*sequence type*, ST). È utile per classificare gli isolati, ma descrive solo una parte del genoma.
+
+Esegui MLST separatamente da QUAST e leggi la tabella prodotta:
 
 ~~~bash
+mlst -i materials/lab03/caso_ristorante/genomes -o results/lab03/mlst
 cat results/lab03/mlst/case_mlst_summary.csv
 ~~~
 
-**Provate in coppia:** se tutti i candidati avessero lo stesso ST, riuscireste a scegliere quale sia più vicino ai pazienti? Quale tipo di confronto vorreste aggiungere?
+Nella colonna `sequence_type` nove isolati hanno ST11. Per C02 compare `-` e l’allele `recA(~2)`: in questo caso la tabella non assegna un tipo di sequenza esatto.
 
+**Confrontatevi:** se tutti i candidati avessero lo stesso ST, basterebbe per individuare quello più simile ai pazienti? Quale confronto aggiuntivo sarebbe utile?
 
 ```{=html}
 <details class="lesson-solution">
@@ -340,7 +358,7 @@ cat results/lab03/mlst/case_mlst_summary.csv
 
 
 ```{=html}
-<summary>Controlla il tuo lavoro</summary>
+<summary>Verifica la risposta</summary>
 ```
 
 
@@ -353,7 +371,7 @@ Lo stesso ST non implica che l'intero genoma sia identico. Il confronto delle di
 
 
 ### Pausa
-Lascia aperti report e cartelle. Al rientro cambiate chi usa la tastiera e aprite RStudio.
+Lascia aperti i rapporti e le cartelle. Al rientro, scambiatevi il turno alla tastiera e aprite RStudio.
 
 
 ```{=html}
@@ -373,7 +391,7 @@ Lascia aperti report e cartelle. Al rientro cambiate chi usa la tastiera e aprit
 
 
 ```{=html}
-<summary>4. Misurare le differenze tra gli isolati</summary>
+<summary>5. Misurare le differenze tra gli isolati</summary>
 ```
 
 
@@ -398,7 +416,7 @@ phylo-finder \
 ls results/lab03/tree
 ~~~
 
-Il primo comando scrive la matrice che userai in R. Il secondo salva i due alberi Newick da visualizzare nella missione 5. Consulta <code>man snp-finder</code> e <code>man phylo-finder</code> per rivedere input e output. **0 core-SNP significa zero differenze nelle posizioni confrontate**; non certifica che due genomi completi siano identici in ogni base o nel repertorio di geni.
+Il primo comando crea la matrice che analizzerai in R. Il secondo salva i due alberi in formato Newick, che vedrai nella missione 5. Consulta <code>man snp-finder</code> e <code>man phylo-finder</code> per rivedere la sintassi dei comandi. **0 core-SNP significa zero differenze nelle posizioni confrontate**; non certifica che due genomi completi siano identici in ogni base o nel repertorio di geni.
 
 ### Aprire la matrice in RStudio
 Apri <code>Microbiologia_Molecolare.Rproj</code> dalla cartella principale. Poi apri lo script <code>materials/lab03/analisi_guidata.R</code> e usa File → Save As per salvarne una copia in <code>results/lab03/analisi_guidata.R</code>. Come nella lezione 2, usa **Ctrl+Invio** per eseguire una riga per volta. In questa missione puoi iniziare dalla sezione 4 dello script.
@@ -440,12 +458,73 @@ Lo spazio vuoto dopo la virgola mantiene tutte le colonne. Escludi P01 stesso e 
 <figcaption>La figura deriva dalla matrice CSV del fascicolo. I due pannelli hanno scale cromatiche diverse, per rendere leggibili anche le differenze piccole. Leggi i numeri e la rispettiva legenda.</figcaption>
 </figure>
 
+Il CSV contiene i valori della matrice. Il codice seguente disegna la matrice completa e un dettaglio con una scala di colore separata. Il numero scritto in ogni casella permette di leggere la distanza esatta; la barra laterale mostra la scala dei colori. Il file SVG viene salvato in `results/lab03/plots/`.
+
+~~~r
+dir.create("results/lab03/plots", recursive = TRUE, showWarnings = FALSE)
+
+plot_matrice <- function(matrice, titolo, massimo) {
+  colori <- colorRampPalette(c("#fff7bc", "#fec44f", "#d95f0e", "#8c2d04"))(100)
+  nr <- nrow(matrice)
+  nc <- ncol(matrice)
+
+  image(seq_len(nc), seq_len(nr), t(matrice[nr:1, , drop = FALSE]),
+        col = colori, zlim = c(0, massimo), axes = FALSE,
+        xlim = c(0.5, nc + 1.7), ylim = c(0.5, nr + 0.5), asp = 1,
+        xlab = "", ylab = "", main = titolo)
+  axis(1, at = seq_len(nc), labels = colnames(matrice), las = 2, cex.axis = 0.55)
+  axis(2, at = seq_len(nr), labels = rev(rownames(matrice)), las = 1, cex.axis = 0.55)
+
+  for (i in seq_len(nr)) {
+    for (j in seq_len(nc)) {
+      indice <- 1 + round(matrice[i, j] / massimo * (length(colori) - 1))
+      text(j, nr - i + 1, labels = matrice[i, j],
+           cex = if (nr > 6) 0.48 else 0.72,
+           col = if (indice > 60) "white" else "black")
+    }
+  }
+
+  for (k in seq_along(colori)) {
+    y0 <- 0.5 + (k - 1) * nr / length(colori)
+    y1 <- 0.5 + k * nr / length(colori)
+    rect(nc + 0.65, y0, nc + 0.9, y1, col = colori[k], border = NA)
+  }
+  tacche <- sort(unique(c(0, pretty(c(0, massimo), n = 4), massimo)))
+  tacche <- tacche[tacche >= 0 & tacche <= massimo]
+  text(nc + 1.0, 0.5 + tacche / massimo * nr, labels = tacche,
+       adj = c(0, 0.5), cex = 0.55)
+}
+
+campioni_dettaglio <- c("P01", "P02", "F01", "E01")
+matrice_dettaglio <- dist[campioni_dettaglio, campioni_dettaglio]
+svg("results/lab03/plots/distanze_snp.svg", width = 11, height = 5.5)
+par_precedente <- par(no.readonly = TRUE)
+par(mfrow = c(1, 2), mar = c(8, 7, 3, 1))
+plot_matrice(dist, "Tutti gli isolati", max(dist))
+plot_matrice(matrice_dettaglio, "Dettaglio: pazienti, F01, E01", max(matrice_dettaglio))
+par(par_precedente)
+dev.off()
+~~~
+
+
 Il codice R della lezione produce anche il grafico seguente. Le barre più alte indicano più differenze nel core confrontato; i valori piccoli possono sembrare quasi uguali, quindi usa la matrice per leggere i numeri esatti.
 
 <figure>
 <img src="figures/lab03/case/distanze_p01.svg" alt="Grafico a barre prodotto in R: distanze core-SNP di P01 da P02, F01, E01, E02, F02 ed E03; i valori sono rispettivamente 2, 2, 15, 50, 234 e 170.">
 <figcaption>Grafico R delle distanze da P01, ricavato dalla matrice del fascicolo. F02 ed E03 hanno le barre più alte; P02 e F01 hanno entrambe distanza 2. Il grafico facilita il confronto visivo, mentre la matrice conserva i valori esatti.</figcaption>
 </figure>
+
+~~~r
+dir.create("results/lab03/plots", recursive = TRUE, showWarnings = FALSE)
+confronto <- c("P02", "F01", "E01", "E02", "F02", "E03")
+valori <- as.numeric(dist["P01", confronto])
+svg("results/lab03/plots/distanze_p01.svg", width = 8, height = 5.5)
+barplot(valori, names.arg = confronto, col = "#087e8b",
+        ylab = "Differenze nel core confrontato (SNP)",
+        main = "Distanze da P01", ylim = c(0, 260))
+dev.off()
+~~~
+
 
 ### Confrontare i due isolati con i campioni del ristorante
 Il grafico mostra una riga per ciascun campione raccolto al ristorante. Il punto blu indica la distanza da P01, quello arancione la distanza da P02; il segmento grigio li collega. Più i punti sono a sinistra, minore è la distanza. Gli isolati di confronto C01–C03 restano nella matrice, ma non sono inclusi qui per rendere leggibili le distanze dei campioni del caso.
@@ -458,6 +537,8 @@ Il grafico mostra una riga per ciascun campione raccolto al ristorante. Il punto
 ~~~r
 campioni_ristorante <- c("F01", "E01", "E02", "E03", "F02")
 y <- seq_along(campioni_ristorante)
+dir.create("results/lab03/plots", recursive = TRUE, showWarnings = FALSE)
+svg("results/lab03/plots/distanze_pazienti.svg", width = 9, height = 5.2)
 dist_p01 <- as.numeric(dist["P01", campioni_ristorante])
 dist_p02 <- as.numeric(dist["P02", campioni_ristorante])
 
@@ -474,6 +555,7 @@ points(dist_p01, y + 0.10, pch = 16, cex = 1.2, col = "#0072b2")
 points(dist_p02, y - 0.10, pch = 17, cex = 1.2, col = "#d55e00")
 legend("bottomright", legend = c("P01", "P02"), pch = c(16, 17),
        col = c("#0072b2", "#d55e00"), bty = "n", title = "Paziente")
+dev.off()
 ~~~
 
 Confronta la tua lettura con il dettaglio della matrice. Per leggere insieme i due pazienti, F01 ed E01, crea questo vettore e usalo per righe e colonne:
@@ -519,7 +601,7 @@ In <code>dist["P01", "F01"]</code>, il primo ID sceglie la riga, il secondo la c
 
 
 ```{=html}
-<summary>Controlla i valori</summary>
+<summary>Verifica i valori</summary>
 ```
 
 
@@ -568,7 +650,7 @@ Riscrivete la frase conservando il risultato misurato e togliendo il passaggio c
 
 
 ```{=html}
-<summary>5. Per approfondire: che cosa aggiunge un albero? (facoltativo)</summary>
+<summary>6. Per approfondire: che cosa aggiunge un albero? (facoltativo)</summary>
 ```
 
 
@@ -578,14 +660,32 @@ Riscrivete la frase conservando il risultato misurato e togliendo il passaggio c
 
 
 ### Leggere rami, gruppi e supporti
-Una matrice riporta confronti a coppie. Un albero filogenetico riassume una ricostruzione delle relazioni tra le sequenze. Le estremità sono gli isolati; i nodi collegano gruppi. L'ordine verticale dei nomi non è una scala di “pericolosità” o un ordine cronologico.
+La matrice riporta confronti a coppie. L’albero filogenetico riassume le relazioni evolutive ricostruite tra le sequenze. Le estremità sono gli isolati; i nodi collegano gruppi. L'ordine verticale dei nomi non è una scala di “pericolosità” o un ordine cronologico.
 
-Alcuni nodi dell'albero originale hanno un valore di **supporto bootstrap**. Esprime il sostegno a quel raggruppamento nella procedura usata, non la probabilità che un alimento abbia causato i casi. Un ramo molto sostenuto non sostituisce le informazioni sui pasti.
+Alcuni nodi dell’albero originale riportano il **supporto bootstrap**: indica quanto la procedura sostiene quel raggruppamento. Non è la probabilità che un alimento abbia causato i casi. Un ramo molto sostenuto non sostituisce le informazioni sui pasti.
 
 <figure>
 <img src="figures/lab03/teaching/alberi_confronto_it.svg" alt="Due alberi topologici dei dieci isolati e del riferimento REF, prima e dopo il filtro per ricombinazione. P01, P02 e F01 restano vicini.">
-<figcaption>Rappresentazione dei Newick forniti nel fascicolo. Qui la lunghezza grafica dei rami serve alla leggibilità e non misura distanze. I numeri di supporto sono mostrati solo per l'albero originale, che li contiene. <strong>REF</strong> è il riferimento analitico, non un undicesimo prelievo del ristorante.</figcaption>
+<figcaption>Gli alberi sono rappresentazioni dei file Newick forniti nel fascicolo. La lunghezza grafica dei rami serve a rendere leggibile la figura e non misura distanze. I numeri di supporto sono mostrati solo per l'albero originale, che li contiene. <strong>REF</strong> è il riferimento analitico, non un undicesimo prelievo del ristorante.</figcaption>
 </figure>
+
+Gli alberi visualizzati qui sotto si ricreano dai due file Newick prodotti da `phylo-finder`. Il pacchetto R `ape` legge i file e disegna le due topologie. Il codice non usa le lunghezze dei rami, come nella figura.
+
+~~~r
+albero_originale <- ape::read.tree("results/lab03/tree/case_tree_original.nwk")
+albero_filtrato <- ape::read.tree("results/lab03/tree/case_tree_filtered.nwk")
+dir.create("results/lab03/plots", recursive = TRUE, showWarnings = FALSE)
+svg("results/lab03/plots/alberi_confronto.svg", width = 11, height = 5.5)
+par_precedente <- par(no.readonly = TRUE)
+par(mfrow = c(1, 2), mar = c(2, 1, 3, 1))
+plot(albero_originale, use.edge.length = FALSE, show.node.label = TRUE,
+     cex = 0.62, main = "Prima del filtro")
+plot(albero_filtrato, use.edge.length = FALSE, show.node.label = FALSE,
+     cex = 0.62, main = "Dopo il filtro")
+par(par_precedente)
+dev.off()
+~~~
+
 
 ### Perché ci sono due alberi?
 Una regione di DNA può essere acquisita tramite **ricombinazione**, portando molte differenze insieme. Un'analisi che vuole ricostruire la storia di discendenza può identificare regioni candidate e confrontare il risultato dopo averle escluse.
@@ -594,7 +694,7 @@ Nel fascicolo trovi un albero originale e uno ottenuto dopo questo filtraggio. I
 
 ### Lavorare sulla figura
 1. Trova P01, P02 e F01 in entrambi i pannelli. Il gruppo ravvicinato si conserva?
-2. Trova E01. È indistinguibile da P02 e F01 nella matrice della missione 4?
+2. Trova E01. È indistinguibile da P02 e F01 nella matrice della missione 5?
 3. Individua C01, C02 e C03. Il loro gruppo resta riconoscibile?
 4. Cerca E02 e F02. La relazione rappresentata tra questi isolati resta uguale?
 5. Puoi riportare la distanza P01–F01 della matrice precedente come distanza *dopo* il filtraggio?
@@ -606,11 +706,11 @@ Nel fascicolo trovi un albero originale e uno ottenuto dopo questo filtraggio. I
 
 
 ```{=html}
-<summary>Controlla il tuo lavoro</summary>
+<summary>Verifica la risposta</summary>
 ```
 
 
-Il gruppo P01/P02/F01 e il gruppo C01/C02/C03 restano riconoscibili. E01 resta vicino al primo gruppo, ma le distanze nella matrice non sono zero: 15 da P01, 17 da P02 e F01. La posizione relativa di E02 e F02 cambia. La matrice usata nella missione 4 riguarda il confronto originale; non abbiamo qui una nuova matrice filtrata da cui leggere le nuove distanze. Non si può trasferire automaticamente un numero dall'una all'altra analisi.
+Il gruppo P01/P02/F01 e il gruppo C01/C02/C03 restano riconoscibili. E01 resta vicino al primo gruppo, ma le distanze nella matrice non sono zero: 15 da P01, 17 da P02 e F01. La posizione relativa di E02 e F02 cambia. La matrice usata nella missione 5 riguarda il confronto originale; non abbiamo qui una nuova matrice filtrata da cui leggere le nuove distanze. Non si può trasferire automaticamente un numero dall'una all'altra analisi.
 
 
 ```{=html}
@@ -650,7 +750,7 @@ Il gruppo P01/P02/F01 e il gruppo C01/C02/C03 restano riconoscibili. E01 resta v
 
 
 ```{=html}
-<summary>6. Integrare le informazioni e scrivere il rapporto</summary>
+<summary>7. Integrare le informazioni e scrivere il rapporto</summary>
 ```
 
 
@@ -702,7 +802,7 @@ F01 è il candidato alimentare più compatibile con gli isolati clinici nel pann
 
 
 ### Chiudere il laboratorio
-Mostra alla persona accanto il file di output di un programma e una cella della matrice. Se hai consultato l'albero, indica anche un gruppo. Per ciascuno, spiega che cosa rappresenta. Chiudi salvando il testo e lo script, senza salvare un ambiente R contenente oggetti non documentati.
+Mostra alla persona accanto il file prodotto da un programma e una cella della matrice. Se hai consultato l'albero, indica anche un gruppo. Per ciascuno, spiega che cosa rappresenta. Chiudi salvando il testo e lo script, senza salvare un ambiente R contenente oggetti non documentati.
 
 
 ```{=html}

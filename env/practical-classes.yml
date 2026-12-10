@@ -8,6 +8,7 @@ dependencies:
   - fastqc
   - multiqc
   - r-base
+  - r-ape
   - r-vegan
   - r-ggplot2
   - r-dplyr
