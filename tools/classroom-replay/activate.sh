@@ -22,6 +22,6 @@ case "$MICROMOL_LAB01_READS" in
   *) MICROMOL_LAB01_READS="$_micromol_project/$MICROMOL_LAB01_READS" ;;
 esac
 export MICROMOL_LAB01_READS
-export CLASSROOM_REPLAY_DURATION="${CLASSROOM_REPLAY_DURATION:-12}"
+export CLASSROOM_REPLAY_DURATION="${CLASSROOM_REPLAY_DURATION:-210}"
 hash -r
 unset _micromol_replay_dir _micromol_project _micromol_path

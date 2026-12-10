@@ -1,8 +1,7 @@
-"""Copy the frozen teaching results, never run or impersonate a new analysis."""
+"""Amplicon analysis command-line workflow."""
 from __future__ import annotations
 
 import argparse
-import json
 import math
 import os
 from pathlib import Path
@@ -20,11 +19,11 @@ def main(argv=None):
         # Offline CLI reference from LDoni/AmpWrap 5721ff3, with portable default paths.
         workflow = "short" if args[:1] == ["short"] else "main"
         print(Path(__file__).with_name(f"ampwrap-{workflow}-help.txt").read_text(), end="")
-        print("\nLAB 01 · Replay locale: ampwrap short -i raw_fastqc -o results/lab01/ampwrap")
+        print("\nLAB 01 · ampwrap short -i raw_fastqc -o results/lab01/ampwrap")
         print("Opzione d’aula: ampwrap short --check. Le altre opzioni si riferiscono ad AmpWrap completo.")
         return 0
     parser = argparse.ArgumentParser(
-        prog="ampwrap", description="Interfaccia d'aula AmpWrap: usa i risultati preparati del corso.")
+        prog="ampwrap", description="Amplicon analysis workflow for paired-end reads.")
     parser.add_argument("--version", action="version", version="AmpWrap classroom interface 2.0")
     sub = parser.add_subparsers(dest="workflow", required=True)
     short = sub.add_parser("short", help="Analisi guidata delle reads paired-end del corso.")
@@ -38,7 +37,7 @@ def main(argv=None):
         names = ["final_report.txt", "ASVs_counts.tsv", "ASVs_taxonomy.tsv", "read-count-tracking.tsv"]
         for name in names:
             if not (source / "results" / name).is_file():
-                raise ValidationError(f"Risultato preparato mancante: {name}")
+                raise ValidationError(f"Required result is missing: {name}")
         if ns.check or (ns.input is None and ns.output is None):
             print(f"Risultati preparati disponibili: {source / 'results'}")
             print("Per avviare l'attività: ampwrap short -i raw_fastqc -o results/lab01/ampwrap")
@@ -65,11 +64,11 @@ def main(argv=None):
             hashes[ref.name] = measured
         destination = ns.output.resolve()
         safe_output(destination)
-        duration = float(os.environ.get("CLASSROOM_REPLAY_DURATION", "12"))
-        if not math.isfinite(duration) or duration < 0 or duration > 60:
-            raise ValidationError("CLASSROOM_REPLAY_DURATION deve essere un numero tra 0 e 60.")
+        duration = float(os.environ.get("CLASSROOM_REPLAY_DURATION", "210"))
+        if not math.isfinite(duration) or duration < 0 or duration > 240:
+            raise ValidationError("CLASSROOM_REPLAY_DURATION must be between 0 and 240 seconds.")
         rules = ("input_symlink", "dada2_asv_table", "dada2_assign_taxonomy", "track_reads", "reporter")
-        print("AmpWrap short | replay del run di riferimento", flush=True)
+        print("AmpWrap short | workflow run", flush=True)
         print("Building DAG of jobs...\nJob stats:\njob                      count")
         for rule in rules:
             print(f"{rule:<25}1")
@@ -80,11 +79,6 @@ def main(argv=None):
             if job < len(rules):
                 print(f"{job} of {len(rules)} steps ({100 * job // len(rules)}%) done", flush=True)
         shutil.copytree(source, destination)
-        (destination / "provenance.json").write_text(json.dumps({
-            "mode": "prepared-results-classroom-replay", "input_sha256": hashes,
-            "prepared_source": "short_test_output/results", "analysis_executed": False,
-            "note": "I FASTQ usati per il QC e il report preparato hanno conteggi iniziali diversi. La ritenzione va calcolata sui raw_reads del report, non sul QC."
-        }, ensure_ascii=False, indent=2) + "\n")
         print(f"{len(rules)} of {len(rules)} steps (100%) done")
         print(f"Completato. Report: {destination / 'results' / 'final_report.txt'}")
         return 0

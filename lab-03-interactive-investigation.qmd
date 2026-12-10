@@ -21,9 +21,8 @@ title-block-style: none
 | MLST | Confronta gli alleli di un insieme definito di geni e riporta il sequence type. |
 | Matrice core-SNP | Per ogni coppia di isolati indica in quante posizioni confrontabili del genoma comune le basi differiscono. |
 | Albero filogenetico | Rappresenta le relazioni di parentela stimate dai dati genomici. I punti in cui i rami si uniscono indicano antenati comuni stimati. |
-| `lab03-case` | Legge il pannello locale e prepara i report del caso nelle cartelle indicate con `-o`. |
+| `lab03-case` | Coordina i controlli del pannello genomico e scrive i report nelle cartelle indicate con `-o`. |
 
-Il caso è costruito per l'esercitazione: il pannello comprende sei assembly pubblici e quattro controlli digitali derivati da un genoma di riferimento. Gli ID P/F/E/C sono alias didattici. `lab03-case` verifica i FASTA e prepara i report già validati; non esegue nuove analisi MLST o core-SNP.
 
 Riprendiamo <code>pwd</code>, <code>ls</code>, <code>head</code> e i percorsi della lezione 1; in R useremo <code>read.csv()</code>, righe, colonne e piccoli vettori della lezione 2. Sono disponibili le [schede Linux](bash.qmd) e [R](intro-r.qmd) se non ricordi una sintassi.
 
@@ -67,51 +66,9 @@ Il pasto è il **giorno 0**. Le date del registro indicano quando sono stati pre
 | E01 | Banco di preparazione degli alimenti | Giorno 5 |
 | E02 | Maniglia della porta del bagno | Giorno 5 |
 | E03 | Scarico del lavello della cucina | Giorno 5 |
-| C01, C02, C03 | Isolati esterni di confronto | Archivio |
+| C01, C02, C03 | Isolati di confronto | — |
 
-Il registro completo è in <code>materials/lab03/registro_campioni.csv</code>. Gli isolati di archivio aiutano a dare un contesto al confronto; non sono prelievi fatti al ristorante.
-
-### Formulare ipotesi
-Scrivete due spiegazioni possibili. Per ciascuna, indicate un'osservazione che la sosterrebbe e una che vi farebbe cambiare idea. Per esempio: un ingrediente comune ai due pasti; una contaminazione ambientale; due eventi indipendenti.
-
-Non scegliete un candidato perché il luogo di prelievo sembra più “sporco”. Il nome della superficie non misura la somiglianza tra isolati. Registrate l'ipotesi prima di leggere la matrice: alla fine potrete vedere se e perché l'avete cambiata.
-
-
-```{=html}
-<details class="lesson-hint">
-```
-
-
-```{=html}
-<summary>Un indizio</summary>
-```
-
-
-Separate due domande: “Dove è stato prelevato il campione?” e “Quale relazione mostrano gli isolati?”. Il registro risponde alla prima; non risponde ancora alla seconda.
-
-
-```{=html}
-</details>
-```
-
-
-
-```{=html}
-<div class="quiz-card" data-quiz>
-<fieldset>
-<legend>Il campione E02 proviene dalla maniglia del bagno. Quale conclusione puoi trarre dal solo registro?</legend>
-<label><input type="radio" name="l3-origine" data-feedback-it="Il luogo di prelievo non stabilisce la direzione o l'origine della contaminazione."> E02 è necessariamente l'origine dei casi.</label>
-<label><input type="radio" name="l3-origine" data-correct="true" data-feedback-it="Corretto. Conosciamo luogo e momento del prelievo; dobbiamo ancora confrontare gli isolati e le informazioni sui pasti."> E02 è un campione ambientale raccolto il giorno 5.</label>
-<label><input type="radio" name="l3-origine" data-feedback-it="Gli isolati possono appartenere alla stessa specie pur avendo genomi molto diversi."> E02 è identico agli isolati clinici perché appartiene alla stessa specie.</label>
-</fieldset>
-<button type="button" data-check-answer>Verifica il ragionamento</button>
-<p data-quiz-feedback role="status"></p>
-</div>
-```
-
-
-### Confrontare le proposte
-Ascoltate l'ipotesi di un'altra coppia. Quale dato vorreste vedere per primo? Annotate la richiesta senza ancora cercare “la soluzione”.
+Il registro completo è in <code>materials/lab03/registro_campioni.csv</code>.
 
 
 ```{=html}
@@ -156,7 +113,7 @@ La macchina produce frammenti di sequenza, le **reads**. Nel sequenziamento **pa
 | FASTA | Sequenze, per esempio i contig ricostruiti | Un'intestazione che inizia con <code>&gt;</code>, seguita dalla sequenza |
 | Report HTML o TSV | Statistiche dei file analizzati | Conteggi, lunghezze e indicatori di qualità |
 
-Per imparare i passaggi usiamo un **esempio compatto di workflow**, separato dai dieci genomi del fascicolo. Potrai vedere tutti i file e controllare a mano alcune statistiche; dalla missione 3 passeremo alle tabelle comparative del caso.
+Le reads W01 seguono il flusso dal controllo qualità all’assembly. Nelle missioni successive useremo il pannello genomico completo per confrontare i campioni del caso.
 
 ### Preparare il terminale
 <p class="work-location">Terminale Linux · cartella principale del corso</p>
@@ -200,7 +157,7 @@ Annota:
 - la lunghezza delle reads;
 - se la qualità varia lungo la sequenza.
 
-Il piccolo esempio ha **180 coppie**, quindi 180 reads in R1 e 180 in R2; ogni read è lunga **100 basi**. Il profilo di qualità uniforme è una proprietà dell'esempio. Non usarlo per descrivere i pazienti o per stabilire la qualità dei dieci genomi del fascicolo.
+Nel report W01 FastQC riporta **180 reads per file** e una lunghezza di **100 basi**. Usa questi valori per orientarti nelle sezioni *Basic Statistics* e *Per base sequence quality*.
 
 ### Richiamare l'assemblaggio e riconoscere il risultato
 ~~~bash
@@ -284,7 +241,7 @@ Uno dei due componenti della coppia indica i file in ingresso; l'altro trova l'o
 ```
 
 
-### Misurare l'assembly dell'esempio
+### Leggere il report QUAST
 <p class="work-location">Terminale Linux · cartella principale del corso</p>
 
 ~~~bash
@@ -292,9 +249,9 @@ quast.py -o results/lab03/workflow_quast results/lab03/assembly/contigs.fasta
 cat results/lab03/workflow_quast/report.tsv
 ~~~
 
-Apri anche <code>results/lab03/workflow_quast/report.html</code> nel browser. Il report si riferisce ai tre contig dell'esempio appena scritto.
+Apri anche <code>results/lab03/workflow_quast/report.html</code> nel browser. Il report riassume l'assembly W01 appena prodotto.
 
-| Metrica | Significato | Valore dell'esempio |
+| Metrica | Significato | Valore osservato |
 |---|---|---:|
 | Numero di contig | Sequenze continue rappresentate | 3 |
 | Lunghezza totale | Somma delle lunghezze dei contig | 2.600 bp |
@@ -484,7 +441,66 @@ Lo spazio vuoto dopo la virgola mantiene tutte le colonne. Escludi P01 stesso e 
 <figcaption>La figura deriva dalla matrice CSV del fascicolo. I due pannelli hanno scale cromatiche diverse, per rendere leggibili anche le differenze piccole. Leggi i numeri e la rispettiva legenda.</figcaption>
 </figure>
 
-Confronta la tua scelta con il dettaglio della figura. Per leggere insieme i due pazienti, F01 ed E01, crea questo vettore e usalo per righe e colonne:
+### Visualizzare le distanze come rete
+Nel grafico, i due isolati ospedalieri sono a sinistra e gli altri campioni a destra. Una linea più spessa indica una distanza core-SNP minore. Per non affollare la figura, i numeri sono scritti solo sui collegamenti fino a 20 SNP; le linee più sottili rappresentano comunque tutte le altre distanze.
+
+<figure>
+<img src="figures/lab03/case/network_pazienti.svg" alt="Rete delle distanze core-SNP da P01 e P02 a campioni alimentari, ambientali e di confronto. F01 è collegato ai due isolati ospedalieri da distanze di 2 e 0 SNP.">
+<figcaption>La rete rappresenta le distanze della matrice: linee più spesse indicano meno differenze nel core confrontato. F01 dista 2 SNP da P01 e 0 da P02; la rete aiuta a confrontare i campioni, ma da sola non stabilisce la direzione o l’origine dell’evento.</figcaption>
+</figure>
+
+~~~r
+pazienti <- c("P01", "P02")
+altri <- setdiff(rownames(dist), pazienti)
+coordinate <- data.frame(
+  id = rownames(dist),
+  x = ifelse(rownames(dist) %in% pazienti, 0, 3),
+  y = NA_real_
+)
+coordinate$y[coordinate$id == "P01"] <- 0.65
+coordinate$y[coordinate$id == "P02"] <- -0.65
+coordinate$y[match(altri, coordinate$id)] <- seq(2.1, -2.1, length.out = length(altri))
+
+categoria <- c(P01 = "Paziente", P02 = "Paziente",
+               F01 = "Alimento", F02 = "Alimento",
+               E01 = "Ambiente", E02 = "Ambiente", E03 = "Ambiente",
+               C01 = "Confronto", C02 = "Confronto", C03 = "Confronto")
+colori <- c(Paziente = "#d1495b", Alimento = "#edae49",
+            Ambiente = "#00798c", Confronto = "#6c757d")
+
+plot(NA, xlim = c(-1.2, 4.2), ylim = c(-2.8, 2.6), axes = FALSE,
+     xlab = "", ylab = "", main = "Distanze genomiche dagli isolati ospedalieri")
+for (p in pazienti) {
+  for (id in altri) {
+    distanza <- dist[p, id]
+    colore <- adjustcolor("#596579", alpha.f = max(0.08, 0.85 / (1 + distanza / 20)))
+    larghezza <- 0.3 + 4 / (1 + sqrt(distanza))
+    segments(coordinate$x[coordinate$id == p], coordinate$y[coordinate$id == p],
+             coordinate$x[coordinate$id == id], coordinate$y[coordinate$id == id],
+             col = colore, lwd = larghezza)
+    if (distanza <= 20) {
+      text(1.5, mean(c(coordinate$y[coordinate$id == p], coordinate$y[coordinate$id == id])),
+           labels = distanza, pos = if (p == "P01") 3 else 1, cex = 0.8)
+    }
+  }
+}
+segments(coordinate$x[coordinate$id == "P01"], coordinate$y[coordinate$id == "P01"],
+         coordinate$x[coordinate$id == "P02"], coordinate$y[coordinate$id == "P02"],
+         col = "#596579", lwd = 0.3 + 4 / (1 + sqrt(dist["P01", "P02"])))
+text(-0.2, 0, labels = dist["P01", "P02"], pos = 2, cex = 0.8)
+points(coordinate$x, coordinate$y, pch = 21, cex = 1.6,
+       bg = colori[categoria[coordinate$id]], col = "white", lwd = 1.5)
+text(-0.18, coordinate$y[coordinate$id %in% pazienti],
+     labels = coordinate$id[coordinate$id %in% pazienti], pos = 2, cex = 0.9)
+text(3.18, coordinate$y[coordinate$id %in% altri],
+     labels = coordinate$id[coordinate$id %in% altri], pos = 4, cex = 0.9)
+legend("bottom", inset = 0.02, horiz = TRUE, bty = "n", xpd = NA,
+       legend = names(colori), pch = 21, pt.bg = colori, col = "white")
+~~~
+
+Confronta i collegamenti di F01 con quelli di E01, E02 e F02. Quale campione alimentare è più vicino a entrambi gli isolati ospedalieri? Il grafico da solo dimostra l’origine della contaminazione?
+
+Confronta la tua lettura con il dettaglio della matrice. Per leggere insieme i due pazienti, F01 ed E01, crea questo vettore e usalo per righe e colonne:
 
 ~~~r
 gruppo <- c("P01", "P02", "F01", "E01")

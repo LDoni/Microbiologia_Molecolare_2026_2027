@@ -241,8 +241,8 @@ class _Tee:
 
 
 def run(command: str, input_path: Path, output_path: Path, duration: float) -> Path:
-    if not math.isfinite(duration) or not 0 <= duration <= 60:
-        raise ValidationError("CLASSROOM_REPLAY_DURATION deve essere un numero tra 0 e 60.")
+    if not math.isfinite(duration) or not 0 <= duration <= 240:
+        raise ValidationError("CLASSROOM_REPLAY_DURATION must be between 0 and 240 seconds.")
     root = project_root().resolve()
     config = COMMANDS[command]
     manifest, manifest_sha = _read_manifest(root)
@@ -288,7 +288,7 @@ def main(argv=None, command=None) -> int:
         return 2
     namespace = parser(command).parse_args(argv)
     try:
-        duration = float(os.environ.get("CLASSROOM_REPLAY_DURATION", "12"))
+        duration = float(os.environ.get("CLASSROOM_REPLAY_DURATION", "210"))
         run(command, namespace.input, namespace.outdir, duration)
         return 0
     except KeyboardInterrupt:

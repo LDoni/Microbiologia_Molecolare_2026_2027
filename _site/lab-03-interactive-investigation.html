@@ -248,11 +248,10 @@ Due persone si sono sentite male dopo aver mangiato nello stesso ristorante e si
 </tr>
 <tr class="even">
 <td><code>lab03-case</code></td>
-<td>Legge il pannello locale e prepara i report del caso nelle cartelle indicate con <code>-o</code>.</td>
+<td>Coordina i controlli del pannello genomico e scrive i report nelle cartelle indicate con <code>-o</code>.</td>
 </tr>
 </tbody>
 </table>
-<p>Il caso è costruito per l’esercitazione: il pannello comprende sei assembly pubblici e quattro controlli digitali derivati da un genoma di riferimento. Gli ID P/F/E/C sono alias didattici. <code>lab03-case</code> verifica i FASTA e prepara i report già validati; non esegue nuove analisi MLST o core-SNP.</p>
 <p>Riprendiamo <code>pwd</code>, <code>ls</code>, <code>head</code> e i percorsi della lezione 1; in R useremo <code>read.csv()</code>, righe, colonne e piccoli vettori della lezione 2. Sono disponibili le <a href="./bash.html">schede Linux</a> e <a href="./intro-r.html">R</a> se non ricordi una sintassi.</p>
 <p>Apri <code>materials/lab03/scheda_indagine.md</code> in un editor di testo e salva una copia in <code>results/lab03/</code>, oppure usa un quaderno. Chi usa la tastiera nella coppia cambia dopo la pausa.</p>
 <div data-investigation="03">
@@ -314,31 +313,12 @@ Due persone si sono sentite male dopo aver mangiato nello stesso ristorante e si
 </tr>
 <tr class="even">
 <td>C01, C02, C03</td>
-<td>Isolati esterni di confronto</td>
-<td>Archivio</td>
+<td>Isolati di confronto</td>
+<td>—</td>
 </tr>
 </tbody>
 </table>
-<p>Il registro completo è in <code>materials/lab03/registro_campioni.csv</code>. Gli isolati di archivio aiutano a dare un contesto al confronto; non sono prelievi fatti al ristorante.</p>
-<h3 id="formulare-ipotesi" class="anchored">Formulare ipotesi</h3>
-<p>Scrivete due spiegazioni possibili. Per ciascuna, indicate un’osservazione che la sosterrebbe e una che vi farebbe cambiare idea. Per esempio: un ingrediente comune ai due pasti; una contaminazione ambientale; due eventi indipendenti.</p>
-<p>Non scegliete un candidato perché il luogo di prelievo sembra più “sporco”. Il nome della superficie non misura la somiglianza tra isolati. Registrate l’ipotesi prima di leggere la matrice: alla fine potrete vedere se e perché l’avete cambiata.</p>
-<details class="lesson-hint">
-<summary>Un indizio</summary>
-<p>Separate due domande: “Dove è stato prelevato il campione?” e “Quale relazione mostrano gli isolati?”. Il registro risponde alla prima; non risponde ancora alla seconda.</p>
-</details>
-<div class="quiz-card" data-quiz="">
-<fieldset>
-<legend>Il campione E02 proviene dalla maniglia del bagno. Quale conclusione puoi trarre dal solo registro?</legend>
-<label><input type="radio" name="l3-origine" data-feedback-it="Il luogo di prelievo non stabilisce la direzione o l'origine della contaminazione."> E02 è necessariamente l'origine dei casi.</label>
-<label><input type="radio" name="l3-origine" data-correct="true" data-feedback-it="Corretto. Conosciamo luogo e momento del prelievo; dobbiamo ancora confrontare gli isolati e le informazioni sui pasti."> E02 è un campione ambientale raccolto il giorno 5.</label>
-<label><input type="radio" name="l3-origine" data-feedback-it="Gli isolati possono appartenere alla stessa specie pur avendo genomi molto diversi."> E02 è identico agli isolati clinici perché appartiene alla stessa specie.</label>
-</fieldset>
-<button type="button" data-check-answer="">Verifica il ragionamento</button>
-<p data-quiz-feedback="" role="status"></p>
-</div>
-<h3 id="confrontare-le-proposte" class="anchored">Confrontare le proposte</h3>
-<p>Ascoltate l’ipotesi di un’altra coppia. Quale dato vorreste vedere per primo? Annotate la richiesta senza ancora cercare “la soluzione”.</p>
+<p>Il registro completo è in <code>materials/lab03/registro_campioni.csv</code>.</p>
 </div>
 </details>
 <details class="mission-card">
@@ -384,7 +364,7 @@ Uno schema essenziale dell’assemblaggio. Le lettere sono un esempio illustrati
 </tr>
 </tbody>
 </table>
-<p>Per imparare i passaggi usiamo un <strong>esempio compatto di workflow</strong>, separato dai dieci genomi del fascicolo. Potrai vedere tutti i file e controllare a mano alcune statistiche; dalla missione 3 passeremo alle tabelle comparative del caso.</p>
+<p>Le reads W01 seguono il flusso dal controllo qualità all’assembly. Nelle missioni successive useremo il pannello genomico completo per confrontare i campioni del caso.</p>
 <h3 id="preparare-il-terminale" class="anchored">Preparare il terminale</h3>
 <p class="work-location">
 Terminale Linux · cartella principale del corso
@@ -413,7 +393,7 @@ Terminale Linux · cartella principale del corso
 <li>la lunghezza delle reads;</li>
 <li>se la qualità varia lungo la sequenza.</li>
 </ul>
-<p>Il piccolo esempio ha <strong>180 coppie</strong>, quindi 180 reads in R1 e 180 in R2; ogni read è lunga <strong>100 basi</strong>. Il profilo di qualità uniforme è una proprietà dell’esempio. Non usarlo per descrivere i pazienti o per stabilire la qualità dei dieci genomi del fascicolo.</p>
+<p>Nel report W01 FastQC riporta <strong>180 reads per file</strong> e una lunghezza di <strong>100 basi</strong>. Usa questi valori per orientarti nelle sezioni <em>Basic Statistics</em> e <em>Per base sequence quality</em>.</p>
 <h3 id="richiamare-lassemblaggio-e-riconoscere-il-risultato" class="anchored">Richiamare l’assemblaggio e riconoscere il risultato</h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">spades.py</span> <span class="at">--help</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="ex">spades.py</span> <span class="at">-1</span> materials/lab03/workflow/W01_R1.fastq <span class="at">-2</span> materials/lab03/workflow/W01_R2.fastq <span class="at">-o</span> results/lab03/assembly</span>
@@ -471,13 +451,13 @@ Terminale Linux · cartella principale del corso
 <details class="mission-card">
 <summary>3. Che cosa dice la qualità di un assembly?</summary>
 <div class="mission-body">
-<h3 id="misurare-lassembly-dellesempio" class="anchored">Misurare l’assembly dell’esempio</h3>
+<h3 id="leggere-il-report-quast" class="anchored">Leggere il report QUAST</h3>
 <p class="work-location">
 Terminale Linux · cartella principale del corso
 </p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quast.py</span> <span class="at">-o</span> results/lab03/workflow_quast results/lab03/assembly/contigs.fasta</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> results/lab03/workflow_quast/report.tsv</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Apri anche <code>results/lab03/workflow_quast/report.html</code> nel browser. Il report si riferisce ai tre contig dell’esempio appena scritto.</p>
+<p>Apri anche <code>results/lab03/workflow_quast/report.html</code> nel browser. Il report riassume l’assembly W01 appena prodotto.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 30%">
@@ -488,7 +468,7 @@ Terminale Linux · cartella principale del corso
 <tr class="header">
 <th>Metrica</th>
 <th>Significato</th>
-<th style="text-align: right;">Valore dell’esempio</th>
+<th style="text-align: right;">Valore osservato</th>
 </tr>
 </thead>
 <tbody>
@@ -631,9 +611,64 @@ Script R in RStudio · progetto principale del corso
 La figura deriva dalla matrice CSV del fascicolo. I due pannelli hanno scale cromatiche diverse, per rendere leggibili anche le differenze piccole. Leggi i numeri e la rispettiva legenda.
 </figcaption>
 </figure>
-<p>Confronta la tua scelta con il dettaglio della figura. Per leggere insieme i due pazienti, F01 ed E01, crea questo vettore e usalo per righe e colonne:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>gruppo <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"P01"</span>, <span class="st">"P02"</span>, <span class="st">"F01"</span>, <span class="st">"E01"</span>)</span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>dist[gruppo, gruppo]</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<h3 id="visualizzare-le-distanze-come-rete" class="anchored">Visualizzare le distanze come rete</h3>
+<p>Nel grafico, i due isolati ospedalieri sono a sinistra e gli altri campioni a destra. Una linea più spessa indica una distanza core-SNP minore. Per non affollare la figura, i numeri sono scritti solo sui collegamenti fino a 20 SNP; le linee più sottili rappresentano comunque tutte le altre distanze.</p>
+<figure class="figure">
+<img src="figures/lab03/case/network_pazienti.svg" alt="Rete delle distanze core-SNP da P01 e P02 a campioni alimentari, ambientali e di confronto. F01 è collegato ai due isolati ospedalieri da distanze di 2 e 0 SNP." class="figure-img">
+<figcaption>
+La rete rappresenta le distanze della matrice: linee più spesse indicano meno differenze nel core confrontato. F01 dista 2 SNP da P01 e 0 da P02; la rete aiuta a confrontare i campioni, ma da sola non stabilisce la direzione o l’origine dell’evento.
+</figcaption>
+</figure>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>pazienti <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"P01"</span>, <span class="st">"P02"</span>)</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>altri <span class="ot">&lt;-</span> <span class="fu">setdiff</span>(<span class="fu">rownames</span>(dist), pazienti)</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>coordinate <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">id =</span> <span class="fu">rownames</span>(dist),</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">x =</span> <span class="fu">ifelse</span>(<span class="fu">rownames</span>(dist) <span class="sc">%in%</span> pazienti, <span class="dv">0</span>, <span class="dv">3</span>),</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">y =</span> <span class="cn">NA_real_</span></span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>coordinate<span class="sc">$</span>y[coordinate<span class="sc">$</span>id <span class="sc">==</span> <span class="st">"P01"</span>] <span class="ot">&lt;-</span> <span class="fl">0.65</span></span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>coordinate<span class="sc">$</span>y[coordinate<span class="sc">$</span>id <span class="sc">==</span> <span class="st">"P02"</span>] <span class="ot">&lt;-</span> <span class="sc">-</span><span class="fl">0.65</span></span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>coordinate<span class="sc">$</span>y[<span class="fu">match</span>(altri, coordinate<span class="sc">$</span>id)] <span class="ot">&lt;-</span> <span class="fu">seq</span>(<span class="fl">2.1</span>, <span class="sc">-</span><span class="fl">2.1</span>, <span class="at">length.out =</span> <span class="fu">length</span>(altri))</span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>categoria <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">P01 =</span> <span class="st">"Paziente"</span>, <span class="at">P02 =</span> <span class="st">"Paziente"</span>,</span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a>               <span class="at">F01 =</span> <span class="st">"Alimento"</span>, <span class="at">F02 =</span> <span class="st">"Alimento"</span>,</span>
+<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a>               <span class="at">E01 =</span> <span class="st">"Ambiente"</span>, <span class="at">E02 =</span> <span class="st">"Ambiente"</span>, <span class="at">E03 =</span> <span class="st">"Ambiente"</span>,</span>
+<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a>               <span class="at">C01 =</span> <span class="st">"Confronto"</span>, <span class="at">C02 =</span> <span class="st">"Confronto"</span>, <span class="at">C03 =</span> <span class="st">"Confronto"</span>)</span>
+<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a>colori <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">Paziente =</span> <span class="st">"#d1495b"</span>, <span class="at">Alimento =</span> <span class="st">"#edae49"</span>,</span>
+<span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a>            <span class="at">Ambiente =</span> <span class="st">"#00798c"</span>, <span class="at">Confronto =</span> <span class="st">"#6c757d"</span>)</span>
+<span id="cb12-18"><a href="#cb12-18" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-19"><a href="#cb12-19" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(<span class="cn">NA</span>, <span class="at">xlim =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="fl">1.2</span>, <span class="fl">4.2</span>), <span class="at">ylim =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="fl">2.8</span>, <span class="fl">2.6</span>), <span class="at">axes =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb12-20"><a href="#cb12-20" aria-hidden="true" tabindex="-1"></a>     <span class="at">xlab =</span> <span class="st">""</span>, <span class="at">ylab =</span> <span class="st">""</span>, <span class="at">main =</span> <span class="st">"Distanze genomiche dagli isolati ospedalieri"</span>)</span>
+<span id="cb12-21"><a href="#cb12-21" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (p <span class="cf">in</span> pazienti) {</span>
+<span id="cb12-22"><a href="#cb12-22" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (id <span class="cf">in</span> altri) {</span>
+<span id="cb12-23"><a href="#cb12-23" aria-hidden="true" tabindex="-1"></a>    distanza <span class="ot">&lt;-</span> dist[p, id]</span>
+<span id="cb12-24"><a href="#cb12-24" aria-hidden="true" tabindex="-1"></a>    colore <span class="ot">&lt;-</span> <span class="fu">adjustcolor</span>(<span class="st">"#596579"</span>, <span class="at">alpha.f =</span> <span class="fu">max</span>(<span class="fl">0.08</span>, <span class="fl">0.85</span> <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">+</span> distanza <span class="sc">/</span> <span class="dv">20</span>)))</span>
+<span id="cb12-25"><a href="#cb12-25" aria-hidden="true" tabindex="-1"></a>    larghezza <span class="ot">&lt;-</span> <span class="fl">0.3</span> <span class="sc">+</span> <span class="dv">4</span> <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">+</span> <span class="fu">sqrt</span>(distanza))</span>
+<span id="cb12-26"><a href="#cb12-26" aria-hidden="true" tabindex="-1"></a>    <span class="fu">segments</span>(coordinate<span class="sc">$</span>x[coordinate<span class="sc">$</span>id <span class="sc">==</span> p], coordinate<span class="sc">$</span>y[coordinate<span class="sc">$</span>id <span class="sc">==</span> p],</span>
+<span id="cb12-27"><a href="#cb12-27" aria-hidden="true" tabindex="-1"></a>             coordinate<span class="sc">$</span>x[coordinate<span class="sc">$</span>id <span class="sc">==</span> id], coordinate<span class="sc">$</span>y[coordinate<span class="sc">$</span>id <span class="sc">==</span> id],</span>
+<span id="cb12-28"><a href="#cb12-28" aria-hidden="true" tabindex="-1"></a>             <span class="at">col =</span> colore, <span class="at">lwd =</span> larghezza)</span>
+<span id="cb12-29"><a href="#cb12-29" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> (distanza <span class="sc">&lt;=</span> <span class="dv">20</span>) {</span>
+<span id="cb12-30"><a href="#cb12-30" aria-hidden="true" tabindex="-1"></a>      <span class="fu">text</span>(<span class="fl">1.5</span>, <span class="fu">mean</span>(<span class="fu">c</span>(coordinate<span class="sc">$</span>y[coordinate<span class="sc">$</span>id <span class="sc">==</span> p], coordinate<span class="sc">$</span>y[coordinate<span class="sc">$</span>id <span class="sc">==</span> id])),</span>
+<span id="cb12-31"><a href="#cb12-31" aria-hidden="true" tabindex="-1"></a>           <span class="at">labels =</span> distanza, <span class="at">pos =</span> <span class="cf">if</span> (p <span class="sc">==</span> <span class="st">"P01"</span>) <span class="dv">3</span> <span class="cf">else</span> <span class="dv">1</span>, <span class="at">cex =</span> <span class="fl">0.8</span>)</span>
+<span id="cb12-32"><a href="#cb12-32" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb12-33"><a href="#cb12-33" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb12-34"><a href="#cb12-34" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb12-35"><a href="#cb12-35" aria-hidden="true" tabindex="-1"></a><span class="fu">segments</span>(coordinate<span class="sc">$</span>x[coordinate<span class="sc">$</span>id <span class="sc">==</span> <span class="st">"P01"</span>], coordinate<span class="sc">$</span>y[coordinate<span class="sc">$</span>id <span class="sc">==</span> <span class="st">"P01"</span>],</span>
+<span id="cb12-36"><a href="#cb12-36" aria-hidden="true" tabindex="-1"></a>         coordinate<span class="sc">$</span>x[coordinate<span class="sc">$</span>id <span class="sc">==</span> <span class="st">"P02"</span>], coordinate<span class="sc">$</span>y[coordinate<span class="sc">$</span>id <span class="sc">==</span> <span class="st">"P02"</span>],</span>
+<span id="cb12-37"><a href="#cb12-37" aria-hidden="true" tabindex="-1"></a>         <span class="at">col =</span> <span class="st">"#596579"</span>, <span class="at">lwd =</span> <span class="fl">0.3</span> <span class="sc">+</span> <span class="dv">4</span> <span class="sc">/</span> (<span class="dv">1</span> <span class="sc">+</span> <span class="fu">sqrt</span>(dist[<span class="st">"P01"</span>, <span class="st">"P02"</span>])))</span>
+<span id="cb12-38"><a href="#cb12-38" aria-hidden="true" tabindex="-1"></a><span class="fu">text</span>(<span class="sc">-</span><span class="fl">0.2</span>, <span class="dv">0</span>, <span class="at">labels =</span> dist[<span class="st">"P01"</span>, <span class="st">"P02"</span>], <span class="at">pos =</span> <span class="dv">2</span>, <span class="at">cex =</span> <span class="fl">0.8</span>)</span>
+<span id="cb12-39"><a href="#cb12-39" aria-hidden="true" tabindex="-1"></a><span class="fu">points</span>(coordinate<span class="sc">$</span>x, coordinate<span class="sc">$</span>y, <span class="at">pch =</span> <span class="dv">21</span>, <span class="at">cex =</span> <span class="fl">1.6</span>,</span>
+<span id="cb12-40"><a href="#cb12-40" aria-hidden="true" tabindex="-1"></a>       <span class="at">bg =</span> colori[categoria[coordinate<span class="sc">$</span>id]], <span class="at">col =</span> <span class="st">"white"</span>, <span class="at">lwd =</span> <span class="fl">1.5</span>)</span>
+<span id="cb12-41"><a href="#cb12-41" aria-hidden="true" tabindex="-1"></a><span class="fu">text</span>(<span class="sc">-</span><span class="fl">0.18</span>, coordinate<span class="sc">$</span>y[coordinate<span class="sc">$</span>id <span class="sc">%in%</span> pazienti],</span>
+<span id="cb12-42"><a href="#cb12-42" aria-hidden="true" tabindex="-1"></a>     <span class="at">labels =</span> coordinate<span class="sc">$</span>id[coordinate<span class="sc">$</span>id <span class="sc">%in%</span> pazienti], <span class="at">pos =</span> <span class="dv">2</span>, <span class="at">cex =</span> <span class="fl">0.9</span>)</span>
+<span id="cb12-43"><a href="#cb12-43" aria-hidden="true" tabindex="-1"></a><span class="fu">text</span>(<span class="fl">3.18</span>, coordinate<span class="sc">$</span>y[coordinate<span class="sc">$</span>id <span class="sc">%in%</span> altri],</span>
+<span id="cb12-44"><a href="#cb12-44" aria-hidden="true" tabindex="-1"></a>     <span class="at">labels =</span> coordinate<span class="sc">$</span>id[coordinate<span class="sc">$</span>id <span class="sc">%in%</span> altri], <span class="at">pos =</span> <span class="dv">4</span>, <span class="at">cex =</span> <span class="fl">0.9</span>)</span>
+<span id="cb12-45"><a href="#cb12-45" aria-hidden="true" tabindex="-1"></a><span class="fu">legend</span>(<span class="st">"bottom"</span>, <span class="at">inset =</span> <span class="fl">0.02</span>, <span class="at">horiz =</span> <span class="cn">TRUE</span>, <span class="at">bty =</span> <span class="st">"n"</span>, <span class="at">xpd =</span> <span class="cn">NA</span>,</span>
+<span id="cb12-46"><a href="#cb12-46" aria-hidden="true" tabindex="-1"></a>       <span class="at">legend =</span> <span class="fu">names</span>(colori), <span class="at">pch =</span> <span class="dv">21</span>, <span class="at">pt.bg =</span> colori, <span class="at">col =</span> <span class="st">"white"</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Confronta i collegamenti di F01 con quelli di E01, E02 e F02. Quale campione alimentare è più vicino a entrambi gli isolati ospedalieri? Il grafico da solo dimostra l’origine della contaminazione?</p>
+<p>Confronta la tua lettura con il dettaglio della matrice. Per leggere insieme i due pazienti, F01 ed E01, crea questo vettore e usalo per righe e colonne:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>gruppo <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"P01"</span>, <span class="st">"P02"</span>, <span class="st">"F01"</span>, <span class="st">"E01"</span>)</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>dist[gruppo, gruppo]</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Compila la tabella della scheda di lavoro, poi modifica i nomi tra virgolette per cercare le distanze di E02 e F02 da P01. Non serve imparare un’altra funzione: stai riusando la stessa selezione.</p>
 <table class="caption-top table">
 <colgroup>

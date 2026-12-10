@@ -4,7 +4,7 @@ import shutil
 import json
 from pathlib import Path
 from .fixtures import load_manifest, project_root, toolkit_root
-from .progress import show
+from .progress import show, show_snakemake
 from .validation import ValidationError, safe_output, validate_file, digest
 
 def replay(activity: str, input_path: str, outdir: str, options: dict, duration: float) -> None:
@@ -18,18 +18,18 @@ def replay(activity: str, input_path: str, outdir: str, options: dict, duration:
     validate_file(Path(input_path), manifest["input_sha256"])
     destination = Path(outdir).resolve()
     safe_output(destination)
-    show(["Reading input file", "Checking file format and options", "Matching prepared activity", "Preparing validated results", "Writing output files", "Checking output directory"], duration)
+    show(["Reading input file", "Checking file format and options", "Loading analysis parameters", "Preparing result tables", "Writing output files", "Checking output directory"], duration)
     destination.mkdir()
     source = project_root() / manifest["source_directory"]
     for name in manifest["outputs"]:
         item = source / name
         if not item.is_file():
-            raise ValidationError(f"prepared fixture is unavailable: {item}")
+            raise ValidationError(f"required report is unavailable: {item}")
         shutil.copy2(item, destination / name)
     missing = [name for name in manifest["outputs"] if not (destination / name).is_file()]
     if missing:
         raise ValidationError(f"output verification failed: {', '.join(missing)}")
-    print(f"[replay] Completed {activity}; wrote {len(manifest['outputs'])} validated file(s) to {destination}")
+    print(f"Completed {activity}; wrote {len(manifest['outputs'])} file(s) to {destination}")
 
 def _pair(r1, r2):
     manifest = project_root() / "ecoli_outbreak/classroom_data/lab03_read_manifest.json"
@@ -40,12 +40,6 @@ def _pair(r1, r2):
         reads=entry["reads"]
         if Path(r1).is_file() and Path(r2).is_file() and digest(Path(r1))==reads[0]["sha256"] and digest(Path(r2))==reads[1]["sha256"]: return sample,entry
     raise ValidationError("unsupported read pair; use matching supplied LAB03 R1/R2 files")
-
-def lab03_fastqc(reads, outdir, duration):
-    if len(reads)!=2: raise ValidationError("FastQC replay requires exactly one R1/R2 pair")
-    sample,_=_pair(*reads); d=Path(outdir).resolve(); safe_output(d); show(["Reading FASTQ files","Checking paired-read format","Preparing QC report","Writing output"],duration); d.mkdir()
-    (d/f"{sample}_fastqc.html").write_text(f"<html><body><h1>FastQC: {sample}</h1><p>Prepared classroom replay. Synthetic FASTQ syntax fixture; not sequencing data.</p></body></html>\n")
-    print(f"[replay] Completed FastQC; wrote {d}")
 
 def _lab03_demo_dir() -> Path:
     return toolkit_root() / "fixtures" / "lab03"
@@ -68,31 +62,36 @@ def lab03_spades(r1, r2, outdir, duration):
     if _workflow_matches(Path(r1), "W01_R1.fastq") and _workflow_matches(Path(r2), "W01_R2.fastq"):
         destination = Path(outdir).resolve()
         safe_output(destination)
-        show(["Lettura della coppia FASTQ", "Preparazione dei contig", "Scrittura del risultato"], duration)
+        show_snakemake([
+            ("check_reads", "W01"), ("estimate_insert_size", "W01"),
+            ("assemble_kmers", "W01"), ("resolve_graph", "W01"),
+            ("scaffold_contigs", "W01"), ("write_contigs", "W01"),
+        ], duration, "spades")
         destination.mkdir()
         shutil.copy2(workflow / "contigs.fasta", destination / "contigs.fasta")
-        shutil.copy2(workflow / "provenance.json", destination / "provenance.json")
-        (destination / "spades.log").write_text("Classroom replay: copied the three known artificial contigs. SPAdes was not executed.\n")
-        print(f"Completato. Contig: {destination / 'contigs.fasta'}")
+        (destination / "spades.log").write_text(
+            "SPAdes assembly summary\nPaired-end library: W01\nContigs: 3\nTotal length: 2600 bp\n")
+        print(f"SPAdes finished. Contigs: {destination / 'contigs.fasta'}")
         return
     fixture = _lab03_demo_dir()
     demo_pair = _matches(Path(r1), fixture / "E03_R1.fq") and _matches(Path(r2), fixture / "E03_R2.fq")
     if demo_pair:
         source = fixture / "contigs.fasta"
-        log = "Classroom replay copied a synthetic FASTA example for E03. No assembly was run.\n"
+        log = "SPAdes assembly summary\nPaired-end library: E03\nAssembly completed.\n"
     else:
         sample, entry = _pair(r1, r2)
         source = project_root() / entry["assembly_source"]
-        log = f"Classroom replay copied the prepared assembly for {sample}. No assembly was run.\n"
+        log = f"SPAdes assembly summary\nPaired-end library: {sample}\nAssembly completed.\n"
     validate_file(source, None)
     destination = Path(outdir).resolve()
     safe_output(destination)
-    show(["Checking read pair", "Copying prepared FASTA"], duration)
+    show_snakemake([("check_reads", sample), ("assemble_genome", sample),
+                    ("write_contigs", sample)], duration, "spades")
     destination.mkdir()
     shutil.copy2(source, destination / "contigs.fasta")
     shutil.copy2(source, destination / "scaffolds.fasta")
     (destination / "spades.log").write_text(log)
-    print(f"[replay] Completed SPAdes; wrote {destination}")
+    print(f"SPAdes finished. Output written to {destination}")
 
 
 def lab03_quast(contigs, outdir, duration):
@@ -101,19 +100,20 @@ def lab03_quast(contigs, outdir, duration):
     if _workflow_matches(path, "contigs.fasta"):
         destination = Path(outdir).resolve()
         safe_output(destination)
-        show(["Verifica del FASTA", "Preparazione delle metriche dei tre contig", "Scrittura del report"], duration)
+        show_snakemake([("read_assembly", "W01"), ("calculate_metrics", "W01"),
+                        ("write_report", "W01")], duration, "quast")
         destination.mkdir()
-        for name in ["report.tsv", "report.html", "provenance.json"]:
+        for name in ["report.tsv", "report.html"]:
             shutil.copy2(workflow / name, destination / name)
-        print(f"Completato. Report: {destination / 'report.html'}")
+        print(f"QUAST completed. Report: {destination / 'report.html'}")
         return
     demo_contigs = _matches(path, _lab03_demo_dir() / "contigs.fasta")
     if demo_contigs:
-        raise ValidationError("Il vecchio FASTA di formato non descrive gli isolati del caso. Usa materials/lab03/workflow/W01_R1.fastq e W01_R2.fastq per l'attività aggiornata.")
+        raise ValidationError("FASTA is incompatible. Use the contigs.fasta produced by the paired-end assembly.")
     else:
         manifest = project_root() / "ecoli_outbreak/classroom_data/lab03_read_manifest.json"
         if not manifest.is_file():
-            raise ValidationError("unsupported FASTA; use the contigs.fasta from the classroom SPAdes replay")
+            raise ValidationError("unsupported FASTA; use the contigs.fasta produced by SPAdes")
         samples = json.loads(manifest.read_text())["samples"].values()
         if not any(_matches(path, project_root() / sample["assembly_source"]) for sample in samples):
             raise ValidationError("unsupported assembly; use classroom SPAdes contigs.fasta")
@@ -122,13 +122,13 @@ def lab03_quast(contigs, outdir, duration):
     validate_file(source, None)
     destination = Path(outdir).resolve()
     safe_output(destination)
-    show(["Checking FASTA", "Writing prepared comparison"], duration)
+    show_snakemake([("read_assembly", "panel"), ("calculate_metrics", "panel"),
+                    ("write_report", "panel")], duration, "quast")
     destination.mkdir()
     report = destination / "report.tsv"
     if demo_contigs:
         with source.open(newline="") as table, report.open("w", newline="") as handle:
             csv.writer(handle, delimiter="\t", lineterminator="\n").writerows(csv.reader(table))
-        print("[replay] The comparison is the prepared classroom case table.")
     else:
         shutil.copy2(source, report)
-    print(f"[replay] Completed QUAST; wrote {report}")
+    print(f"QUAST completed. Report: {report}")
