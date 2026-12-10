@@ -1,0 +1,1071 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="it" xml:lang="it"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Un fago per questo batterio? – Microbiologia Molecolare 2026/2027</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-656499204e907c1fd1f8dac9977fff41.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Nessun risultato",
+    "search-matching-documents-text": "documenti trovati",
+    "search-copy-link-title": "Copiare il link nella ricerca",
+    "search-hide-matches-text": "Nascondere i risultati aggiuntivi",
+    "search-more-match-text": "ci sono altri risultati in questo documento",
+    "search-more-matches-text": "ulteriori risultati in questo documento",
+    "search-clear-button-title": "Pulire",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancellare",
+    "search-submit-button-title": "Inviare",
+    "search-label": "Ricerca"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Vai al contenuto principale</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Sito web">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Microbiologia Molecolare</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Attiva/disattiva la navigazione" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-lezioni-pratiche" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Lezioni pratiche</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-lezioni-pratiche">
+        <li>
+    <a class="dropdown-item" href="./lab-01-fastq-asv.html">
+ <span class="dropdown-text">LAB 01 · Linux e AmpWrap</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./lab-02-atlantic-microbiome.html">
+ <span class="dropdown-text">LAB 02 · R e SEA4BLUE</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./lab-03-interactive-investigation.html">
+ <span class="dropdown-text">LAB 03 · Un’indagine con i genomi</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./lab-04-virtual-experiment.html">
+ <span class="dropdown-text">LAB 04 · Fagi e CRISPR</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="./programma.html">
+<span class="menu-text">Programma e avvio</span></a>
+  </li>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-schede-rapide" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Schede rapide</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-schede-rapide">
+        <li>
+    <a class="dropdown-item" href="./bash.html">
+ <span class="dropdown-text">Linux</span></a>
+  </li>
+        <li>
+    <a class="dropdown-item" href="./intro-r.html">
+ <span class="dropdown-text">R e RStudio</span></a>
+  </li>
+        <li>
+    <a class="dropdown-item" href="./ampwrap.html">
+ <span class="dropdown-text">AmpWrap e file di output</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./biostatistica.html">
+ <span class="dropdown-text">Interpretare le analisi in R</span></a>
+  </li>
+    </ul>
+  </li>
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Ricerca"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
+<!-- sidebar -->
+
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    
+<!-- main -->
+<main class="content column-page" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block"></header>
+
+
+
+
+<h1 id="un-fago-per-questo-batterio">Un fago per questo batterio?</h1>
+<p class="lesson-kicker">
+Lezione 4 · Placche, genomi e difese batteriche
+</p>
+<p>Il laboratorio ha ricevuto un isolato batterico, <strong>B01</strong>, e tre preparati fagici: <strong>PA, PB e PC</strong>. Il vostro gruppo deve individuare un candidato da approfondire. Arrivano prima le immagini delle piastre, poi le sequenze da annotare e infine i risultati su altri isolati della stessa specie. Ogni nuova informazione può cambiare la scelta.</p>
+<p><strong>La domanda:</strong> un fago che forma placche su B01 funzionerà anche sugli altri isolati? E che cosa possiamo capire leggendo i loro genomi?</p>
+<h2 id="prima-di-cominciare-che-cosa-cerchiamo" class="anchored">Prima di cominciare: che cosa cerchiamo</h2>
+<p>Un <strong>batteriofago</strong>, o fago, è un virus che infetta cellule batteriche. Nel ciclo litico produce nuove particelle e porta alla lisi della cellula. Su un tappeto di batteri, la diffusione locale dell’infezione può rendere visibili zone più chiare: le <strong>placche di lisi</strong>. Nelle immagini cercheremo queste zone e le confronteremo con il controllo senza fago.</p>
+<p>Alcuni fagi possono anche mantenere il proprio genoma nella cellula, per esempio integrandolo nel cromosoma. Sono detti <strong>temperati</strong>; questa relazione si chiama <strong>lisogenia</strong>. Una placca chiara non basta per escluderla. Per questo, dopo le immagini, lanceremo un programma di <strong>annotazione genomica</strong> e leggeremo il suo referto. L’annotazione associa alle sequenze possibili funzioni; il FASTA contiene invece le sequenze stesse.</p>
+<p>Per la valutazione iniziale del nostro caso cerchiamo un fago che produca placche su B01 e per il quale il referto non segnali un modulo di lisogenia. Questa è una prima selezione: la valutazione di una terapia richiederebbe altre verifiche.</p>
+<p>Anche i batteri hanno difese. I <strong>Defense Systems</strong> comprendono, fra gli altri, sistemi di <strong>restrizione-modificazione</strong>, che distinguono e possono tagliare DNA estraneo, e <strong>CRISPR-Cas</strong>, che riconosce bersagli attraverso una memoria di sequenze. Leggeremo quali sistemi sono segnalati nei genomi e confronteremo questa informazione con il risultato del test su ciascun isolato.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Strumento o materiale</th>
+<th>A che cosa serve</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Immagini delle piastre</td>
+<td>Permettono di confrontare le zone di lisi su B01 con il controllo senza fago.</td>
+</tr>
+<tr class="even">
+<td><code>phage-annotate</code></td>
+<td>Legge i FASTA dei fagi e restituisce il referto con le funzioni assegnate alle sequenze.</td>
+</tr>
+<tr class="odd">
+<td><code>defense-scan</code></td>
+<td>Legge i FASTA dei batteri e restituisce la tabella dei sistemi di difesa segnalati per ciascun isolato.</td>
+</tr>
+<tr class="even">
+<td>R e RStudio</td>
+<td>R legge i referti e la tabella degli esiti e disegna il grafico delle risposte. RStudio permette di scrivere ed eseguire il codice e visualizzare il grafico.</td>
+</tr>
+</tbody>
+</table>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Nota</span>Postazione di lavoro
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Tieni aperti questa pagina, il <strong>terminale Linux</strong> e <strong>RStudio</strong>. Dal terminale aperto nella cartella principale del corso esegui:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> activate micromol-aula</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="bu">source</span> tools/classroom-replay/activate.sh</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">man</span> phage-annotate</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> results/lab04</span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="bu">pwd</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Per leggere il manuale di un programma usa <code>man nome-programma</code>. Premi <kbd>q</kbd> per tornare al terminale. Con <code>–help</code> puoi vedere rapidamente la sintassi.</p>
+<p><code>conda activate</code> seleziona l’ambiente; <code>source</code> rende disponibili i comandi del corso; <code>mkdir -p</code> crea la cartella dei risultati, se manca. <code>pwd</code> deve indicare la cartella che contiene <code>materials</code>, <code>tools</code> e il progetto RStudio. Se apri un altro terminale, ripeti l’attivazione.</p>
+<p>In RStudio usa il progetto <code>Microbiologia_Molecolare.Rproj</code>. Se RStudio è chiuso, avvialo dal terminale con <code>bash scripts/start-rstudio.sh</code>. Apri <code>materials/lab04/lab04_guidato.R</code> e usa <strong>File → Save As</strong> per salvarne una copia come <code>results/lab04/lab04_appunti.R</code>. Apri anche <code>materials/lab04/scheda_caso.md</code> e salva una copia in <code>results/lab04/</code>: raccoglierà le decisioni del fascicolo.</p>
+<p>I blocchi <strong>Bash</strong> vanno nel terminale Linux; i blocchi <strong>R</strong> nello script di RStudio, eseguiti con <strong>Ctrl+Invio</strong>. Il sito contiene istruzioni, figure e domande.</p>
+</div>
+</div>
+<nav class="chapter-nav" aria-label="Attività della lezione">
+<a href="#lab04-placche">1. Le piastre</a> <a href="#lab04-genoma">2. Il genoma</a> <a href="#lab04-ospiti">3. Gli altri isolati</a> <a href="#lab04-difese">4. Le difese</a> <a href="#lab04-decisione">5. La decisione</a>
+</nav>
+<div data-investigation="04">
+<details class="mission-card" open="" id="lab04-placche">
+<summary>1. Arrivano le immagini delle piastre</summary>
+<div class="mission-body">
+<h3 id="che-cosa-vediamo-su-b01" class="anchored">Che cosa vediamo su B01?</h3>
+<p>Le tre piastre contengono lo stesso isolato batterico. Cambia il preparato fagico. Il controllo senza fago mostra come appare il tappeto batterico senza placche. I controlli dei tre preparati sui rispettivi ospiti di riferimento sono positivi: il laboratorio conferma che tutti e tre i preparati erano attivi.</p>
+<figure class="figure">
+<a href="figures/lab04/caso_placche_B01.svg"><img src="figures/lab04/caso_placche_B01.svg" alt="Pannello schematico di quattro piastre con B01: 12 placche per PA, 9 per PB, nessuna per PC e nessuna nel controllo senza fago." class="figure-img"></a>
+<figcaption>
+Pannello di osservazione del fascicolo. I cerchi chiari rappresentano le placche; il fondo colorato rappresenta il tappeto batterico.
+</figcaption>
+</figure>
+<p>Ingrandisci la figura. Nella scheda segna quali preparati mostrano placche e quali no. Per adesso conserva <strong>tutti</strong> i candidati con un esito positivo su B01.</p>
+<div class="formative-question" data-quiz="">
+<fieldset><legend>Quali preparati passano alla lettura del referto genomico per B01?</legend>
+<label><input type="radio" name="lab04-prima-scelta" data-correct="false" data-feedback-it="PA mostra placche, ma anche PB ha un esito positivo. La figura non giustifica l'esclusione di PB."> Solo PA, perché vedo più placche</label><br>
+<label><input type="radio" name="lab04-prima-scelta" data-correct="true" data-feedback-it="PA e PB mostrano placche su B01. Il referto genomico aggiungerà un'informazione diversa per scegliere fra i candidati."> PA e PB</label><br>
+<label><input type="radio" name="lab04-prima-scelta" data-correct="false" data-feedback-it="Il preparato PC è attivo sul suo ospite di controllo, ma su B01 non sono state osservate placche."> Tutti e tre, perché i controlli dei preparati sono positivi</label>
+</fieldset>
+<button type="button" data-check-answer="">Verifica</button><p role="status" aria-live="polite" data-quiz-feedback=""></p>
+</div>
+<h3 id="ritrovare-losservazione-nel-file" class="anchored">Ritrovare l’osservazione nel file</h3>
+<p>Nello script R esegui una riga alla volta con <strong>Ctrl+Invio</strong>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">getwd</span>()</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>placche <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"materials/lab04/caso/placche_B01.csv"</span>)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>placche</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>La tabella deve avere tre righe, una per preparato. Ritrova il valore osservato per PB. Qui il numero serve a controllare la lettura della figura: non lo useremo per calcolare una dose o per stabilire quale preparato sia più efficace.</p>
+<details class="lesson-hint"><summary>R non trova il file?</summary>
+<p><code>getwd()</code> deve indicare la cartella principale del corso. Controlla di aver aperto il progetto <code>Microbiologia_Molecolare.Rproj</code>. Il percorso tra virgolette parte da quella cartella. Per richiamare la tabella basta scrivere <code>placche</code>: non serve importarla di nuovo.</p>
+</details>
+<details class="lesson-solution"><summary>Controlla la scheda delle piastre</summary>
+<p>PA presenta 12 placche, PB 9 e PC nessuna. PA e PB restano fra i candidati iniziali. Non abbiamo ancora usato informazioni sul ciclo del fago o sul suo genoma.</p>
+</details>
+</div>
+</details>
+<details class="mission-card" id="lab04-genoma">
+<summary>2. Sono arrivate le sequenze: annotiamo i fagi</summary>
+<div class="mission-body">
+<h3 id="dal-file-fasta-al-referto" class="anchored">Dal file FASTA al referto</h3>
+<p>Il centro di sequenziamento ha consegnato i file FASTA dei tre fagi. Ora cerchiamo le funzioni che ci aiutano a interpretarli. Riprendiamo il formato della lezione precedente: un’intestazione che inizia con <code>&gt;</code> e, nelle righe successive, le basi della sequenza.</p>
+<p><strong>Terminale Linux, cartella del corso:</strong></p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> materials/lab04/genomes/phages</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span> <span class="at">-n</span> 4 materials/lab04/genomes/phages/PA.fasta</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="ex">phage-annotate</span> <span class="at">--help</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Nell’elenco trovi <code>PA.fasta</code>, <code>PB.fasta</code> e <code>PC.fasta</code>. L’estensione <code>.fasta</code> indica il formato del file; il nome prima del punto collega il file al fago del fascicolo. <code>--help</code> mostra come chiamare il programma e quali opzioni accetta.</p>
+<p>Lancia l’annotazione:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">phage-annotate</span> <span class="at">-i</span> materials/lab04/genomes/phages <span class="at">-o</span> results/lab04/annotazione_fagi</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Parte del comando</th>
+<th>Significato</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>phage-annotate</code></td>
+<td>Programma da avviare</td>
+</tr>
+<tr class="even">
+<td><code>-i materials/lab04/genomes/phages</code></td>
+<td>Cartella di ingresso con i tre FASTA</td>
+</tr>
+<tr class="odd">
+<td><code>-o results/lab04/annotazione_fagi</code></td>
+<td>Nuova cartella in cui scrivere i risultati</td>
+</tr>
+</tbody>
+</table>
+<p>Leggi l’avanzamento nel terminale. Quando ricompare il prompt, trova i file prodotti:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> results/lab04/annotazione_fagi</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span> <span class="at">-n</span> 6 results/lab04/annotazione_fagi/annotation.tsv</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> results/lab04/annotazione_fagi/report.txt</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>annotation.tsv</code> contiene le annotazioni in colonne separate da tabulazioni; <code>report.txt</code> è un riepilogo leggibile. <code>referto_genomi.csv</code> raccoglie i risultati da importare in R. Il file FASTA di ingresso resta nella sua cartella: il programma scrive l’uscita in quella indicata con <code>-o</code>.</p>
+<p>Nella scheda annota <strong>la cartella di ingresso</strong> e <strong>il percorso del referto prodotto</strong>. Nel report cerca PA e PB: quale informazione li distingue?</p>
+<details class="lesson-hint"><summary>Il comando non parte o la cartella esiste già?</summary>
+<p>Se compare <code>command not found</code>, verifica di essere nella cartella del corso e ripeti <code>source tools/classroom-replay/activate.sh</code>. Se il programma segnala che l’output esiste già, apri prima i risultati presenti. Per ripetere l’attività scegli un nuovo nome dopo <code>-o</code>, per esempio <code>results/lab04/annotazione_fagi_2</code>, e usa lo stesso nome quando leggerai i file successivi. Non cancellare i risultati per tentativi.</p>
+</details>
+<h3 id="una-mappa-per-leggere-le-annotazioni" class="anchored">Una mappa per leggere le annotazioni</h3>
+<p>Nella mappa, i blocchi raggruppano funzioni come costruzione delle particelle, replicazione del DNA e lisi della cellula. Cerca il blocco che compare soltanto in uno dei tre fagi e confrontalo con il referto appena aperto.</p>
+<figure class="figure">
+<a href="figures/lab04/caso_genomi.svg"><img src="figures/lab04/caso_genomi.svg" alt="Tre mappe funzionali schematiche dei fagi PA, PB e PC. Tutte mostrano struttura, replicazione e lisi; soltanto PA presenta anche un modulo di lisogenia." class="figure-img"></a>
+<figcaption>
+Mappe funzionali semplificate. I blocchi non rappresentano singoli geni in scala e non indicano coordinate nucleotidiche.
+</figcaption>
+</figure>
+<p><strong>RStudio, script della lezione.</strong> Importa il CSV dalla cartella che hai appena prodotto:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>genomi <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"results/lab04/annotazione_fagi/referto_genomi.csv"</span>)</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>genomi</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>modulo_lisogenia</code> riporta l’esito della ricerca di un insieme di funzioni legate a integrazione e mantenimento del fago. <strong>Rilevato</strong> e <strong>non rilevato</strong> descrivono il referto. La seconda voce non certifica, da sola, che un fago sia adatto a una terapia.</p>
+<p>La prima scelta viene ora aggiornata con due informazioni: il risultato su B01 e il referto. Compila le due righe della scheda relative al genoma.</p>
+<div class="formative-question" data-quiz="">
+<fieldset><legend>Quale candidato porti avanti per B01 secondo i criteri del fascicolo?</legend>
+<label><input type="radio" name="lab04-genoma-scelta" data-correct="false" data-feedback-it="PA produce placche, ma il suo referto segnala un modulo di lisogenia. Il criterio del caso richiede di considerare anche questa informazione."> PA, perché le placche erano più numerose</label><br>
+<label><input type="radio" name="lab04-genoma-scelta" data-correct="true" data-feedback-it="PB produce placche su B01 e il referto non segnala il modulo di lisogenia. È il candidato da approfondire nel fascicolo."> PB, che combina l'esito positivo su B01 con il referto richiesto</label><br>
+<label><input type="radio" name="lab04-genoma-scelta" data-correct="false" data-feedback-it="Il referto di PC non segnala il modulo, ma su B01 manca l'esito positivo. Un'informazione genomica non sostituisce il test sull'isolato."> PC, perché non presenta il modulo di lisogenia</label>
+</fieldset>
+<button type="button" data-check-answer="">Verifica</button><p role="status" aria-live="polite" data-quiz-feedback=""></p>
+</div>
+<p>Torna alle piastre e confronta PA con PB. Entrambi mostrano placche. L’informazione che li distingue per questa decisione è arrivata dal genoma. Nel fascicolo segna <strong>PB: candidato da approfondire</strong>.</p>
+</div>
+</details>
+<details class="mission-card" id="lab04-ospiti">
+<summary>3. Lo stesso fago, altri isolati</summary>
+<div class="mission-body">
+<h3 id="il-laboratorio-invia-un-secondo-pannello" class="anchored">Il laboratorio invia un secondo pannello</h3>
+<p>Sono disponibili altri tre isolati della stessa specie: B02, B03 e B04. Osserva il risultato di PB su ciascuno, mantenendo B01 come confronto.</p>
+<figure class="figure">
+<a href="figures/lab04/caso_PB_ospiti.svg"><img src="figures/lab04/caso_PB_ospiti.svg" alt="Pannello schematico con il fago PB: placche osservate su B01 e B04, nessuna placca osservata su B02 e B03." class="figure-img"></a>
+<figcaption>
+Lo stesso preparato fagico su quattro isolati. Per ogni coppia registreremo se sono state osservate placche.
+</figcaption>
+</figure>
+<p>Nella scheda scrivi <strong>1</strong> quando vedi placche e <strong>0</strong> quando non ne vedi. Lo zero descrive l’esito del test riportato. Poi controlla i risultati nel file:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>esiti <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"materials/lab04/caso/risposte_ospiti.csv"</span>, <span class="at">row.names =</span> <span class="dv">1</span>)</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>esiti</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(esiti)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>row.names = 1</code> usa la prima colonna del CSV come nome delle righe. Le altre colonne contengono gli esiti dei tre fagi. <code>dim(esiti)</code> restituisce <strong>4 righe e 3 colonne</strong>. Abbiamo una tabella con un isolato per riga e un fago per colonna.</p>
+<h3 id="una-cella-una-domanda" class="anchored">Una cella, una domanda</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>esiti[<span class="st">"B01"</span>, <span class="st">"PB"</span>]</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>esiti[<span class="st">"B02"</span>, <span class="st">"PB"</span>]</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>esiti<span class="sc">$</span>PB</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Nelle parentesi quadre l’ordine è <strong><code>[riga, colonna]</code></strong>. La prima riga legge l’esito di PB su B01; la seconda quello su B02. Con <code>$PB</code> prendiamo tutta la colonna di PB.</p>
+<p><strong>Prova tu.</strong> Modifica una delle prime due righe per leggere B04. Prima di eseguirla, prevedi la risposta guardando la figura. Poi cerca nella tabella un fago che dia un esito positivo su B03.</p>
+<details class="lesson-solution"><summary>Controlla le due letture</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>esiti[<span class="st">"B04"</span>, <span class="st">"PB"</span>]</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>esiti[<span class="st">"B03"</span>, ]</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Il primo risultato è 1. Nella seconda riga abbiamo lasciato vuoto lo spazio delle colonne: R mostra tutti i fagi per B03. L’esito positivo è quello di PC. PC non era un candidato per B01, ma dà un risultato diverso su questo isolato.</p>
+</details>
+<h3 id="un-grafico-da-conservare" class="anchored">Un grafico da conservare</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">barplot</span>(esiti<span class="sc">$</span>PB, <span class="at">names.arg =</span> <span class="fu">rownames</span>(esiti),</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>        <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>), <span class="at">yaxp =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>, <span class="dv">1</span>),</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>        <span class="at">col =</span> <span class="st">"steelblue"</span>, <span class="at">ylab =</span> <span class="st">"Placche osservate: 1 = sì, 0 = no"</span>,</span>
+<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>        <span class="at">main =</span> <span class="st">"PB sui quattro isolati"</span>)</span>
+<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(esiti<span class="sc">$</span>PB)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>barplot()</code> disegna una barra per ogni isolato. <code>rownames(esiti)</code> fornisce i nomi sull’asse orizzontale. <code>ylim</code> imposta i limiti dell’asse verticale; <code>yaxp</code> lascia le due etichette 0 e 1. <code>sum()</code> conta qui gli esiti positivi, perché i valori sono soltanto 0 e 1.</p>
+<p>Trova il grafico in <strong>Plots</strong>, apri <strong>Zoom</strong> e verifica i nomi sotto le barre. Salvalo da <strong>Export → Save as Image</strong> in <code>results/lab04/risposta_PB.png</code>. Cambia il titolo in una tua copia del codice e rieseguila: il grafico si aggiorna, mentre il file già salvato resta quello precedente finché non lo esporti di nuovo.</p>
+<div class="formative-question" data-quiz="">
+<fieldset><legend>Quale risultato inserisci nel fascicolo?</legend>
+<label><input type="radio" name="lab04-ospiti-esito" data-correct="true" data-feedback-it="Le righe B01 e B04 valgono 1; B02 e B03 valgono 0. Il risultato riguarda i quattro isolati testati."> PB forma placche su B01 e B04</label><br>
+<label><input type="radio" name="lab04-ospiti-esito" data-correct="false" data-feedback-it="Il grafico riporta presenza o assenza di placche per isolato, non la frazione di cellule eliminate."> PB elimina il 50% delle cellule di ogni isolato</label><br>
+<label><input type="radio" name="lab04-ospiti-esito" data-correct="false" data-feedback-it="B02 e B03 appartengono alla stessa specie degli altri isolati, ma non mostrano placche con PB."> PB dà lo stesso esito su tutti i batteri della specie</label>
+</fieldset>
+<button type="button" data-check-answer="">Verifica</button><p role="status" aria-live="polite" data-quiz-feedback=""></p>
+</div>
+<h3 id="cambia-il-fago-e-confronta-il-risultato" class="anchored">Cambia il fago e confronta il risultato</h3>
+<p>Duplica il blocco <code>barplot(...)</code> nel tuo script. Sostituisci <code>$PB</code> con <code>$PC</code> e aggiorna il titolo. Esegui il nuovo blocco e salva il grafico come <code>results/lab04/risposta_PC.png</code>. Hai riutilizzato la stessa analisi su un’altra colonna.</p>
+<p>PB e PC hanno lo stesso numero di esiti positivi. <strong>Su quale isolato PC dà un risultato positivo mentre PB non forma placche?</strong> Ritrovalo nella tabella: ci servirà quando il laboratorio aprirà il prossimo fascicolo.</p>
+<details class="lesson-solution"><summary>Confronta i due profili</summary>
+<p>PB è positivo su B01 e B04; PC su B03 e B04. Entrambi hanno due esiti positivi, ma non sono intercambiabili per B01 o per B03. Puoi controllare la riga che li distingue con <code>esiti["B03", ]</code>.</p>
+</details>
+</div>
+</details>
+<details class="mission-card" id="lab04-difese">
+<summary>4. Perché i risultati cambiano? Cerchiamo le difese nei batteri</summary>
+<div class="mission-body">
+<h3 id="che-cosa-potrebbe-fermare-il-fago" class="anchored">Che cosa potrebbe fermare il fago</h3>
+<p>Un fago deve prima interagire con la superficie batterica e poi completare l’infezione. Le differenze possono quindi riguardare il riconoscimento della cellula oppure quello che succede al suo interno. La presenza di una difesa è una delle informazioni da confrontare con gli esiti.</p>
+<figure class="figure">
+<a href="figures/lab04/caso_difese.svg"><img src="figures/lab04/caso_difese.svg" alt="Schema concettuale: contatto del fago con la superficie, ingresso del materiale genetico e possibili difese intracellulari. Restrizione-modificazione e CRISPR-Cas agiscono sul riconoscimento del DNA estraneo." class="figure-img"></a>
+<figcaption>
+Due livelli da distinguere: compatibilità con la superficie e difese nella cellula. Lo schema non assegna una causa agli esiti dei singoli isolati.
+</figcaption>
+</figure>
+<p><strong>CRISPR-Cas</strong> usa piccole sequenze di memoria, chiamate <em>spacer</em>, per riconoscere bersagli compatibili. Il genoma può contenere il sistema senza che questo riconosca proprio il fago che stiamo considerando. Per i sistemi di <strong>restrizione-modificazione</strong>, il riconoscimento dipende dalle caratteristiche del DNA. Nella tabella leggeremo soltanto quali sistemi sono segnalati: non la loro attività nel test.</p>
+<h3 id="annotare-i-file-batterici" class="anchored">Annotare i file batterici</h3>
+<p>Sono disponibili anche i FASTA di B01, B02, B03 e B04. Torna al <strong>terminale Linux</strong>, nella cartella del corso. Usiamo la stessa struttura del comando precedente, cambiando programma, ingresso e uscita:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> materials/lab04/genomes/bacteria</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span> <span class="at">-n</span> 4 materials/lab04/genomes/bacteria/B02.fasta</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="ex">defense-scan</span> <span class="at">--help</span></span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a><span class="ex">defense-scan</span> <span class="at">-i</span> materials/lab04/genomes/bacteria <span class="at">-o</span> results/lab04/annotazione_batteri</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Prima di premere Invio sull’ultima riga, individua il valore di <code>-i</code> e quello di <code>-o</code>. Il comando deve leggere i file <strong>batterici</strong>, non quelli dei fagi. Al termine apri i risultati:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> results/lab04/annotazione_batteri</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span> <span class="at">-n</span> 8 results/lab04/annotazione_batteri/annotation.tsv</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> results/lab04/annotazione_batteri/defense_systems.tsv</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> results/lab04/annotazione_batteri/report.txt</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>annotation.tsv</code> riporta le funzioni del referto; <code>defense_systems.tsv</code> elenca soltanto i sistemi di difesa segnalati. <code>difese_ospiti.csv</code> riassume tutti e quattro gli isolati, compreso quello senza sistemi segnalati fra i due considerati. Ritrova B02 e B04 nell’elenco e annota nella scheda dove hai scritto questi file.</p>
+<p><strong>RStudio, script della lezione.</strong> Ora importa il riepilogo appena prodotto:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>difese <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"results/lab04/annotazione_batteri/difese_ospiti.csv"</span>, <span class="at">row.names =</span> <span class="dv">1</span>)</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>difese</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Nel referto <strong>1 significa sistema rilevato</strong>, <strong>0 significa sistema non rilevato</strong>. Sono etichette del referto genomico; nella tabella precedente 1 e 0 descrivevano invece le placche. Controlla sempre che cosa rappresenta una colonna.</p>
+<h3 id="il-confronto-che-cambia-linterpretazione" class="anchored">Il confronto che cambia l’interpretazione</h3>
+<p>Leggi le due righe:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>difese[<span class="st">"B02"</span>, ]</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>difese[<span class="st">"B04"</span>, ]</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>esiti[<span class="st">"B02"</span>, <span class="st">"PB"</span>]</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>esiti[<span class="st">"B04"</span>, <span class="st">"PB"</span>]</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Completa nella scheda le colonne delle difese e confrontale con gli esiti. B02 e B04 hanno entrambi CRISPR-Cas nel referto. Il risultato con PB è lo stesso?</p>
+<div class="formative-question" data-quiz="">
+<fieldset><legend>B02 e B04 hanno entrambi CRISPR-Cas. Come interpreti il loro confronto?</legend>
+<label><input type="radio" name="lab04-difese-confronto" data-correct="false" data-feedback-it="Questa conclusione è contraddetta da B04, che presenta sia il sistema nel referto sia placche con PB."> Tutti gli isolati con CRISPR-Cas sono resistenti a PB</label><br>
+<label><input type="radio" name="lab04-difese-confronto" data-correct="false" data-feedback-it="Una differenza fra gli esiti non dimostra che un referto sia sbagliato: il sistema può avere bersagli o attività differenti."> Il referto di B04 deve essere sbagliato</label><br>
+<label><input type="radio" name="lab04-difese-confronto" data-correct="true" data-feedback-it="La sola presenza del sistema non predice l'esito con PB. Il confronto non stabilisce quale meccanismo abbia prodotto l'assenza di placche in B02."> La presenza di CRISPR-Cas, da sola, non spiega l'esito con questo fago</label>
+</fieldset>
+<button type="button" data-check-answer="">Verifica</button><p role="status" aria-live="polite" data-quiz-feedback=""></p>
+</div>
+<details class="lesson-solution"><summary>Controlla il fascicolo completo</summary>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Isolato</th>
+<th>Placche con PB</th>
+<th>CRISPR-Cas rilevato</th>
+<th>Restrizione-modificazione rilevata</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>B01</td>
+<td>Sì</td>
+<td>No</td>
+<td>No</td>
+</tr>
+<tr class="even">
+<td>B02</td>
+<td>No</td>
+<td>Sì</td>
+<td>No</td>
+</tr>
+<tr class="odd">
+<td>B03</td>
+<td>No</td>
+<td>No</td>
+<td>Sì</td>
+</tr>
+<tr class="even">
+<td>B04</td>
+<td>Sì</td>
+<td>Sì</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<p>B02 e B04 hanno lo stesso profilo nelle due colonne mostrate, ma un esito diverso con PB. Il referto aiuta a formulare spiegazioni; non dimostra che CRISPR-Cas sia la causa dell’esito di B02. Anche per B03 la presenza del sistema di restrizione-modificazione è un indizio da approfondire, non una spiegazione già verificata.</p>
+</details>
+</div>
+</details>
+<details class="mission-card" id="lab04-decisione">
+<summary>5. Un secondo incarico: adesso il campione è B03</summary>
+<div class="mission-body">
+<p>Il laboratorio chiede di valutare un candidato anche per <strong>B03</strong>. Questa volta hai già tutto il fascicolo: esiti dei test e referti genomici. Usa la stessa logica seguita per B01 e completa la nuova riga della scheda.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>esiti[<span class="st">"B03"</span>, ]</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>genomi</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="formative-question" data-quiz="">
+<fieldset><legend>Quale candidato approfondisci per B03?</legend>
+<label><input type="radio" name="lab04-secondo-incarico" data-correct="false" data-feedback-it="PB era il candidato per B01, ma l'esito della coppia PB-B03 è zero. La scelta va riferita all'isolato."> PB, mantenendo la scelta fatta per B01</label><br>
+<label><input type="radio" name="lab04-secondo-incarico" data-correct="true" data-feedback-it="PC ha un esito positivo su B03 e il suo referto non segnala il modulo di lisogenia considerato. È il candidato da approfondire per questo isolato."> PC, usando l'esito su B03 e il suo referto</label><br>
+<label><input type="radio" name="lab04-secondo-incarico" data-correct="false" data-feedback-it="PA non mostra placche su B03 e il suo referto segnala un modulo di lisogenia."> PA, perché mostrava più placche nella prima figura</label>
+</fieldset>
+<button type="button" data-check-answer="">Verifica</button><p role="status" aria-live="polite" data-quiz-feedback=""></p>
+</div>
+<p>Ora passa a <strong>B04</strong>: leggi la riga con <code>esiti["B04", ]</code> e controlla i due referti corrispondenti.</p>
+<div class="formative-question" data-quiz="">
+<fieldset><legend>Per B04 i dati disponibili permettono di scegliere un solo candidato?</legend>
+<label><input type="radio" name="lab04-b04" data-correct="false" data-feedback-it="PC mostra anch'esso un esito positivo su B04 e soddisfa lo stesso criterio del referto."> Sì, soltanto PB</label><br>
+<label><input type="radio" name="lab04-b04" data-correct="false" data-feedback-it="PB mostra anch'esso un esito positivo su B04 e soddisfa lo stesso criterio del referto."> Sì, soltanto PC</label><br>
+<label><input type="radio" name="lab04-b04" data-correct="true" data-feedback-it="PB e PC restano entrambi candidati secondo i criteri del caso. Questi file non offrono un confronto che giustifichi la superiorità di uno dei due."> Restano PB e PC, senza elementi sufficienti per preferirne uno</label>
+</fieldset>
+<button type="button" data-check-answer="">Verifica</button><p role="status" aria-live="polite" data-quiz-feedback=""></p>
+</div>
+<details class="lesson-solution"><summary>La decisione del gruppo</summary>
+<p><strong>PB</strong> è il candidato da approfondire per B01, <strong>PC</strong> per B03. Per <strong>B04</strong> rimangono entrambi: non serve inventare un vincitore quando i dati non li distinguono. Le decisioni combinano un esito sul batterio interessato e il referto del fago.</p>
+</details>
+<p>Compare infine un nuovo campione, <strong>B05</strong>, della stessa specie. I test non sono ancora disponibili: nel suo fascicolo la scelta rimane in attesa del risultato sulla coppia fago-isolato.</p>
+<p>Salva lo script con <strong>Ctrl+S</strong> e controlla che <code>results/lab04/</code> contenga i due grafici e la tua scheda. Ritrova nel tuo script le righe che hanno importato una tabella, letto una cella e prodotto un grafico.</p>
+</div>
+</details>
+</div>
+<details class="methods-note"><summary>Materiali, metodi e fonti</summary>
+<p>Il fascicolo usa identificativi e dati costruiti per l’esercizio. <code>phage-annotate</code> e <code>defense-scan</code> sono interfacce del corso: verificano gli input e scrivono referti prestabiliti nella cartella richiesta. I FASTA sono sequenze artificiali compatte usate per esercitarsi sui file e sui comandi; non sono genomi biologici né la sorgente di un’annotazione calcolata. Non viene eseguito DefenseFinder. Le immagini sono schemi originali; figure, CSV e soluzioni sono collegati agli stessi valori. La documentazione completa si trova nella copia locale in <code>materials/lab04/caso/PROVENIENZA.md</code>.</p>
+<p>Le fonti seguenti sostengono i concetti biologici, non i valori del fascicolo:</p>
+<ul>
+<li><a href="https://doi.org/10.1128/spectrum.03702-22">Characterization of Temperate LPS-Binding Bordetella avium Phages That Lack Superinfection Immunity</a>: placche e caratterizzazione del ciclo non sono informazioni equivalenti.</li>
+<li><a href="https://doi.org/10.1038/s41467-022-30269-9">Tesson et al., 2022</a>: DefenseFinder e identificazione genomica dei sistemi di difesa.</li>
+<li><a href="https://doi.org/10.1126/science.aar4120">Doron et al., 2018</a>: diversità dei sistemi di difesa contro i fagi.</li>
+</ul>
+</details>
+<p><a href="./index.html">Torna alle quattro lezioni</a></p>
+
+
+
+</main> <!-- /main -->
+<!-- Italian classroom edition. Existing translated resources remain in source history. -->
+<script>
+document.documentElement.classList.remove('lang-en');
+document.documentElement.classList.add('lang-it');
+document.documentElement.lang = 'it';
+</script>
+<script src="lab-components.js" defer=""></script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiato!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiato!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/ldoni\.github\.io\/Microbiologia_Molecolare_2026_2027\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Codice scorrevole","output":"Uscita scorrevole"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Microbiologia Molecolare · 2026/2027</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions"><ul><li><a href="https://github.com/LDoni/Microbiologia_Molecolare_2026_2027/blob/main/lab-04-virtual-experiment.qmd" class="toc-action"><i class="bi bi-github"></i>Mostra il codice</a></li><li><a href="https://github.com/LDoni/Microbiologia_Molecolare_2026_2027/issues/new" class="toc-action"><i class="bi empty"></i>Segnala un problema</a></li></ul></div></div>
+    <div class="nav-footer-right">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/LDoni/Microbiologia_Molecolare_2026_2027">
+      <i class="bi bi-github" role="img">
+</i> 
+    </a>
+  </li>  
+</ul>
+    </div>
+  </div>
+</footer>
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

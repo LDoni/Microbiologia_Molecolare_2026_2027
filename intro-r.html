@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="it" xml:lang="it"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>R e RStudio: scheda pratica – Microbiologia Molecolare 2026/2027</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-4e3b523c642d9e1542e2953f683b2335.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "Nessun risultato",
+    "search-matching-documents-text": "documenti trovati",
+    "search-copy-link-title": "Copiare il link nella ricerca",
+    "search-hide-matches-text": "Nascondere i risultati aggiuntivi",
+    "search-more-match-text": "ci sono altri risultati in questo documento",
+    "search-more-matches-text": "ulteriori risultati in questo documento",
+    "search-clear-button-title": "Pulire",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancellare",
+    "search-submit-button-title": "Inviare",
+    "search-label": "Ricerca"
+  }
+}</script>
+<style>html{ scroll-behavior: smooth; }</style>
+
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="floating nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Vai al contenuto principale</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Sito web">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Microbiologia Molecolare</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Attiva/disattiva la navigazione" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-lezioni-pratiche" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Lezioni pratiche</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-lezioni-pratiche">
+        <li>
+    <a class="dropdown-item" href="./lab-01-fastq-asv.html">
+ <span class="dropdown-text">LAB 01 · Linux e AmpWrap</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./lab-02-atlantic-microbiome.html">
+ <span class="dropdown-text">LAB 02 · R e SEA4BLUE</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./lab-03-interactive-investigation.html">
+ <span class="dropdown-text">LAB 03 · Un’indagine con i genomi</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./lab-04-virtual-experiment.html">
+ <span class="dropdown-text">LAB 04 · Fagi e CRISPR</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="./programma.html">
+<span class="menu-text">Programma e avvio</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-schede-rapide" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Schede rapide</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-schede-rapide">
+        <li>
+    <a class="dropdown-item" href="./bash.html">
+ <span class="dropdown-text">Linux</span></a>
+  </li>
+        <li>
+    <a class="dropdown-item" href="./intro-r.html">
+ <span class="dropdown-text">R e RStudio</span></a>
+  </li>
+        <li>
+    <a class="dropdown-item" href="./ampwrap.html">
+ <span class="dropdown-text">AmpWrap e file di output</span></a>
+  </li>
+        <li>
+    <a class="dropdown-item" href="./biostatistica.html">
+ <span class="dropdown-text">Interpretare le analisi in R</span></a>
+  </li>
+    </ul>
+  </li>
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Ricerca"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+  <nav id="quarto-sidebar" class="sidebar collapse collapse-horizontal quarto-sidebar-collapse-item sidebar-navigation floating overflow-auto" aria-label="Sezione">
+    <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">In questa pagina</h2>
+   
+  <ul class="collapse">
+  <li><a href="#r-rstudio-console-e-script-r-rstudio-the-console-and-scripts" id="toc-r-rstudio-console-e-script-r-rstudio-the-console-and-scripts" class="nav-link active" data-scroll-target="#r-rstudio-console-e-script-r-rstudio-the-console-and-scripts">R, RStudio, Console e script</a></li>
+  <li><a href="#leggere-il-codice" id="toc-leggere-il-codice" class="nav-link" data-scroll-target="#leggere-il-codice">Leggere il codice</a></li>
+  <li><a href="#vettori-funzioni-e-valori-mancanti" id="toc-vettori-funzioni-e-valori-mancanti" class="nav-link" data-scroll-target="#vettori-funzioni-e-valori-mancanti">Vettori, funzioni e valori mancanti</a></li>
+  <li><a href="#leggere-e-selezionare-una-tabella" id="toc-leggere-e-selezionare-una-tabella" class="nav-link" data-scroll-target="#leggere-e-selezionare-una-tabella">Leggere e selezionare una tabella</a></li>
+  <li><a href="#un-grafico-poi-una-modifica" id="toc-un-grafico-poi-una-modifica" class="nav-link" data-scroll-target="#un-grafico-poi-una-modifica">Un grafico, poi una modifica</a></li>
+  <li><a href="#file-oggetti-e-pacchetti" id="toc-file-oggetti-e-pacchetti" class="nav-link" data-scroll-target="#file-oggetti-e-pacchetti">File, oggetti e pacchetti</a></li>
+  <li><a href="#risolvere-gli-errori-più-comuni" id="toc-risolvere-gli-errori-più-comuni" class="nav-link" data-scroll-target="#risolvere-gli-errori-più-comuni">Risolvere gli errori più comuni</a></li>
+  <li><a href="#finire-la-sessione" id="toc-finire-la-sessione" class="nav-link" data-scroll-target="#finire-la-sessione">Finire la sessione</a></li>
+  </ul>
+<div class="toc-actions"><ul class="collapse"><li><a href="https://github.com/LDoni/Microbiologia_Molecolare_2026_2027/blob/main/intro-r.qmd" class="toc-action"><i class="bi bi-github"></i>Mostra il codice</a></li><li><a href="https://github.com/LDoni/Microbiologia_Molecolare_2026_2027/issues/new" class="toc-action"><i class="bi empty"></i>Segnala un problema</a></li></ul></div></nav>
+</nav>
+<div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar zindex-bottom">
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">R e RStudio: scheda pratica</h1>
+<p class="subtitle lead">Per il crash course della lezione 2 e per ritrovare un comando nella lezione 4</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><a href="lab-02-atlantic-microbiome.html#r-da-zero">Torna a LAB 02</a> · <a href="lab-04-virtual-experiment.html">Vai a LAB 04</a></p>
+<p>Questa scheda raccoglie i comandi usati nel corso e piccoli esercizi aggiuntivi. La lezione completa, con tempi e dataset SEA4BLUE, è in <a href="lab-02-atlantic-microbiome.html">LAB 02</a>. Non occorre sapere programmare prima di iniziare.</p>
+<section id="r-rstudio-console-e-script-r-rstudio-the-console-and-scripts" class="level2">
+<h2 class="anchored" data-anchor-id="r-rstudio-console-e-script-r-rstudio-the-console-and-scripts">R, RStudio, Console e script</h2>
+<p><strong>R</strong> esegue il codice. <strong>RStudio</strong> organizza il lavoro in pannelli. La <strong>Console</strong> riceve i comandi e mostra risposte o errori. Lo <strong>script</strong> è un file <code>.R</code> che conserva le istruzioni: scrivi lì e inviale alla Console con <strong>Ctrl+Invio</strong>. Environment mostra gli oggetti in memoria, Plots i grafici.</p>
+<figure class="figure">
+<img src="figures/lab02/rstudio_schema_it.svg" alt="Schema di RStudio con script, Console, Environment e Files-Plots-Help" class="figure-img">
+<figcaption>
+Lo script è il lavoro che salvi; gli oggetti in memoria si ricostruiscono eseguendolo. Il Terminale Linux è un pannello diverso dalla Console R.
+</figcaption>
+</figure>
+<p>Dal <strong>Terminale Linux</strong>, aperto nella cartella del corso:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="ex">conda</span> activate micromol-aula</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">bash</span> scripts/start-rstudio.sh</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Il progetto si trova nella radice del corso e imposta la cartella di lavoro. Tutti i percorsi nelle nuove lezioni partono da lì. Dentro R verifica:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">getwd</span>()</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">list.files</span>()</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">file.exists</span>(<span class="st">"data-curation/lab02/sequencing_depth.csv"</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>L’ultima risposta deve essere <code>TRUE</code>. Se non lo è, verifica di avere aperto <code>Microbiologia_Molecolare.Rproj</code> nella cartella principale. Il file storico <code>materials/Sea4Blue/Sea4Blue.Rproj</code> parte invece dalla sottocartella: non è il progetto usato dal percorso corrente.</p>
+<p>Per uno script nuovo scegli <strong>File → New File → R Script</strong> e salvalo in <code>results/lab02/</code>. Per aprire la traccia scegli <strong>File → Open File → materials/lab02/lezione02.R</strong>, poi <strong>Save As</strong> per conservarne una copia nei risultati.</p>
+</section>
+<section id="leggere-il-codice" class="level2">
+<h2 class="anchored" data-anchor-id="leggere-il-codice">Leggere il codice</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Elemento</th>
+<th>Esempio</th>
+<th>Come leggerlo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Espressione</td>
+<td><code>12 / 3</code></td>
+<td>Calcola un risultato</td>
+</tr>
+<tr class="even">
+<td>Assegnazione</td>
+<td><code>totale &lt;- 12</code></td>
+<td>Salva il valore con il nome <code>totale</code></td>
+</tr>
+<tr class="odd">
+<td>Funzione</td>
+<td><code>mean(x)</code></td>
+<td>Applica l’operazione agli argomenti tra parentesi</td>
+</tr>
+<tr class="even">
+<td>Argomento nominato</td>
+<td><code>round(x, digits = 2)</code></td>
+<td>Imposta un parametro della funzione</td>
+</tr>
+<tr class="odd">
+<td>Testo</td>
+<td><code>"sa4"</code></td>
+<td>Le virgolette distinguono il testo dal nome di un oggetto</td>
+</tr>
+<tr class="even">
+<td>Commento</td>
+<td><code># confronto due campioni</code></td>
+<td>Una nota che R non esegue</td>
+</tr>
+<tr class="odd">
+<td>Vettore</td>
+<td><code>c(10, 20, 30)</code></td>
+<td>Combina valori in un oggetto</td>
+</tr>
+<tr class="even">
+<td>Colonna</td>
+<td><code>tabella$reads</code></td>
+<td>Seleziona una colonna per nome</td>
+</tr>
+<tr class="odd">
+<td>Selezione</td>
+<td><code>tabella[2, "reads"]</code></td>
+<td>Riga 2, colonna <code>reads</code></td>
+</tr>
+<tr class="even">
+<td>Confronto</td>
+<td><code>x == 10</code></td>
+<td>Restituisce <code>TRUE</code> o <code>FALSE</code></td>
+</tr>
+</tbody>
+</table>
+<p>Nomi e maiuscole devono coincidere. <code>reads</code>, <code>Reads</code> e <code>READS</code> sono nomi diversi. I decimali si scrivono con il punto; la virgola separa argomenti o elementi.</p>
+<section id="unassegnazione-non-stampa-sempre-qualcosa" class="level3">
+<h3 class="anchored" data-anchor-id="unassegnazione-non-stampa-sempre-qualcosa">Un’assegnazione non stampa sempre qualcosa</h3>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>numero <span class="ot">&lt;-</span> <span class="dv">120</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>numero</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>numero <span class="sc">/</span> <span class="dv">2</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>numero</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Le risposte mostrate sono <code>120</code>, <code>60</code> e <code>120</code>. Calcolare <code>numero / 2</code> non modifica l’oggetto. Per cambiarlo serve un’altra assegnazione.</p>
+<p><strong>Esercizio:</strong> salva la metà in un oggetto chiamato <code>meta_numero</code>, poi stampa entrambi gli oggetti.</p>
+<details class="lesson-solution">
+<summary>
+Soluzione
+</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>meta_numero <span class="ot">&lt;-</span> numero <span class="sc">/</span> <span class="dv">2</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>numero</span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>meta_numero</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>numero</code> resta <code>120</code>; <code>meta_numero</code> contiene <code>60</code>.</p>
+</details>
+</section>
+</section>
+<section id="vettori-funzioni-e-valori-mancanti" class="level2">
+<h2 class="anchored" data-anchor-id="vettori-funzioni-e-valori-mancanti">Vettori, funzioni e valori mancanti</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>conteggi <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">20</span>, <span class="dv">30</span>, <span class="dv">50</span>)</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>conteggi[<span class="dv">1</span>]</span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a><span class="fu">length</span>(conteggi)</span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(conteggi)</span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(conteggi)</span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a><span class="dv">100</span> <span class="sc">*</span> conteggi <span class="sc">/</span> <span class="fu">sum</span>(conteggi)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Gli indici iniziano da 1. Un vettore può contenere numeri, testo oppure valori logici. <code>length()</code> conta gli elementi, non somma i valori. <code>sum()</code> somma, <code>mean()</code> calcola la media.</p>
+<p><code>NA</code> indica un valore mancante. Non è lo zero, non è la stringa <code>"NA"</code> e non si identifica con <code>== NA</code>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>misure <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">10</span>, <span class="cn">NA</span>, <span class="dv">20</span>)</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="fu">is.na</span>(misure)</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(<span class="fu">is.na</span>(misure))</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(misure)</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(misure, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>La prima media restituisce <code>NA</code>, la seconda <code>15</code>: <code>na.rm = TRUE</code> esclude il valore mancante dal calcolo. Quella media si basa quindi su <strong>due osservazioni</strong>, non tre. Non usare l’opzione senza sapere quali dati stai escludendo.</p>
+<p><strong>Esercizio:</strong> prevedi perché <code>mean(c(10, 0, 20))</code> è diverso dall’ultimo risultato.</p>
+<details class="lesson-solution">
+<summary>
+Soluzione
+</summary>
+<p>La media è <code>10</code>. Lo zero è un valore osservato e entra nel denominatore: ci sono tre osservazioni. Un dato mancante non può essere trasformato in zero per comodità.</p>
+</details>
+</section>
+<section id="leggere-e-selezionare-una-tabella" class="level2">
+<h2 class="anchored" data-anchor-id="leggere-e-selezionare-una-tabella">Leggere e selezionare una tabella</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>campioni <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data-curation/lab02/sequencing_depth.csv"</span>)</span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(campioni)</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(campioni)</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(campioni, <span class="dv">3</span>)</span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(campioni)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>dim()</code> riporta prima le righe e poi le colonne. <code>str()</code> mostra i tipi delle colonne: per esempio <code>num</code> per numeri e <code>chr</code> per testo. I primi numeri eventualmente stampati a sinistra non sono necessariamente una colonna del file.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>campioni<span class="sc">$</span>reads</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>campioni[<span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>, <span class="fu">c</span>(<span class="st">"sample_id"</span>, <span class="st">"reads"</span>)]</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>controlli <span class="ot">&lt;-</span> campioni[campioni<span class="sc">$</span>sample_type <span class="sc">==</span> <span class="st">"Control"</span>, ]</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>controlli[, <span class="fu">c</span>(<span class="st">"sample_id"</span>, <span class="st">"SampleName"</span>, <span class="st">"reads"</span>)]</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>In <code>[righe, colonne]</code> una posizione vuota conserva tutti gli elementi di quella dimensione. Il confronto <code>sample_type == "Control"</code> genera una selezione logica sulle righe. L’originale resta in <code>campioni</code>, la selezione in <code>controlli</code>.</p>
+<p><strong>Esercizio:</strong> mostra soltanto le righe di <code>sa4</code> e <code>sa6</code>, con ID, zona e conteggio. Per scegliere più etichette puoi usare <code>%in%</code>: controlla se un valore appartiene al vettore indicato.</p>
+<details class="lesson-solution">
+<summary>
+Soluzione
+</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>scelta <span class="ot">&lt;-</span> campioni[campioni<span class="sc">$</span>sample_id <span class="sc">%in%</span> <span class="fu">c</span>(<span class="st">"sa4"</span>, <span class="st">"sa6"</span>), ]</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>scelta[, <span class="fu">c</span>(<span class="st">"sample_id"</span>, <span class="st">"Zone"</span>, <span class="st">"reads"</span>)]</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Entrambi sono in ANE. I conteggi prima dei filtri sono <code>50.279</code> per sa4 e <code>53.093</code> per sa6. La selezione individua gli ID, non presume che il numero nel nome coincida con la posizione della riga.</p>
+</details>
+</section>
+<section id="un-grafico-poi-una-modifica" class="level2">
+<h2 class="anchored" data-anchor-id="un-grafico-poi-una-modifica">Un grafico, poi una modifica</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>primi_tre <span class="ot">&lt;-</span> campioni[<span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>, ]</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="fu">barplot</span>(primi_tre<span class="sc">$</span>reads, <span class="at">names.arg =</span> primi_tre<span class="sc">$</span>sample_id,</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>        <span class="at">ylab =</span> <span class="st">"Reads"</span>, <span class="at">col =</span> <span class="st">"steelblue"</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Il primo argomento fornisce le altezze; <code>names.arg</code> le etichette; <code>ylab</code> il nome dell’asse verticale; <code>col</code> il colore. Un cambio di colore non modifica la tabella. Una diversa selezione delle righe cambia i dati rappresentati.</p>
+<p>Per salvare un grafico usa <strong>Plots → Export</strong>. Per salvarlo tramite codice, apri un dispositivo grafico, disegna e chiudilo:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">pdf</span>(<span class="st">"results/lab02/primo_grafico.pdf"</span>, <span class="at">width =</span> <span class="dv">7</span>, <span class="at">height =</span> <span class="dv">5</span>)</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">barplot</span>(primi_tre<span class="sc">$</span>reads, <span class="at">names.arg =</span> primi_tre<span class="sc">$</span>sample_id, <span class="at">ylab =</span> <span class="st">"Reads"</span>)</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="fu">dev.off</span>()</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Mentre il dispositivo PDF è aperto il grafico va nel file; dopo <code>dev.off()</code> R torna al dispositivo precedente. Se vuoi soltanto guardare il grafico in RStudio, esegui solo <code>barplot()</code>.</p>
+</section>
+<section id="file-oggetti-e-pacchetti" class="level2">
+<h2 class="anchored" data-anchor-id="file-oggetti-e-pacchetti">File, oggetti e pacchetti</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Comando</th>
+<th>Che cosa fa</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>read.csv("percorso.csv")</code></td>
+<td>Legge una tabella di testo separata da virgole</td>
+</tr>
+<tr class="even">
+<td><code>readRDS("percorso.rds")</code></td>
+<td>Ricostruisce un oggetto R salvato</td>
+</tr>
+<tr class="odd">
+<td><code>write.csv(tabella, "results/lab02/tabella.csv", row.names = FALSE)</code></td>
+<td>Scrive una tabella senza aggiungere una colonna di nomi delle righe</td>
+</tr>
+<tr class="even">
+<td><code>library(phyloseq)</code></td>
+<td>Carica le funzioni di un pacchetto già installato</td>
+</tr>
+<tr class="odd">
+<td><code>source("materials/lab02/funzioni_sea4blue.R")</code></td>
+<td>Esegue il file indicato; in questo caso definisce le funzioni del corso</td>
+</tr>
+<tr class="even">
+<td><code>?mean</code></td>
+<td>Apre l’aiuto della funzione</td>
+</tr>
+</tbody>
+</table>
+<p><code>source()</code> può eseguire un intero script. Nel corso lo usiamo per caricare il file delle <strong>funzioni di supporto</strong>; la traccia <code>lezione02.R</code> va invece eseguita una sezione per volta per poter osservare i risultati.</p>
+<p>Non installare pacchetti durante la lezione: sono già nell’ambiente predisposto. Se <code>library()</code> non trova un pacchetto, controlla che RStudio usi l’R dell’ambiente del corso.</p>
+</section>
+<section id="risolvere-gli-errori-più-comuni" class="level2">
+<h2 class="anchored" data-anchor-id="risolvere-gli-errori-più-comuni">Risolvere gli errori più comuni</h2>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Problema</th>
+<th>Primo controllo</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>object not found</code></td>
+<td>Nome esatto ed esecuzione della riga che crea l’oggetto</td>
+</tr>
+<tr class="even">
+<td><code>could not find function</code></td>
+<td>Nome della funzione e <code>library()</code> o <code>source()</code> richiesto</td>
+</tr>
+<tr class="odd">
+<td><code>cannot open file</code></td>
+<td><code>getwd()</code>, percorso e <code>file.exists()</code></td>
+</tr>
+<tr class="even">
+<td>Prompt <code>+</code></td>
+<td>Parentesi, virgolette o blocco non chiuso; Esc e riesecuzione del blocco completo</td>
+</tr>
+<tr class="odd">
+<td><code>unexpected symbol</code></td>
+<td>Virgola mancante, testo senza virgolette o due comandi uniti per errore</td>
+</tr>
+<tr class="even">
+<td><code>subscript out of bounds</code></td>
+<td>Hai scelto una riga/colonna che esiste? Controlla <code>dim()</code> e <code>names()</code></td>
+</tr>
+<tr class="odd">
+<td>Nessun output dopo <code>&lt;-</code></td>
+<td>L’oggetto può essere stato creato: scrivi il nome e guarda Environment</td>
+</tr>
+</tbody>
+</table>
+<p>Leggi il messaggio senza cancellare tutto. Un errore in un’assegnazione può impedire la creazione dell’oggetto che serve al comando successivo: risolvi prima il primo errore.</p>
+</section>
+<section id="finire-la-sessione" class="level2">
+<h2 class="anchored" data-anchor-id="finire-la-sessione">Finire la sessione</h2>
+<p>Salva lo <strong>script</strong> con Ctrl+S e i risultati che vuoi conservare in <code>results/</code>. Quando chiudi RStudio, non serve salvare il workspace: scegli <strong>Don’t Save</strong>. Alla sessione successiva gli oggetti si ricreano dal codice e dai dati.</p>
+<p>Riferimenti: <a href="https://docs.posit.co/ide/user/ide/get-started/">RStudio, guida introduttiva di Posit</a> e <a href="https://cran.r-project.org/doc/manuals/r-release/R-intro.html">An Introduction to R</a>.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<!-- Italian classroom edition. Existing translated resources remain in source history. -->
+<script>
+document.documentElement.classList.remove('lang-en');
+document.documentElement.classList.add('lang-it');
+document.documentElement.lang = 'it';
+</script>
+<script src="lab-components.js" defer=""></script>
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copiato!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copiato!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/ldoni\.github\.io\/Microbiologia_Molecolare_2026_2027\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Codice scorrevole","output":"Uscita scorrevole"};
+  </script>
+</div> <!-- /content -->
+<footer class="footer">
+  <div class="nav-footer">
+    <div class="nav-footer-left">
+<p>Microbiologia Molecolare · 2026/2027</p>
+</div>   
+    <div class="nav-footer-center">
+      &nbsp;
+    <div class="toc-actions d-sm-block d-md-none"><ul><li><a href="https://github.com/LDoni/Microbiologia_Molecolare_2026_2027/blob/main/intro-r.qmd" class="toc-action"><i class="bi bi-github"></i>Mostra il codice</a></li><li><a href="https://github.com/LDoni/Microbiologia_Molecolare_2026_2027/issues/new" class="toc-action"><i class="bi empty"></i>Segnala un problema</a></li></ul></div></div>
+    <div class="nav-footer-right">
+      <ul class="footer-items list-unstyled">
+    <li class="nav-item compact">
+    <a class="nav-link" href="https://github.com/LDoni/Microbiologia_Molecolare_2026_2027">
+      <i class="bi bi-github" role="img">
+</i> 
+    </a>
+  </li>  
+</ul>
+    </div>
+  </div>
+</footer>
+
+
+
+
+<script src="site_libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

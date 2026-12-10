@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1090" height="480" viewBox="0 0 1090 480" role="img" aria-labelledby="title desc">
+<title id="title">Cartelle del corso e percorsi relativi</title><desc id="desc">Cartella del corso con quattro directory. Da raw_fastqc, due punti risalgono al corso e ../materials raggiunge materials.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L6,3 z" fill="#64748b"/></marker></defs>
+<rect x="1" y="1" width="1088" height="478" rx="16" fill="#ffffff" stroke="#dce6ed" stroke-width="2"/><text x="35" y="45" text-anchor="start" font-family="Arial, sans-serif" font-size="25" fill="#1e293b" font-weight="bold">Dove ti trovi cambia il significato di un percorso</text>
+<rect x="340" y="76" width="420" height="70" rx="12" fill="#063970" stroke="#063970" stroke-width="2"/>
+<text x="550" y="120" text-anchor="middle" font-family="Arial, sans-serif" font-size="25" fill="white" font-weight="bold">cartella del corso</text>
+<line x1="550" y1="146" x2="550" y2="182" stroke="#64748b" stroke-width="3"/>
+<line x1="147" y1="182" x2="952" y2="182" stroke="#64748b" stroke-width="3"/>
+<line x1="147" y1="182" x2="147" y2="221" stroke="#64748b" stroke-width="3"/>
+<rect x="35" y="224" width="225" height="96" rx="12" fill="#f0f7f9" stroke="#9bbac6" stroke-width="2"/>
+<text x="147" y="262" text-anchor="middle" font-family="monospace" font-size="23" fill="#1e293b" font-weight="normal">raw_fastqc/</text>
+<text x="147" y="294" text-anchor="middle" font-family="Arial, sans-serif" font-size="19" fill="#1e293b" font-weight="normal">dati in ingresso</text>
+<line x1="412" y1="182" x2="412" y2="221" stroke="#64748b" stroke-width="3"/>
+<rect x="300" y="224" width="225" height="96" rx="12" fill="#f0f7f9" stroke="#9bbac6" stroke-width="2"/>
+<text x="412" y="262" text-anchor="middle" font-family="monospace" font-size="23" fill="#1e293b" font-weight="normal">materials/</text>
+<text x="412" y="294" text-anchor="middle" font-family="Arial, sans-serif" font-size="19" fill="#1e293b" font-weight="normal">schede e dati</text>
+<line x1="677" y1="182" x2="677" y2="221" stroke="#64748b" stroke-width="3"/>
+<rect x="565" y="224" width="225" height="96" rx="12" fill="#f0f7f9" stroke="#9bbac6" stroke-width="2"/>
+<text x="677" y="262" text-anchor="middle" font-family="monospace" font-size="23" fill="#1e293b" font-weight="normal">tools/</text>
+<text x="677" y="294" text-anchor="middle" font-family="Arial, sans-serif" font-size="19" fill="#1e293b" font-weight="normal">comandi del corso</text>
+<line x1="942" y1="182" x2="942" y2="221" stroke="#64748b" stroke-width="3"/>
+<rect x="830" y="224" width="225" height="96" rx="12" fill="#f0f7f9" stroke="#9bbac6" stroke-width="2"/>
+<text x="942" y="262" text-anchor="middle" font-family="monospace" font-size="23" fill="#1e293b" font-weight="normal">results/</text>
+<text x="942" y="294" text-anchor="middle" font-family="Arial, sans-serif" font-size="19" fill="#1e293b" font-weight="normal">il tuo lavoro</text>
+<rect x="35" y="361" width="1020" height="91" rx="12" fill="#eef7f4" stroke="#b8d5ca" stroke-width="2"/>
+<text x="58" y="392" text-anchor="start" font-family="Arial, sans-serif" font-size="23" fill="#1e293b" font-weight="bold">Se sei in raw_fastqc/:  ..  risale al corso</text>
+<text x="58" y="426" text-anchor="start" font-family="monospace" font-size="23" fill="#1e293b" font-weight="normal">../materials  raggiunge le schede senza partire da /</text>
+</svg>
