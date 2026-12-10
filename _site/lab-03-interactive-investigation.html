@@ -23,7 +23,7 @@ div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
   width: 0.8em;
-  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */
   vertical-align: middle;
 }
 /* CSS for syntax highlighting */
@@ -138,19 +138,19 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <li>
     <a class="dropdown-item" href="./lab-01-fastq-asv.html">
  <span class="dropdown-text">LAB 01 · Linux e AmpWrap</span></a>
-  </li>  
+  </li>
         <li>
     <a class="dropdown-item" href="./lab-02-atlantic-microbiome.html">
  <span class="dropdown-text">LAB 02 · R e SEA4BLUE</span></a>
-  </li>  
+  </li>
         <li>
     <a class="dropdown-item" href="./lab-03-interactive-investigation.html">
  <span class="dropdown-text">LAB 03 · Un’indagine con i genomi</span></a>
-  </li>  
+  </li>
         <li>
     <a class="dropdown-item" href="./lab-04-virtual-experiment.html">
  <span class="dropdown-text">LAB 04 · Fagi e CRISPR</span></a>
-  </li>  
+  </li>
     </ul>
   </li>
   <li class="nav-item">
@@ -165,7 +165,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         <li>
     <a class="dropdown-item" href="./bash.html">
  <span class="dropdown-text">Linux</span></a>
-  </li>  
+  </li>
         <li>
     <a class="dropdown-item" href="./intro-r.html">
  <span class="dropdown-text">R e RStudio</span></a>
@@ -194,7 +194,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    
+
 <!-- main -->
 <main class="content column-page" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block"></header>
 
@@ -235,15 +235,24 @@ Due persone si sono sentite male dopo aver mangiato nello stesso ristorante e si
 <td>Descrive l’assembly misurando quanti contig contiene, la loro lunghezza totale, l’N50 e la percentuale di basi G e C.</td>
 </tr>
 <tr class="odd">
+<td>MLST</td>
+<td>Confronta gli alleli di un insieme definito di geni e riporta il sequence type.</td>
+</tr>
+<tr class="even">
 <td>Matrice core-SNP</td>
 <td>Per ogni coppia di isolati indica in quante posizioni confrontabili del genoma comune le basi differiscono.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Albero filogenetico</td>
 <td>Rappresenta le relazioni di parentela stimate dai dati genomici. I punti in cui i rami si uniscono indicano antenati comuni stimati.</td>
 </tr>
+<tr class="even">
+<td><code>lab03-case</code></td>
+<td>Legge il pannello locale e prepara i report del caso nelle cartelle indicate con <code>-o</code>.</td>
+</tr>
 </tbody>
 </table>
+<p>Il caso è costruito per l’esercitazione: il pannello comprende sei assembly pubblici e quattro controlli digitali derivati da un genoma di riferimento. Gli ID P/F/E/C sono alias didattici. <code>lab03-case</code> verifica i FASTA e prepara i report già validati; non esegue nuove analisi MLST o core-SNP.</p>
 <p>Riprendiamo <code>pwd</code>, <code>ls</code>, <code>head</code> e i percorsi della lezione 1; in R useremo <code>read.csv()</code>, righe, colonne e piccoli vettori della lezione 2. Sono disponibili le <a href="./bash.html">schede Linux</a> e <a href="./intro-r.html">R</a> se non ricordi una sintassi.</p>
 <p>Apri <code>materials/lab03/scheda_indagine.md</code> in un editor di testo e salva una copia in <code>results/lab03/</code>, oppure usa un quaderno. Chi usa la tastiera nella coppia cambia dopo la pausa.</p>
 <div data-investigation="03">
@@ -466,9 +475,9 @@ Terminale Linux · cartella principale del corso
 <p class="work-location">
 Terminale Linux · cartella principale del corso
 </p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quast.py</span> <span class="at">-o</span> results/lab03/quast results/lab03/assembly/contigs.fasta</span>
-<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> results/lab03/quast/report.tsv</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Apri anche <code>results/lab03/quast/report.html</code> nel browser. Il report si riferisce ai tre contig dell’esempio appena scritto.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quast.py</span> <span class="at">-o</span> results/lab03/workflow_quast results/lab03/assembly/contigs.fasta</span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> results/lab03/workflow_quast/report.tsv</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Apri anche <code>results/lab03/workflow_quast/report.html</code> nel browser. Il report si riferisce ai tre contig dell’esempio appena scritto.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 30%">
@@ -525,11 +534,17 @@ Terminale Linux · cartella principale del corso
 </fieldset>
 <button type="button" data-check-answer="">Verifica</button><p data-quiz-feedback="" role="status"></p>
 </div>
-<h3 id="sono-arrivati-i-risultati-dal-centro-di-sequenziamento" class="anchored">Sono arrivati i risultati dal centro di sequenziamento</h3>
-<p>Il centro ha inviato le statistiche degli isolati. Apri <code>downloads/lab03/case_quast_summary.csv</code>. Questa è la tabella <strong>dei genomi del fascicolo</strong>, distinta dal report del piccolo esempio.</p>
-<p>Puoi leggerla direttamente nel terminale con il comando che conosci già:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> downloads/lab03/case_quast_summary.csv</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
-<p>In questo file le virgole separano le colonne; la prima riga ne contiene i nomi.</p>
+<h3 id="esaminare-i-genomi-del-caso" class="anchored">Esaminare i genomi del caso</h3>
+<p>Il fascicolo contiene dieci genomi completi in formato FASTA compresso (<code>.fasta.gz</code>). Il comando <code>quast</code> prepara il riepilogo delle metriche del pannello; <code>mlst</code> prepara la tabella di tipizzazione. L’opzione <code>-i</code> indica la cartella degli input e <code>-o</code> una nuova cartella in cui scrivere il risultato.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> materials/lab03/caso_ristorante/genomes</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="ex">lab03-case</span> quast <span class="dt">\</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">-i</span> materials/lab03/caso_ristorante/genomes <span class="dt">\</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">-o</span> results/lab03/quast</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="ex">lab03-case</span> mlst <span class="dt">\</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">-i</span> materials/lab03/caso_ristorante/genomes <span class="dt">\</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">-o</span> results/lab03/mlst</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> results/lab03/quast/case_quast_summary.csv</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Il riepilogo si apre anche nel foglio elettronico. Nelle righe trovi gli isolati, nelle colonne le metriche. Il file è un CSV: le virgole separano le colonne e la prima riga ne contiene i nomi. Per rivedere la sintassi dello strumento, usa <code>man lab03-case</code>.</p>
 <p>Tutti e dieci gli assembly del fascicolo hanno un contig. Non possiamo quindi usarli per scegliere un “assembly frammentato”. Possiamo invece leggere le lunghezze e capire che cosa misurano.</p>
 <p>Trova P01 ed E03:</p>
 <table class="caption-top table">
@@ -563,8 +578,8 @@ Terminale Linux · cartella principale del corso
 </details>
 <h3 id="per-approfondire-una-prima-tipizzazione-con-mlst-facoltativo" class="anchored">Per approfondire: una prima tipizzazione con MLST (facoltativo)</h3>
 <p><strong>MLST</strong> confronta gli alleli di un insieme definito di geni. La combinazione degli alleli identifica un <strong>sequence type</strong>, abbreviato ST. È una classificazione utile, ma riguarda una parte limitata del genoma.</p>
-<p>Apri <code>downloads/lab03/case_mlst_summary.csv</code>. Cerca la colonna <code>sequence_type</code>: nove isolati hanno ST11. Per C02 compare <code>-</code> e l’allele <code>recA(~2)</code>, che non è un’identificazione esatta dello stesso allele.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> downloads/lab03/case_mlst_summary.csv</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Apri <code>results/lab03/mlst/case_mlst_summary.csv</code>. Cerca la colonna <code>sequence_type</code>: nove isolati hanno ST11. Per C02 compare <code>-</code> e l’allele <code>recA(~2)</code>, che non è un’identificazione esatta dello stesso allele.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> results/lab03/mlst/case_mlst_summary.csv</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p><strong>Provate in coppia:</strong> se tutti i candidati avessero lo stesso ST, riuscireste a scegliere quale sia più vicino ai pazienti? Quale tipo di confronto vorreste aggiungere?</p>
 <details class="lesson-solution">
 <summary>Controlla il tuo lavoro</summary>
@@ -579,28 +594,36 @@ Terminale Linux · cartella principale del corso
 <div class="mission-body">
 <h3 id="che-cosa-conta-uno-snp" class="anchored">Che cosa conta uno SNP?</h3>
 <p>Un <strong>SNP</strong> è una differenza in una singola posizione di una sequenza allineata. Per confrontare isolati dobbiamo stabilire quali posizioni siano omologhe e abbastanza affidabili da poter essere confrontate.</p>
-<p>Qui useremo una matrice di distanze <strong>core-SNP</strong> già preparata. Il “core confrontato” è l’insieme di posizioni utilizzabili nei genomi inclusi, dopo i filtri dell’analisi. La distanza conta le differenze in quell’insieme. Se cambia l’insieme dei campioni, il riferimento o il filtraggio, può cambiare anche la distanza riportata.</p>
-<p>Perciò <strong>0 core-SNP significa zero differenze nelle posizioni confrontate</strong>. Non certifica che due genomi completi siano identici in ogni base o nel repertorio di geni.</p>
+<p>Il comando <code>snp</code> prepara la matrice di distanze <strong>core-SNP</strong> del pannello. Il “core confrontato” è l’insieme di posizioni utilizzabili nei genomi inclusi, dopo i filtri dell’analisi. La distanza conta le differenze in quell’insieme. Se cambia l’insieme dei campioni, il riferimento o il filtraggio, può cambiare anche la distanza riportata.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="ex">lab03-case</span> snp <span class="dt">\</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">-i</span> materials/lab03/caso_ristorante/genomes <span class="dt">\</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">-o</span> results/lab03/snp</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span> <span class="at">-n</span> 4 results/lab03/snp/case_snp_distances.csv</span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="ex">lab03-case</span> tree <span class="dt">\</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">-i</span> results/lab03/snp <span class="dt">\</span></span>
+<span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">-o</span> results/lab03/tree</span>
+<span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> results/lab03/tree</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Il primo file è la matrice che userai in R. Il secondo comando prepara i due alberi Newick da visualizzare nella missione 5. <strong>0 core-SNP significa zero differenze nelle posizioni confrontate</strong>; non certifica che due genomi completi siano identici in ogni base o nel repertorio di geni.</p>
 <h3 id="aprire-la-matrice-in-rstudio" class="anchored">Aprire la matrice in RStudio</h3>
 <p>Apri <code>Microbiologia_Molecolare.Rproj</code> dalla cartella principale. Poi apri lo script <code>materials/lab03/analisi_guidata.R</code> e usa File → Save As per salvarne una copia in <code>results/lab03/analisi_guidata.R</code>. Come nella lezione 2, usa <strong>Ctrl+Invio</strong> per eseguire una riga per volta. In questa missione puoi iniziare dalla sezione 4 dello script.</p>
 <p class="work-location">
 Script R in RStudio · progetto principale del corso
 </p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">getwd</span>()</span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>dist <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"downloads/lab03/case_snp_distances.csv"</span>,</span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>                 <span class="at">row.names =</span> <span class="dv">1</span>, <span class="at">check.names =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(dist)</span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="fu">rownames</span>(dist)</span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="fu">colnames</span>(dist)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">getwd</span>()</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>dist <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"results/lab03/snp/case_snp_distances.csv"</span>,</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>                 <span class="at">row.names =</span> <span class="dv">1</span>, <span class="at">check.names =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(dist)</span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="fu">rownames</span>(dist)</span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="fu">colnames</span>(dist)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p><code>row.names = 1</code> usa la prima colonna del file come nome delle righe; così puoi cercare un isolato per il suo ID. <code>check.names = FALSE</code> mantiene i nomi delle colonne.</p>
 <p>Il risultato di <code>dim(dist)</code> è <code>10 10</code>: dieci righe e dieci colonne. Ogni cella confronta l’isolato della riga con quello della colonna.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>dist[<span class="st">"P01"</span>, <span class="st">"F01"</span>]</span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>dist[<span class="st">"F01"</span>, <span class="st">"P01"</span>]</span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>dist[<span class="st">"P01"</span>, <span class="st">"P01"</span>]</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>dist[<span class="st">"P01"</span>, <span class="st">"F01"</span>]</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>dist[<span class="st">"F01"</span>, <span class="st">"P01"</span>]</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>dist[<span class="st">"P01"</span>, <span class="st">"P01"</span>]</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Prima di eseguire le ultime due righe, prevedi i risultati. La matrice è simmetrica; sulla diagonale un isolato è confrontato con sé stesso.</p>
 <h3 id="leggere-i-confronti" class="anchored">Leggere i confronti</h3>
 <p>Prima di guardare la figura, stampa tutta la riga di P01:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>dist[<span class="st">"P01"</span>, ]</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>dist[<span class="st">"P01"</span>, ]</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Lo spazio vuoto dopo la virgola mantiene tutte le colonne. Escludi P01 stesso e indica i due isolati con la distanza più piccola. Scrivi gli ID prima di passare al dettaglio: adesso sei tu a scegliere che cosa confrontare.</p>
 <figure class="figure">
 <img src="figures/lab03/teaching/distanze_snp_it.svg" alt="Matrice delle distanze SNP dei dieci isolati e dettaglio di P01, P02, F01 ed E01. P01 dista 2 da P02 e F01; P02 e F01 distano 0." class="figure-img">
@@ -609,8 +632,8 @@ La figura deriva dalla matrice CSV del fascicolo. I due pannelli hanno scale cro
 </figcaption>
 </figure>
 <p>Confronta la tua scelta con il dettaglio della figura. Per leggere insieme i due pazienti, F01 ed E01, crea questo vettore e usalo per righe e colonne:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>gruppo <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"P01"</span>, <span class="st">"P02"</span>, <span class="st">"F01"</span>, <span class="st">"E01"</span>)</span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>dist[gruppo, gruppo]</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>gruppo <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"P01"</span>, <span class="st">"P02"</span>, <span class="st">"F01"</span>, <span class="st">"E01"</span>)</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>dist[gruppo, gruppo]</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Compila la tabella della scheda di lavoro, poi modifica i nomi tra virgolette per cercare le distanze di E02 e F02 da P01. Non serve imparare un’altra funzione: stai riusando la stessa selezione.</p>
 <table class="caption-top table">
 <colgroup>
@@ -737,20 +760,6 @@ Rappresentazione dei Newick forniti nel fascicolo. Qui la lunghezza grafica dei 
 <p>Mostra alla persona accanto il file di output di un programma e una cella della matrice. Se hai consultato l’albero, indica anche un gruppo. Per ciascuno, spiega che cosa rappresenta. Chiudi salvando il testo e lo script, senza salvare un ambiente R contenente oggetti non documentati.</p>
 </div>
 </details>
-<details class="methods-note">
-<summary>Metodi, dati e fonti</summary>
-<p>La storia e i metadati del ristorante sono costruiti per l’esercitazione. Le tabelle comparative e i Newick sono quelli forniti nel fascicolo del corso; il pannello comprende genomi di riferimento e controlli digitali derivati. Non vengono ricalcolati SNP o alberi durante la lezione.</p>
-<p>L’esempio <code>materials/lab03/workflow/</code> contiene sequenze artificiali prive di un accession biologico: tre contig di 1.200, 800 e 600 bp e 180 coppie di reads ricavate da quei contig. FastQC e MultiQC analizzano effettivamente i file. Il comando d’aula <code>spades.py</code> restituisce i contig predisposti; <code>quast.py</code> restituisce statistiche verificate sulle stesse sequenze, senza eseguire QUAST completo. Gli script e il manifest permettono di ricostruire l’esempio. Questi risultati non vengono attribuiti agli isolati del fascicolo.</p>
-<p>Le figure delle distanze e degli alberi sono ridisegnate dai CSV e dai Newick locali; lo schema reads/contig è un’illustrazione originale.</p>
-<p>Fonti per i concetti e i programmi:</p>
-<ul>
-<li><a href="https://quast.sourceforge.net/docs/manual.html">QUAST: definizione delle metriche</a>.</li>
-<li><a href="https://github.com/tseemann/snippy">Snippy: allineamenti core e file di output</a>.</li>
-<li><a href="https://iqtree.github.io/doc/Frequently-Asked-Questions">IQ-TREE: interpretare i supporti dell’albero</a>.</li>
-<li><a href="https://github.com/nickjcroucher/gubbins">Gubbins: metodo e documentazione</a>.</li>
-<li><a href="https://www.ncbi.nlm.nih.gov/pathogens/pathogens_help/">NCBI Pathogen Detection: relazione tra confronto genomico e indagine</a>.</li>
-</ul>
-</details>
 </div>
 <nav class="lesson-nav" aria-label="Lezioni">
 <a href="./lab-02-atlantic-microbiome.html">Lezione 2 · R e SEA4BLUE</a> <a class="next-class" href="./lab-04-virtual-experiment.html">Lezione 4 · Fagi e CRISPR</a>
@@ -777,7 +786,7 @@ document.documentElement.lang = 'it';
     anchorJS.add('.anchored');
     const isCodeAnnotation = (el) => {
       for (const clz of el.classList) {
-        if (clz.startsWith('code-annotation-')) {                     
+        if (clz.startsWith('code-annotation-')) {
           return true;
         }
       }
@@ -797,11 +806,11 @@ document.documentElement.lang = 'it';
         button.setAttribute("data-bs-toggle", "tooltip");
         button.setAttribute("data-bs-placement", "left");
         button.setAttribute("data-bs-title", "Copiato!");
-        tooltip = new bootstrap.Tooltip(button, 
-          { trigger: "manual", 
+        tooltip = new bootstrap.Tooltip(button,
+          { trigger: "manual",
             customClass: "code-copy-button-tooltip",
             offset: [0, -8]});
-        tooltip.show();    
+        tooltip.show();
       }
       setTimeout(function() {
         if (tooltip) {
@@ -941,7 +950,7 @@ document.documentElement.lang = 'it';
       if (onUntriggerFn) {
         config.onUntrigger = onUntriggerFn;
       }
-      window.tippy(el, config); 
+      window.tippy(el, config);
     }
     const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
     for (var i=0; i<noterefs.length; i++) {
@@ -1016,7 +1025,7 @@ document.documentElement.lang = 'it';
       tippyHover(xref, undefined, function(instance) {
         instance.disable();
         let url = xref.getAttribute('href');
-        let hash = undefined; 
+        let hash = undefined;
         if (url.startsWith('#')) {
           hash = url;
         } else {
@@ -1044,7 +1053,7 @@ document.documentElement.lang = 'it';
               if (note !== null) {
                 const html = processXRef(id, note);
                 instance.setContent(html);
-              } 
+              }
             }).finally(() => {
               instance.enable();
               instance.show();
@@ -1068,7 +1077,7 @@ document.documentElement.lang = 'it';
               }
               const html = processXRef(null, note);
               instance.setContent(html);
-            } 
+            }
           }).finally(() => {
             instance.enable();
             instance.show();
@@ -1247,7 +1256,7 @@ document.documentElement.lang = 'it';
   <div class="nav-footer">
     <div class="nav-footer-left">
 <p>Microbiologia Molecolare · 2026/2027</p>
-</div>   
+</div>
     <div class="nav-footer-center">
       &nbsp;
     <div class="toc-actions"><ul><li><a href="https://github.com/LDoni/Microbiologia_Molecolare_2026_2027/blob/main/lab-03-interactive-investigation.qmd" class="toc-action"><i class="bi bi-github"></i>Mostra il codice</a></li><li><a href="https://github.com/LDoni/Microbiologia_Molecolare_2026_2027/issues/new" class="toc-action"><i class="bi empty"></i>Segnala un problema</a></li></ul></div></div>
@@ -1256,9 +1265,9 @@ document.documentElement.lang = 'it';
     <li class="nav-item compact">
     <a class="nav-link" href="https://github.com/LDoni/Microbiologia_Molecolare_2026_2027">
       <i class="bi bi-github" role="img">
-</i> 
+</i>
     </a>
-  </li>  
+  </li>
 </ul>
     </div>
   </div>

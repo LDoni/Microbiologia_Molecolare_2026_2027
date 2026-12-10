@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "sample_ids": [
+    "P01",
+    "P02",
+    "F01",
+    "F02",
+    "E01",
+    "E02",
+    "E03",
+    "C01",
+    "C02",
+    "C03"
+  ],
+  "format": "gzip-compressed FASTA, headers anonymized to case IDs",
+  "sha256": {
+    "C01.fasta.gz": "fc86f17c55eeec1a1d0b66b906493a8828ed571c13398918148e070ffd59d5ba",
+    "C02.fasta.gz": "795a8f6f57f10032eced0a0d842f44dbdae50b3e0a0065f7afed71e05967d976",
+    "C03.fasta.gz": "c74effa140a726a6c3965c1f2a703c9f3d20d63201e44b64b2790710c807d453",
+    "E01.fasta.gz": "2b37cb74fbafd3146e529fc46020d30d0193ae240b2846285632a469dd706a20",
+    "E02.fasta.gz": "474ec64058c90592205eab169beb9ad3a129099505f4f8ce1db3c3ca0d112783",
+    "E03.fasta.gz": "9022bb08a8d63b375c0dfeb46b2bc280823c29aef0d68078d19d0bbca0b78c71",
+    "F01.fasta.gz": "565cc930f6d886e9dd08d9dcd49e60dee74417fefc06493c32366316256a76fd",
+    "F02.fasta.gz": "1d12e77a30504691287ac0bc081d13d1570e09e535dc1dfc298cf63f417adc58",
+    "P01.fasta.gz": "a6369b55284dc6272e425f66a11a08ed87047a5195c1ee92a8ad803d42021cdd",
+    "P02.fasta.gz": "aa102e86e0822750ed36e2ea59c2879710d3a0e3cd6b7c2923ac30193fa44311"
+  },
+  "report_sha256": {
+    "case_quast_summary.csv": "eec02c6681810ebc0bf783da04429e39de68a0f49c7c86db0aedb891130cf7fa",
+    "case_mlst_summary.csv": "05ee89c583dcc1b5130efef53cc7791ffd7139e0e5cfdcbaba5d55613c96a432",
+    "case_snp_distances.csv": "db72cf8c906d0d448279cf0b9c44e3b896f3353c6c54854b91f7bbe7b61d32ff",
+    "case_tree_original.nwk": "12756033347398b8b8d3399c7f192f55648aa36ac0033c03029b92a0eda848a8",
+    "case_tree_filtered.nwk": "0cc802150496315fb250861256e9420e3f62619ba35aa1fa224c54bb16963f9d"
+  }
+}

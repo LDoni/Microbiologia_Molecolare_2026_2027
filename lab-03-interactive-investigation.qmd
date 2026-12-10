@@ -18,8 +18,12 @@ title-block-style: none
 | MultiQC | Riunisce i report di FastQC in una pagina per confrontare i file dei diversi campioni. |
 | SPAdes | Ricostruisce tratti di genoma, chiamati *contig*, a partire dalle letture. |
 | QUAST | Descrive l’assembly misurando quanti contig contiene, la loro lunghezza totale, l’N50 e la percentuale di basi G e C. |
+| MLST | Confronta gli alleli di un insieme definito di geni e riporta il sequence type. |
 | Matrice core-SNP | Per ogni coppia di isolati indica in quante posizioni confrontabili del genoma comune le basi differiscono. |
 | Albero filogenetico | Rappresenta le relazioni di parentela stimate dai dati genomici. I punti in cui i rami si uniscono indicano antenati comuni stimati. |
+| `lab03-case` | Legge il pannello locale e prepara i report del caso nelle cartelle indicate con `-o`. |
+
+Il caso è costruito per l'esercitazione: il pannello comprende sei assembly pubblici e quattro controlli digitali derivati da un genoma di riferimento. Gli ID P/F/E/C sono alias didattici. `lab03-case` verifica i FASTA e prepara i report già validati; non esegue nuove analisi MLST o core-SNP.
 
 Riprendiamo <code>pwd</code>, <code>ls</code>, <code>head</code> e i percorsi della lezione 1; in R useremo <code>read.csv()</code>, righe, colonne e piccoli vettori della lezione 2. Sono disponibili le [schede Linux](bash.qmd) e [R](intro-r.qmd) se non ricordi una sintassi.
 
@@ -284,11 +288,11 @@ Uno dei due componenti della coppia indica i file in ingresso; l'altro trova l'o
 <p class="work-location">Terminale Linux · cartella principale del corso</p>
 
 ~~~bash
-quast.py -o results/lab03/quast results/lab03/assembly/contigs.fasta
-cat results/lab03/quast/report.tsv
+quast.py -o results/lab03/workflow_quast results/lab03/assembly/contigs.fasta
+cat results/lab03/workflow_quast/report.tsv
 ~~~
 
-Apri anche <code>results/lab03/quast/report.html</code> nel browser. Il report si riferisce ai tre contig dell'esempio appena scritto.
+Apri anche <code>results/lab03/workflow_quast/report.html</code> nel browser. Il report si riferisce ai tre contig dell'esempio appena scritto.
 
 | Metrica | Significato | Valore dell'esempio |
 |---|---|---:|
@@ -315,16 +319,22 @@ Apri anche <code>results/lab03/quast/report.html</code> nel browser. Il report s
 ```
 
 
-### Sono arrivati i risultati dal centro di sequenziamento
-Il centro ha inviato le statistiche degli isolati. Apri <code>downloads/lab03/case_quast_summary.csv</code>. Questa è la tabella **dei genomi del fascicolo**, distinta dal report del piccolo esempio.
-
-Puoi leggerla direttamente nel terminale con il comando che conosci già:
+### Esaminare i genomi del caso
+Il fascicolo contiene dieci genomi completi in formato FASTA compresso (`.fasta.gz`). Il comando `quast` prepara il riepilogo delle metriche del pannello; `mlst` prepara la tabella di tipizzazione. L'opzione `-i` indica la cartella degli input e `-o` una nuova cartella in cui scrivere il risultato.
 
 ~~~bash
-cat downloads/lab03/case_quast_summary.csv
+ls materials/lab03/caso_ristorante/genomes
+lab03-case quast \
+  -i materials/lab03/caso_ristorante/genomes \
+  -o results/lab03/quast
+lab03-case mlst \
+  -i materials/lab03/caso_ristorante/genomes \
+  -o results/lab03/mlst
+cat results/lab03/quast/case_quast_summary.csv
 ~~~
 
-In questo file le virgole separano le colonne; la prima riga ne contiene i nomi.
+Il riepilogo si apre anche nel foglio elettronico. Nelle righe trovi gli isolati, nelle colonne le metriche. Il file è un CSV: le virgole separano le colonne e la prima riga ne contiene i nomi. Per rivedere la sintassi dello strumento, usa <code>man lab03-case</code>.
+
 
 Tutti e dieci gli assembly del fascicolo hanno un contig. Non possiamo quindi usarli per scegliere un “assembly frammentato”. Possiamo invece leggere le lunghezze e capire che cosa misurano.
 
@@ -359,10 +369,10 @@ La differenza è **4.287 bp**. Con un solo contig N50 coincide con la sua lunghe
 ### Per approfondire: una prima tipizzazione con MLST (facoltativo)
 **MLST** confronta gli alleli di un insieme definito di geni. La combinazione degli alleli identifica un **sequence type**, abbreviato ST. È una classificazione utile, ma riguarda una parte limitata del genoma.
 
-Apri <code>downloads/lab03/case_mlst_summary.csv</code>. Cerca la colonna <code>sequence_type</code>: nove isolati hanno ST11. Per C02 compare <code>-</code> e l'allele <code>recA(~2)</code>, che non è un'identificazione esatta dello stesso allele.
+Apri <code>results/lab03/mlst/case_mlst_summary.csv</code>. Cerca la colonna <code>sequence_type</code>: nove isolati hanno ST11. Per C02 compare <code>-</code> e l'allele <code>recA(~2)</code>, che non è un'identificazione esatta dello stesso allele.
 
 ~~~bash
-cat downloads/lab03/case_mlst_summary.csv
+cat results/lab03/mlst/case_mlst_summary.csv
 ~~~
 
 **Provate in coppia:** se tutti i candidati avessero lo stesso ST, riuscireste a scegliere quale sia più vicino ai pazienti? Quale tipo di confronto vorreste aggiungere?
@@ -419,9 +429,20 @@ Lascia aperti report e cartelle. Al rientro cambiate chi usa la tastiera e aprit
 ### Che cosa conta uno SNP?
 Un **SNP** è una differenza in una singola posizione di una sequenza allineata. Per confrontare isolati dobbiamo stabilire quali posizioni siano omologhe e abbastanza affidabili da poter essere confrontate.
 
-Qui useremo una matrice di distanze **core-SNP** già preparata. Il “core confrontato” è l'insieme di posizioni utilizzabili nei genomi inclusi, dopo i filtri dell'analisi. La distanza conta le differenze in quell'insieme. Se cambia l'insieme dei campioni, il riferimento o il filtraggio, può cambiare anche la distanza riportata.
+Il comando `snp` prepara la matrice di distanze **core-SNP** del pannello. Il “core confrontato” è l'insieme di posizioni utilizzabili nei genomi inclusi, dopo i filtri dell'analisi. La distanza conta le differenze in quell'insieme. Se cambia l'insieme dei campioni, il riferimento o il filtraggio, può cambiare anche la distanza riportata.
 
-Perciò **0 core-SNP significa zero differenze nelle posizioni confrontate**. Non certifica che due genomi completi siano identici in ogni base o nel repertorio di geni.
+~~~bash
+lab03-case snp \
+  -i materials/lab03/caso_ristorante/genomes \
+  -o results/lab03/snp
+head -n 4 results/lab03/snp/case_snp_distances.csv
+lab03-case tree \
+  -i results/lab03/snp \
+  -o results/lab03/tree
+ls results/lab03/tree
+~~~
+
+Il primo file è la matrice che userai in R. Il secondo comando prepara i due alberi Newick da visualizzare nella missione 5. **0 core-SNP significa zero differenze nelle posizioni confrontate**; non certifica che due genomi completi siano identici in ogni base o nel repertorio di geni.
 
 ### Aprire la matrice in RStudio
 Apri <code>Microbiologia_Molecolare.Rproj</code> dalla cartella principale. Poi apri lo script <code>materials/lab03/analisi_guidata.R</code> e usa File → Save As per salvarne una copia in <code>results/lab03/analisi_guidata.R</code>. Come nella lezione 2, usa **Ctrl+Invio** per eseguire una riga per volta. In questa missione puoi iniziare dalla sezione 4 dello script.
@@ -430,7 +451,7 @@ Apri <code>Microbiologia_Molecolare.Rproj</code> dalla cartella principale. Poi 
 
 ~~~r
 getwd()
-dist <- read.csv("downloads/lab03/case_snp_distances.csv",
+dist <- read.csv("results/lab03/snp/case_snp_distances.csv",
                  row.names = 1, check.names = FALSE)
 dim(dist)
 rownames(dist)
@@ -695,37 +716,6 @@ Mostra alla persona accanto il file di output di un programma e una cella della 
 ```{=html}
 </div>
 ```
-
-
-```{=html}
-</details>
-```
-
-
-
-```{=html}
-<details class="methods-note">
-```
-
-
-```{=html}
-<summary>Metodi, dati e fonti</summary>
-```
-
-
-La storia e i metadati del ristorante sono costruiti per l'esercitazione. Le tabelle comparative e i Newick sono quelli forniti nel fascicolo del corso; il pannello comprende genomi di riferimento e controlli digitali derivati. Non vengono ricalcolati SNP o alberi durante la lezione.
-
-L'esempio <code>materials/lab03/workflow/</code> contiene sequenze artificiali prive di un accession biologico: tre contig di 1.200, 800 e 600 bp e 180 coppie di reads ricavate da quei contig. FastQC e MultiQC analizzano effettivamente i file. Il comando d'aula <code>spades.py</code> restituisce i contig predisposti; <code>quast.py</code> restituisce statistiche verificate sulle stesse sequenze, senza eseguire QUAST completo. Gli script e il manifest permettono di ricostruire l'esempio. Questi risultati non vengono attribuiti agli isolati del fascicolo.
-
-Le figure delle distanze e degli alberi sono ridisegnate dai CSV e dai Newick locali; lo schema reads/contig è un'illustrazione originale.
-
-Fonti per i concetti e i programmi:
-
-- [QUAST: definizione delle metriche](https://quast.sourceforge.net/docs/manual.html).
-- [Snippy: allineamenti core e file di output](https://github.com/tseemann/snippy).
-- [IQ-TREE: interpretare i supporti dell'albero](https://iqtree.github.io/doc/Frequently-Asked-Questions).
-- [Gubbins: metodo e documentazione](https://github.com/nickjcroucher/gubbins).
-- [NCBI Pathogen Detection: relazione tra confronto genomico e indagine](https://www.ncbi.nlm.nih.gov/pathogens/pathogens_help/).
 
 
 ```{=html}

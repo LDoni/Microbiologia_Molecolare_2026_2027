@@ -11,16 +11,16 @@ dim(campioni)
 
 # 2. Leggere le metriche dei genomi del fascicolo.
 # Questa tabella riguarda i dieci isolati, NON il piccolo esempio di workflow.
-qc <- read.csv("downloads/lab03/case_quast_summary.csv")
+qc <- read.csv("results/lab03/quast/case_quast_summary.csv")
 qc
 qc$total_length_bp[qc$sample_id == "P01"] - qc$total_length_bp[qc$sample_id == "E03"]
 
 # 3. Confrontare una tipizzazione a pochi loci con il confronto genomico.
-mlst <- read.csv("downloads/lab03/case_mlst_summary.csv")
+mlst <- read.csv("results/lab03/mlst/case_mlst_summary.csv")
 mlst
 
 # 4. La prima colonna del CSV diventa il nome delle righe.
-dist <- read.csv("downloads/lab03/case_snp_distances.csv", row.names = 1, check.names = FALSE)
+dist <- read.csv("results/lab03/snp/case_snp_distances.csv", row.names = 1, check.names = FALSE)
 dim(dist)
 rownames(dist)
 colnames(dist)
