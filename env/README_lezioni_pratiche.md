@@ -20,7 +20,7 @@ Lo script di inizializzazione verifica programmi, pacchetti R, checksum dei dati
 I launcher in <code>student-bin/</code> sono file eseguibili ordinari, quindi funzionano anche quando il progetto arriva da uno ZIP che non ripristina collegamenti simbolici. Se il programma usato per estrarre l'archivio non conserva i permessi, esegui:
 
 ~~~bash
-chmod +x tools/classroom-replay/student-bin/ampwrap tools/classroom-replay/student-bin/spades.py tools/classroom-replay/student-bin/quast.py tools/classroom-replay/student-bin/phage-annotate tools/classroom-replay/student-bin/defense-scan
+chmod +x tools/classroom-replay/student-bin/ampwrap tools/classroom-replay/student-bin/spades.py tools/classroom-replay/student-bin/quast.py tools/classroom-replay/student-bin/mlst tools/classroom-replay/student-bin/snp-finder tools/classroom-replay/student-bin/phylo-finder tools/classroom-replay/student-bin/phage-annotate tools/classroom-replay/student-bin/defense-scan
 ~~~
 
 ## 2. Collegare RStudio all'ambiente corretto
@@ -71,20 +71,25 @@ command -v multiqc
 command -v ampwrap
 command -v spades.py
 command -v quast.py
+command -v mlst
+command -v snp-finder
+command -v phylo-finder
 command -v phage-annotate
 command -v defense-scan
 ~~~
 
-FastQC e MultiQC devono provenire dall'ambiente Conda. AmpWrap, SPAdes, QUAST, <code>phage-annotate</code> e <code>defense-scan</code> devono provenire da <code>tools/classroom-replay/student-bin/</code>.
+FastQC e MultiQC devono provenire dall'ambiente Conda. AmpWrap, SPAdes, QUAST, MLST, <code>snp-finder</code>, <code>phylo-finder</code>, <code>phage-annotate</code> e <code>defense-scan</code> devono provenire da <code>tools/classroom-replay/student-bin/</code>.
 
 ## 4. Comportamento delle interfacce
 
 - <code>ampwrap short -i raw_fastqc -o results/lab01/ampwrap</code> verifica i quattro input e copia i risultati predisposti sotto <code>results/lab01/ampwrap/results/</code>.
 - <code>spades.py</code> accetta la coppia del workflow LAB03; scrive i tre contig dell'esempio.
-- <code>quast.py</code> accetta quei contig; restituisce le statistiche coerenti con essi.
+- <code>quast.py</code> accetta quei contig oppure i dieci assembly del caso; restituisce i rispettivi report.
+- <code>mlst</code>, <code>snp-finder</code> e <code>phylo-finder</code> preparano, nell'ordine, tipizzazione, matrice core-SNP e alberi del pannello LAB03.
+- Per il pannello LAB03, questi comandi controllano gli input e consegnano report già verificati; non eseguono le analisi genomiche complete. Dillo alla classe come parte dell'inquadramento della simulazione.
 - <code>phage-annotate</code> accetta i FASTA del pannello PA/PB/PC e consegna annotazioni funzionali e referto dei fagi.
 - <code>defense-scan</code> accetta i FASTA B01-B04 e consegna annotazioni, sistemi di difesa e tabella per R.
-- La durata standard è 12 secondi. I log e i manifest documentano che non viene eseguita una nuova analisi completa.
+- I comandi d'aula mostrano l'avanzamento delle fasi e la durata standard è 210 secondi; per i collaudi imposta <code>CLASSROOM_REPLAY_DURATION=0</code>.
 - Le cartelle di output già esistenti vengono protette. Per una ripetizione usa un nuovo nome e aggiorna il percorso del passaggio successivo.
 
 Non lasciare già create le cartelle di output dei programmi nella copia distribuita agli studenti, incluse <code>results/lab04/annotazione_fagi</code> e <code>results/lab04/annotazione_batteri</code>. Per il collaudo usa cartelle temporanee o nomi dedicati. I due programmi LAB04 richiedono soltanto Python standard, già incluso in <code>micromol-aula</code>: non serve modificare l'ambiente Conda. Per i dettagli vedi <code>docs/lab04-annotation-tools.md</code>.

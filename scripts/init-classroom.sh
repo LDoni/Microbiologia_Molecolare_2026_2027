@@ -28,7 +28,7 @@ fail() {
 source tools/classroom-replay/activate.sh || exit 2
 
 if command -v man >/dev/null; then
-  for tool in fastqc multiqc ampwrap spades.py quast.py lab03-case phage-annotate defense-scan; do
+  for tool in fastqc multiqc ampwrap spades.py quast.py mlst snp-finder phylo-finder phage-annotate defense-scan; do
     man -w "$tool" >/dev/null 2>&1 || fail "Manuale man assente per $tool."
   done
 else
@@ -72,14 +72,13 @@ else
 fi
 
 replay_bin="$project_root/tools/classroom-replay/student-bin"
-for tool in ampwrap spades.py quast.py lab03-case phage-annotate defense-scan; do
+for tool in ampwrap spades.py quast.py mlst snp-finder phylo-finder phage-annotate defense-scan; do
   if [[ "$(type -P "$tool")" != "$replay_bin/$tool" ]]; then
     fail "Expected the classroom replay for $tool under $replay_bin."
     continue
   fi
   case "$tool" in
     ampwrap) ampwrap short || fail 'AmpWrap could not locate its prepared outputs.' ;;
-    lab03-case) lab03-case --help >/dev/null || fail 'LAB03 case workflow could not start.' ;;
     *) "$tool" --version || fail "$tool could not start." ;;
   esac
 done
@@ -116,7 +115,9 @@ for path in Microbiologia_Molecolare.Rproj scripts/start-rstudio.sh \
   materials/lab03/caso_ristorante/genomes/C01.fasta.gz \
   materials/lab03/caso_ristorante/genomes/C02.fasta.gz \
   materials/lab03/caso_ristorante/genomes/C03.fasta.gz \
-  scripts/lab03/caso_ristorante.py \
+  tools/classroom-replay/src/classroom_replay/case_panel.py \
+  tools/classroom-replay/student-bin/mlst tools/classroom-replay/student-bin/snp-finder \
+  tools/classroom-replay/student-bin/phylo-finder \
   materials/lab03/workflow/W01_R1.fastq materials/lab03/workflow/W01_R2.fastq \
   materials/lab04/lab04_guidato.R materials/lab04/verifica_lab04.R \
   materials/lab04/scheda_caso.md materials/lab04/caso/placche_B01.csv \
@@ -131,8 +132,7 @@ for path in Microbiologia_Molecolare.Rproj scripts/start-rstudio.sh \
 done
 
 for directory in results/lab01/fastqc results/lab01/multiqc results/lab02 \
-  results/lab03/fastqc results/lab03/multiqc results/lab03/workflow_quast \
-  results/lab03/quast results/lab03/mlst results/lab03/snp results/lab03/tree results/lab04; do
+  results/lab03 results/lab03/fastqc results/lab03/multiqc results/lab04; do
   if mkdir -p -- "$directory" && probe="$(mktemp "$directory/.classroom-write.XXXXXXXX")"; then
     rm -- "$probe" || fail "Could not remove the write test in $directory."
     printf '[OK] Writable: %s\n' "$directory"
@@ -141,7 +141,8 @@ for directory in results/lab01/fastqc results/lab01/multiqc results/lab02 \
   fi
 done
 
-for directory in results/lab01/ampwrap results/lab03/spades results/lab03/assembly results/lab03/quast \
+for directory in results/lab01/ampwrap results/lab03/assembly results/lab03/workflow_quast \
+  results/lab03/quast results/lab03/mlst results/lab03/snp results/lab03/tree \
   results/lab04/annotazione_fagi results/lab04/annotazione_batteri; do
   if [[ -e "$directory" ]]; then
     printf '[NOTE] %s already exists. Choose a new output directory to repeat this replay.\n' "$directory"

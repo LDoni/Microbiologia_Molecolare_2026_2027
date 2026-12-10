@@ -1,0 +1,25 @@
+.TH MLST 1 "December 2026" "Molecular Microbiology classroom tools"
+.SH NAME
+mlst \- assign sequence types from multilocus allele profiles
+.SH SYNOPSIS
+.B mlst
+.BI -i " genome-directory"
+.BI -o " output-directory"
+.SH DESCRIPTION
+Reads a genome panel in FASTA format and reports the sequence type and allele profile
+for each isolate. The output table is named
+.BR case_mlst_summary.csv .
+.SH OPTIONS
+.TP
+.BI -i , " --input-dir " directory
+Directory containing the ten LAB03 genome FASTA files.
+.TP
+.BI -o , " --output-dir " directory
+New or empty directory for the tabular report.
+.SH EXAMPLE
+.nf
+mlst -i materials/lab03/caso_ristorante/genomes -o results/lab03/mlst
+.fi
+.SH SEE ALSO
+.BR quast.py (1),
+.BR snp-finder (1)

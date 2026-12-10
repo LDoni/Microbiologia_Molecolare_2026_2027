@@ -14,14 +14,15 @@ title-block-style: none
 
 | Strumento o risultato | A che cosa serve |
 |---|---|
-| FastQC | Controlla ogni file FASTQ e mostra, fra le altre misure, come cambia la qualità delle basi lungo le letture. |
-| MultiQC | Riunisce i report di FastQC in una pagina per confrontare i file dei diversi campioni. |
-| SPAdes | Ricostruisce tratti di genoma, chiamati *contig*, a partire dalle letture. |
-| QUAST | Descrive l’assembly misurando quanti contig contiene, la loro lunghezza totale, l’N50 e la percentuale di basi G e C. |
-| MLST | Confronta gli alleli di un insieme definito di geni e riporta il sequence type. |
+| `fastqc` | Controlla ogni file FASTQ e mostra, fra le altre misure, come cambia la qualità delle basi lungo le letture. |
+| `multiqc` | Riunisce i report di FastQC in una pagina per confrontare i file dei diversi campioni. |
+| `spades.py` | Ricostruisce tratti di genoma, chiamati *contig*, a partire dalle letture. |
+| `quast.py` | Descrive l’assembly misurando quanti contig contiene, la loro lunghezza totale, l’N50 e la percentuale di basi G e C. |
+| `mlst` | Confronta gli alleli di un insieme definito di geni e riporta il sequence type. |
+| `snp-finder` | Confronta le posizioni del core genomico e produce la matrice delle distanze SNP tra gli isolati. |
+| `phylo-finder` | Ricostruisce gli alberi filogenetici a partire dalla matrice core-SNP. |
 | Matrice core-SNP | Per ogni coppia di isolati indica in quante posizioni confrontabili del genoma comune le basi differiscono. |
 | Albero filogenetico | Rappresenta le relazioni di parentela stimate dai dati genomici. I punti in cui i rami si uniscono indicano antenati comuni stimati. |
-| `lab03-case` | Coordina i controlli del pannello genomico e scrive i report nelle cartelle indicate con `-o`. |
 
 
 Riprendiamo <code>pwd</code>, <code>ls</code>, <code>head</code> e i percorsi della lezione 1; in R useremo <code>read.csv()</code>, righe, colonne e piccoli vettori della lezione 2. Sono disponibili le [schede Linux](bash.qmd) e [R](intro-r.qmd) se non ricordi una sintassi.
@@ -277,20 +278,18 @@ Apri anche <code>results/lab03/workflow_quast/report.html</code> nel browser. Il
 
 
 ### Esaminare i genomi del caso
-Il fascicolo contiene dieci genomi completi in formato FASTA compresso (`.fasta.gz`). Il comando `quast` prepara il riepilogo delle metriche del pannello; `mlst` prepara la tabella di tipizzazione. L'opzione `-i` indica la cartella degli input e `-o` una nuova cartella in cui scrivere il risultato.
+Il fascicolo contiene dieci genomi completi in formato FASTA compresso (`.fasta.gz`). QUAST misura gli assembly del pannello; MLST assegna i sequence type. L'opzione `-o` indica una nuova cartella per i risultati.
 
 ~~~bash
 ls materials/lab03/caso_ristorante/genomes
-lab03-case quast \
-  -i materials/lab03/caso_ristorante/genomes \
-  -o results/lab03/quast
-lab03-case mlst \
+quast.py -o results/lab03/quast materials/lab03/caso_ristorante/genomes/*.fasta.gz
+mlst \
   -i materials/lab03/caso_ristorante/genomes \
   -o results/lab03/mlst
 cat results/lab03/quast/case_quast_summary.csv
 ~~~
 
-Il riepilogo si apre anche nel foglio elettronico. Nelle righe trovi gli isolati, nelle colonne le metriche. Il file è un CSV: le virgole separano le colonne e la prima riga ne contiene i nomi. Per rivedere la sintassi dello strumento, usa <code>man lab03-case</code>.
+Il riepilogo si apre anche nel foglio elettronico. Nelle righe trovi gli isolati, nelle colonne le metriche. Il file è un CSV: le virgole separano le colonne e la prima riga ne contiene i nomi. Per rivedere le sintassi, usa <code>man quast.py</code> e <code>man mlst</code>.
 
 
 Tutti e dieci gli assembly del fascicolo hanno un contig. Non possiamo quindi usarli per scegliere un “assembly frammentato”. Possiamo invece leggere le lunghezze e capire che cosa misurano.
@@ -386,20 +385,20 @@ Lascia aperti report e cartelle. Al rientro cambiate chi usa la tastiera e aprit
 ### Che cosa conta uno SNP?
 Un **SNP** è una differenza in una singola posizione di una sequenza allineata. Per confrontare isolati dobbiamo stabilire quali posizioni siano omologhe e abbastanza affidabili da poter essere confrontate.
 
-Il comando `snp` prepara la matrice di distanze **core-SNP** del pannello. Il “core confrontato” è l'insieme di posizioni utilizzabili nei genomi inclusi, dopo i filtri dell'analisi. La distanza conta le differenze in quell'insieme. Se cambia l'insieme dei campioni, il riferimento o il filtraggio, può cambiare anche la distanza riportata.
+Il comando `snp-finder` confronta il pannello e produce la matrice di distanze **core-SNP**. Il “core confrontato” è l'insieme di posizioni utilizzabili nei genomi inclusi, dopo i filtri dell'analisi. La distanza conta le differenze in quell'insieme. Se cambia l'insieme dei campioni, il riferimento o il filtraggio, può cambiare anche la distanza riportata.
 
 ~~~bash
-lab03-case snp \
+snp-finder \
   -i materials/lab03/caso_ristorante/genomes \
   -o results/lab03/snp
 head -n 4 results/lab03/snp/case_snp_distances.csv
-lab03-case tree \
-  -i results/lab03/snp \
+phylo-finder \
+  -i results/lab03/snp/case_snp_distances.csv \
   -o results/lab03/tree
 ls results/lab03/tree
 ~~~
 
-Il primo file è la matrice che userai in R. Il secondo comando prepara i due alberi Newick da visualizzare nella missione 5. **0 core-SNP significa zero differenze nelle posizioni confrontate**; non certifica che due genomi completi siano identici in ogni base o nel repertorio di geni.
+Il primo comando scrive la matrice che userai in R. Il secondo salva i due alberi Newick da visualizzare nella missione 5. Consulta <code>man snp-finder</code> e <code>man phylo-finder</code> per rivedere input e output. **0 core-SNP significa zero differenze nelle posizioni confrontate**; non certifica che due genomi completi siano identici in ogni base o nel repertorio di geni.
 
 ### Aprire la matrice in RStudio
 Apri <code>Microbiologia_Molecolare.Rproj</code> dalla cartella principale. Poi apri lo script <code>materials/lab03/analisi_guidata.R</code> e usa File → Save As per salvarne una copia in <code>results/lab03/analisi_guidata.R</code>. Come nella lezione 2, usa **Ctrl+Invio** per eseguire una riga per volta. In questa missione puoi iniziare dalla sezione 4 dello script.

@@ -1,0 +1,25 @@
+.TH PHYLO-FINDER 1 "December 2026" "Molecular Microbiology classroom tools"
+.SH NAME
+phylo-finder \- infer genome relationships from a core-SNP distance matrix
+.SH SYNOPSIS
+.B phylo-finder
+.BI -i " distance-matrix.csv"
+.BI -o " output-directory"
+.SH DESCRIPTION
+Reads the pairwise matrix produced by
+.BR snp-finder (1)
+and writes the original and recombination-filtered Newick trees for the LAB03 panel.
+.SH OPTIONS
+.TP
+.BI -i , " --input " file
+The case_snp_distances.csv matrix produced by snp-finder.
+.TP
+.BI -o , " --output-dir " directory
+New or empty directory for the two tree files.
+.SH EXAMPLE
+.nf
+phylo-finder -i results/lab03/snp/case_snp_distances.csv -o results/lab03/tree
+.fi
+.SH SEE ALSO
+.BR snp-finder (1),
+.BR mlst (1)

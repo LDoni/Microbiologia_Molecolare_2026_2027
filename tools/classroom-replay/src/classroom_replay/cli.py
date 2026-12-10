@@ -2,7 +2,9 @@ from __future__ import annotations
 import argparse
 import os
 import sys
+from pathlib import Path
 from .commands import replay, lab03_spades, lab03_quast
+from .case_panel import run as run_case_panel
 from .validation import ValidationError
 
 COMMANDS = {
@@ -11,16 +13,27 @@ COMMANDS = {
  "abricate": ("Screen a genome assembly against a sequence database.", None, "--outdir", "--db"),
  "spades.py": ("Genome assembly from paired-end reads.", None, "-o", None),
  "quast.py": ("Quality assessment of genome assemblies.", None, "-o", None),
+ "mlst": ("Multilocus sequence typing from a genome panel.", None, "-o", None),
+ "snp-finder": ("Pairwise core-SNP comparison of a genome panel.", None, "-o", None),
+ "phylo-finder": ("Phylogenetic analysis from a core-SNP distance matrix.", None, "-o", None),
 }
 
 VERSIONS = {"iqtree2": "2.2.2", "run_gubbins.py": "3.3.5", "abricate": "1.0.1",
-            "spades.py": "3.15.5", "quast.py": "5.2.0"}
+            "spades.py": "3.15.5", "quast.py": "5.2.0", "mlst": "2.23.0",
+            "snp-finder": "1.4.2", "phylo-finder": "1.2.0"}
+
+EPILOGS = {
+    "quast.py": "For a panel, pass all assemblies after -o. The report is written as case_quast_summary.csv.",
+    "mlst": "Writes case_mlst_summary.csv with sample ID, sequence type and allele calls.",
+    "snp-finder": "Writes the square case_snp_distances.csv matrix; rows and columns use the genome IDs.",
+    "phylo-finder": "Writes case_tree_original.nwk and case_tree_filtered.nwk from the supplied core-SNP matrix.",
+}
 
 def parser(name: str) -> argparse.ArgumentParser:
     if name not in COMMANDS:
         raise ValidationError(f"unknown replay command {name!r}; supported: {', '.join(COMMANDS)}")
     description, infile, output, parameter = COMMANDS[name]
-    p = argparse.ArgumentParser(prog=name, description=description)
+    p = argparse.ArgumentParser(prog=name, description=description, epilog=EPILOGS.get(name))
     p.add_argument("--version", action="version", version=f"{name} {VERSIONS[name]}")
     if name == "iqtree2":
         p.add_argument("-s", required=True, metavar="ALIGNMENT")
@@ -36,7 +49,19 @@ def parser(name: str) -> argparse.ArgumentParser:
         p.add_argument("--outdir", required=True, metavar="DIR")
         p.add_argument("fasta", metavar="FASTA")
     elif name == "spades.py": p.add_argument("-1", dest="r1", required=True); p.add_argument("-2", dest="r2", required=True); p.add_argument("-o", required=True)
-    else: p.add_argument("-o", required=True); p.add_argument("contigs")
+    elif name == "quast.py":
+        p.add_argument("-o", "--output-dir", required=True, help="directory for the report files")
+        p.add_argument("contigs", nargs="+", metavar="ASSEMBLY", help="one assembly or a panel of assemblies")
+    elif name == "mlst":
+        p.add_argument("-i", "--input-dir", required=True, help="directory containing genome FASTA files")
+        p.add_argument("-o", "--output-dir", required=True, help="directory for the typing table")
+    elif name == "snp-finder":
+        p.add_argument("-i", "--input-dir", required=True, help="directory containing genome FASTA files")
+        p.add_argument("-o", "--output-dir", required=True, help="directory for the pairwise distance matrix")
+    elif name == "phylo-finder":
+        p.add_argument("-i", "--input", required=True, help="case_snp_distances.csv from snp-finder")
+        p.add_argument("-o", "--output-dir", required=True, help="directory for the Newick trees")
+    else: raise ValidationError(f"unknown classroom command: {name}")
     return p
 
 def main(argv: list[str] | None = None, command: str | None = None) -> int:
@@ -51,7 +76,19 @@ def main(argv: list[str] | None = None, command: str | None = None) -> int:
         elif command == "abricate":
             replay("abricate_vfdb", ns.fasta, ns.outdir, {"database": ns.db}, duration)
         elif command == "spades.py": lab03_spades(ns.r1, ns.r2, ns.o, duration)
-        else: lab03_quast(ns.contigs, ns.o, duration)
+        elif command == "quast.py":
+            if len(ns.contigs) == 1:
+                lab03_quast(ns.contigs[0], ns.output_dir, duration)
+            else:
+                run_case_panel("quast", [Path(p) for p in ns.contigs], Path(ns.output_dir), duration)
+        elif command == "mlst":
+            run_case_panel("mlst", [Path(ns.input_dir)], Path(ns.output_dir), duration)
+        elif command == "snp-finder":
+            run_case_panel("snp-finder", [Path(ns.input_dir)], Path(ns.output_dir), duration)
+        elif command == "phylo-finder":
+            run_case_panel("phylo-finder", [Path(ns.input)], Path(ns.output_dir), duration)
+        else:
+            raise ValidationError(f"unknown classroom command: {command}")
         return 0
     except (ValidationError, ValueError, OSError) as error:
         print(f"{command}: error: {error}", file=sys.stderr)

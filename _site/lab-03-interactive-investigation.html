@@ -219,24 +219,32 @@ Due persone si sono sentite male dopo aver mangiato nello stesso ristorante e si
 </thead>
 <tbody>
 <tr class="odd">
-<td>FastQC</td>
+<td><code>fastqc</code></td>
 <td>Controlla ogni file FASTQ e mostra, fra le altre misure, come cambia la qualità delle basi lungo le letture.</td>
 </tr>
 <tr class="even">
-<td>MultiQC</td>
+<td><code>multiqc</code></td>
 <td>Riunisce i report di FastQC in una pagina per confrontare i file dei diversi campioni.</td>
 </tr>
 <tr class="odd">
-<td>SPAdes</td>
+<td><code>spades.py</code></td>
 <td>Ricostruisce tratti di genoma, chiamati <em>contig</em>, a partire dalle letture.</td>
 </tr>
 <tr class="even">
-<td>QUAST</td>
+<td><code>quast.py</code></td>
 <td>Descrive l’assembly misurando quanti contig contiene, la loro lunghezza totale, l’N50 e la percentuale di basi G e C.</td>
 </tr>
 <tr class="odd">
-<td>MLST</td>
+<td><code>mlst</code></td>
 <td>Confronta gli alleli di un insieme definito di geni e riporta il sequence type.</td>
+</tr>
+<tr class="even">
+<td><code>snp-finder</code></td>
+<td>Confronta le posizioni del core genomico e produce la matrice delle distanze SNP tra gli isolati.</td>
+</tr>
+<tr class="odd">
+<td><code>phylo-finder</code></td>
+<td>Ricostruisce gli alberi filogenetici a partire dalla matrice core-SNP.</td>
 </tr>
 <tr class="even">
 <td>Matrice core-SNP</td>
@@ -245,10 +253,6 @@ Due persone si sono sentite male dopo aver mangiato nello stesso ristorante e si
 <tr class="odd">
 <td>Albero filogenetico</td>
 <td>Rappresenta le relazioni di parentela stimate dai dati genomici. I punti in cui i rami si uniscono indicano antenati comuni stimati.</td>
-</tr>
-<tr class="even">
-<td><code>lab03-case</code></td>
-<td>Coordina i controlli del pannello genomico e scrive i report nelle cartelle indicate con <code>-o</code>.</td>
 </tr>
 </tbody>
 </table>
@@ -515,16 +519,14 @@ Terminale Linux · cartella principale del corso
 <button type="button" data-check-answer="">Verifica</button><p data-quiz-feedback="" role="status"></p>
 </div>
 <h3 id="esaminare-i-genomi-del-caso" class="anchored">Esaminare i genomi del caso</h3>
-<p>Il fascicolo contiene dieci genomi completi in formato FASTA compresso (<code>.fasta.gz</code>). Il comando <code>quast</code> prepara il riepilogo delle metriche del pannello; <code>mlst</code> prepara la tabella di tipizzazione. L’opzione <code>-i</code> indica la cartella degli input e <code>-o</code> una nuova cartella in cui scrivere il risultato.</p>
+<p>Il fascicolo contiene dieci genomi completi in formato FASTA compresso (<code>.fasta.gz</code>). QUAST misura gli assembly del pannello; MLST assegna i sequence type. L’opzione <code>-o</code> indica una nuova cartella per i risultati.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> materials/lab03/caso_ristorante/genomes</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="ex">lab03-case</span> quast <span class="dt">\</span></span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">-i</span> materials/lab03/caso_ristorante/genomes <span class="dt">\</span></span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">-o</span> results/lab03/quast</span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="ex">lab03-case</span> mlst <span class="dt">\</span></span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">-i</span> materials/lab03/caso_ristorante/genomes <span class="dt">\</span></span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">-o</span> results/lab03/mlst</span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> results/lab03/quast/case_quast_summary.csv</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Il riepilogo si apre anche nel foglio elettronico. Nelle righe trovi gli isolati, nelle colonne le metriche. Il file è un CSV: le virgole separano le colonne e la prima riga ne contiene i nomi. Per rivedere la sintassi dello strumento, usa <code>man lab03-case</code>.</p>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="ex">quast.py</span> <span class="at">-o</span> results/lab03/quast materials/lab03/caso_ristorante/genomes/<span class="pp">*</span>.fasta.gz</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="ex">mlst</span> <span class="dt">\</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">-i</span> materials/lab03/caso_ristorante/genomes <span class="dt">\</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">-o</span> results/lab03/mlst</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> results/lab03/quast/case_quast_summary.csv</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Il riepilogo si apre anche nel foglio elettronico. Nelle righe trovi gli isolati, nelle colonne le metriche. Il file è un CSV: le virgole separano le colonne e la prima riga ne contiene i nomi. Per rivedere le sintassi, usa <code>man quast.py</code> e <code>man mlst</code>.</p>
 <p>Tutti e dieci gli assembly del fascicolo hanno un contig. Non possiamo quindi usarli per scegliere un “assembly frammentato”. Possiamo invece leggere le lunghezze e capire che cosa misurano.</p>
 <p>Trova P01 ed E03:</p>
 <table class="caption-top table">
@@ -574,16 +576,16 @@ Terminale Linux · cartella principale del corso
 <div class="mission-body">
 <h3 id="che-cosa-conta-uno-snp" class="anchored">Che cosa conta uno SNP?</h3>
 <p>Un <strong>SNP</strong> è una differenza in una singola posizione di una sequenza allineata. Per confrontare isolati dobbiamo stabilire quali posizioni siano omologhe e abbastanza affidabili da poter essere confrontate.</p>
-<p>Il comando <code>snp</code> prepara la matrice di distanze <strong>core-SNP</strong> del pannello. Il “core confrontato” è l’insieme di posizioni utilizzabili nei genomi inclusi, dopo i filtri dell’analisi. La distanza conta le differenze in quell’insieme. Se cambia l’insieme dei campioni, il riferimento o il filtraggio, può cambiare anche la distanza riportata.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="ex">lab03-case</span> snp <span class="dt">\</span></span>
+<p>Il comando <code>snp-finder</code> confronta il pannello e produce la matrice di distanze <strong>core-SNP</strong>. Il “core confrontato” è l’insieme di posizioni utilizzabili nei genomi inclusi, dopo i filtri dell’analisi. La distanza conta le differenze in quell’insieme. Se cambia l’insieme dei campioni, il riferimento o il filtraggio, può cambiare anche la distanza riportata.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="ex">snp-finder</span> <span class="dt">\</span></span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">-i</span> materials/lab03/caso_ristorante/genomes <span class="dt">\</span></span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">-o</span> results/lab03/snp</span>
 <span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span> <span class="at">-n</span> 4 results/lab03/snp/case_snp_distances.csv</span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="ex">lab03-case</span> tree <span class="dt">\</span></span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">-i</span> results/lab03/snp <span class="dt">\</span></span>
+<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="ex">phylo-finder</span> <span class="dt">\</span></span>
+<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">-i</span> results/lab03/snp/case_snp_distances.csv <span class="dt">\</span></span>
 <span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">-o</span> results/lab03/tree</span>
 <span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> results/lab03/tree</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Il primo file è la matrice che userai in R. Il secondo comando prepara i due alberi Newick da visualizzare nella missione 5. <strong>0 core-SNP significa zero differenze nelle posizioni confrontate</strong>; non certifica che due genomi completi siano identici in ogni base o nel repertorio di geni.</p>
+<p>Il primo comando scrive la matrice che userai in R. Il secondo salva i due alberi Newick da visualizzare nella missione 5. Consulta <code>man snp-finder</code> e <code>man phylo-finder</code> per rivedere input e output. <strong>0 core-SNP significa zero differenze nelle posizioni confrontate</strong>; non certifica che due genomi completi siano identici in ogni base o nel repertorio di geni.</p>
 <h3 id="aprire-la-matrice-in-rstudio" class="anchored">Aprire la matrice in RStudio</h3>
 <p>Apri <code>Microbiologia_Molecolare.Rproj</code> dalla cartella principale. Poi apri lo script <code>materials/lab03/analisi_guidata.R</code> e usa File → Save As per salvarne una copia in <code>results/lab03/analisi_guidata.R</code>. Come nella lezione 2, usa <strong>Ctrl+Invio</strong> per eseguire una riga per volta. In questa missione puoi iniziare dalla sezione 4 dello script.</p>
 <p class="work-location">
