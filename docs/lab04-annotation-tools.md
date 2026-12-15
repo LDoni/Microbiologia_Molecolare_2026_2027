@@ -24,7 +24,7 @@ defense-scan -i materials/lab04/genomes/bacteria/B02.fasta -o results/lab04/solo
 cat results/lab04/solo_B02/defense_systems.tsv
 ```
 
-Il lancio ordinario mostra quattro fasi e dura circa 12 secondi. `--help` e `--version` rispondono subito. La variabile `CLASSROOM_REPLAY_DURATION` permette di cambiare l'attesa; i test usano il valore `0`. Non sono necessarie installazioni aggiuntive, database o connessioni di rete.
+Il lancio ordinario mostra quattro fasi e dura circa 210 secondi con activate.sh. `--help` e `--version` rispondono subito. La variabile `CLASSROOM_REPLAY_DURATION` permette di cambiare l'attesa; i test usano il valore `0`. Non sono necessarie installazioni aggiuntive, database o connessioni di rete.
 
 ## File prodotti
 

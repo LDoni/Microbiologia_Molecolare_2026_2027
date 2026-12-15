@@ -99,7 +99,7 @@ ul.task-list li input[type="checkbox"] {
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-lezioni-pratiche" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Lezioni pratiche</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-lezioni-pratiche">
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-lezioni-pratiche">    
         <li>
     <a class="dropdown-item" href="./lab-01-fastq-asv.html">
  <span class="dropdown-text">LAB 01 · Linux e AmpWrap</span></a>
@@ -119,14 +119,14 @@ ul.task-list li input[type="checkbox"] {
     </ul>
   </li>
   <li class="nav-item">
-    <a class="nav-link" href="./programma.html">
+    <a class="nav-link" href="./programma.html"> 
 <span class="menu-text">Programma e avvio</span></a>
-  </li>
+  </li>  
   <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-schede-rapide" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Schede rapide</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-schede-rapide">
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-schede-rapide">    
         <li>
     <a class="dropdown-item" href="./bash.html">
  <span class="dropdown-text">Linux</span></a>
@@ -134,15 +134,15 @@ ul.task-list li input[type="checkbox"] {
         <li>
     <a class="dropdown-item" href="./intro-r.html">
  <span class="dropdown-text">R e RStudio</span></a>
-  </li>
+  </li>  
         <li>
     <a class="dropdown-item" href="./ampwrap.html">
  <span class="dropdown-text">AmpWrap e file di output</span></a>
-  </li>
+  </li>  
         <li>
     <a class="dropdown-item" href="./biostatistica.html">
  <span class="dropdown-text">Interpretare le analisi in R</span></a>
-  </li>
+  </li>  
     </ul>
   </li>
 </ul>
@@ -235,7 +235,7 @@ Conteggi della tabella iniziale. Il controllo negativo sa16 ha 43 reads e il pos
 <li>Rimuove le ASV rimaste a conteggio totale zero.</li>
 </ol>
 <p>Il risultato contiene <strong>15 campioni e 1.219 ASV</strong>. Cambiare l’ordine o le soglie può cambiare il risultato; per confrontare due analisi occorre conoscere queste scelte.</p>
-<p>La ricchezza e Shannon sono calcolati sui <strong>conteggi filtrati</strong>. Le abbondanze relative usate per composizione e Bray-Curtis si ottengono dividendo per il totale di ciascun campione. Nel percorso corrente non calcoliamo la ricchezza su conteggi CSS arrotondati.</p>
+<p>La figura e la tabella storica di ricchezza e Shannon usano queste 1.219 ASV. In LAB02, per ricchezza e rarefazione conserviamo invece anche le ASV rare (1.222 ASV ambientali). Per esempio, sa1 passa da 404 a 406 ASV osservate. Le abbondanze relative usate per composizione e Bray-Curtis si ottengono dividendo per il totale di ciascun campione. Nel percorso corrente non calcoliamo la ricchezza su conteggi CSS arrotondati.</p>
 </section>
 <section id="diversità-alfa-e-composizione" class="level2">
 <h2 class="anchored" data-anchor-id="diversità-alfa-e-composizione">Diversità alfa e composizione</h2>
@@ -293,7 +293,7 @@ Coordinate archiviate in <code>pcoa_bray_coordinates.csv</code>. Il calcolo usa 
 </section>
 <section id="permanova-e-dispersione" class="level2">
 <h2 class="anchored" data-anchor-id="permanova-e-dispersione">PERMANOVA e dispersione</h2>
-<p>Nel modello della lezione il predittore è <code>Zone</code> e la risposta è la matrice di distanze. Con 999 permutazioni e seed 42, il report conservato riporta:</p>
+<p>Nel modello supplementare del report storico il predittore è <code>Zone</code> e la risposta è la matrice di distanze. Con 999 permutazioni e seed 42, il report conservato riporta:</p>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -317,13 +317,14 @@ Coordinate archiviate in <code>pcoa_bray_coordinates.csv</code>. Il calcolo usa 
 </tbody>
 </table>
 <p>R² descrive la frazione di variazione delle distanze associata al raggruppamento nel modello; non è una percentuale di organismi. Il p-value non misura la grandezza dell’effetto né la probabilità che l’ipotesi nulla sia vera.</p>
+<p>La PCoA archiviata usa la correzione di Cailliez (cmdscale con add = TRUE). Le coordinate possono quindi differire da quelle ottenute con ordinate in LAB02 anche a parità di distanze Bray-Curtis.</p>
 <p>La dispersione riguarda la variabilità entro i gruppi. Un risultato non significativo per questo test non prova che le dispersioni siano uguali, soprattutto con pochi campioni. La PERMANOVA può risentire sia delle differenze di posizione sia delle differenze di dispersione: i due risultati vanno letti insieme.</p>
 <p><strong>Una conclusione proporzionata ai dati:</strong> la composizione è associata alla zona nel dataset analizzato. La zona coincide però con una porzione del viaggio; posizione, tempo e condizioni ambientali possono covariare. Le permutazioni libere usate nell’esercizio presuppongono una scambiabilità che un transetto con dipendenza spaziale o temporale può non soddisfare. Il confronto è esplorativo: non identifica una causa geografica.</p>
 </section>
 <section id="approfondimenti-facoltativi" class="level2">
 <h2 class="anchored" data-anchor-id="approfondimenti-facoltativi">Approfondimenti facoltativi</h2>
 <p><strong>Rarefazione.</strong> Una curva di rarefazione mostra come cresce il numero di ASV rilevate campionando un numero crescente di reads dalla libreria. La sua forma aiuta a discutere la copertura; un plateau non dimostra che tutte le sequenze biologicamente presenti siano state osservate. La rarefazione non fa parte dei comandi obbligatori della lezione.</p>
-<p><strong>RDA.</strong> Un’analisi vincolata richiede una domanda, variabili esplicative appropriate e trasformazioni coerenti con il dato. La ricchezza calcolata dalla stessa matrice delle comunità non è una misura ambientale indipendente: usarla come predittore richiede una motivazione diversa dal testare un effetto esterno. Per questo la lezione obbligatoria si chiude con PCoA, PERMANOVA e dispersione, senza aggiungere un modello RDA automatico.</p>
+<p><strong>RDA.</strong> Un’analisi vincolata richiede una domanda, variabili esplicative appropriate e trasformazioni coerenti con il dato. La ricchezza calcolata dalla stessa matrice delle comunità non è una misura ambientale indipendente: usarla come predittore richiede una motivazione diversa dal testare un effetto esterno. La RDA di approfondimento in LAB02 usa la trasformazione di Hellinger e descrive associazioni con longitudine e ricchezza. La posizione lungo una sola rotta può variare insieme alla data di raccolta.</p>
 <p><strong>Disegno di campionamento.</strong> Prima di un’analisi conclusiva occorrerebbe verificare i metadati, la dipendenza tra osservazioni e se eventuali permutazioni vincolate sono giustificate dal disegno. La scelta non si ricava soltanto da un p-value.</p>
 </section>
 <section id="provenienza-e-documentazione" class="level2">

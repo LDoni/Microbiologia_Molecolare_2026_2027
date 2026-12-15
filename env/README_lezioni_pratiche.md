@@ -1,6 +1,6 @@
 # Preparazione delle postazioni per le quattro lezioni
 
-Questa preparazione si svolge **prima** delle lezioni. Ogni studente deve avere una copia locale scrivibile del progetto. I 150 minuti non includono installazioni o download.
+Questa preparazione si svolge **prima** delle lezioni. Ogni studente deve avere una copia locale scrivibile del progetto. I tempi delle lezioni non includono installazioni o download.
 
 ## 1. Ambiente e software di sistema
 
@@ -55,7 +55,7 @@ Esegui questi controlli nello stesso ambiente che useranno gli studenti:
 ~~~bash
 python scripts/check_classroom_revision.py
 python scripts/test_lab04_annotation.py
-Rscript materials/lab02/verifica_lab02.R
+Rscript scripts/lab02/verifica_lab02.R
 Rscript materials/lab04/verifica_lab04.R
 ~~~
 

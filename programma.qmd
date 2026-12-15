@@ -14,6 +14,8 @@ Il percorso pratico comprende **quattro incontri**, all'interno del corso di 24 
 | [3. Epidemiologia genomica: un'indagine microbiologica](lab-03-interactive-investigation.qmd) | Terminale, report di assembly, R e figure | Quali isolati sono più compatibili con il gruppo clinico? | Tabella di confronti e rapporto motivato |
 | [4. Alla ricerca di un batteriofago](lab-04-virtual-experiment.qmd) | Screening in R, piastre e annotazioni genomiche | Il candidato scelto dà lo stesso esito su tutti gli isolati? | Elenco dei candidati, referti, grafici e scheda del caso |
 
+Per LAB02, LAB03 e LAB04 prevedi poco più di due ore per incontro, compresa una breve pausa. Gli approfondimenti si possono riprendere a fine lezione.
+
 ## Prima della lezione
 
 Sui PC sono già presenti la cartella del corso, l'ambiente <code>micromol-aula</code> e RStudio. I dataset e i programmi necessari sono disponibili localmente.

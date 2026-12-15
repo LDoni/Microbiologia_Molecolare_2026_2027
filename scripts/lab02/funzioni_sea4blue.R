@@ -2,6 +2,17 @@
 # source() carica le definizioni; non avvia l'intera lezione.
 # Input/output e filtri corrispondono a scripts/lab02/analyze_lab02.R.
 
+# Per la ricchezza conserviamo anche le ASV osservate una sola volta.
+conteggi_ambientali <- function(ps) {
+  ambientali <- phyloseq::subset_samples(ps, !is.na(Zone))
+  ambientali <- phyloseq::subset_taxa(
+    ambientali, (is.na(Family) | Family != "Mitochondria") &
+      (is.na(Order) | Order != "Chloroplast")
+  )
+  phyloseq::prune_taxa(phyloseq::taxa_sums(ambientali) > 0, ambientali)
+}
+
+# Pannello di confronto: stesso ordine dei filtri dei report archiviati.
 filtra_sea4blue <- function(ps) {
   ps_clean <- phyloseq::subset_taxa(
     ps,

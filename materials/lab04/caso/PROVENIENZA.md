@@ -69,3 +69,7 @@ di riferimento; il controllo senza fago su B01 non presenta placche.
 Il precedente pannello PhageHostLearn e il caso PA14 della letteratura restano
 nei materiali originali della repository. Non sono stati rietichettati come
 PA/PB/PC o B01-B05 e non sono usati come prova di questo caso costruito.
+
+## Screening e composizione funzionale
+
+Le 3.000 righe di `materials/lab04/phage_screening.csv` sono sintetiche. B01 è il contesto dello screening nel fascicolo. Il CSV riporta un esito qualitativo assegnato, senza protocollo o soglia. PH0572, PH1843 e PH2761 corrispondono rispettivamente a PA, PB e PC. La consegna salva un CSV locale. I profili illustrativi X, Y e Z (90, 90 e 70 CDS) sono indipendenti dai tre candidati.

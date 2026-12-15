@@ -35,7 +35,7 @@ file.exists("data-curation/lab02/sequencing_depth.csv")
 
 L'ultima risposta deve essere `TRUE`. Se non lo è, verifica di avere aperto `Microbiologia_Molecolare.Rproj` nella cartella principale. Il file storico `materials/Sea4Blue/Sea4Blue.Rproj` parte invece dalla sottocartella: non è il progetto usato dal percorso corrente.
 
-Per uno script nuovo scegli **File → New File → R Script** e salvalo in `results/lab02/`. Per aprire la traccia scegli **File → Open File → materials/lab02/lezione02.R**, poi **Save As** per conservarne una copia nei risultati.
+Per uno script nuovo scegli **File → New File → R Script** e salvalo in `results/lab02/`. Per aprire la traccia scegli **File → Open File → materials/lab02/tutorial_completo.R**, poi **Save As** per conservarne una copia nei risultati.
 
 ## Leggere il codice
 
@@ -174,10 +174,10 @@ Mentre il dispositivo PDF è aperto il grafico va nel file; dopo `dev.off()` R t
 | `readRDS("percorso.rds")` | Ricostruisce un oggetto R salvato |
 | `write.csv(tabella, "results/lab02/tabella.csv", row.names = FALSE)` | Scrive una tabella senza aggiungere una colonna di nomi delle righe |
 | `library(phyloseq)` | Carica le funzioni di un pacchetto già installato |
-| `source("materials/lab02/funzioni_sea4blue.R")` | Esegue il file indicato; in questo caso definisce le funzioni del corso |
+| `source("scripts/lab02/funzioni_sea4blue.R")` | Esegue il file indicato; in questo caso definisce le funzioni del corso |
 | `?mean` | Apre l'aiuto della funzione |
 
-`source()` può eseguire un intero script. Nel corso lo usiamo per caricare il file delle **funzioni di supporto**; la traccia `lezione02.R` va invece eseguita una sezione per volta per poter osservare i risultati.
+`source()` può eseguire un intero script. Nel corso lo usiamo per caricare il file delle **funzioni di supporto**; la traccia `tutorial_completo.R` va invece eseguita una sezione per volta per poter osservare i risultati.
 
 Non installare pacchetti durante la lezione: sono già nell'ambiente predisposto. Se `library()` non trova un pacchetto, controlla che RStudio usi l'R dell'ambiente del corso.
 

@@ -134,7 +134,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-lezioni-pratiche" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Lezioni pratiche</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-lezioni-pratiche">
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-lezioni-pratiche">    
         <li>
     <a class="dropdown-item" href="./lab-01-fastq-asv.html">
  <span class="dropdown-text">LAB 01 · Linux e AmpWrap</span></a>
@@ -154,30 +154,30 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     </ul>
   </li>
   <li class="nav-item">
-    <a class="nav-link" href="./programma.html">
+    <a class="nav-link" href="./programma.html"> 
 <span class="menu-text">Programma e avvio</span></a>
   </li>  
   <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-schede-rapide" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Schede rapide</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-schede-rapide">
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-schede-rapide">    
         <li>
     <a class="dropdown-item" href="./bash.html">
  <span class="dropdown-text">Linux</span></a>
-  </li>
+  </li>  
         <li>
     <a class="dropdown-item" href="./intro-r.html">
  <span class="dropdown-text">R e RStudio</span></a>
-  </li>
+  </li>  
         <li>
     <a class="dropdown-item" href="./ampwrap.html">
  <span class="dropdown-text">AmpWrap e file di output</span></a>
-  </li>
+  </li>  
         <li>
     <a class="dropdown-item" href="./biostatistica.html">
  <span class="dropdown-text">Interpretare le analisi in R</span></a>
-  </li>
+  </li>  
     </ul>
   </li>
 </ul>
@@ -253,7 +253,7 @@ Lo script è il lavoro che salvi; gli oggetti in memoria si ricostruiscono esegu
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">list.files</span>()</span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">file.exists</span>(<span class="st">"data-curation/lab02/sequencing_depth.csv"</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p>L’ultima risposta deve essere <code>TRUE</code>. Se non lo è, verifica di avere aperto <code>Microbiologia_Molecolare.Rproj</code> nella cartella principale. Il file storico <code>materials/Sea4Blue/Sea4Blue.Rproj</code> parte invece dalla sottocartella: non è il progetto usato dal percorso corrente.</p>
-<p>Per uno script nuovo scegli <strong>File → New File → R Script</strong> e salvalo in <code>results/lab02/</code>. Per aprire la traccia scegli <strong>File → Open File → materials/lab02/lezione02.R</strong>, poi <strong>Save As</strong> per conservarne una copia nei risultati.</p>
+<p>Per uno script nuovo scegli <strong>File → New File → R Script</strong> e salvalo in <code>results/lab02/</code>. Per aprire la traccia scegli <strong>File → Open File → materials/lab02/tutorial_completo.R</strong>, poi <strong>Save As</strong> per conservarne una copia nei risultati.</p>
 </section>
 <section id="leggere-il-codice" class="level2">
 <h2 class="anchored" data-anchor-id="leggere-il-codice">Leggere il codice</h2>
@@ -433,7 +433,7 @@ Soluzione
 <td>Carica le funzioni di un pacchetto già installato</td>
 </tr>
 <tr class="odd">
-<td><code>source("materials/lab02/funzioni_sea4blue.R")</code></td>
+<td><code>source("scripts/lab02/funzioni_sea4blue.R")</code></td>
 <td>Esegue il file indicato; in questo caso definisce le funzioni del corso</td>
 </tr>
 <tr class="even">
@@ -442,7 +442,7 @@ Soluzione
 </tr>
 </tbody>
 </table>
-<p><code>source()</code> può eseguire un intero script. Nel corso lo usiamo per caricare il file delle <strong>funzioni di supporto</strong>; la traccia <code>lezione02.R</code> va invece eseguita una sezione per volta per poter osservare i risultati.</p>
+<p><code>source()</code> può eseguire un intero script. Nel corso lo usiamo per caricare il file delle <strong>funzioni di supporto</strong>; la traccia <code>tutorial_completo.R</code> va invece eseguita una sezione per volta per poter osservare i risultati.</p>
 <p>Non installare pacchetti durante la lezione: sono già nell’ambiente predisposto. Se <code>library()</code> non trova un pacchetto, controlla che RStudio usi l’R dell’ambiente del corso.</p>
 </section>
 <section id="risolvere-gli-errori-più-comuni" class="level2">

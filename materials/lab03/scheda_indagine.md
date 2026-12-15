@@ -3,7 +3,7 @@
 ## Prima dei risultati genomici
 
 1. Quali campioni appartengono ai pazienti? Quali sono alimenti, superfici e confronti d'archivio?
-2. Scrivi due ipotesi e, per ciascuna, un'osservazione che permetterebbe di verificarla.
+2. Quale informazione manca nel registro per collegare i prelievi ai pasti?
 
 ## Workflow e controllo dei risultati
 
@@ -11,7 +11,7 @@
 - File da dare a QUAST:
 - Lunghezze dei tre contig dell'esempio:
 - Lunghezza totale, N50 e L50:
-- N50 di E03 nello scenario di frammentazione simulata:
+- Approfondimento – N50 di E03:
 - Una proprietà che N50 non misura:
 - Numero di specie riportate e numero di isolati con ST assegnato:
 
@@ -35,4 +35,4 @@ Una proprietà non confrontabile direttamente tra i due alberi:
 - Campione candidato:
 - Due distanze dalla matrice:
 - Informazione sui pasti:
-- Un dato ancora necessario per verificare la pista:
+- Un limite della conclusione e un dato ancora necessario per verificare la pista:

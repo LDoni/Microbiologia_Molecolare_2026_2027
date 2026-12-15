@@ -16,7 +16,7 @@ COMMANDS = {
  "quast.py": ("Quality assessment of genome assemblies.", None, "-o", None),
  "mlst": ("Multilocus sequence typing from a genome panel.", None, "-o", None),
  "snp-finder": ("Pairwise core-SNP comparison of a genome panel.", None, "-o", None),
- "phylo-finder": ("Phylogenetic analysis from a core-SNP distance matrix.", None, "-o", None),
+ "phylo-finder": ("Verify the case matrix and retrieve prepared Newick trees.", None, "-o", None),
 }
 
 VERSIONS = {"gtdbtk": "classroom-1.0", "iqtree2": "2.2.2", "run_gubbins.py": "3.3.5", "abricate": "1.0.1",
@@ -27,7 +27,7 @@ EPILOGS = {
     "quast.py": "For a panel, report simulated fragmentation for the lesson. The report is written as case_quast_summary.csv.",
     "mlst": "Writes case_mlst_summary.csv with sample ID, sequence type and allele calls.",
     "snp-finder": "Writes the square case_snp_distances.csv matrix; rows and columns use the genome IDs.",
-    "phylo-finder": "Writes case_tree_original.nwk and case_tree_filtered.nwk from the supplied core-SNP matrix.",
+    "phylo-finder": "Returns prepared case_tree_original.nwk and case_tree_filtered.nwk after checking the matrix checksum.",
 }
 
 def parser(name: str) -> argparse.ArgumentParser:

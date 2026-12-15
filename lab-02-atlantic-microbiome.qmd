@@ -24,7 +24,7 @@ header-includes: |
 
 In due campioni di acqua marina troviamo gli stessi tre generi batterici. Nel primo, quasi tutte le reads appartengono a un solo genere. Nel secondo sono distribuite in parti uguali. Quanto si assomigliano le due comunità?
 
-Nella prima lezione hai visto come AmpWrap produce una tabella di conteggi e una tabella tassonomica. Per confrontare le comunità lungo il transetto atlantico collegheremo queste informazioni al luogo e alla data di ogni prelievo.
+Nel progetto **SEA4BLUE** sono stati raccolti campioni d’acqua lungo un [transetto dalla Florida alle Azzorre](#mappa-del-transetto). Come cambiano la composizione e la diversità delle comunità microbiche lungo il percorso? Useremo lo stesso tipo di tabelle visto con AmpWrap nella lezione 1 e collegheremo ogni campione al luogo e alla data del prelievo.
 
 | Dati | Contenuto |
 |---|---|
@@ -33,8 +33,6 @@ Nella prima lezione hai visto come AmpWrap produce una tabella di conteggi e una
 | Metadati | Informazioni sui campioni, come luogo e data di campionamento |
 
 Il pacchetto R **phyloseq** permette di riunire queste tabelle in un unico oggetto, utilizzando gli identificativi delle ASV e dei campioni.
-
-In questa lezione impareremo a utilizzare R e RStudio. Analizzeremo poi il dataset SEA4BLUE per studiare come la composizione e la diversità delle comunità microbiche variano lungo un transetto nell'Atlantico settentrionale.
 
 I dati sono già nella cartella del corso.
 
@@ -69,7 +67,7 @@ bash scripts/start-rstudio.sh
 
 Il secondo comando apre RStudio con l'ambiente R predisposto per il corso. La cartella principale del corso viene impostata come cartella di lavoro (*working directory*).
 
-![Interfaccia di RStudio. Fonte: AstroBioMike.](figures/lab02/binder-R-labeled.png){width=100% fig-align="center"}
+![Interfaccia di RStudio. Fonte: AstroBioMike.](figures/lab02/binder-R-labeled.png){fig-alt="Interfaccia di RStudio con editor, console, ambiente e pannello dei file" width=100% fig-align="center"}
 
 | Pannello | Funzione |
 |---|---|
@@ -89,7 +87,7 @@ getwd()
 
 Il primo comando restituisce `5`. Il secondo mostra il percorso della cartella di lavoro. Il simbolo `>` nella Console indica che R è pronto a ricevere un comando. Non copiarlo. Il prefisso `[1]` indica la posizione del primo elemento visualizzato.
 
-### 1B. Creazione di uno script R
+### 1B. Aprire e salvare lo script R {#b.-creazione-di-uno-script-r}
 
 Uno **script** è un file di testo che contiene il codice R. Salvarlo permette di eseguire nuovamente le stesse analisi.
 
@@ -99,9 +97,9 @@ Crea la cartella in cui salverai lo script:
 dir.create("results/lab02", recursive = TRUE, showWarnings = FALSE)
 ```
 
-In RStudio seleziona **File → New File → R Script**, poi **File → Save As**. Salva il file con il nome `lezione02.R` nella cartella `results/lab02/`.
+In RStudio scegli **File → Open File** e apri `materials/lab02/tutorial_completo.R`. Con **File → Save As** salva una copia in `results/lab02/tutorial_completo.R`.
 
-Per ritrovare tutto il codice della pagina, apri anche `materials/lab02/tutorial_completo.R`. Esegui un blocco alla volta con **Ctrl+Invio**. Prima di SEA4BLUE salva il lavoro e riavvia R con **Session → Restart R**.
+Usa questa copia per tutta la lezione. Scrivi gli esempi introduttivi sopra la sezione 1A. Quando arrivi all’importazione della tabella, passa alle sezioni 1A–1D.
 
 Da questo momento scrivi il codice nello script. Per eseguire una riga, posiziona il cursore su di essa e premi <kbd>Ctrl</kbd> + <kbd>Invio</kbd>. Per eseguire più righe, selezionale prima. Salva lo script con <kbd>Ctrl</kbd> + <kbd>S</kbd>.
 
@@ -367,7 +365,7 @@ Il campione sa6 ha il conteggio più alto (53.093).
 </div>
 ```
 
-Salva lo script e aprine uno nuovo per l'analisi SEA4BLUE. Salvalo come `results/lab02/sea4blue.R`. Puoi consultare la [scheda R e RStudio](intro-r.html) per rivedere i comandi.
+Salva con **Ctrl+S** e mantieni aperta la copia di `tutorial_completo.R`. Puoi consultare la [scheda R e RStudio](intro-r.qmd) per rivedere i comandi.
 
 ```{=html}
 </div>

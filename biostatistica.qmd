@@ -46,7 +46,7 @@ La funzione `filtra_sea4blue()` applica le stesse scelte documentate in `scripts
 
 Il risultato contiene **15 campioni e 1.219 ASV**. Cambiare l'ordine o le soglie può cambiare il risultato; per confrontare due analisi occorre conoscere queste scelte.
 
-La ricchezza e Shannon sono calcolati sui **conteggi filtrati**. Le abbondanze relative usate per composizione e Bray-Curtis si ottengono dividendo per il totale di ciascun campione. Nel percorso corrente non calcoliamo la ricchezza su conteggi CSS arrotondati.
+La figura e la tabella storica di ricchezza e Shannon usano queste 1.219 ASV. In LAB02, per ricchezza e rarefazione conserviamo invece anche le ASV rare (1.222 ASV ambientali). Per esempio, sa1 passa da 404 a 406 ASV osservate. Le abbondanze relative usate per composizione e Bray-Curtis si ottengono dividendo per il totale di ciascun campione. Nel percorso corrente non calcoliamo la ricchezza su conteggi CSS arrotondati.
 
 ## Diversità alfa e composizione
 
@@ -86,7 +86,7 @@ Riflettere un asse può cambiare il lato su cui compare un gruppo senza cambiare
 
 ## PERMANOVA e dispersione
 
-Nel modello della lezione il predittore è `Zone` e la risposta è la matrice di distanze. Con 999 permutazioni e seed 42, il report conservato riporta:
+Nel modello supplementare del report storico il predittore è `Zone` e la risposta è la matrice di distanze. Con 999 permutazioni e seed 42, il report conservato riporta:
 
 | Risultato | Valore |
 |---|---:|
@@ -96,6 +96,8 @@ Nel modello della lezione il predittore è `Zone` e la risposta è la matrice di
 
 R² descrive la frazione di variazione delle distanze associata al raggruppamento nel modello; non è una percentuale di organismi. Il p-value non misura la grandezza dell'effetto né la probabilità che l'ipotesi nulla sia vera.
 
+La PCoA archiviata usa la correzione di Cailliez (cmdscale con add = TRUE). Le coordinate possono quindi differire da quelle ottenute con ordinate in LAB02 anche a parità di distanze Bray-Curtis.
+
 La dispersione riguarda la variabilità entro i gruppi. Un risultato non significativo per questo test non prova che le dispersioni siano uguali, soprattutto con pochi campioni. La PERMANOVA può risentire sia delle differenze di posizione sia delle differenze di dispersione: i due risultati vanno letti insieme.
 
 **Una conclusione proporzionata ai dati:** la composizione è associata alla zona nel dataset analizzato. La zona coincide però con una porzione del viaggio; posizione, tempo e condizioni ambientali possono covariare. Le permutazioni libere usate nell'esercizio presuppongono una scambiabilità che un transetto con dipendenza spaziale o temporale può non soddisfare. Il confronto è esplorativo: non identifica una causa geografica.
@@ -104,7 +106,7 @@ La dispersione riguarda la variabilità entro i gruppi. Un risultato non signifi
 
 **Rarefazione.** Una curva di rarefazione mostra come cresce il numero di ASV rilevate campionando un numero crescente di reads dalla libreria. La sua forma aiuta a discutere la copertura; un plateau non dimostra che tutte le sequenze biologicamente presenti siano state osservate. La rarefazione non fa parte dei comandi obbligatori della lezione.
 
-**RDA.** Un'analisi vincolata richiede una domanda, variabili esplicative appropriate e trasformazioni coerenti con il dato. La ricchezza calcolata dalla stessa matrice delle comunità non è una misura ambientale indipendente: usarla come predittore richiede una motivazione diversa dal testare un effetto esterno. Per questo la lezione obbligatoria si chiude con PCoA, PERMANOVA e dispersione, senza aggiungere un modello RDA automatico.
+**RDA.** Un'analisi vincolata richiede una domanda, variabili esplicative appropriate e trasformazioni coerenti con il dato. La ricchezza calcolata dalla stessa matrice delle comunità non è una misura ambientale indipendente: usarla come predittore richiede una motivazione diversa dal testare un effetto esterno. La RDA di approfondimento in LAB02 usa la trasformazione di Hellinger e descrive associazioni con longitudine e ricchezza. La posizione lungo una sola rotta può variare insieme alla data di raccolta.
 
 **Disegno di campionamento.** Prima di un'analisi conclusiva occorrerebbe verificare i metadati, la dipendenza tra osservazioni e se eventuali permutazioni vincolate sono giustificate dal disegno. La scelta non si ricava soltanto da un p-value.
 

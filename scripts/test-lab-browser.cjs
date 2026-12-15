@@ -1,6 +1,7 @@
 // Browser checks for the Italian classroom edition.
 // Serve the rendered site first, then run:
 //   NODE_PATH=/path/to/node_modules node scripts/test-lab-browser.cjs
+//   COURSE_LABS=02,03,04  (default: all four lessons)
 // Optional:
 //   COURSE_TEST_URL=https://host/course/
 //   CHROMIUM_EXECUTABLE_PATH=/absolute/path/to/chromium
@@ -13,11 +14,12 @@ const base = new URL(
   (process.env.COURSE_TEST_URL || 'http://127.0.0.1:8765').replace(/\/+$/, '') + '/'
 );
 const lessons = [
-  { id: '01', cards: 4, file: 'lab-01-fastq-asv.html' },
+  { id: '01', cards: 5, file: 'lab-01-fastq-asv.html' },
   { id: '02', cards: 2, file: 'lab-02-atlantic-microbiome.html' },
-  { id: '03', cards: 6, file: 'lab-03-interactive-investigation.html' },
-  { id: '04', cards: 5, file: 'lab-04-virtual-experiment.html' },
-];
+  { id: '03', cards: 7, file: 'lab-03-interactive-investigation.html' },
+  { id: '04', cards: 6, file: 'lab-04-virtual-experiment.html' },
+].filter(lab => !process.env.COURSE_LABS || process.env.COURSE_LABS.split(',').includes(lab.id));
+assert.ok(lessons.length, "COURSE_LABS must select at least one lab");
 const resourceCache = new Map();
 
 function urlFor(file) {
@@ -360,7 +362,7 @@ async function checkMobile(page, host) {
     if (!await first.evaluate(node => node.open)) await first.locator(':scope > summary').click();
     assert.ok(await first.locator('.mission-body').isVisible(), 'Lesson is readable without JavaScript');
     await staticContext.close();
-    console.log('All four Italian labs passed. English pages, R execution and scientific pipelines are outside this test.');
+    console.log('All selected Italian labs passed. English pages, R execution and scientific pipelines are outside this test.');
   } finally {
     await browser.close();
   }

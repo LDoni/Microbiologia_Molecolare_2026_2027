@@ -19,10 +19,13 @@ zone_colors <- c(ANW = "#4280fc", ANC = "#ffb452", ANE = "#f7170a")
 getwd()
 list.files()
 
-ps <- readRDS("phyloseq.rds")
+file_ps <- "materials/Sea4Blue/phyloseq.rds"
+ps <- readRDS(if (file.exists(file_ps)) file_ps else "phyloseq.rds")
 ps
 
-head(t(otu_table(ps))[, 1:6])
+tab <- as(otu_table(ps), "matrix")
+if (taxa_are_rows(ps)) tab <- t(tab)
+head(tab[, 1:6])
 head(as.data.frame(tax_table(ps)))
 as.data.frame(sample_data(ps))
 
@@ -74,6 +77,9 @@ ggplot() +
 # 3. Curva di rarefazione -------------------------------------------------
 
 ps_bio <- subset_samples(ps, !is.na(Zone))
+ps_bio <- subset_taxa(ps_bio, (is.na(Family) | Family != "Mitochondria") &
+                         (is.na(Order) | Order != "Chloroplast"))
+ps_bio <- prune_taxa(taxa_sums(ps_bio) > 0, ps_bio)
 otu_bio <- as(otu_table(ps_bio), "matrix")
 if (taxa_are_rows(ps_bio)) otu_bio <- t(otu_bio)
 
@@ -117,7 +123,7 @@ stopifnot(all(sample_sums(ps_clean) > 0))
 
 # 5. Diversità alfa -------------------------------------------------------
 
-alpha <- estimate_richness(ps_clean, measures = c("Observed", "Shannon"))
+alpha <- estimate_richness(ps_bio, measures = c("Observed", "Shannon"))
 alpha$Sample <- rownames(alpha)
 
 metadata <- data.frame(sample_data(ps_clean))

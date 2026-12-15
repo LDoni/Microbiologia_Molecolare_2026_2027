@@ -23,7 +23,7 @@ div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
   width: 0.8em;
-  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
 /* CSS for syntax highlighting */
@@ -134,50 +134,50 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-lezioni-pratiche" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Lezioni pratiche</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-lezioni-pratiche">
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-lezioni-pratiche">    
         <li>
     <a class="dropdown-item" href="./lab-01-fastq-asv.html">
  <span class="dropdown-text">LAB 01 · Linux e AmpWrap</span></a>
-  </li>
+  </li>  
         <li>
     <a class="dropdown-item" href="./lab-02-atlantic-microbiome.html">
  <span class="dropdown-text">LAB 02 · R e SEA4BLUE</span></a>
-  </li>
+  </li>  
         <li>
     <a class="dropdown-item" href="./lab-03-interactive-investigation.html">
  <span class="dropdown-text">LAB 03 · Epidemiologia genomica: un’indagine microbiologica</span></a>
-  </li>
+  </li>  
         <li>
     <a class="dropdown-item" href="./lab-04-virtual-experiment.html">
  <span class="dropdown-text">LAB 04 · Alla ricerca di un batteriofago</span></a>
-  </li>
+  </li>  
     </ul>
   </li>
   <li class="nav-item">
-    <a class="nav-link" href="./programma.html">
+    <a class="nav-link" href="./programma.html"> 
 <span class="menu-text">Programma e avvio</span></a>
-  </li>
+  </li>  
   <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-schede-rapide" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Schede rapide</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-schede-rapide">
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-schede-rapide">    
         <li>
     <a class="dropdown-item" href="./bash.html">
  <span class="dropdown-text">Linux</span></a>
-  </li>
+  </li>  
         <li>
     <a class="dropdown-item" href="./intro-r.html">
  <span class="dropdown-text">R e RStudio</span></a>
-  </li>
+  </li>  
         <li>
     <a class="dropdown-item" href="./ampwrap.html">
  <span class="dropdown-text">AmpWrap e file di output</span></a>
-  </li>
+  </li>  
         <li>
     <a class="dropdown-item" href="./biostatistica.html">
  <span class="dropdown-text">Interpretare le analisi in R</span></a>
-  </li>
+  </li>  
     </ul>
   </li>
 </ul>
@@ -191,10 +191,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
 <!-- sidebar -->
-
+  
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-
+    
 <!-- main -->
 <main class="content column-page" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block"></header>
 
@@ -203,8 +203,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 <h1 id="lab03-epidemiologia-genomica-unindagine-microbiologica">LAB03 · Epidemiologia genomica: un’indagine microbiologica</h1>
 <p class="lesson-lead">
-Due persone si sono sentite male dopo aver mangiato nello stesso ristorante e si sono rivolte all’ospedale per disturbi gastrointestinali. I Carabinieri dei NAS hanno quindi ispezionato il ristorante e fatto prelevare campioni di alimenti e superfici. Il laboratorio ha isolato ceppi di <em>E. coli</em> sia dai campioni clinici sia da quelli del ristorante. Quali ceppi del ristorante sono più simili a quelli dei pazienti?
+Due persone si sono sentite male dopo aver mangiato nello stesso ristorante e si sono rivolte all’ospedale per disturbi gastrointestinali. I Carabinieri dei NAS hanno quindi ispezionato il ristorante e fatto prelevare campioni di alimenti e superfici. Il laboratorio ha isolato ceppi batterici sia dai campioni clinici sia da quelli del ristorante. Rispetto a un singolo marcatore del metabarcoding, il sequenziamento dell’intero genoma (WGS) permette di confrontare molte più posizioni. Quali ceppi del ristorante sono più simili a quelli dei pazienti? Il registro dei prelievi è coerente con questa somiglianza?
 </p>
+<p>FastQC, MultiQC e R lavorano sui file locali. Per gli altri passaggi userai i referti del fascicolo. <a href="#metodi-caso">Materiali e metodi</a></p>
 <h2 id="gli-strumenti-dellindagine" class="anchored">Gli strumenti dell’indagine</h2>
 <table class="caption-top table">
 <colgroup>
@@ -248,11 +249,11 @@ Due persone si sono sentite male dopo aver mangiato nello stesso ristorante e si
 </tr>
 <tr class="even">
 <td><code>snp-finder</code></td>
-<td>Confronta le posizioni del core genomico e produce la matrice delle distanze SNP tra gli isolati.</td>
+<td>Fornisce la matrice delle distanze core-SNP del pannello.</td>
 </tr>
 <tr class="odd">
 <td><code>phylo-finder</code></td>
-<td>Ricostruisce gli alberi filogenetici a partire dalla matrice core-SNP.</td>
+<td>Controlla la matrice in ingresso e restituisce i due alberi Newick predisposti per il fascicolo.</td>
 </tr>
 <tr class="even">
 <td>Matrice core-SNP</td>
@@ -465,6 +466,7 @@ Terminale Linux · cartella principale del corso
 <summary>3. Valutare gli assemblaggi con QUAST</summary>
 <div class="mission-body">
 <h3 id="valutare-lassemblaggio-w01-con-quast" class="anchored">Valutare l’assemblaggio W01 con QUAST</h3>
+Numero di contig e N50 descrivono la continuità, la lunghezza totale indica quante basi sono rappresentate. Pochi contig non garantiscono completezza, accuratezza o assenza di contaminazioni.
 <p class="work-location">
 Terminale Linux · cartella principale del corso
 </p>
@@ -528,12 +530,11 @@ Terminale Linux · cartella principale del corso
 <button type="button" data-check-answer="">Verifica</button><p data-quiz-feedback="" role="status"></p>
 </div>
 <h3 id="confrontare-gli-assemblaggi-del-fascicolo-con-quast" class="anchored">Confrontare gli assemblaggi del fascicolo con QUAST</h3>
-<p>Il fascicolo contiene dieci genomi completi in formato FASTA compresso (<code>.fasta.gz</code>). QUAST calcola le metriche per ciascun genoma e raccoglie i risultati in una tabella.</p>
+<p>Il fascicolo contiene dieci genomi in formato FASTA compresso (<code>.fasta.gz</code>). Apri il riepilogo delle metriche per isolato.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> materials/lab03/caso_ristorante/genomes</span>
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="ex">quast.py</span> <span class="at">-o</span> results/lab03/quast materials/lab03/caso_ristorante/genomes/<span class="pp">*</span>.fasta.gz</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> results/lab03/quast/case_quast_summary.csv</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Nel CSV, ogni riga corrisponde a un isolato e ogni colonna a una metrica. Il file si può aprire anche con un foglio elettronico. Per rivedere il comando, consulta <code>man quast.py</code>.</p>
-<p>Il report didattico simula diversi gradi di frammentazione. La colonna <code>simulated_lengths_bp</code> contiene le lunghezze dei contig in ordine decrescente, separate da punto e virgola. La somma resta uguale alla lunghezza originale. I file FASTA restano invariati.</p>
+<p>Nel CSV, ogni riga corrisponde a un isolato e ogni colonna a una metrica. Il file si può aprire anche con un foglio elettronico. Per rivedere il comando, consulta <code>man quast.py</code>. In <code>simulated_lengths_bp</code> trovi le lunghezze dei contig in ordine decrescente, separate da punto e virgola. Verifica che la somma coincida con la lunghezza totale.</p>
 <h3 id="confrontare-gli-n50-in-rstudio" class="anchored">Confrontare gli N50 in RStudio</h3>
 <p>Apri <code>Microbiologia_Molecolare.Rproj</code> dalla cartella del corso. Apri <code>materials/lab03/analisi_guidata.R</code> e salva una copia in <code>results/lab03/analisi_guidata.R</code>. Esegui le sezioni 1 e 2 con <strong>Ctrl+Invio</strong>.</p>
 <p><code>merge()</code> abbina le misure QUAST al registro tramite il codice dell’isolato. <code>table()</code> conta quanti assemblaggi hanno lo stesso numero di contig. Dividiamo l’N50 per un milione per passare dalle basi alle megabasi (Mb). Con <code>reorder()</code> ordiniamo gli isolati per N50.</p>
@@ -554,8 +555,8 @@ Terminale Linux · cartella principale del corso
 <span id="cb7-15"><a href="#cb7-15" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(grafico_quast)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="figures/lab03/teaching/grafico_quast.png" class="img-fluid figure-img" width="720"></p>
-<figcaption>N50 dei dieci isolati nello scenario di frammentazione simulata. Il colore indica la provenienza.</figcaption>
+<p><img src="figures/lab03/teaching/grafico_quast.png" class="img-fluid figure-img" alt="N50 per isolato, in megabasi, raggruppato per provenienza" width="720"></p>
+<figcaption>N50 dei dieci isolati nel report del fascicolo. Il colore indica la provenienza.</figcaption>
 </figure>
 </div>
 <p>Confronta P01, P02, F01 ed E01. Hanno la stessa lunghezza totale. Quale assemblaggio è più frammentato? Quale isolato del ristorante ha lo stesso N50 di P01?</p>
@@ -584,7 +585,7 @@ Terminale Linux · cartella principale del corso
 </tr>
 </tbody>
 </table>
-<p>Calcola la differenza di lunghezza totale. Verifica l’N50 di E03 usando le quattro lunghezze del report. Poi rispondi: un assemblaggio formato da un solo contig è necessariamente privo di errori? Due assemblaggi della stessa lunghezza hanno per forza la stessa sequenza?</p>
+<p>Calcola la differenza di lunghezza totale. Come approfondimento puoi ricalcolare l’N50 di E03 dalle quattro lunghezze. Un assemblaggio formato da un solo contig è necessariamente privo di errori? Due assemblaggi della stessa lunghezza hanno per forza la stessa sequenza?</p>
 <details class="lesson-solution">
 <summary>Verifica la risposta</summary>
 <p>E01 ha cinque contig. F01 e P01 ne hanno uno ciascuno e condividono lo stesso N50. Per E03 il primo contig (2.000.000 bp) copre meno della metà del totale. Sommando il secondo si arriva a 3.500.000 bp e si supera la metà. L’N50 è quindi 1.500.000 bp. La differenza fra P01 ed E03 è <strong>4.287 bp</strong>. Con un solo contig N50 coincide con la sua lunghezza. Queste metriche descrivono la continuità dell’assemblaggio, ma non dimostrano l’assenza di errori o l’identità delle sequenze. Due testi possono avere lo stesso numero di lettere e parole diverse; anche due sequenze della stessa lunghezza possono differire in molte posizioni.</p>
@@ -595,30 +596,30 @@ Terminale Linux · cartella principale del corso
 <summary>4. Specie, profilo MLST e geni associati alla virulenza</summary>
 <div class="mission-body">
 <h3 id="a-quale-specie-appartengono-gli-isolati" class="anchored">A quale specie appartengono gli isolati?</h3>
-<p>Prima di confrontare i profili MLST, verifica la classificazione dei dieci isolati. Il comando d’aula <code>gtdbtk</code> riproduce il passaggio di classificazione di GTDB-Tk con le etichette del caso. La colonna <code>source</code> ne indica la provenienza. Non occorre scaricare un database.</p>
+<p>GTDB (<em>Genome Taxonomy Database</em>) classifica batteri e archei sulla base dei genomi. Verifica genere e specie dei dieci isolati nel referto di GTDB-Tk. La colonna <code>source</code> indica la provenienza dell’assegnazione.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="ex">gtdbtk</span> classify_wf <span class="at">--genome_dir</span> materials/lab03/caso_ristorante/genomes <span class="at">--out_dir</span> results/lab03/taxonomy</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> results/lab03/taxonomy/case_taxonomy.tsv</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p><code>--genome_dir</code> indica la cartella degli assemblaggi e <code>--out_dir</code> la destinazione del report. Il file TSV usa tabulazioni tra le colonne. In R puoi aprirlo con <code>read.delim()</code> e contare gli isolati per specie con <code>table()</code>.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>tassonomia <span class="ot">&lt;-</span> <span class="fu">read.delim</span>(<span class="st">"results/lab03/taxonomy/case_taxonomy.tsv"</span>)</span>
 <span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(tassonomia<span class="sc">$</span>species)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Tutti e dieci gli isolati del caso hanno l’etichetta <em>Escherichia coli</em>. Possiamo distinguere i campioni dei pazienti da quelli del ristorante usando soltanto questa colonna?</p>
+<p>Quante specie trovi? La stessa specie può comprendere isolati diversi. Il nome da solo non dimostra patogenicità o un legame epidemiologico.</p>
 <h3 id="come-si-assegna-il-tipo-di-sequenza-con-mlst" class="anchored">Come si assegna il tipo di sequenza con MLST?</h3>
-<p>MLST confronta gli alleli di un gruppo definito di geni. La combinazione degli alleli determina il <strong>tipo di sequenza</strong> (<em>sequence type</em>, ST). È utile per classificare gli isolati, ma descrive solo una parte del genoma.</p>
+<p>La MLST confronta le varianti (alleli) di un insieme definito di geni. Alla combinazione degli alleli corrisponde un tipo di sequenza (<em>sequence type</em>, ST). Due isolati con lo stesso ST possono differire altrove nel genoma.</p>
 <p>Esegui MLST separatamente da QUAST e leggi la tabella prodotta:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="ex">mlst</span> <span class="at">-i</span> materials/lab03/caso_ristorante/genomes <span class="at">-o</span> results/lab03/mlst</span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> results/lab03/mlst/case_mlst_summary.csv</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Torna allo script R e cerca eventuali tipi di sequenza non assegnati.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>mlst <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"results/lab03/mlst/case_mlst_summary.csv"</span>)</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>mlst</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Nella colonna <code>sequence_type</code> nove isolati hanno ST11. Per C02 compare <code>-</code> e l’allele <code>recA(~2)</code>: in questo caso la tabella non assegna un tipo di sequenza esatto.</p>
+<p>Tutti gli isolati hanno uno ST assegnato? Cerca un trattino in <code>sequence_type</code>.</p>
 <p><strong>Confrontatevi:</strong> se tutti i candidati avessero lo stesso ST, basterebbe per individuare quello più simile ai pazienti? Quale confronto aggiuntivo sarebbe utile?</p>
 <details class="lesson-solution">
 <summary>Verifica la risposta</summary>
-<p>Lo stesso ST non implica che l’intero genoma sia identico. Il confronto delle differenze in un insieme molto più ampio di posizioni può distinguere isolati che MLST colloca nello stesso tipo. C02 va descritto come senza assegnazione esatta in questa tabella, non forzato a ST11.</p>
+<p>I dieci isolati sono classificati come <em>Escherichia coli</em>. Nove hanno ST11. Per C02 il trattino e <code>recA(~2)</code> indicano che manca un’assegnazione esatta. Questo non basta per dichiarare un nuovo ST. Lo stesso ST non implica che l’intero genoma sia identico. Il confronto delle differenze in un insieme molto più ampio di posizioni può distinguere isolati che MLST colloca nello stesso tipo. C02 va descritto come senza assegnazione esatta in questa tabella, non forzato a ST11.</p>
 </details>
 <h3 id="geni-associati-alla-virulenza" class="anchored">Geni associati alla virulenza</h3>
 <p>Il profilo MLST descrive un insieme di alleli. Ora cambiamo domanda. Quanti isolati riportano ciascun gene nella tabella? E due geni con la stessa frequenza compaiono sempre negli stessi isolati?</p>
-<p>VFDB è una banca dati dedicata ai fattori di virulenza. Per questa attività usiamo una <strong>tabella didattica</strong> fornita con il caso. I valori sono assegnati per l’esercizio e non derivano da una ricerca in VFDB sui dieci genomi. <strong>1</strong> indica un gene segnalato nella tabella, <strong>0</strong> un gene non rilevato. La tabella non misura l’espressione dei geni né la produzione di tossine.</p>
+<p>Il pannello comprende annotazioni associate alla virulenza, all’adesione e alla formazione di biofilm. Alcune sono comuni anche in batteri non patogeni. <strong>1</strong> indica una segnalazione e <strong>0</strong> una mancata rilevazione nel pannello. La frequenza indica quanti dei dieci isolati condividono l’annotazione. Non misura la virulenza e non dimostra espressione, attività del prodotto o responsabilità clinica.</p>
 <h4 id="generare-il-report-nel-terminale" class="anchored">Generare il report nel terminale</h4>
 <p>Dalla cartella principale del corso, consulta l’aiuto e avvia <code>VF-Annotator</code>. Con <code>-i</code> indichi la cartella che contiene <code>vf_didattica.csv</code>. Con <code>-o</code> scegli dove salvare il riepilogo. Il programma legge soltanto la tabella del caso. Lascia aperto il terminale fino alla ricomparsa del prompt.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="ex">VF-Annotator</span> <span class="at">--help</span></span>
@@ -635,11 +636,17 @@ Terminale Linux · cartella principale del corso
 <p>Verifica che <code>dim(vf)</code> restituisca <strong>10 righe e 14 colonne</strong>. Puoi aprire la tabella completa anche nel pannello Environment facendo clic su <code>vf</code>.</p>
 <h4 id="dalla-tabella-alla-mappa-di-calore" class="anchored">Dalla tabella alla mappa di calore</h4>
 <p>Nel nuovo file le prime quattro colonne descrivono il gene e le sue frequenze. Seleziona dalla quinta in poi per conservare soltanto gli 0 e gli 1. Con <code>rownames()</code> assegni un nome alle righe. Con <code>t()</code> scambi righe e colonne per ottenere un isolato per riga e un gene per colonna.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>vf_matrix <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(vf[, <span class="dv">5</span><span class="sc">:</span><span class="fu">ncol</span>(vf)])</span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="fu">rownames</span>(vf_matrix) <span class="ot">&lt;-</span> vf<span class="sc">$</span>gene</span>
-<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>vf_matrix</span>
-<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>vf_matrix <span class="ot">&lt;-</span> <span class="fu">t</span>(vf_matrix)</span>
-<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>vf_matrix</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">identical</span>(<span class="fu">dim</span>(vf), <span class="fu">c</span>(<span class="dv">10</span>L, <span class="dv">14</span>L)),</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>          <span class="fu">identical</span>(<span class="fu">names</span>(vf)[<span class="dv">1</span><span class="sc">:</span><span class="dv">4</span>], <span class="fu">c</span>(<span class="st">"gene"</span>, <span class="st">"description"</span>, <span class="st">"frequency_n"</span>, <span class="st">"frequency_pct"</span>)),</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>          <span class="fu">setequal</span>(<span class="fu">names</span>(vf)[<span class="dv">5</span><span class="sc">:</span><span class="dv">14</span>], campioni<span class="sc">$</span>sample_id))</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>vf_matrix <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(vf[, <span class="dv">5</span><span class="sc">:</span><span class="dv">14</span>])</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a><span class="fu">rownames</span>(vf_matrix) <span class="ot">&lt;-</span> vf<span class="sc">$</span>gene</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>vf_matrix</span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>vf_matrix <span class="ot">&lt;-</span> <span class="fu">t</span>(vf_matrix)</span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a><span class="fu">stopifnot</span>(<span class="fu">all</span>(vf_matrix <span class="sc">%in%</span> <span class="dv">0</span><span class="sc">:</span><span class="dv">1</span>),</span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>          <span class="fu">all</span>(<span class="fu">colSums</span>(vf_matrix) <span class="sc">==</span> vf<span class="sc">$</span>frequency_n),</span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>          <span class="fu">all</span>(<span class="dv">100</span> <span class="sc">*</span> <span class="fu">colMeans</span>(vf_matrix) <span class="sc">==</span> vf<span class="sc">$</span>frequency_pct))</span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>vf_matrix</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p>La matrice è quadrata. Controlla le etichette prima e dopo <code>t()</code> per capire che cosa è cambiato. <code>pheatmap()</code> colora le celle in base al valore. Disattiviamo il raggruppamento automatico per conservare l’ordine della tabella.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(pheatmap)</span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a></span>
@@ -658,7 +665,7 @@ Terminale Linux · cartella principale del corso
 <span id="cb15-15"><a href="#cb15-15" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="figures/lab03/teaching/vf_heatmap.png" class="img-fluid figure-img" width="760"></p>
+<p><img src="figures/lab03/teaching/vf_heatmap.png" class="img-fluid figure-img" alt="Matrice delle segnalazioni per dieci isolati e dieci geni" width="760"></p>
 <figcaption>Ogni riga rappresenta un isolato. Segui una colonna dall’alto in basso per contare le segnalazioni dello stesso gene.</figcaption>
 </figure>
 </div>
@@ -681,7 +688,7 @@ Terminale Linux · cartella principale del corso
 <span id="cb16-15"><a href="#cb16-15" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(grafico_vf)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="figures/lab03/teaching/vf_frequency.png" class="img-fluid figure-img" width="760"></p>
+<p><img src="figures/lab03/teaching/vf_frequency.png" class="img-fluid figure-img" alt="Frequenze percentuali dei geni nel pannello di dieci isolati" width="760"></p>
 <figcaption>Percentuale dei dieci isolati in cui ciascun gene è segnalato. Barre della stessa lunghezza possono corrispondere a colonne diverse nella mappa.</figcaption>
 </figure>
 </div>
@@ -693,6 +700,7 @@ Confronta le due colonne
 <p><code>stx1</code> e <code>iha</code> hanno entrambi sei segnalazioni. Le colonne differiscono nelle righe E01 e C03. Il grafico a barre conserva il totale, mentre la mappa mostra anche a quali isolati appartengono le singole segnalazioni.</p>
 </details>
 <h3 id="pausa" class="anchored">Pausa</h3>
+<p><strong>Discutete insieme.</strong> Due isolati con lo stesso profilo per il pannello considerato sono necessariamente identici a livello genomico?</p>
 <p>Lascia aperti i rapporti e le cartelle. Al rientro, scambiatevi il turno alla tastiera e tornate a RStudio.</p>
 </div>
 </details>
@@ -758,7 +766,7 @@ Controlla i conteggi
 </summary>
 <p>A e C differiscono in due posizioni (3 e 6). B e C differiscono solo alla posizione 6. Se escludi la posizione 6, le distanze diventano 1 e 0. Uno zero riguarda soltanto le posizioni che hai confrontato.</p>
 </details>
-<p>Il comando <code>snp-finder</code> confronta il pannello e produce la matrice di distanze <strong>core-SNP</strong>. Il “core confrontato” è l’insieme di posizioni utilizzabili nei genomi inclusi, dopo i filtri dell’analisi. La distanza conta le differenze in quell’insieme. Se cambia l’insieme dei campioni, il riferimento o il filtraggio, può cambiare anche la distanza riportata.</p>
+<p>Il comando <code>snp-finder</code> fornisce la matrice di distanze <strong>core-SNP</strong>. Il “core confrontato” è l’insieme di posizioni utilizzabili nei genomi inclusi, dopo i filtri dell’analisi. La distanza conta le differenze in quell’insieme. Se cambia l’insieme dei campioni, il riferimento o il filtraggio, può cambiare anche la distanza riportata. Una distanza piccola indica maggiore somiglianza nelle posizioni confrontate. Da sola non prova identità genomica, trasmissione diretta o appartenenza allo stesso focolaio.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="ex">snp-finder</span> <span class="dt">\</span></span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">-i</span> materials/lab03/caso_ristorante/genomes <span class="dt">\</span></span>
 <span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">-o</span> results/lab03/snp</span>
@@ -864,7 +872,7 @@ Codice R della figura a due pannelli
 <span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="figures/lab03/case/distanze_p01.svg" class="img-fluid figure-img" width="650"></p>
+<p><img src="figures/lab03/case/distanze_p01.svg" class="img-fluid figure-img" alt="Differenze core-SNP di cinque isolati rispetto a P01" width="650"></p>
 <figcaption>Distanze da P01 per i cinque isolati del ristorante.</figcaption>
 </figure>
 </div>
@@ -882,11 +890,11 @@ Codice R della figura a due pannelli
 <span id="cb25-9"><a href="#cb25-9" aria-hidden="true" tabindex="-1"></a><span class="fu">text</span>(valori, posizioni, <span class="at">labels =</span> valori, <span class="at">pos =</span> <span class="dv">4</span>, <span class="at">cex =</span> <span class="fl">0.85</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="figures/lab03/case/distanze_pazienti.svg" class="img-fluid figure-img" width="800"></p>
+<p><img src="figures/lab03/case/distanze_pazienti.svg" class="img-fluid figure-img" alt="Barre appaiate delle distanze di ogni isolato da P01 e P02" width="800"></p>
 <figcaption>Campioni alimentari e ambientali del ristorante. Ogni barra indica il numero di differenze core-SNP nella matrice originale rispetto a P01 o P02.</figcaption>
 </figure>
 </div>
-<p>Per F01 leggi 2 rispetto a P01 e 0 rispetto a P02. Confronta ora E01 e F01. Il numero di contig ti avrebbe permesso di ricavare queste distanze?</p>
+<p>Confronta E01 e F01 rispetto a ciascun paziente. Il numero di contig ti avrebbe permesso di ricavare queste distanze?</p>
 <p>Controlla i valori nella matrice ingrandita. Per leggere insieme i due pazienti, F01 ed E01, crea questo vettore e usalo per righe e colonne:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>gruppo <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"P01"</span>, <span class="st">"P02"</span>, <span class="st">"F01"</span>, <span class="st">"E01"</span>)</span>
 <span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>distanze_snp[gruppo, gruppo]</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
@@ -951,8 +959,8 @@ Codice R della figura a due pannelli
 <summary>6. Confrontare i due alberi filogenetici</summary>
 <div class="mission-body">
 <h3 id="leggere-rami-gruppi-e-supporti" class="anchored">Leggere rami, gruppi e supporti</h3>
-<p>La matrice riporta confronti a coppie. L’albero filogenetico riassume le relazioni evolutive ricostruite tra le sequenze. Le estremità sono gli isolati; i nodi collegano gruppi. L’ordine verticale dei nomi non è una scala di “pericolosità” o un ordine cronologico.</p>
-<p>Alcuni nodi dell’albero originale riportano il <strong>supporto bootstrap</strong>: indica quanto la procedura sostiene quel raggruppamento. Non è la probabilità che un alimento abbia causato i casi. Un ramo molto sostenuto non sostituisce le informazioni sui pasti.</p>
+<p>La matrice riporta confronti a coppie. L’albero filogenetico riassume le relazioni evolutive ricostruite tra le sequenze. Le estremità sono gli isolati; i nodi collegano gruppi. L’ordine verticale dei nomi non è una scala di “pericolosità” o un ordine cronologico. L’albero non indica la direzione della trasmissione. REF è il riferimento del confronto. Un gruppo esterno, invece, è un gruppo distinto usato per orientare l’albero. Il nome REF non implica questa funzione.</p>
+<p>Alcuni nodi dell’albero originale riportano il <strong>supporto bootstrap</strong>: indica quanto la procedura sostiene quel raggruppamento. Non è la probabilità che un alimento abbia causato i casi. Un ramo molto sostenuto non sostituisce le informazioni sui pasti. La matrice delle distanze non conserva le singole colonne dell’allineamento necessarie per ricampionare i siti o identificare regioni ricombinanti. Leggi i supporti forniti nel fascicolo.</p>
 <figure class="figure">
 <img src="figures/lab03/teaching/alberi_confronto_it.svg" alt="Due alberi topologici dei dieci isolati e del riferimento REF, prima e dopo il filtro per ricombinazione. P01, P02 e F01 restano vicini." class="figure-img">
 <figcaption>
@@ -1018,7 +1026,7 @@ Gli alberi sono rappresentazioni dei file Newick forniti nel fascicolo. La lungh
 <li>una spiegazione alternativa ancora possibile;</li>
 <li>un’informazione indipendente che vorresti acquisire.</li>
 </ul>
-<p>Indica il candidato e i valori che hai trovato, quindi confrontali con le informazioni sui pasti.</p>
+<p>Sostieni la conclusione con almeno due distanze numeriche e un dato sui pasti. Indica un limite che impedisce di stabilire con certezza la fonte o la causa della malattia.</p>
 <h3 id="scambio-tra-coppie" class="anchored">Scambio tra coppie</h3>
 <p>Confronta la pista scelta con un’altra coppia: avete trovato le stesse distanze? Quale informazione sui pasti ha contribuito alla scelta?</p>
 <details class="lesson-solution">
@@ -1033,6 +1041,13 @@ Gli alberi sono rappresentazioni dei file Newick forniti nel fascicolo. La lungh
 <nav class="lesson-nav" aria-label="Lezioni">
 <a href="./lab-02-atlantic-microbiome.html">Lezione 2 · R e SEA4BLUE</a> <a class="next-class" href="./lab-04-virtual-experiment.html">Lezione 4 · Alla ricerca di un batteriofago</a>
 </nav>
+<details id="metodi-caso" class="lesson-hint">
+<summary>
+Materiali, metodi e fonti
+</summary>
+<p>W01 è un esempio separato dai dieci isolati. Il registro è in <code>materials/lab03/registro_campioni.csv</code>. Il riepilogo originale <code>downloads/lab03/case_quast_summary.csv</code> riporta un contig per genoma. Per confrontare gli N50, <code>case_quast_classroom.csv</code> introduce frammentazioni a lunghezza totale invariata. I FASTA restano intatti.</p>
+<p>Le interfacce d’aula distribuiscono risultati predisposti per assemblaggio, qualità dell’assembly, tassonomia, MLST, distanze e alberi. <code>phylo-finder</code> non ricalcola bootstrap o filtraggio della ricombinazione. <code>VF-Annotator</code> calcola le frequenze da <code>materials/lab03/vf_didattica.csv</code>, un pannello assegnato per l’esercizio senza interrogare la banca dati VFDB.</p>
+</details>
 
 
 
@@ -1055,7 +1070,7 @@ document.documentElement.lang = 'it';
     anchorJS.add('.anchored');
     const isCodeAnnotation = (el) => {
       for (const clz of el.classList) {
-        if (clz.startsWith('code-annotation-')) {
+        if (clz.startsWith('code-annotation-')) {                     
           return true;
         }
       }
@@ -1075,11 +1090,11 @@ document.documentElement.lang = 'it';
         button.setAttribute("data-bs-toggle", "tooltip");
         button.setAttribute("data-bs-placement", "left");
         button.setAttribute("data-bs-title", "Copiato!");
-        tooltip = new bootstrap.Tooltip(button,
-          { trigger: "manual",
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
             customClass: "code-copy-button-tooltip",
             offset: [0, -8]});
-        tooltip.show();
+        tooltip.show();    
       }
       setTimeout(function() {
         if (tooltip) {
@@ -1219,7 +1234,7 @@ document.documentElement.lang = 'it';
       if (onUntriggerFn) {
         config.onUntrigger = onUntriggerFn;
       }
-      window.tippy(el, config);
+      window.tippy(el, config); 
     }
     const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
     for (var i=0; i<noterefs.length; i++) {
@@ -1294,7 +1309,7 @@ document.documentElement.lang = 'it';
       tippyHover(xref, undefined, function(instance) {
         instance.disable();
         let url = xref.getAttribute('href');
-        let hash = undefined;
+        let hash = undefined; 
         if (url.startsWith('#')) {
           hash = url;
         } else {
@@ -1322,7 +1337,7 @@ document.documentElement.lang = 'it';
               if (note !== null) {
                 const html = processXRef(id, note);
                 instance.setContent(html);
-              }
+              } 
             }).finally(() => {
               instance.enable();
               instance.show();
@@ -1346,7 +1361,7 @@ document.documentElement.lang = 'it';
               }
               const html = processXRef(null, note);
               instance.setContent(html);
-            }
+            } 
           }).finally(() => {
             instance.enable();
             instance.show();
@@ -1525,7 +1540,7 @@ document.documentElement.lang = 'it';
   <div class="nav-footer">
     <div class="nav-footer-left">
 <p>Microbiologia Molecolare · 2026/2027</p>
-</div>
+</div>   
     <div class="nav-footer-center">
       &nbsp;
     <div class="toc-actions"><ul><li><a href="https://github.com/LDoni/Microbiologia_Molecolare_2026_2027/blob/main/lab-03-interactive-investigation.qmd" class="toc-action"><i class="bi bi-github"></i>Mostra il codice</a></li><li><a href="https://github.com/LDoni/Microbiologia_Molecolare_2026_2027/issues/new" class="toc-action"><i class="bi empty"></i>Segnala un problema</a></li></ul></div></div>
@@ -1534,9 +1549,9 @@ document.documentElement.lang = 'it';
     <li class="nav-item compact">
     <a class="nav-link" href="https://github.com/LDoni/Microbiologia_Molecolare_2026_2027">
       <i class="bi bi-github" role="img">
-</i>
+</i> 
     </a>
-  </li>
+  </li>  
 </ul>
     </div>
   </div>

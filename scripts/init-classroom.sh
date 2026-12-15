@@ -95,14 +95,14 @@ if [[ "$MICROMOL_LAB01_READS" != "$project_root/raw_fastqc" ]]; then
     fi
   done
 fi
-if [[ ! -s scripts/lab02/analyze_lab02.R || ! -s materials/Sea4Blue/analysis_guided.R ||
-      ! -s materials/Sea4Blue/biostatistics_helpers.R ]]; then
+if [[ ! -s scripts/lab02/analyze_lab02.R || ! -s materials/lab02/tutorial_completo.R ||
+      ! -s scripts/lab02/biostatistics_helpers.R ]]; then
   fail 'One or more LAB 02 R scripts are missing.'
 fi
 
 for path in Microbiologia_Molecolare.Rproj scripts/start-rstudio.sh \
-  materials/lab01/scheda_lavoro.md materials/lab02/lezione02.R \
-  materials/lab02/funzioni_sea4blue.R materials/lab02/verifica_lab02.R \
+  materials/lab01/scheda_lavoro.md data-curation/lab02/sequencing_depth.csv \
+  scripts/lab02/funzioni_sea4blue.R scripts/lab02/verifica_lab02.R \
   materials/lab03/registro_campioni.csv materials/lab03/analisi_guidata.R materials/lab03/vf_didattica.csv \
   materials/lab03/caso_ristorante/genome_manifest.json \
   materials/lab03/caso_ristorante/genomes/P01.fasta.gz \

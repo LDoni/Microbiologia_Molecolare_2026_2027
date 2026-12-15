@@ -1,6 +1,6 @@
 # Microbiologia Molecolare 2026/2027
 
-Materiale delle quattro lezioni pratiche: **4 × 150 minuti**. La versione italiana parte da zero con Linux e R e usa gli stessi strumenti nelle applicazioni.
+Materiale delle quattro lezioni pratiche: **150 minuti per LAB01 e circa 125–130 minuti per ciascuna delle lezioni 2–4**. La versione italiana parte da zero con Linux e R e usa gli stessi strumenti nelle applicazioni.
 
 [Sito del corso](https://ldoni.github.io/Microbiologia_Molecolare_2026_2027/) · [Preparare i PC](env/README_lezioni_pratiche.md)
 
@@ -38,7 +38,7 @@ L'avvio esplicito sopra è una verifica del docente. Le lezioni usano <code>bash
 
 - **FastQC, MultiQC e R** elaborano i file locali.
 - **AmpWrap, SPAdes e QUAST nell'interfaccia d'aula** usano risultati predisposti e controlli sugli input. Le funzionalità accettate sono indicate nel rispettivo help; l'interfaccia non sostituisce i programmi completi.
-- La durata standard dell'avanzamento è 12 secondi. Per i test automatici si può impostare <code>CLASSROOM_REPLAY_DURATION=0</code>.
+- La durata standard dell'avanzamento è 210 secondi con activate.sh. Per i test automatici si può impostare <code>CLASSROOM_REPLAY_DURATION=0</code>.
 - I dati del QC LAB01 e il report AmpWrap disponibile hanno conteggi iniziali diversi. La lezione usa il denominatore del rispettivo report e non attribuisce una causa non documentata a questa differenza.
 - Il piccolo workflow LAB03 è separato dai dieci isolati del fascicolo. Le metriche del suo report descrivono gli stessi contig forniti al comando.
 - LAB04 usa un fascicolo costruito con PA/PB/PC e B01-B05. Schemi, tabelle e referti sono documentati in <code>materials/lab04/caso/PROVENIENZA.md</code>; non sono analisi su nuovi genomi.

@@ -23,7 +23,7 @@ div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
   width: 0.8em;
-  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
 /* CSS for syntax highlighting */
@@ -134,50 +134,50 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-lezioni-pratiche" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Lezioni pratiche</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-lezioni-pratiche">
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-lezioni-pratiche">    
         <li>
     <a class="dropdown-item" href="./lab-01-fastq-asv.html">
  <span class="dropdown-text">LAB 01 · Linux e AmpWrap</span></a>
-  </li>
+  </li>  
         <li>
     <a class="dropdown-item" href="./lab-02-atlantic-microbiome.html">
  <span class="dropdown-text">LAB 02 · R e SEA4BLUE</span></a>
-  </li>
+  </li>  
         <li>
     <a class="dropdown-item" href="./lab-03-interactive-investigation.html">
  <span class="dropdown-text">LAB 03 · Epidemiologia genomica: un’indagine microbiologica</span></a>
-  </li>
+  </li>  
         <li>
     <a class="dropdown-item" href="./lab-04-virtual-experiment.html">
  <span class="dropdown-text">LAB 04 · Alla ricerca di un batteriofago</span></a>
-  </li>
+  </li>  
     </ul>
   </li>
   <li class="nav-item">
-    <a class="nav-link" href="./programma.html">
+    <a class="nav-link" href="./programma.html"> 
 <span class="menu-text">Programma e avvio</span></a>
-  </li>
+  </li>  
   <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-schede-rapide" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Schede rapide</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-schede-rapide">
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-schede-rapide">    
         <li>
     <a class="dropdown-item" href="./bash.html">
  <span class="dropdown-text">Linux</span></a>
-  </li>
+  </li>  
         <li>
     <a class="dropdown-item" href="./intro-r.html">
  <span class="dropdown-text">R e RStudio</span></a>
-  </li>
+  </li>  
         <li>
     <a class="dropdown-item" href="./ampwrap.html">
  <span class="dropdown-text">AmpWrap e file di output</span></a>
-  </li>
+  </li>  
         <li>
     <a class="dropdown-item" href="./biostatistica.html">
  <span class="dropdown-text">Interpretare le analisi in R</span></a>
-  </li>
+  </li>  
     </ul>
   </li>
 </ul>
@@ -191,10 +191,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
 <!-- sidebar -->
-
+  
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-
+    
 <!-- main -->
 <main class="content column-page" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block"></header>
 
@@ -205,15 +205,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p class="lesson-kicker">
 Lezione 4 · Placche, genomi e difese batteriche
 </p>
-<p>Il nostro laboratorio dispone di una collezione di <strong>3.000 batteriofagi</strong>. Verificare singolarmente tutti i fagi richiederebbe molto tempo e risorse. Il laboratorio ha quindi effettuato uno screening preliminare e ne ha registrato gli esiti in un database.</p>
-<p>Il tuo compito è analizzare in R la tabella estratta dal database e individuare i candidati da sottoporre a verifica sperimentale. Preparerai un file con i loro identificativi da trasmettere al laboratorio di microbiologia. Il laboratorio ti restituirà le immagini delle piastre.</p>
-<p>L’indagine proseguirà con l’annotazione dei genomi fagici, il confronto delle interazioni con diversi isolati batterici e lo studio dei sistemi di difesa antivirale.</p>
-<p>L’esercitazione simula un progetto di ricerca. Alla fine dovrai motivare una conclusione biologica distinguendo i risultati dello screening, le osservazioni sulle piastre e le informazioni dei referti genomici.</p>
+<p>Il nostro laboratorio dispone di una collezione di <strong>3.000 batteriofagi</strong>. Quali mostrano un segnale di interazione con l’isolato batterico <strong>B01</strong>? Lo screening preliminare riporta un esito qualitativo. <strong>Positive</strong> indica un segnale compatibile con un’interazione, <strong>Negative</strong> indica che il segnale non è stato rilevato. Un risultato positivo non dimostra un’infezione produttiva.</p>
+<p>Analizza il database in R e prepara il file dei candidati per il laboratorio. Confronterai gli esiti con le immagini delle piastre, poi esaminerai le annotazioni dei genomi fagici e le difese di altri isolati batterici.</p>
+<p>In aula lavorerai su un fascicolo predisposto. I calcoli in R e il salvataggio dei risultati avvengono sul tuo PC.</p>
 <h2 id="prima-di-cominciare-che-cosa-cerchiamo" class="anchored">Prima di cominciare: che cosa cerchiamo</h2>
 <p>Un <strong>batteriofago</strong>, o fago, è un virus che infetta cellule batteriche. Nel ciclo litico produce nuove particelle e porta alla lisi della cellula. Su un tappeto di batteri, la diffusione locale dell’infezione può rendere visibili zone più chiare: le <strong>placche di lisi</strong>. Nelle immagini cercheremo queste zone e le confronteremo con il controllo senza fago.</p>
-<p>Alcuni fagi possono anche mantenere il proprio genoma nella cellula, per esempio integrandolo nel cromosoma. Sono detti <strong>temperati</strong>; questa relazione si chiama <strong>lisogenia</strong>. Una placca chiara non basta per escluderla. Per questo, dopo le immagini, lanceremo un programma di <strong>annotazione genomica</strong> e leggeremo il suo referto. L’annotazione associa alle sequenze possibili funzioni; il FASTA contiene invece le sequenze stesse.</p>
+<p>Un fago <strong>temperato</strong> può mantenere il proprio genoma nella cellula, per esempio integrandolo nel cromosoma. Questa relazione è detta <strong>lisogenia</strong>.</p>
 <p>Nella fase di verifica sulle piastre cerchiamo un fago che produca placche su B01 e per il quale il referto non segnali un modulo di lisogenia. Questa è una prima selezione: la valutazione di una terapia richiederebbe altre verifiche.</p>
-<p>Anche i batteri hanno difese. I <strong>sistemi di difesa antivirale</strong> comprendono, fra gli altri, sistemi di <strong>restrizione-modificazione</strong>, che distinguono e possono tagliare DNA estraneo, e <strong>CRISPR-Cas</strong>, che riconosce bersagli attraverso una memoria di sequenze. Leggeremo quali sistemi sono segnalati nei genomi e confronteremo questa informazione con il risultato del test su ciascun isolato.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -283,7 +281,7 @@ Lezione 4 · Placche, genomi e difese batteriche
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">getwd</span>()</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p><strong>Blocco 02A · Importazione dei dati dello screening</strong></p>
 <h3 id="importare-i-risultati" class="anchored">Importare i risultati</h3>
-<p>Il file contiene dati sintetici con esiti già assegnati. <code>phage_id</code> identifica il fago, <code>collection</code> indica la provenienza e <code>screening_result</code> riporta l’esito preliminare.</p>
+<p>Ogni riga rappresenta un fago. <code>phage_id</code> lo identifica, <code>collection</code> ne indica la provenienza e <code>screening_result</code> riporta l’esito preliminare su B01. Conta i fagi per provenienza e per esito.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>screening <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"materials/lab04/phage_screening.csv"</span>)</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(screening)</span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(screening)</span>
@@ -293,7 +291,11 @@ Lezione 4 · Placche, genomi e difese batteriche
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(screening<span class="sc">$</span>collection)</span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(screening<span class="sc">$</span>screening_result)</span>
 <span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a><span class="fu">prop.table</span>(<span class="fu">table</span>(screening<span class="sc">$</span>screening_result)) <span class="sc">*</span> <span class="dv">100</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
-<p><code>table()</code> conta le occorrenze di ciascun valore. <code>prop.table()</code> divide ciascun conteggio per il totale. Prima di leggere il risultato, prova a ricavare il numero di positivi a partire dalla percentuale.</p>
+<p>La percentuale è calcolata sui 3.000 fagi della collezione. Ricava il numero dei positivi dalla percentuale e confrontalo con il conteggio.</p>
+<details class="lesson-solution">
+<summary>
+Verifica conteggi e percentuali
+</summary>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -315,13 +317,14 @@ Lezione 4 · Placche, genomi e difese batteriche
 </tr>
 </tbody>
 </table>
+</details>
 <h3 id="individuare-i-candidati" class="anchored">Individuare i candidati</h3>
 <p>Con <code>subset()</code> conserva le righe per cui la condizione è vera. Il doppio segno <code>==</code> confronta il valore di ogni riga con il testo tra virgolette. Rispetta la maiuscola di <code>Positive</code>.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a>candidati <span class="ot">&lt;-</span> <span class="fu">subset</span>(screening, screening_result <span class="sc">==</span> <span class="st">"Positive"</span>)</span>
 <span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>candidati</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <details class="lesson-solution">
 <summary>
-Verifica i tre identificativi
+Verifica gli identificativi
 </summary>
 <table class="caption-top table">
 <thead>
@@ -388,7 +391,7 @@ Verifica i tre identificativi
 </tbody>
 </table>
 <h3 id="che-cosa-vediamo-su-b01" class="anchored">Che cosa vediamo su B01?</h3>
-<p>Tutte e quattro le piastre contengono lo stesso isolato batterico, <strong>B01</strong>. Tre mostrano i risultati per PA, PB e PC. La quarta è il controllo senza fago. I controlli dei tre preparati sui rispettivi ospiti di riferimento sono positivi: il laboratorio conferma che tutti e tre i preparati erano attivi.</p>
+<p>Tutte e quattro le piastre contengono lo stesso isolato batterico, <strong>B01</strong>. Tre mostrano i risultati per PA, PB e PC. La quarta è il controllo senza fago. I controlli dei tre preparati sui rispettivi ospiti di riferimento sono positivi: il laboratorio conferma che tutti e tre i preparati erano attivi. Confronta ogni immagine con il controllo senza fago. Ritrovi tutti i segnali dello screening?</p>
 <figure class="figure">
 <a href="figures/lab04/caso_placche_B01.svg"><img src="figures/lab04/caso_placche_B01.svg" alt="Pannello schematico di quattro piastre con B01: 12 placche per PA, 9 per PB, nessuna per PC e nessuna nel controllo senza fago." class="figure-img"></a>
 <figcaption>
@@ -415,7 +418,7 @@ Pannello di osservazione del fascicolo. I cerchi chiari rappresentano le placche
 <p><code>getwd()</code> deve indicare la cartella principale del corso. Controlla di aver aperto il progetto <code>Microbiologia_Molecolare.Rproj</code>. Il percorso tra virgolette parte da quella cartella. Per richiamare la tabella basta scrivere <code>placche</code>: non serve importarla di nuovo.</p>
 </details>
 <details class="lesson-solution"><summary>Controlla la scheda delle piastre</summary>
-<p>PA presenta 12 placche, PB 9 e PC nessuna. PA e PB restano fra i candidati iniziali. Non abbiamo ancora usato informazioni sul ciclo del fago o sul suo genoma.</p>
+<p>PA presenta 12 placche, PB 9 e PC nessuna. PA e PB restano fra i candidati iniziali. Non abbiamo ancora usato informazioni sul ciclo del fago o sul suo genoma. Per PC le due osservazioni non concordano. Il fascicolo non permette di stabilirne la causa. Il conteggio delle placche da solo non misura l’efficacia comparativa.</p>
 </details>
 </div>
 </details>
@@ -423,7 +426,7 @@ Pannello di osservazione del fascicolo. I cerchi chiari rappresentano le placche
 <summary>3. Annotazione dei genomi fagici</summary>
 <div class="mission-body">
 <h3 id="dal-file-fasta-al-referto" class="anchored">Dal file FASTA al referto</h3>
-<p>Il centro di sequenziamento ha consegnato i file FASTA dei tre fagi. Ora cerchiamo le funzioni che ci aiutano a interpretarli. Riprendiamo il formato della lezione precedente: un’intestazione che inizia con <code>&gt;</code> e, nelle righe successive, le basi della sequenza.</p>
+<p>Le placche su B01 non distinguono con certezza un fago strettamente litico da uno temperato. I FASTA contengono le sequenze. Con <code>phage-annotate</code> consulterai le predizioni funzionali relative a struttura virale, replicazione del DNA, lisi e regolazione del ciclo. Quali informazioni aggiungono alle immagini?</p>
 <p><strong>Terminale Linux, cartella del corso:</strong></p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> materials/lab04/genomes/phages</span>
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span> <span class="at">-n</span> 4 materials/lab04/genomes/phages/PA.fasta</span>
@@ -476,7 +479,7 @@ Mappe funzionali semplificate. I blocchi non rappresentano singoli geni in scala
 </figcaption>
 </figure>
 <p><strong>Blocco 03 · Annotazione funzionale dei genomi fagici</strong></p>
-<p>Torna in RStudio e importa il CSV prodotto da <code>phage-annotate</code>.</p>
+<p>Torna in RStudio e importa il CSV prodotto da <code>phage-annotate</code>. <code>fago</code> identifica il candidato, <code>referto_completo</code> indica la completezza del referto, <code>modulo_lisogenia</code> segnala la rilevazione del modulo e <code>annotazione_principale</code> riassume le funzioni previste. Un modulo non segnalato non è necessariamente assente. Il referto non dimostra il ciclo biologico.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>genomi <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"results/lab04/annotazione_fagi/referto_genomi.csv"</span>)</span>
 <span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>genomi</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p><code>modulo_lisogenia</code> riporta l’esito della ricerca di un insieme di funzioni legate a integrazione e mantenimento del fago. <strong>Rilevato</strong> e <strong>non rilevato</strong> descrivono il referto. La seconda voce non certifica, da sola, che un fago sia adatto a una terapia.</p>
@@ -489,10 +492,10 @@ Mappe funzionali semplificate. I blocchi non rappresentano singoli geni in scala
 </fieldset>
 <button type="button" data-check-answer="">Verifica</button><p role="status" aria-live="polite" data-quiz-feedback=""></p>
 </div>
-<p>Torna alle piastre e confronta PA con PB. Entrambi mostrano placche. L’informazione che li distingue per questa decisione è arrivata dal genoma. Nel fascicolo segna <strong>PB: candidato da approfondire</strong>.</p>
+<p>Confronta PA e PB. Quale campo del referto modifica la tua valutazione rispetto alle sole piastre? Motiva la scelta nella scheda.</p>
 <h3 id="quante-cds-appartengono-a-ciascuna-categoria" class="anchored">Quante CDS appartengono a ciascuna categoria?</h3>
 <p><strong>Blocco 04 · Composizione funzionale dei genomi</strong></p>
-<p>Una <strong>CDS</strong> è una regione di DNA che codifica una proteina. Il file <code>phage_functional_summary.csv</code> contiene tre profili illustrativi indipendenti dalle piastre. <strong>X, Y e Z non corrispondono a PA, PB e PC.</strong> Usiamo questi profili per capire come confrontare genomi con numeri diversi di CDS.</p>
+<p>Una <strong>CDS</strong> è una regione di DNA che codifica una proteina. Il file <code>phage_functional_summary.csv</code> contiene tre profili illustrativi indipendenti dalle piastre. <strong>X, Y e Z non corrispondono a PA, PB e PC.</strong> Usiamo questi profili per capire come confrontare genomi con numeri diversi di CDS. Calcola la quota di ciascuna categoria sul totale delle CDS del singolo genoma, comprese quelle a cui non è stato possibile attribuire una funzione.</p>
 <p><strong>1. Conta le CDS.</strong> Ogni riga rappresenta una categoria funzionale e ogni colonna un fago. <code>row.names = 1</code> usa la prima colonna come etichetta delle righe. <code>check.names = FALSE</code> mantiene gli spazi nei nomi dei fagi.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>funzioni <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(</span>
 <span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">"results/lab04/annotazione_fagi/phage_functional_summary.csv"</span>,</span>
@@ -519,7 +522,7 @@ Mappe funzionali semplificate. I blocchi non rappresentano singoli geni in scala
 <span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="figures/lab04/composizione_funzionale.png" class="img-fluid figure-img" width="800"></p>
+<p><img src="figures/lab04/composizione_funzionale.png" class="img-fluid figure-img" alt="Composizione percentuale delle CDS dei profili X, Y e Z" width="800"></p>
 <figcaption>Ogni barra rappresenta il 100% delle CDS di un profilo illustrativo. L’altezza di ciascun segmento indica la quota assegnata alla categoria.</figcaption>
 </figure>
 </div>
@@ -538,7 +541,7 @@ Controlla i calcoli
 <div class="mission-body">
 <h3 id="le-osservazioni-sui-quattro-isolati" class="anchored">Le osservazioni sui quattro isolati</h3>
 <p><strong>Blocco 05 · Analisi degli esiti delle piastre</strong></p>
-<p>Sono disponibili altri tre isolati della stessa specie: B02, B03 e B04. Osserva il risultato di PB su ciascuno, mantenendo B01 come confronto.</p>
+<p>Lo <strong>spettro d’ospite</strong> (<em>host range</em>) descrive l’insieme degli ospiti con cui un fago può interagire nelle condizioni considerate. Il risultato su B01 vale anche per B02, B03 e B04, isolati della stessa specie? Confronta le dodici coppie fago-isolato nella heatmap.</p>
 <figure class="figure">
 <a href="figures/lab04/caso_PB_ospiti.svg"><img src="figures/lab04/caso_PB_ospiti.svg" alt="Pannello schematico con il fago PB: placche osservate su B01 e B04, nessuna placca osservata su B02 e B03." class="figure-img"></a>
 <figcaption>
@@ -563,7 +566,7 @@ Lo stesso preparato fagico su quattro isolati. Per ogni coppia registreremo se s
 <h3 id="visualizzazione-degli-esiti-sperimentali" class="anchored">Visualizzazione degli esiti sperimentali</h3>
 <p>Come nella matrice della lezione 3, ogni cella contiene un risultato. Qui le righe sono isolati e le colonne sono fagi. Per prima cosa conta su quanti isolati sono state osservate placche per ciascun fago.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">colSums</span>(esiti)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Il totale è <strong>2 su 4</strong> per ciascun fago. I totali coincidono, ma si tratta degli stessi isolati? Confronta le colonne PB e PC nella mappa di calore.</p>
+<p>I totali per fago coincidono? Un totale uguale implica placche sugli stessi isolati?</p>
 <p><code>stack(esiti)</code> dispone le colonne una sotto l’altra. <code>ind</code> identifica il fago e <code>values</code> contiene l’esito. Con <code>rep()</code> ripeti i quattro nomi degli isolati per ciascun fago. <code>geom_tile()</code> disegna le caselle e <code>geom_text()</code> scrive il valore in ciascuna casella.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>placche_lunghe <span class="ot">&lt;-</span> <span class="fu">stack</span>(esiti)</span>
 <span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>placche_lunghe<span class="sc">$</span>Isolato <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="fu">rownames</span>(esiti), <span class="at">times =</span> <span class="fu">ncol</span>(esiti))</span>
@@ -579,8 +582,8 @@ Lo stesso preparato fagico su quattro isolati. Per ogni coppia registreremo se s
 <span id="cb19-12"><a href="#cb19-12" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(mappa_esiti)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="figures/lab04/mappa_esiti.png" class="img-fluid figure-img" width="680"></p>
-<figcaption>Presenza (1) o assenza (0) di placche per le dodici combinazioni del fascicolo.</figcaption>
+<p><img src="figures/lab04/mappa_esiti.png" class="img-fluid figure-img" alt="Placche osservate e non osservate per quattro isolati e tre fagi" width="680"></p>
+<figcaption>Placche osservate (1) o non osservate (0) per le dodici combinazioni del fascicolo.</figcaption>
 </figure>
 </div>
 <p>In <strong>Plots → Export → Save as Image</strong>, salva la mappa in <code>results/lab04/mappa_esiti.png</code>. Quale riga mostra placche con PC e nessuna con PB? Trova poi due righe con lo stesso totale ma con esiti diversi.</p>
@@ -596,7 +599,7 @@ Lo stesso preparato fagico su quattro isolati. Per ogni coppia registreremo se s
 <summary>
 Confronta le righe
 </summary>
-<p>B03 ha valore 1 nella colonna PC e 0 nella colonna PB.</p>
+<p>Ogni fago presenta placche su due isolati su quattro. B03 ha valore 1 nella colonna PC e 0 nella colonna PB.</p>
 <p>B01 e B04 hanno entrambi due esiti positivi. Condividono PB, ma solo B01 è positivo con PA e solo B04 con PC. Anche B02 e B03 hanno lo stesso totale, uno ciascuno, con fagi diversi.</p>
 </details>
 </div>
@@ -605,14 +608,14 @@ Confronta le righe
 <summary>5. Sistemi di difesa antivirale</summary>
 <div class="mission-body">
 <h3 id="sistemi-di-difesa-antivirale-batterici" class="anchored">Sistemi di difesa antivirale batterici</h3>
-<p>Un fago deve prima interagire con la superficie batterica e poi completare l’infezione. Le differenze possono quindi riguardare il riconoscimento della cellula oppure quello che succede al suo interno. La presenza di una difesa è una delle informazioni da confrontare con gli esiti.</p>
+<p>Le annotazioni delle difese antivirali bastano a spiegare gli esiti delle piastre? Con <code>defense-scan</code> confronterai i referti di restrizione-modificazione e CRISPR-Cas dei quattro isolati.</p>
 <figure class="figure">
 <a href="figures/lab04/caso_difese.svg"><img src="figures/lab04/caso_difese.svg" alt="Schema concettuale: contatto del fago con la superficie, ingresso del materiale genetico e possibili difese intracellulari. Restrizione-modificazione e CRISPR-Cas agiscono sul riconoscimento del DNA estraneo." class="figure-img"></a>
 <figcaption>
 Due livelli da distinguere: compatibilità con la superficie e difese nella cellula. Lo schema non assegna una causa agli esiti dei singoli isolati.
 </figcaption>
 </figure>
-<p><strong>CRISPR-Cas</strong> usa piccole sequenze di memoria, chiamate <em>spacer</em>, per riconoscere bersagli compatibili. Il genoma può contenere il sistema senza che questo riconosca proprio il fago che stiamo considerando. Per i sistemi di <strong>restrizione-modificazione</strong>, il riconoscimento dipende dalle caratteristiche del DNA. Nella tabella leggeremo soltanto quali sistemi sono segnalati: non la loro attività nel test.</p>
+<p><strong>CRISPR-Cas</strong> è una forma di immunità adattativa microbica basata sul riconoscimento di sequenze. L’annotazione di un sistema non dimostra attività o protezione generalizzata.</p>
 <h3 id="annotare-i-file-batterici" class="anchored">Annotare i file batterici</h3>
 <p>Sono disponibili anche i FASTA di B01, B02, B03 e B04. Torna al <strong>terminale Linux</strong>, nella cartella del corso. Usiamo la stessa struttura del comando precedente, cambiando programma, ingresso e uscita:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> materials/lab04/genomes/bacteria</span>
@@ -690,12 +693,12 @@ Due livelli da distinguere: compatibilità con la superficie e difese nella cell
 <span id="cb25-18"><a href="#cb25-18" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(grafico_referti)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="figures/lab04/grafico_referti.png" class="img-fluid figure-img" width="800"></p>
+<p><img src="figures/lab04/grafico_referti.png" class="img-fluid figure-img" alt="Esiti delle piastre e annotazioni delle difese allineati per isolato" width="800"></p>
 <figcaption>A sinistra le osservazioni sulle piastre, a destra le annotazioni genomiche. Segui le righe B02 e B04 da un pannello all’altro.</figcaption>
 </figure>
 </div>
 <p>Apri <strong>Zoom</strong> per leggere la legenda. Salva il pannello in <code>results/lab04/grafico_referti.png</code> con <strong>Export → Save as Image</strong>.</p>
-<p>Completa nella scheda le colonne delle difese e confrontale con gli esiti. B02 e B04 hanno entrambi CRISPR-Cas nel referto. Il risultato con PB è lo stesso?</p>
+<p>Completa la scheda delle difese. Confronta B02 e B04 nelle due colonne delle annotazioni e poi nella colonna PB delle piastre. Che cosa cambia?</p>
 <div class="formative-question" data-quiz="">
 <fieldset><legend>B02 e B04 hanno entrambi CRISPR-Cas. Come interpreti il loro confronto?</legend>
 <label><input type="radio" name="lab04-difese-confronto" data-correct="false" data-feedback-it="Questa conclusione è contraddetta da B04, che presenta sia il sistema nel referto sia placche con PB."> Tutti gli isolati con CRISPR-Cas sono resistenti a PB</label><br>
@@ -755,6 +758,7 @@ Due livelli da distinguere: compatibilità con la superficie e difese nella cell
 <summary>6. Discussione e conclusioni</summary>
 <div class="mission-body">
 <p><strong>Blocco 07 · Discussione dei risultati</strong></p>
+<p>Riprendi screening, osservazioni delle piastre, annotazioni dei fagi e difese batteriche. Distingui le osservazioni dalle predizioni. Indica una concordanza e un risultato che i dati non permettono di spiegare. I criteri del fascicolo non dimostrano idoneità terapeutica.</p>
 <p>Confronta le osservazioni e le annotazioni per <strong>B03</strong>. Questa volta hai già tutto il fascicolo: esiti dei test e referti genomici. Usa la stessa logica seguita per B01 e completa la nuova riga della scheda.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>esiti[<span class="st">"B03"</span>, ]</span>
 <span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>genomi</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
@@ -779,7 +783,7 @@ Due livelli da distinguere: compatibilità con la superficie e difese nella cell
 <details class="lesson-solution"><summary>Confronta le conclusioni</summary>
 <p><strong>PB</strong> è il candidato da approfondire per B01, <strong>PC</strong> per B03. Per <strong>B04</strong> entrambi soddisfano i criteri del caso. I dati disponibili non consentono di preferire uno dei due. Le decisioni combinano un esito sul batterio interessato e il referto del fago.</p>
 </details>
-<p>Compare infine un nuovo campione, <strong>B05</strong>, della stessa specie. I test non sono ancora disponibili: nel suo fascicolo la scelta rimane in attesa del risultato sulla coppia fago-isolato.</p>
+<p>Per <strong>B05</strong> mancano osservazioni. La sola appartenenza alla stessa specie non permette di concludere quale sarebbe l’esito.</p>
 <p>Salva lo script con <strong>Ctrl+S</strong> e controlla che <code>results/lab04/</code> contenga la scheda, <code>mappa_esiti.png</code> e <code>grafico_referti.png</code>. Ritrova nel tuo script le righe che hanno importato una tabella, letto una cella e prodotto un grafico.</p>
 </div>
 </details>
@@ -816,7 +820,7 @@ document.documentElement.lang = 'it';
     anchorJS.add('.anchored');
     const isCodeAnnotation = (el) => {
       for (const clz of el.classList) {
-        if (clz.startsWith('code-annotation-')) {
+        if (clz.startsWith('code-annotation-')) {                     
           return true;
         }
       }
@@ -836,11 +840,11 @@ document.documentElement.lang = 'it';
         button.setAttribute("data-bs-toggle", "tooltip");
         button.setAttribute("data-bs-placement", "left");
         button.setAttribute("data-bs-title", "Copiato!");
-        tooltip = new bootstrap.Tooltip(button,
-          { trigger: "manual",
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
             customClass: "code-copy-button-tooltip",
             offset: [0, -8]});
-        tooltip.show();
+        tooltip.show();    
       }
       setTimeout(function() {
         if (tooltip) {
@@ -980,7 +984,7 @@ document.documentElement.lang = 'it';
       if (onUntriggerFn) {
         config.onUntrigger = onUntriggerFn;
       }
-      window.tippy(el, config);
+      window.tippy(el, config); 
     }
     const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
     for (var i=0; i<noterefs.length; i++) {
@@ -1055,7 +1059,7 @@ document.documentElement.lang = 'it';
       tippyHover(xref, undefined, function(instance) {
         instance.disable();
         let url = xref.getAttribute('href');
-        let hash = undefined;
+        let hash = undefined; 
         if (url.startsWith('#')) {
           hash = url;
         } else {
@@ -1083,7 +1087,7 @@ document.documentElement.lang = 'it';
               if (note !== null) {
                 const html = processXRef(id, note);
                 instance.setContent(html);
-              }
+              } 
             }).finally(() => {
               instance.enable();
               instance.show();
@@ -1107,7 +1111,7 @@ document.documentElement.lang = 'it';
               }
               const html = processXRef(null, note);
               instance.setContent(html);
-            }
+            } 
           }).finally(() => {
             instance.enable();
             instance.show();
@@ -1286,7 +1290,7 @@ document.documentElement.lang = 'it';
   <div class="nav-footer">
     <div class="nav-footer-left">
 <p>Microbiologia Molecolare · 2026/2027</p>
-</div>
+</div>   
     <div class="nav-footer-center">
       &nbsp;
     <div class="toc-actions"><ul><li><a href="https://github.com/LDoni/Microbiologia_Molecolare_2026_2027/blob/main/lab-04-virtual-experiment.qmd" class="toc-action"><i class="bi bi-github"></i>Mostra il codice</a></li><li><a href="https://github.com/LDoni/Microbiologia_Molecolare_2026_2027/issues/new" class="toc-action"><i class="bi empty"></i>Segnala un problema</a></li></ul></div></div>
@@ -1295,9 +1299,9 @@ document.documentElement.lang = 'it';
     <li class="nav-item compact">
     <a class="nav-link" href="https://github.com/LDoni/Microbiologia_Molecolare_2026_2027">
       <i class="bi bi-github" role="img">
-</i>
+</i> 
     </a>
-  </li>
+  </li>  
 </ul>
     </div>
   </div>

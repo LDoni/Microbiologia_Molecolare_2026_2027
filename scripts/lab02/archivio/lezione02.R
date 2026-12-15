@@ -57,7 +57,7 @@ barplot(primi_tre$reads, names.arg = primi_tre$sample_id,
 # 2. Il dataset SEA4BLUE ---------------------------------------------------
 library(phyloseq)
 library(vegan)
-source("materials/lab02/funzioni_sea4blue.R")
+source("scripts/lab02/funzioni_sea4blue.R")
 ps <- readRDS("materials/Sea4Blue/phyloseq.rds")
 nsamples(ps)
 ntaxa(ps)
@@ -72,7 +72,8 @@ nsamples(ps_clean)
 ntaxa(ps_clean)
 
 # 3. Ricchezza, Shannon e composizione ------------------------------------
-alpha <- estimate_richness(ps_clean, measures = c("Observed", "Shannon"))
+ps_counts <- conteggi_ambientali(ps)
+alpha <- estimate_richness(ps_counts, measures = c("Observed", "Shannon"))
 alpha[c("sa4", "sa6"), ]
 composizione <- read.csv("data-curation/lab02/genus_composition_top12.csv")
 alteromonas <- composizione[composizione$genus_plot == "Alteromonas", ]

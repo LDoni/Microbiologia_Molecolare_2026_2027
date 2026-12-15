@@ -1,130 +1,22 @@
-# LAB02 | Apri Microbiologia_Molecolare.Rproj e procedi con Ctrl+Invio.
+# LAB02 - R e il microbioma atlantico (SEA4BLUE) -----------------------------
+# Apri Microbiologia_Molecolare.Rproj dalla cartella principale del corso.
+# Esegui una sezione per volta. In RStudio usa Ctrl+Invio.
+# Salva lo script con Ctrl+S e rispondi alle domande durante la lezione.
+# Gli esempi introduttivi di R e Bray-Curtis sono nella pagina web della lezione.
+# Analisi ispirate al materiale di EBosi, phd-microbiome-2026/biostatistica.qmd.
 
-# 1A. R e RStudio ----
+# 1A. Preparazione della cartella dei risultati ----
 
-2 + 3
 getwd()
 
-# 1B. Creazione di uno script R ----
+# Tutti i percorsi sono relativi alla cartella principale del corso.
+file_rds <- "materials/Sea4Blue/phyloseq.rds"
+file_campioni <- "data-curation/lab02/sequencing_depth.csv"
+cartella_risultati <- "results/lab02"
+dir.create(cartella_risultati, recursive = TRUE, showWarnings = FALSE)
 
-dir.create("results/lab02", recursive = TRUE, showWarnings = FALSE)
-
-# 1C. Oggetti, assegnazioni e funzioni ----
-
-# Numero di reads
-reads <- 120
-reads
-reads / 2
-
-reads <- 180
-reads
-
-round(3.14159, digits = 2)
-
-# 1D. Documentazione delle funzioni ----
-
-?round
-help("round")
-
-# 1E. Vettori e abbondanze relative ----
-
-taxa <- c("Alteromonas", "Marinobacter", "Prochlorococcus")
-reads <- c(120, 90, 150)
-taxa[2]
-reads[2]
-
-sum(reads)
-mean(reads)
-length(reads)
-
-percentuali <- 100 * reads / sum(reads)
-percentuali
-sum(percentuali)
-
-doppie <- 2 * reads
-sum(doppie)
-100 * doppie / sum(doppie)
-
-# 1F. Dal data frame al primo grafico ----
-
-comunita <- data.frame(
-  taxon = taxa,
-  reads = reads,
-  percentuale = percentuali
-)
-comunita
-
-comunita$reads
-comunita[2, "percentuale"]
-comunita$reads > 100
-comunita[comunita$reads > 100, ]
-
-barplot(
-  comunita$percentuale,
-  names.arg = comunita$taxon,
-  ylab = "Abbondanza relativa (%)"
-)
-
-# 1G. I pacchetti di R e il primo grafico con ggplot2 ----
-
-library(ggplot2)
-
-ggplot(comunita, aes(x = taxon, y = percentuale)) +
-  geom_col()
-
-# 1H. Importazione e selezione dei dati ----
-
-file.exists("data-curation/lab02/sequencing_depth.csv")
-campioni <- read.csv("data-curation/lab02/sequencing_depth.csv")
-dim(campioni)
-head(campioni, 3)
-str(campioni)
-names(campioni)
-
-campioni[1:3, c("sample_id", "reads", "Zone")]
-controlli <- campioni[campioni$sample_type == "Control", ]
-controlli[, c("sample_id", "SampleName", "reads")]
-
-ambientali <- campioni[campioni$sample_type == "Environmental", ]
-nrow(ambientali)
-table(ambientali$Zone)
-
-# 1I. Valori mancanti ----
-
-is.na(campioni$Zone)
-sum(is.na(campioni$Zone))
-
-# 1J. Confrontare la profondità di sequenziamento ----
-
-primi_tre <- campioni[1:3, ]
-barplot(primi_tre$reads, names.arg = primi_tre$sample_id,
-        ylab = "Reads", col = "steelblue")
-
-altri_tre <- campioni[4:6, ]
-barplot(altri_tre$reads, names.arg = altri_tre$sample_id,
-        ylab = "Reads", col = "darkcyan")
-
-# Dalle tabelle di AmpWrap a phyloseq ----
-
-# Salva il lavoro e riavvia R da Session > Restart R prima di SEA4BLUE.
-
+# Carichiamo i pacchetti già installati nell'ambiente del corso.
 library(phyloseq)
-ps <- readRDS("materials/Sea4Blue/phyloseq.rds")
-ps
-nsamples(ps)
-ntaxa(ps)
-
-head(sample_data(ps))
-head(tax_table(ps))
-taxa_are_rows(ps)
-head(otu_table(ps)[, 1:6])
-
-otu_table(ps)["sa1", "ASV1"]
-tax_table(ps)["ASV1", "Genus"]
-sample_data(ps)["sa1", "Zone"]
-
-# Preparare i grafici e le analisi ----
-
 library(ggplot2)
 library(dplyr)
 library(maps)
@@ -132,309 +24,359 @@ library(ggrepel)
 library(ggside)
 library(metagenomeSeq)
 library(vegan)
-source("materials/Sea4Blue/biostatistics_helpers.R")
+
 zone_colors <- c(ANW = "#4280fc", ANC = "#ffb452", ANE = "#f7170a")
 
-# Mappa del transetto ----
+# Questa funzione mostra il grafico e ne salva una copia PNG.
+# Le analisi e le istruzioni ggplot rimangono visibili nello script.
+mostra_grafico <- function(grafico, nome, larghezza = 9, altezza = 6) {
+  print(grafico)
+  ggsave(file.path(cartella_risultati, nome), plot = grafico,
+         width = larghezza, height = altezza, units = "in", dpi = 150)
+  invisible(grafico)
+}
 
-# Convertiamo il metadata in tabella
-samdf <- as.data.frame(sample_data(ps))
+# Con Rscript, raccogliamo anche i grafici in un PDF, senza bisogno della GUI.
+if (!interactive()) {
+  pdf(file.path(cartella_risultati, "grafici_lab02.pdf"), width = 11, height = 7)
+}
 
-# I due controlli non hanno coordinate. Li escludiamo solo dalla mappa.
-samdf <- samdf[complete.cases(samdf$Longitude, samdf$Latitude), ]
+# 1B. Importazione e selezione dei dati ----
+# Il CSV riporta i conteggi della tabella ASV e i metadati SEA4BLUE.
+campioni <- read.csv(file_campioni)
+dim(campioni)
+head(campioni, 3)
+str(campioni)
+names(campioni)
+campioni[1:3, c("sample_id", "reads", "Zone")]
 
-# Ordiniamo i campioni lungo il transetto
-samdf <- samdf[order(samdf$NavigationDay), ]
+controlli <- campioni[campioni$sample_type == "Control", ]
+controlli[, c("sample_id", "SampleName", "reads")]
+ambientali <- campioni[campioni$sample_type == "Environmental", ]
+nrow(ambientali)
+table(ambientali$Zone)
 
-# Recuperiamo la mappa del mondo
+# 1C. Valori mancanti ----
+# NA indica un dato mancante, non uno zero. I controlli non hanno zona oceanica.
+is.na(campioni$Zone)
+sum(is.na(campioni$Zone))
+
+# 1D. Confrontare i conteggi per campione ----
+primi_tre <- campioni[1:3, ]
+barplot(primi_tre$reads, names.arg = primi_tre$sample_id,
+        ylab = "Reads nella tabella ASV", col = "steelblue")
+# Esercizio: ripeti il grafico per le righe 4:6.
+altri_tre <- campioni[4:6, ]
+barplot(altri_tre$reads, names.arg = altri_tre$sample_id,
+        ylab = "Reads nella tabella ASV", col = "darkcyan")
+
+# 2. SEA4BLUE: esplorazione dell'oggetto phyloseq ----
+# I dati sono stati elaborati con DADA2; la tassonomia deriva da SILVA.
+# L'oggetto riunisce conteggi delle ASV, tassonomia e metadati.
+ps <- readRDS(file_rds)
+ps
+nsamples(ps)
+ntaxa(ps)
+head(sample_data(ps))
+head(tax_table(ps))
+taxa_are_rows(ps)
+
+# Orientiamo la matrice: righe = campioni, colonne = ASV.
+matrice_campioni <- function(oggetto) {
+  m <- as(otu_table(oggetto), "matrix")
+  if (taxa_are_rows(oggetto)) m <- t(m)
+  m
+}
+m <- matrice_campioni(ps)
+print(m[seq_len(min(6, nrow(m))), seq_len(min(6, ncol(m))), drop = FALSE])
+m["sa1", "ASV1"]
+tax_table(ps)["ASV1", "Genus"]
+sample_data(ps)["sa1", "Zone"]
+
+# Metadati: gli identificativi sa1, sa2, ... rimangono invariati.
+samdf <- as(sample_data(ps), "data.frame")
+samdf$Sample <- rownames(samdf)
+
+# 3. Mappa del transetto ----
+# Mostriamo le stazioni in ordine di navigazione; i controlli non hanno coordinate.
+stazioni <- samdf[complete.cases(samdf[, c("Longitude", "Latitude", "Zone", "NavigationDay")]), ]
+stazioni <- stazioni[order(stazioni$NavigationDay), ]
 world <- map_data("world")
-
-# Disegniamo il transetto
-ggplot() +
-  geom_polygon(
-    data = world,
-    aes(x = long, y = lat, group = group),
-    fill = "grey90",
-    color = "grey60"
-  ) +
-  geom_path(
-    data = samdf,
-    aes(x = Longitude, y = Latitude, group = 1),
-    color = "black",
-    linewidth = 1
-  ) +
-  geom_point(
-    data = samdf,
-    aes(x = Longitude, y = Latitude, color = Zone),
-    size = 3
-  ) +
+p_mappa <- ggplot() +
+  geom_polygon(data = world, aes(long, lat, group = group),
+               fill = "grey90", colour = "grey60") +
+  geom_path(data = stazioni, aes(Longitude, Latitude, group = 1),
+            colour = "black", linewidth = 1) +
+  geom_point(data = stazioni, aes(Longitude, Latitude, colour = Zone), size = 3) +
+  scale_colour_manual(values = zone_colors) +
   coord_quickmap(xlim = c(-85, -5), ylim = c(20, 45)) +
-  labs(x = "Longitudine", y = "Latitudine", color = "Zona") +
+  labs(x = "Longitude", y = "Latitude", colour = "Zone",
+       title = "SEA4BLUE transect") +
   theme_minimal()
+mostra_grafico(p_mappa, "02_transetto.png", 8, 5)
+# Domanda: le zone sono nettamente separate o distribuite lungo un gradiente?
 
-# Profondità di sequenziamento e rarefaction curves ----
+# 4. Profondità di sequenziamento ----
+# I conteggi sono quelli rimasti nella tabella ASV dopo DADA2,
+# non il numero di reads prodotte originariamente dal sequenziatore.
+depth_df <- data.frame(Sample = sample_names(ps), Reads = sample_sums(ps))
+depth_df$SampleName <- samdf[depth_df$Sample, "SampleName"]
+depth_df$Zone <- as.character(samdf[depth_df$Sample, "Zone"])
+depth_df$Zone[is.na(depth_df$Zone)] <- "Controllo"
+print(depth_df)
+p_depth <- ggplot(depth_df, aes(reorder(SampleName, Reads), Reads, fill = Zone)) +
+  geom_col(width = 0.8) + coord_flip() +
+  scale_fill_manual(values = c(zone_colors, Controllo = "grey65")) +
+  labs(x = NULL, y = "Reads", title = "Library size") + theme_bw()
+mostra_grafico(p_depth, "01_profondita.png", 8, 5)
+# Domanda: che cosa ci dicono i due controlli? Il conteggio da solo basta?
 
-# Usiamo i conteggi grezzi per stimare la profondità di sequenziamento
-depth_df <- data.frame(
-  Sample = sample_names(ps),
-  Reads = sample_sums(ps),
-  Zone = sample_data(ps)$Zone,
-  SampleName = sample_data(ps)$SampleName
-)
+# 5. Filtraggio: prepariamo i campioni ambientali ----
+# Escludiamo i controlli e le sequenze attribuite a mitocondri e cloroplasti.
+# Conserviamo le assegnazioni mancanti: NA non significa contaminante.
+ps_alpha <- subset_samples(ps, !is.na(Zone) & !(SampleName %in% c("Positive", "Negative")))
+ps_alpha <- subset_taxa(ps_alpha,
+                        (is.na(Family) | Family != "Mitochondria") &
+                        (is.na(Order) | Order != "Chloroplast"))
+ps_alpha <- prune_taxa(taxa_sums(ps_alpha) > 0, ps_alpha)
+nsamples(ps_alpha)
+ntaxa(ps_alpha)
 
-# Un controllo rapido della libreria
-ggplot(depth_df, aes(x = reorder(SampleName, Reads), y = Reads, fill = Zone)) +
-  geom_col(width = 0.8) +
-  coord_flip() +
-  scale_fill_manual(values = zone_colors, na.translate = FALSE) +
-  labs(x = NULL, y = "Reads", title = "Library size") +
-  theme_bw()
+# Per le analisi di composizione e beta diversità escludiamo anche le ASV
+# con un unico conteggio complessivo nei campioni ambientali (singletons).
+# Per richness e rarefazione conserviamo invece anche queste ASV in ps_alpha.
+ps_clean <- prune_taxa(taxa_sums(ps_alpha) > 1, ps_alpha)
+ntaxa(ps_clean)
 
-# Fissiamo il seed per rendere riproducibile il downsampling
-set.seed(42)
+# 6. Curve di rarefazione ----
+# Calcoliamo la ricchezza attesa estraendo un numero fissato di
+# reads senza reinserimento. Non modifica il dataset e non richiede simulazioni.
+counts_alpha <- matrice_campioni(ps_alpha)
 
-# Prepariamo i dati filtrati e normalizzati
-biostat <- prepare_biostatistics_ps(ps)
-ps_clean <- biostat$ps_clean
-
-# Teniamo solo i campioni con zona assegnata
-ps_rarefaction <- ps_clean
-
-# Calcoliamo le curve con la funzione helper
-rarefaction_curve_data <- calculate_rarefaction_curves(
-  ps_rarefaction,
-  c("Observed"),
-  rep(c(1, 10, 100, 1000, 1:100 * 10000), each = 10)
-)
-
-# Riassumiamo i valori per il grafico
-rarefaction_curve_data_summary <- plyr::ddply(
-  rarefaction_curve_data,
-  c("Depth", "Sample", "Measure"),
-  summarise,
-  Alpha_diversity_mean = mean(Alpha_diversity),
-  Alpha_diversity_sd = sd(Alpha_diversity)
-)
-rarefaction_curve_data_summary_verbose <- merge(
-  rarefaction_curve_data_summary,
-  data.frame(sample_data(ps_rarefaction)),
-  by.x = "Sample",
-  by.y = "row.names"
-)
-
-# Disegniamo le curve colorandole per zona
-ggplot(
-  data = rarefaction_curve_data_summary_verbose,
-  aes(x = Depth, y = Alpha_diversity_mean, group = Sample, color = Zone)
-) +
+# Ogni curva termina alla profondità effettiva del campione.
+rarefazione <- do.call(rbind, lapply(rownames(counts_alpha), function(id) {
+  x <- counts_alpha[id, ]
+  x <- x[x > 0]
+  # Manteniamo le profondita' mostrate nel grafico originale SEA4BLUE,
+  # aggiungendo la profondita' finale effettiva del campione.
+  profondita <- sort(unique(c(1L, 10L, 100L, 1000L,
+                              seq(10000L, 1000000L, by = 10000L), sum(x))))
+  profondita <- profondita[profondita <= sum(x)]
+  attese <- vapply(profondita, function(n) {
+    sum(-expm1(lchoose(sum(x) - x, n) - lchoose(sum(x), n)))
+  }, numeric(1))
+  data.frame(Sample = id, Depth = profondita, Observed = attese)
+}))
+rarefazione$Zone <- samdf[rarefazione$Sample, "Zone"]
+rarefazione$SampleName <- samdf[rarefazione$Sample, "SampleName"]
+fine_curve <- rarefazione |>
+  group_by(Sample) |>
+  slice_max(Depth, n = 1, with_ties = FALSE) |>
+  ungroup()
+p_rare <- ggplot(rarefazione, aes(Depth, Observed, group = Sample, colour = Zone)) +
   geom_line(linewidth = 1) +
   geom_point(size = 2.5) +
-  geom_label_repel(
-    data = rarefaction_curve_data_summary_verbose |>
-      dplyr::group_by(Sample) |>
-      dplyr::filter(Alpha_diversity_mean == max(Alpha_diversity_mean)),
-    aes(label = SampleName),
-    color = "black",
-    show.legend = FALSE
-  ) +
-  scale_color_manual(values = zone_colors) +
-  labs(x = "Profondità", y = "ASV osservate", title = "Rarefaction Curves") +
-  theme_bw()
+  geom_label_repel(data = fine_curve, aes(label = SampleName),
+                   colour = "black", show.legend = FALSE,
+                   max.overlaps = Inf, seed = 42) +
+  scale_colour_manual(values = zone_colors) +
+  labs(x = "Depth", y = "Expected observed ASVs",
+       title = "Rarefaction Curves") + theme_bw()
+mostra_grafico(p_rare, "03_rarefazione.png", 10, 6)
+# Domanda: aumentando le reads, tutte le curve tendono a stabilizzarsi?
 
-# Normalizzazione ----
+# 7. Normalizzazione ----
+# CSS (Cumulative Sum Scaling) ridimensiona i conteggi dei campioni.
+# Approfondimento facoltativo. Manteniamo il log-CSS separato.
+# Non useremo i valori CSS per la richness o per le percentuali di reads.
+metaseq <- phyloseq_to_metagenomeSeq(ps_clean)
+quantile_css <- cumNormStat(metaseq)
+metaseq <- cumNorm(metaseq, p = quantile_css)
+css <- MRcounts(metaseq, norm = TRUE, log = TRUE)
+css <- css[taxa_names(ps_clean), sample_names(ps_clean), drop = FALSE]
+ps_css <- ps_clean
+otu_table(ps_css) <- otu_table(css, taxa_are_rows = TRUE)
 
-# Recuperiamo gli oggetti prodotti dalla funzione helper
-ps_css <- biostat$ps_css
-ps_css_round <- biostat$ps_css_round
+# Abbondanze relative calcolate separatamente sui conteggi non trasformati.
+ps_relative <- transform_sample_counts(ps_clean, function(x) 100 * x / sum(x))
 
-# Manteniamo i nomi usati nei blocchi successivi
-phyloseq_obj <- ps_clean
-phyloseq_obj_css <- ps_css
-phyloseq_obj_css_round <- ps_css_round
+# 8. Diversità alfa ----
+# Observed = numero di ASV rilevate; Shannon considera anche la distribuzione
+# delle abbondanze. Entrambi risentono della profondità di sequenziamento.
+alpha <- estimate_richness(ps_alpha, measures = c("Observed", "Shannon"))
+alpha$Sample <- rownames(alpha)
+alpha$SampleName <- samdf[alpha$Sample, "SampleName"]
+alpha$Longitude <- samdf[alpha$Sample, "Longitude"]
+alpha$Zone <- factor(samdf[alpha$Sample, "Zone"], levels = names(zone_colors))
+print(alpha)
+write.csv(alpha, file.path(cartella_risultati, "diversita_alfa.csv"), row.names = FALSE)
 
-# Alpha diversity ----
-
-# Arrotondiamo i conteggi normalizzati per la richness
-phyloseq_obj_css_round <- phyloseq_obj_css
-otu_table(phyloseq_obj_css_round) <- round(otu_table(phyloseq_obj_css), digits = 0)
-
-# Calcoliamo la richness osservata
-p1 <- plot_richness(
-  phyloseq_obj_css_round,
-  x = "Longitude",
-  color = "Zone",
-  measures = c("Observed")
-)
-
-# Ordiniamo le zone come nel corso
-newSTorder <- c("ANW", "ANC", "ANE")
-p1$data$Zone <- factor(as.character(p1$data$Zone), levels = newSTorder)
-
-# Disegno finale
-ggplot(p1$data, aes(Longitude, value)) +
+# La curva di smoothing e la banda di confidenza sono descrittive.
+p_alpha <- ggplot(alpha, aes(Longitude, Observed)) +
   theme_bw() +
   theme(plot.title = element_text(hjust = 0.5), ggside.panel.scale.y = 0.4) +
   geom_point(aes(colour = Zone), alpha = 0.45) +
-  scale_color_manual(values = c(zone_colors, Observed = "black")) +
-  geom_ysideboxplot(aes(x = Zone, y = value, colour = Zone), orientation = "x") +
-  scale_ysidex_discrete() +
-  geom_smooth(aes(colour = variable), linewidth = 1.5) +
-  ylab("Richness")
+  scale_colour_manual(values = c(zone_colors, Observed = "black")) +
+  ggside::geom_ysideboxplot(aes(x = Zone, y = Observed, colour = Zone),
+                           orientation = "x") +
+  ggside::scale_ysidex_discrete() +
+  geom_smooth(aes(colour = "Observed"), linewidth = 1.5) +
+  labs(y = "Richness")
+mostra_grafico(p_alpha, "05_richness.png", 1600 / 150, 1000 / 150)
+# Domanda: la ricchezza cambia lungo il transetto? Considera le curve precedenti.
 
-# Salviamo la richness nei metadata: ci servirà dopo
-sample_data(phyloseq_obj_css)$Richness <- p1$data$value
+# 9. Diversità beta: Bray-Curtis ----
+# Calcoliamo Bray-Curtis sulle percentuali di reads.
+bray <- phyloseq::distance(ps_relative, method = "bray")
+distanze <- as.matrix(bray)
+print(round(distanze[1:4, 1:4], 3))
+write.csv(distanze, file.path(cartella_risultati, "distanze_bray.csv"))
 
-# Quanto sono diverse due comunità? ----
+# 10. PCoA del transetto ----
+# La PCoA rappresenta in poche dimensioni le dissimilarita' tra i campioni.
+# Ogni punto corrisponde a un campione; le distanze grafiche sono approssimate.
+otu.ord <- ordinate(ps_relative, method = "PCoA", distance = bray)
+p_pcoa <- plot_ordination(ps_relative, otu.ord, color = "Zone", axes = c(1, 2)) +
+  scale_colour_manual(values = zone_colors) + geom_point(size = 3) +
+  geom_text_repel(aes(label = SampleName), max.overlaps = Inf,
+                  show.legend = FALSE, seed = 42) +
+  labs(title = "Beta Diversity based on Bray-Curtis") + theme_bw()
+mostra_grafico(p_pcoa, "06_pcoa_bray.png", 10, 6)
+# Domanda: i campioni della stessa zona sono vicini? Il grafico da solo non è un test.
 
-A <- c(50, 30, 20)
-B <- c(45, 35, 20)
-C <- c(5, 5, 90)
-sum(abs(B - C)) / (sum(B) + sum(C))
+# 11. Composizione della comunità a livello di genere ----
+# Sommiamo le percentuali delle ASV appartenenti allo stesso genere.
+# Le ASV non assegnate al genere rimangono nel denominatore.
+mat_rel <- matrice_campioni(ps_relative)
+mat_counts <- matrice_campioni(ps_clean)
+mat_counts <- mat_counts[rownames(mat_rel), colnames(mat_rel), drop = FALSE]
+tassonomia <- as(tax_table(ps_clean), "matrix")
+genere <- trimws(as.character(tassonomia[colnames(mat_rel), "Genus"]))
+genere[is.na(genere) | genere == ""] <- "Non assegnato"
 
-# Dalle distanze alla PCoA del transetto ----
+genus_matrix <- rowsum(t(mat_rel), group = genere, reorder = TRUE)
+data_glom <- as.data.frame(as.table(genus_matrix), stringsAsFactors = FALSE)
+names(data_glom) <- c("Genus", "Sample", "Abundance")
+data_glom$Zone <- factor(samdf[data_glom$Sample, "Zone"], levels = names(zone_colors))
+ordine_campioni <- rownames(stazioni)[rownames(stazioni) %in% sample_names(ps_clean)]
+data_glom$Sample <- factor(data_glom$Sample, levels = ordine_campioni)
 
-# Calcoliamo l'ordinamento Bray-Curtis
-otu.ord <- ordinate(phyloseq_obj_css, "PCoA", distance = "bray")
+# Individuiamo i 20 generi con maggiore abbondanza relativa media nei campioni.
+medie_generi <- sort(rowMeans(genus_matrix), decreasing = TRUE)
+topGenera <- head(setdiff(names(medie_generi), "Non assegnato"), 20)
+# Usiamo la stessa famiglia di colori del materiale originale SEA4BLUE.
+# Fissiamo il seed e riutilizziamo la palette nei due grafici.
+nomi_generi <- sort(unique(data_glom$Genus))
+colori_disponibili <- grDevices::colors()
+colori_disponibili <- colori_disponibili[!grepl("gr(a|e)y", colori_disponibili)]
+set.seed(42)
+colori_generi <- setNames(sample(colori_disponibili, length(nomi_generi)), nomi_generi)
+etichette_campioni <- setNames(samdf$SampleName, samdf$Sample)
 
-# Disegniamo la PCoA con le etichette
-plot_ordination(phyloseq_obj_css, otu.ord, color = "Zone", axes = c(1, 2)) +
-  scale_color_manual(values = zone_colors) +
-  geom_point(size = 3) +
-  geom_text_repel(aes(label = SampleName), max.overlaps = Inf, show.legend = FALSE) +
-  labs(title = "Beta Diversity based on Bray-Curtis") +
-  theme_bw()
-
-# Composizione della comunità ----
-
-# Usiamo una funzione helper per preparare la composizione
-comp <- prepare_composition_data(phyloseq_obj_css, top_n = 20)
-data_glom <- comp$data_glom
-topGenera <- comp$topGenera
-color <- comp$color
-
-# Barplot di tutti i generi
-ggplot(data = data_glom, aes(x = Sample, y = Abundance, fill = Genus)) +
+p_comp <- ggplot(data_glom, aes(Sample, Abundance, fill = Genus)) +
   facet_grid(~Zone, scales = "free") +
-  geom_bar(stat = "identity", position = "fill", width = 0.7) +
-  scale_fill_manual(values = sample(color, length(unique(data_glom$Genus)))) +
-  theme(axis.text.x = element_text(angle = 90, vjust = 0.5, hjust = 1), legend.position = "none")
+  geom_col(position = "fill", width = 0.7) +
+  scale_x_discrete(labels = etichette_campioni) +
+  theme_grey() +
+  theme(axis.text.x = element_text(angle = 90, vjust = 0.5, hjust = 1)) +
+  labs(x = NULL, y = "Relative abundance", title = "All genera")
+mostra_grafico(p_comp + scale_fill_manual(values = colori_generi) +
+                 theme(legend.position = "none"),
+               "08_composizione_tutti.png", 12, 6)
 
-# Stesso grafico, ma con i top genera evidenziati
-ggplot(data = data_glom, aes(x = Sample, y = Abundance, fill = Genus)) +
-  facet_grid(~Zone, scales = "free") +
-  geom_bar(stat = "identity", position = "fill", width = 0.7) +
-  scale_fill_manual(values = sample(color, length(unique(data_glom$Genus))), breaks = topGenera) +
-  theme(axis.text.x = element_text(angle = 90, vjust = 0.5, hjust = 1))
+# Tutti i generi restano nelle barre; la legenda mostra solo i 20 principali.
+p_top <- p_comp +
+  scale_fill_manual(values = colori_generi, breaks = topGenera) +
+  labs(title = "Top genera")
+mostra_grafico(p_top, "08_composizione_top20.png", 12, 6)
+write.csv(data_glom, file.path(cartella_risultati, "composizione_generi.csv"), row.names = FALSE)
+# Domanda: quali gruppi cambiano maggiormente lungo il transetto?
 
-# Analisi di ridondanza (RDA) ----
+# 12. Biogeografia: esempio guidato con Marinobacter ----
+# Usiamo il totale delle reads del campione dopo il filtraggio ecologico,
+# non il totale delle sole ASV del genere selezionato.
+totali <- rowSums(mat_counts)
+selezione <- genere == "Marinobacter"
+conteggi <- rowSums(mat_counts[, selezione, drop = FALSE])
+ids <- names(totali)
+tab_marino <- data.frame(Campione = ids, Taxon = "Marinobacter",
+                         Abbondanza = 100 * conteggi[ids] / totali[ids],
+                         Longitude = samdf[ids, "Longitude"],
+                         Latitude = samdf[ids, "Latitude"], Zone = samdf[ids, "Zone"])
+head(tab_marino)
+p_marino <- ggplot(tab_marino, aes(Longitude, Abbondanza, colour = Zone)) +
+  geom_point(size = 3) + scale_colour_manual(values = zone_colors) +
+  labs(x = "Longitudine", y = "Abbondanza relativa (%)", colour = "Zona") + theme_bw()
+mostra_grafico(p_marino, "10_marino_longitudine.png")
 
-# Prepariamo la tabella minima della richness e calcoliamo la RDA con un helper
-alpha_df <- data.frame(Sample = p1$data$samples, Observed = p1$data$value)
-rda_data <- prepare_rda_data(phyloseq_obj_css_round, alpha_df)
-RDA <- rda_data$RDA
-arrowdf <- rda_data$arrowdf
+# 13. Esercizio: Prochlorococcus e confronto dei due taxa ----
+# Ripeti l'analisi precedente per l'etichetta tassonomica Prochlorococcus MIT9313.
+# Confronta le medie per zona e la distribuzione lungo il transetto.
+# L'etichetta SILVA non dimostra l'identificazione dello specifico ceppo.
+# Il blocco seguente è la soluzione guidata: prova prima autonomamente.
+selezione_pro <- genere == "Prochlorococcus MIT9313"
+conteggi_pro <- rowSums(mat_counts[, selezione_pro, drop = FALSE])
+tab_pro <- data.frame(Campione = ids, Taxon = "Prochlorococcus MIT9313",
+                      Abbondanza = 100 * conteggi_pro[ids] / totali[ids],
+                      Longitude = samdf[ids, "Longitude"], Latitude = samdf[ids, "Latitude"],
+                      Zone = samdf[ids, "Zone"])
+biogeografia <- rbind(tab_marino, tab_pro)
+riepilogo <- biogeografia |>
+  group_by(Taxon, Zone) |>
+  summarise(Media_percentuale = mean(Abbondanza),
+            Campioni_con_reads = sum(Abbondanza > 0), .groups = "drop")
+print(riepilogo)
+write.csv(riepilogo, file.path(cartella_risultati, "biogeografia_per_zona.csv"), row.names = FALSE)
+write.csv(biogeografia, file.path(cartella_risultati, "biogeografia.csv"), row.names = FALSE)
 
-# Primo grafico: campioni colorati per zona
-p2 <- plot_ordination(phyloseq_obj_css, RDA, color = "Zone") +
-  theme_bw() +
-  geom_text_repel(aes(label = SampleName, color = Zone), max.overlaps = Inf, show.legend = FALSE) +
-  geom_point(size = 4) +
-  scale_color_manual(values = zone_colors)
+p_bio <- ggplot(biogeografia, aes(Longitude, Abbondanza, colour = Zone)) +
+  geom_point(size = 3) + facet_wrap(~Taxon, scales = "free_y") +
+  scale_colour_manual(values = zone_colors) +
+  labs(x = "Longitudine", y = "Abbondanza relativa (%)", colour = "Zona") + theme_bw()
+mostra_grafico(p_bio, "11_biogeografia_longitudine.png")
 
-# Aggiungiamo le frecce delle variabili esplicative
+p_biomappa <- ggplot() +
+  geom_polygon(data = world, aes(long, lat, group = group), fill = "grey90", colour = "grey60") +
+  geom_point(data = biogeografia, aes(Longitude, Latitude, size = Abbondanza, colour = Zone), alpha = 0.8) +
+  facet_wrap(~Taxon) + scale_size_area(max_size = 9, name = "Abbondanza relativa (%)") +
+  scale_colour_manual(values = zone_colors) +
+  coord_quickmap(xlim = c(-85, -5), ylim = c(20, 45)) +
+  labs(x = "Longitudine", y = "Latitudine", colour = "Zona") + theme_bw()
+mostra_grafico(p_biomappa, "12_biogeografia_mappa.png", 11, 6)
+
+# Descrivi le distribuzioni osservate, proponi un'ipotesi ecologica e un limite.
+# Le percentuali di reads non sono necessariamente percentuali di cellule.
+
+# 14. RDA (Redundancy Analysis) ----
+# Analizziamo la relazione tra composizione delle comunità, longitudine e richness.
+# L'analisi è esplorativa: richness e composizione derivano dagli stessi dati.
+# Trasformazione di Hellinger
+ps_rda <- transform_sample_counts(ps_clean, function(x) sqrt(x / sum(x)))
+hellinger <- matrice_campioni(ps_rda)
+md_rda <- samdf[rownames(hellinger), , drop = FALSE]
+md_rda$Richness <- alpha$Observed[match(rownames(hellinger), alpha$Sample)]
+
+rda_sea4blue <- vegan::rda(hellinger ~ Longitude + Richness, data = md_rda)
+print(rda_sea4blue)
+# Rappresentiamo campioni e variabili esplicative con la stessa scala.
+arrowmat <- vegan::scores(rda_sea4blue, display = "bp", scaling = 2)
+arrowdf <- data.frame(labels = rownames(arrowmat), arrowmat)
 arrowhead <- grid::arrow(length = grid::unit(0.05, "npc"))
 
-p2 +
-  geom_segment(
-    aes(xend = RDA1, yend = RDA2, x = 0, y = 0),
-    data = arrowdf,
-    inherit.aes = FALSE,
-    color = "black",
-    arrow = arrowhead,
-    linewidth = 1
-  ) +
-  geom_text(
-    aes(x = 1.7 * RDA1, y = 1.7 * RDA2, label = labels),
-    data = arrowdf,
-    inherit.aes = FALSE,
-    size = 4
-  )
-
-# Esempio guidato con *Marinobacter* ----
-
-totali <- sample_sums(ps_clean)
-marino <- subset_taxa(ps_clean, Genus == "Marinobacter")
-conteggi <- sample_sums(marino)
-campioni <- names(totali)
-metadata <- as.data.frame(sample_data(ps_clean))
-
-tab_marino <- data.frame(
-  Campione = campioni,
-  Taxon = "Marinobacter",
-  Abbondanza = 100 * conteggi[campioni] / totali,
-  Longitude = metadata[campioni, "Longitude"],
-  Latitude = metadata[campioni, "Latitude"],
-  Zone = metadata[campioni, "Zone"]
-)
-head(tab_marino)
-
-primo <- campioni[1]
-100 * conteggi[primo] / totali[primo]
-tab_marino$Abbondanza[1]
-ggplot(tab_marino, aes(x = Longitude, y = Abbondanza, color = Zone)) +
-  geom_point(size = 3) +
+p_rda <- plot_ordination(ps_rda, rda_sea4blue, color = "Zone") +
+  theme_bw() +
+  geom_text_repel(aes(label = SampleName, color = Zone),
+                  max.overlaps = Inf, show.legend = FALSE, seed = 42) +
+  geom_point(size = 4) +
   scale_color_manual(values = zone_colors) +
-  theme_bw()
+  geom_segment(data = arrowdf, inherit.aes = FALSE,
+               aes(x = 0, y = 0, xend = RDA1, yend = RDA2),
+               colour = "black", arrow = arrowhead, linewidth = 1) +
+  geom_text(data = arrowdf, inherit.aes = FALSE,
+            aes(x = 1.7 * RDA1, y = 1.7 * RDA2, label = labels), size = 4)
+mostra_grafico(p_rda, "09_rda.png", 10, 6)
 
-# Consegna ----
-
-pro <- subset_taxa(ps_clean, Genus == "Prochlorococcus MIT9313")
-conteggi_pro <- sample_sums(pro)
-tab_pro <- data.frame(
-  Campione = campioni,
-  Taxon = "Prochlorococcus MIT9313",
-  Abbondanza = 100 * conteggi_pro[campioni] / totali,
-  Longitude = metadata[campioni, "Longitude"],
-  Latitude = metadata[campioni, "Latitude"],
-  Zone = metadata[campioni, "Zone"]
-)
-biogeografia <- rbind(tab_marino, tab_pro)
-dim(biogeografia)
-
-# Tabella riassuntiva per zona
-biogeografia |>
-  dplyr::group_by(Taxon, Zone) |>
-  dplyr::summarise(
-    Media_percentuale = mean(Abbondanza),
-    Campioni_con_reads = sum(Abbondanza > 0),
-    .groups = "drop"
-  )
-
-# Andamento lungo la longitudine
-ggplot(biogeografia, aes(x = Longitude, y = Abbondanza, color = Zone)) +
-  geom_point(size = 3) +
-  facet_wrap(~Taxon, scales = "free_y") +
-  scale_color_manual(values = zone_colors) +
-  labs(x = "Longitudine", y = "Abbondanza relativa (%)", color = "Zona") +
-  theme_bw()
-
-# Posizione dei campioni e abbondanza relativa sulla mappa
-world <- map_data("world")
-ggplot() +
-  geom_polygon(
-    data = world,
-    aes(x = long, y = lat, group = group),
-    fill = "grey90",
-    color = "grey60"
-  ) +
-  geom_point(
-    data = biogeografia,
-    aes(x = Longitude, y = Latitude, size = Abbondanza, color = Zone),
-    alpha = 0.8
-  ) +
-  facet_wrap(~Taxon) +
-  scale_size_area(max_size = 9, name = "Abbondanza relativa (%)") +
-  scale_color_manual(values = zone_colors) +
-  coord_quickmap(xlim = c(-85, -5), ylim = c(20, 45)) +
-  labs(x = "Longitudine", y = "Latitudine", color = "Zona") +
-  theme_bw()
+# 15. Salvataggio dei risultati ----
+writeLines(capture.output(sessionInfo()), file.path(cartella_risultati, "sessione_R.txt"))
+if (!interactive()) dev.off()
+message("Risultati LAB02 salvati in ", cartella_risultati)

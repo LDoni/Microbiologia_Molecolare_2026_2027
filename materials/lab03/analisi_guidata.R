@@ -48,10 +48,16 @@ colnames(vf)
 vf[, c("gene", "description", "frequency_pct")]
 
 # Trasporre la matrice ----
-vf_matrix <- as.matrix(vf[, 5:ncol(vf)])
+stopifnot(identical(dim(vf), c(10L, 14L)),
+          identical(names(vf)[1:4], c("gene", "description", "frequency_n", "frequency_pct")),
+          setequal(names(vf)[5:14], campioni$sample_id))
+vf_matrix <- as.matrix(vf[, 5:14])
 rownames(vf_matrix) <- vf$gene
 vf_matrix
 vf_matrix <- t(vf_matrix)
+stopifnot(all(vf_matrix %in% 0:1),
+          all(colSums(vf_matrix) == vf$frequency_n),
+          all(100 * colMeans(vf_matrix) == vf$frequency_pct))
 vf_matrix
 
 # Mappa di calore ----

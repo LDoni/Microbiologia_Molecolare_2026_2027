@@ -2,9 +2,14 @@
 # Controllo numerico del materiale didattico, da eseguire dalla radice del corso.
 # Confronta le analisi in R con le tabelle congelate già distribuite agli studenti.
 suppressPackageStartupMessages({library(phyloseq); library(vegan)})
-source("materials/lab02/funzioni_sea4blue.R")
+source("scripts/lab02/funzioni_sea4blue.R")
 ps <- readRDS("materials/Sea4Blue/phyloseq.rds")
 stopifnot(nsamples(ps) == 17L, ntaxa(ps) == 1312L)
+ps_counts <- conteggi_ambientali(ps)
+stopifnot(nsamples(ps_counts) == 15L, ntaxa(ps_counts) == 1222L,
+          sum(taxa_sums(ps_counts) == 1) == 3L,
+          estimate_richness(ps_counts, measures = "Observed")["sa1", "Observed"] == 406)
+# Regressione sulle tabelle storiche dopo il filtro di rarità.
 ps_clean <- filtra_sea4blue(ps)
 stopifnot(nsamples(ps_clean) == 15L, ntaxa(ps_clean) == 1219L)
 alpha <- estimate_richness(ps_clean, measures = c("Observed", "Shannon"))

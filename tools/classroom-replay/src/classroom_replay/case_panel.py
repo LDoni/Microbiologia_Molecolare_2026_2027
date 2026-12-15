@@ -78,8 +78,8 @@ def run(stage: str, inputs: list[Path], output: Path, duration: float) -> None:
         expected = manifest["report_sha256"]["case_snp_distances.csv"]
         if _sha256(inputs[0]) != expected:
             raise ValidationError("The SNP distance matrix failed its integrity check.")
-        jobs = [("core_alignment", "panel"), ("tree_inference", "original"),
-                ("recombination_filter", "panel"), ("tree_inference", "filtered")]
+        jobs = [("check_matrix", "panel"), ("retrieve_tree", "original"),
+                ("retrieve_tree", "filtered")]
         outputs = ["case_tree_original.nwk", "case_tree_filtered.nwk"]
     else:
         genome_dir = root / CASE / "genomes"

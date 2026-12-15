@@ -10,23 +10,23 @@ title-block-style: none
 
 <p class="lesson-kicker">Lezione 4 · Placche, genomi e difese batteriche</p>
 
-Il nostro laboratorio dispone di una collezione di **3.000 batteriofagi**. Verificare singolarmente tutti i fagi richiederebbe molto tempo e risorse. Il laboratorio ha quindi effettuato uno screening preliminare e ne ha registrato gli esiti in un database.
+Il nostro laboratorio dispone di una collezione di **3.000 batteriofagi**. Quali mostrano un segnale di interazione con l’isolato batterico **B01**? Lo screening preliminare riporta un esito qualitativo. **Positive** indica un segnale compatibile con un’interazione, **Negative** indica che il segnale non è stato rilevato. Un risultato positivo non dimostra un’infezione produttiva.
 
-Il tuo compito è analizzare in R la tabella estratta dal database e individuare i candidati da sottoporre a verifica sperimentale. Preparerai un file con i loro identificativi da trasmettere al laboratorio di microbiologia. Il laboratorio ti restituirà le immagini delle piastre.
+Analizza il database in R e prepara il file dei candidati per il laboratorio. Confronterai gli esiti con le immagini delle piastre, poi esaminerai le annotazioni dei genomi fagici e le difese di altri isolati batterici.
 
-L’indagine proseguirà con l’annotazione dei genomi fagici, il confronto delle interazioni con diversi isolati batterici e lo studio dei sistemi di difesa antivirale.
+In aula lavorerai su un fascicolo predisposto. I calcoli in R e il salvataggio dei risultati avvengono sul tuo PC.
 
-L’esercitazione simula un progetto di ricerca. Alla fine dovrai motivare una conclusione biologica distinguendo i risultati dello screening, le osservazioni sulle piastre e le informazioni dei referti genomici.
+
 
 ## Prima di cominciare: che cosa cerchiamo
 
 Un **batteriofago**, o fago, è un virus che infetta cellule batteriche. Nel ciclo litico produce nuove particelle e porta alla lisi della cellula. Su un tappeto di batteri, la diffusione locale dell'infezione può rendere visibili zone più chiare: le **placche di lisi**. Nelle immagini cercheremo queste zone e le confronteremo con il controllo senza fago.
 
-Alcuni fagi possono anche mantenere il proprio genoma nella cellula, per esempio integrandolo nel cromosoma. Sono detti **temperati**; questa relazione si chiama **lisogenia**. Una placca chiara non basta per escluderla. Per questo, dopo le immagini, lanceremo un programma di **annotazione genomica** e leggeremo il suo referto. L'annotazione associa alle sequenze possibili funzioni; il FASTA contiene invece le sequenze stesse.
+Un fago **temperato** può mantenere il proprio genoma nella cellula, per esempio integrandolo nel cromosoma. Questa relazione è detta **lisogenia**.
 
 Nella fase di verifica sulle piastre cerchiamo un fago che produca placche su B01 e per il quale il referto non segnali un modulo di lisogenia. Questa è una prima selezione: la valutazione di una terapia richiederebbe altre verifiche.
 
-Anche i batteri hanno difese. I **sistemi di difesa antivirale** comprendono, fra gli altri, sistemi di **restrizione-modificazione**, che distinguono e possono tagliare DNA estraneo, e **CRISPR-Cas**, che riconosce bersagli attraverso una memoria di sequenze. Leggeremo quali sistemi sono segnalati nei genomi e confronteremo questa informazione con il risultato del test su ciascun isolato.
+
 
 | Strumento o materiale | A che cosa serve |
 |---|---|
@@ -91,7 +91,7 @@ getwd()
 
 ### Importare i risultati
 
-Il file contiene dati sintetici con esiti già assegnati. `phage_id` identifica il fago, `collection` indica la provenienza e `screening_result` riporta l’esito preliminare.
+Ogni riga rappresenta un fago. `phage_id` lo identifica, `collection` ne indica la provenienza e `screening_result` riporta l’esito preliminare su B01. Conta i fagi per provenienza e per esito.
 
 ```r
 screening <- read.csv("materials/lab04/phage_screening.csv")
@@ -110,12 +110,17 @@ table(screening$screening_result)
 prop.table(table(screening$screening_result)) * 100
 ```
 
-`table()` conta le occorrenze di ciascun valore. `prop.table()` divide ciascun conteggio per il totale. Prima di leggere il risultato, prova a ricavare il numero di positivi a partire dalla percentuale.
+La percentuale è calcolata sui 3.000 fagi della collezione. Ricava il numero dei positivi dalla percentuale e confrontalo con il conteggio.
+
+<details class="lesson-solution">
+<summary>Verifica conteggi e percentuali</summary>
 
 | Esito | Numero di fagi | Percentuale |
 |---|---:|---:|
 | Negative | 2.997 | 99,9% |
 | Positive | 3 | 0,1% |
+
+</details>
 
 ### Individuare i candidati
 
@@ -127,7 +132,7 @@ candidati
 ```
 
 <details class="lesson-solution">
-<summary>Verifica i tre identificativi</summary>
+<summary>Verifica gli identificativi</summary>
 
 | phage_id | collection | screening_result |
 |---|---|---|
@@ -183,7 +188,7 @@ Il laboratorio ha ricevuto la richiesta e ha assegnato un codice breve a ciascun
 
 ### Che cosa vediamo su B01?
 
-Tutte e quattro le piastre contengono lo stesso isolato batterico, **B01**. Tre mostrano i risultati per PA, PB e PC. La quarta è il controllo senza fago. I controlli dei tre preparati sui rispettivi ospiti di riferimento sono positivi: il laboratorio conferma che tutti e tre i preparati erano attivi.
+Tutte e quattro le piastre contengono lo stesso isolato batterico, **B01**. Tre mostrano i risultati per PA, PB e PC. La quarta è il controllo senza fago. I controlli dei tre preparati sui rispettivi ospiti di riferimento sono positivi: il laboratorio conferma che tutti e tre i preparati erano attivi. Confronta ogni immagine con il controllo senza fago. Ritrovi tutti i segnali dello screening?
 
 <figure>
 <a href="figures/lab04/caso_placche_B01.svg"><img src="figures/lab04/caso_placche_B01.svg" alt="Pannello schematico di quattro piastre con B01: 12 placche per PA, 9 per PB, nessuna per PC e nessuna nel controllo senza fago."></a>
@@ -239,7 +244,7 @@ La tabella deve avere tre righe, una per preparato. Il controllo senza fago è m
 ```
 
 
-PA presenta 12 placche, PB 9 e PC nessuna. PA e PB restano fra i candidati iniziali. Non abbiamo ancora usato informazioni sul ciclo del fago o sul suo genoma.
+PA presenta 12 placche, PB 9 e PC nessuna. PA e PB restano fra i candidati iniziali. Non abbiamo ancora usato informazioni sul ciclo del fago o sul suo genoma. Per PC le due osservazioni non concordano. Il fascicolo non permette di stabilirne la causa. Il conteggio delle placche da solo non misura l’efficacia comparativa.
 
 
 ```{=html}
@@ -276,7 +281,7 @@ PA presenta 12 placche, PB 9 e PC nessuna. PA e PB restano fra i candidati inizi
 
 ### Dal file FASTA al referto
 
-Il centro di sequenziamento ha consegnato i file FASTA dei tre fagi. Ora cerchiamo le funzioni che ci aiutano a interpretarli. Riprendiamo il formato della lezione precedente: un'intestazione che inizia con `>` e, nelle righe successive, le basi della sequenza.
+Le placche su B01 non distinguono con certezza un fago strettamente litico da uno temperato. I FASTA contengono le sequenze. Con `phage-annotate` consulterai le predizioni funzionali relative a struttura virale, replicazione del DNA, lisi e regolazione del ciclo. Quali informazioni aggiungono alle immagini?
 
 **Terminale Linux, cartella del corso:**
 
@@ -338,7 +343,7 @@ Nella mappa, i blocchi raggruppano funzioni come costruzione delle particelle, r
 
 **Blocco 03 · Annotazione funzionale dei genomi fagici**
 
-Torna in RStudio e importa il CSV prodotto da `phage-annotate`.
+Torna in RStudio e importa il CSV prodotto da `phage-annotate`. `fago` identifica il candidato, `referto_completo` indica la completezza del referto, `modulo_lisogenia` segnala la rilevazione del modulo e `annotazione_principale` riassume le funzioni previste. Un modulo non segnalato non è necessariamente assente. Il referto non dimostra il ciclo biologico.
 
 ```r
 genomi <- read.csv("results/lab04/annotazione_fagi/referto_genomi.csv")
@@ -362,13 +367,13 @@ La prima scelta viene ora aggiornata con due informazioni: il risultato su B01 e
 ```
 
 
-Torna alle piastre e confronta PA con PB. Entrambi mostrano placche. L'informazione che li distingue per questa decisione è arrivata dal genoma. Nel fascicolo segna **PB: candidato da approfondire**.
+Confronta PA e PB. Quale campo del referto modifica la tua valutazione rispetto alle sole piastre? Motiva la scelta nella scheda.
 
 ### Quante CDS appartengono a ciascuna categoria?
 
 **Blocco 04 · Composizione funzionale dei genomi**
 
-Una **CDS** è una regione di DNA che codifica una proteina. Il file `phage_functional_summary.csv` contiene tre profili illustrativi indipendenti dalle piastre. **X, Y e Z non corrispondono a PA, PB e PC.** Usiamo questi profili per capire come confrontare genomi con numeri diversi di CDS.
+Una **CDS** è una regione di DNA che codifica una proteina. Il file `phage_functional_summary.csv` contiene tre profili illustrativi indipendenti dalle piastre. **X, Y e Z non corrispondono a PA, PB e PC.** Usiamo questi profili per capire come confrontare genomi con numeri diversi di CDS. Calcola la quota di ciascuna categoria sul totale delle CDS del singolo genoma, comprese quelle a cui non è stato possibile attribuire una funzione.
 
 **1. Conta le CDS.** Ogni riga rappresenta una categoria funzionale e ogni colonna un fago. `row.names = 1` usa la prima colonna come etichetta delle righe. `check.names = FALSE` mantiene gli spazi nei nomi dei fagi.
 
@@ -408,7 +413,7 @@ barplot(
 )
 ```
 
-![Ogni barra rappresenta il 100% delle CDS di un profilo illustrativo. L’altezza di ciascun segmento indica la quota assegnata alla categoria.](figures/lab04/composizione_funzionale.png){width="800" fig-align="center"}
+![Ogni barra rappresenta il 100% delle CDS di un profilo illustrativo. L’altezza di ciascun segmento indica la quota assegnata alla categoria.](figures/lab04/composizione_funzionale.png){fig-alt="Composizione percentuale delle CDS dei profili X, Y e Z" width="800" fig-align="center"}
 
 **Prova tu.** Confronta le CDS di funzione sconosciuta nei fagi X e Z. Quale ne ha di più in valore assoluto? In quale rappresentano una quota maggiore? Usa la tabella per verificare la differenza che vedi nel grafico.
 
@@ -454,7 +459,7 @@ X ha più CDS di funzione sconosciuta di Z (30 contro 24). In percentuale l’or
 
 **Blocco 05 · Analisi degli esiti delle piastre**
 
-Sono disponibili altri tre isolati della stessa specie: B02, B03 e B04. Osserva il risultato di PB su ciascuno, mantenendo B01 come confronto.
+Lo **spettro d’ospite** (*host range*) descrive l’insieme degli ospiti con cui un fago può interagire nelle condizioni considerate. Il risultato su B01 vale anche per B02, B03 e B04, isolati della stessa specie? Confronta le dodici coppie fago-isolato nella heatmap.
 
 <figure>
 <a href="figures/lab04/caso_PB_ospiti.svg"><img src="figures/lab04/caso_PB_ospiti.svg" alt="Pannello schematico con il fago PB: placche osservate su B01 e B04, nessuna placca osservata su B02 e B03."></a>
@@ -509,7 +514,7 @@ Come nella matrice della lezione 3, ogni cella contiene un risultato. Qui le rig
 colSums(esiti)
 ```
 
-Il totale è **2 su 4** per ciascun fago. I totali coincidono, ma si tratta degli stessi isolati? Confronta le colonne PB e PC nella mappa di calore.
+I totali per fago coincidono? Un totale uguale implica placche sugli stessi isolati?
 
 `stack(esiti)` dispone le colonne una sotto l’altra. `ind` identifica il fago e `values` contiene l’esito. Con `rep()` ripeti i quattro nomi degli isolati per ciascun fago. `geom_tile()` disegna le caselle e `geom_text()` scrive il valore in ciascuna casella.
 
@@ -528,7 +533,7 @@ mappa_esiti <- ggplot(placche_lunghe, aes(x = ind, y = Isolato)) +
 print(mappa_esiti)
 ```
 
-![Presenza (1) o assenza (0) di placche per le dodici combinazioni del fascicolo.](figures/lab04/mappa_esiti.png){width="680" fig-align="center"}
+![Placche osservate (1) o non osservate (0) per le dodici combinazioni del fascicolo.](figures/lab04/mappa_esiti.png){fig-alt="Placche osservate e non osservate per quattro isolati e tre fagi" width="680" fig-align="center"}
 
 In **Plots → Export → Save as Image**, salva la mappa in `results/lab04/mappa_esiti.png`. Quale riga mostra placche con PC e nessuna con PB? Trova poi due righe con lo stesso totale ma con esiti diversi.
 
@@ -547,7 +552,7 @@ In **Plots → Export → Save as Image**, salva la mappa in `results/lab04/mapp
 <details class="lesson-solution">
 <summary>Confronta le righe</summary>
 
-B03 ha valore 1 nella colonna PC e 0 nella colonna PB.
+Ogni fago presenta placche su due isolati su quattro. B03 ha valore 1 nella colonna PC e 0 nella colonna PB.
 
 B01 e B04 hanno entrambi due esiti positivi. Condividono PB, ma solo B01 è positivo con PA e solo B04 con PC. Anche B02 e B03 hanno lo stesso totale, uno ciascuno, con fagi diversi.
 
@@ -584,14 +589,14 @@ B01 e B04 hanno entrambi due esiti positivi. Condividono PB, ma solo B01 è posi
 
 ### Sistemi di difesa antivirale batterici
 
-Un fago deve prima interagire con la superficie batterica e poi completare l'infezione. Le differenze possono quindi riguardare il riconoscimento della cellula oppure quello che succede al suo interno. La presenza di una difesa è una delle informazioni da confrontare con gli esiti.
+Le annotazioni delle difese antivirali bastano a spiegare gli esiti delle piastre? Con `defense-scan` confronterai i referti di restrizione-modificazione e CRISPR-Cas dei quattro isolati.
 
 <figure>
 <a href="figures/lab04/caso_difese.svg"><img src="figures/lab04/caso_difese.svg" alt="Schema concettuale: contatto del fago con la superficie, ingresso del materiale genetico e possibili difese intracellulari. Restrizione-modificazione e CRISPR-Cas agiscono sul riconoscimento del DNA estraneo."></a>
 <figcaption>Due livelli da distinguere: compatibilità con la superficie e difese nella cellula. Lo schema non assegna una causa agli esiti dei singoli isolati.</figcaption>
 </figure>
 
-**CRISPR-Cas** usa piccole sequenze di memoria, chiamate *spacer*, per riconoscere bersagli compatibili. Il genoma può contenere il sistema senza che questo riconosca proprio il fago che stiamo considerando. Per i sistemi di **restrizione-modificazione**, il riconoscimento dipende dalle caratteristiche del DNA. Nella tabella leggeremo soltanto quali sistemi sono segnalati: non la loro attività nel test.
+**CRISPR-Cas** è una forma di immunità adattativa microbica basata sul riconoscimento di sequenze. L’annotazione di un sistema non dimostra attività o protezione generalizzata.
 
 ### Annotare i file batterici
 
@@ -684,11 +689,11 @@ grafico_referti <- ggplot(dati, aes(x = ind, y = Isolato)) +
 print(grafico_referti)
 ```
 
-![A sinistra le osservazioni sulle piastre, a destra le annotazioni genomiche. Segui le righe B02 e B04 da un pannello all’altro.](figures/lab04/grafico_referti.png){width="800" fig-align="center"}
+![A sinistra le osservazioni sulle piastre, a destra le annotazioni genomiche. Segui le righe B02 e B04 da un pannello all’altro.](figures/lab04/grafico_referti.png){fig-alt="Esiti delle piastre e annotazioni delle difese allineati per isolato" width="800" fig-align="center"}
 
 Apri **Zoom** per leggere la legenda. Salva il pannello in `results/lab04/grafico_referti.png` con **Export → Save as Image**.
 
-Completa nella scheda le colonne delle difese e confrontale con gli esiti. B02 e B04 hanno entrambi CRISPR-Cas nel referto. Il risultato con PB è lo stesso?
+Completa la scheda delle difese. Confronta B02 e B04 nelle due colonne delle annotazioni e poi nella colonna PB delle piastre. Che cosa cambia?
 
 
 ```{=html}
@@ -753,6 +758,8 @@ B02 e B04 hanno lo stesso profilo nelle due colonne mostrate, ma un esito divers
 
 **Blocco 07 · Discussione dei risultati**
 
+Riprendi screening, osservazioni delle piastre, annotazioni dei fagi e difese batteriche. Distingui le osservazioni dalle predizioni. Indica una concordanza e un risultato che i dati non permettono di spiegare. I criteri del fascicolo non dimostrano idoneità terapeutica.
+
 Confronta le osservazioni e le annotazioni per **B03**. Questa volta hai già tutto il fascicolo: esiti dei test e referti genomici. Usa la stessa logica seguita per B01 e completa la nuova riga della scheda.
 
 ```r
@@ -806,7 +813,7 @@ esiti["B04", ]
 ```
 
 
-Compare infine un nuovo campione, **B05**, della stessa specie. I test non sono ancora disponibili: nel suo fascicolo la scelta rimane in attesa del risultato sulla coppia fago-isolato.
+Per **B05** mancano osservazioni. La sola appartenenza alla stessa specie non permette di concludere quale sarebbe l’esito.
 
 Salva lo script con **Ctrl+S** e controlla che `results/lab04/` contenga la scheda, `mappa_esiti.png` e `grafico_referti.png`. Ritrova nel tuo script le righe che hanno importato una tabella, letto una cella e prodotto un grafico.
 
