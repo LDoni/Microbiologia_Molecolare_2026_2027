@@ -7,7 +7,8 @@
 
 ## Workflow e controllo dei risultati
 
-- Cartella del report FastQC:
+- P01 e P02, percentuali di reads e basi mantenute:
+- Cartella passata da fastp a SPAdes:
 - File da dare a QUAST:
 - Lunghezze dei tre contig dell'esempio:
 - Lunghezza totale, N50 e L50:

@@ -205,7 +205,7 @@ Ingrandisci la figura. Quale dei tre candidati positivi allo screening non mostr
 
 **Blocco 02B · Importazione dei dati delle piastre**
 
-Importa entrambe le tabelle delle piastre. `placche` contiene il numero di placche su B01. `esiti` riporta se sono state osservate placche per ciascuna coppia fago-isolato. Userai questa seconda tabella nel blocco 05.
+Importa la tabella `placche` con il numero di placche osservate su B01.
 
 ```r
 # @lab04 piastre
@@ -438,7 +438,7 @@ Lo **spettro d’ospite** (*host range*) descrive l’insieme degli ospiti con c
 <figcaption>Lo stesso preparato fagico su quattro isolati. Per ogni coppia registreremo se sono state osservate placche.</figcaption>
 </figure>
 
-Nella scheda scrivi **1** quando vedi placche e **0** quando non ne vedi. Lo zero descrive l'esito del test riportato. Poi richiama la tabella `esiti` importata nel blocco 02 e controlla le sue dimensioni.
+Nella scheda scrivi **1** quando vedi placche e **0** quando non ne vedi. Lo zero descrive l'esito del test riportato. Ora importa la tabella `esiti` delle dodici coppie fago-isolato e controlla le sue dimensioni.
 
 ```r
 # @lab04 esiti
@@ -463,7 +463,7 @@ Nelle parentesi quadre l'ordine è **`[riga, colonna]`**. La prima riga legge l'
 
 
 ```r
-# @lab04 soluzione
+# @lab04 lettura_celle
 ```
 
 Il primo risultato è 1. Nella seconda riga abbiamo lasciato vuoto lo spazio delle colonne: R mostra tutti i fagi per B03. L'esito positivo è quello di PC. PC non era un candidato per B01, ma dà un risultato diverso su questo isolato.

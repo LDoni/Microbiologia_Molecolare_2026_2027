@@ -28,7 +28,7 @@ fail() {
 source tools/classroom-replay/activate.sh || exit 2
 
 if command -v man >/dev/null; then
-  for tool in fastqc multiqc ampwrap spades.py quast.py gtdbtk mlst VF-Annotator snp-finder phylo-finder phage-annotate defense-scan; do
+  for tool in fastqc multiqc fastp ampwrap spades.py quast.py gtdbtk mlst VF-Annotator snp-finder phylo-finder phage-annotate defense-scan; do
     man -w "$tool" >/dev/null 2>&1 || fail "Manuale man assente per $tool."
   done
 else
@@ -41,14 +41,14 @@ else
   printf '[OK] Conda environment: %s\n' "$CONDA_PREFIX"
   for tool in python fastqc multiqc Rscript; do
     executable="$(type -P "$tool")"
-    if [[ "$executable" == "$CONDA_PREFIX"/bin/* ]] && "$executable" --version 2>&1; then
+    if [[ "$executable" -ef "$CONDA_PREFIX/bin/$tool" ]] && "$executable" --version 2>&1; then
       printf '[OK] %s from Conda\n' "$tool"
     else
       fail "$tool is missing from the active environment or failed its version check."
     fi
   done
 
-  if [[ "$(type -P Rscript)" == "$CONDA_PREFIX"/bin/* ]]; then
+  if [[ "$(type -P Rscript)" -ef "$CONDA_PREFIX/bin/Rscript" ]]; then
     Rscript --vanilla - <<'RSCRIPT' || fail 'Install the required R packages from env/practical-classes.yml.'
 packages <- c("phyloseq", "vegan", "ggplot2", "pheatmap", "dplyr", "readr", "maps", "ggrepel",
               "ggside", "metagenomeSeq", "plyr", "reshape2")
@@ -72,7 +72,7 @@ else
 fi
 
 replay_bin="$project_root/tools/classroom-replay/student-bin"
-for tool in ampwrap spades.py quast.py gtdbtk mlst VF-Annotator snp-finder phylo-finder phage-annotate defense-scan; do
+for tool in fastp ampwrap spades.py quast.py gtdbtk mlst VF-Annotator snp-finder phylo-finder phage-annotate defense-scan; do
   if [[ "$(type -P "$tool")" != "$replay_bin/$tool" ]]; then
     fail "Expected the classroom replay for $tool under $replay_bin."
     continue
@@ -132,7 +132,7 @@ for path in Microbiologia_Molecolare.Rproj scripts/start-rstudio.sh \
 done
 
 for directory in results/lab01/fastqc results/lab01/multiqc results/lab02 \
-  results/lab03 results/lab03/fastqc results/lab03/multiqc results/lab04; do
+  results/lab03 results/lab04; do
   if mkdir -p -- "$directory" && probe="$(mktemp "$directory/.classroom-write.XXXXXXXX")"; then
     rm -- "$probe" || fail "Could not remove the write test in $directory."
     printf '[OK] Writable: %s\n' "$directory"
@@ -141,7 +141,7 @@ for directory in results/lab01/fastqc results/lab01/multiqc results/lab02 \
   fi
 done
 
-for directory in results/lab01/ampwrap results/lab03/assembly results/lab03/workflow_quast \
+for directory in results/lab01/ampwrap results/lab03/trim results/lab03/assembly results/lab03/workflow_quast \
   results/lab03/quast results/lab03/taxonomy results/lab03/mlst results/lab03/virulence results/lab03/snp results/lab03/tree \
   results/lab04/annotazione_fagi results/lab04/annotazione_batteri; do
   if [[ -e "$directory" ]]; then

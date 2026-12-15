@@ -12,9 +12,11 @@ verifica_lab04 <- function() {
   if (!nzchar(python)) python <- unname(Sys.which("python"))
   if (!nzchar(python)) stop("Python non trovato: attiva l'ambiente micromol-aula.")
 
-  temporanea <- tempfile("lab04 verifica ")
-  dir.create(temporanea)
-  on.exit(unlink(temporanea, recursive = TRUE), add = TRUE)
+  prova <- tempfile("lab04 verifica ")
+  temporanea <- file.path(prova, "results/lab04")
+  dir.create(temporanea, recursive = TRUE)
+  on.exit({setwd(radice); unlink(prova, recursive = TRUE)}, add = TRUE)
+  stopifnot(file.symlink(file.path(radice, "materials"), file.path(prova, "materials")))
   output_fagi <- file.path(temporanea, "annotazione_fagi")
   output_batteri <- file.path(temporanea, "annotazione_batteri")
 
@@ -65,21 +67,15 @@ verifica_lab04 <- function() {
   stopifnot(identical(candidati, "PB"))
 
   # Il referto mancante deve fermare la traccia: nessun ripiego sui file sorgente.
-  ambiente_mancante <- new.env(parent = globalenv())
-  ambiente_mancante$lab04_output <- temporanea
-  ambiente_mancante$lab04_output_phages <- file.path(temporanea, "non_prodotto")
-  ambiente_mancante$lab04_output_bacteria <- output_batteri
-  errore <- tryCatch(source(traccia, local = ambiente_mancante, echo = FALSE),
-                     error = function(e) e)
-  stopifnot(inherits(errore, "error"))
-  stopifnot(grepl("phage-annotate", conditionMessage(errore), fixed = TRUE))
-
-  # Questi percorsi sostituiscono i default della traccia solo nel test.
-  # La traccia legge realmente gli output prodotti dai due launcher.
+  setwd(prova)
+  file_referto <- file.path(output_fagi, "referto_genomi.csv")
+  stopifnot(file.rename(file_referto, paste0(file_referto, ".bak")))
+  errore <- tryCatch(source(traccia, local = new.env(), echo = FALSE),
+                     warning = function(w) conditionMessage(w),
+                     error = function(e) conditionMessage(e))
+  stopifnot(is.character(errore), any(grepl("referto_genomi.csv", errore, fixed = TRUE)))
+  stopifnot(file.rename(paste0(file_referto, ".bak"), file_referto))
   ambiente <- new.env(parent = globalenv())
-  ambiente$lab04_output <- temporanea
-  ambiente$lab04_output_phages <- output_fagi
-  ambiente$lab04_output_bacteria <- output_batteri
   grafico <- file.path(temporanea, "grafico.pdf")
   pdf(grafico)
   dispositivo <- dev.cur()

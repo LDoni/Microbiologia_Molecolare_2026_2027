@@ -8,6 +8,7 @@ from .case_panel import run as run_case_panel
 from .validation import ValidationError
 
 COMMANDS = {
+ "fastp": ("LAB03: simulazione del trimming su dieci coppie di schede R1/R2.", None, "-o", None),
  "gtdbtk": ("LAB03 classroom replay of taxonomic labels for the fixed panel.", None, "--out_dir", None),
  "iqtree2": ("Maximum-likelihood phylogenetic inference from a sequence alignment.", "-s", "--prefix", "-m"),
  "run_gubbins.py": ("Identify recombinant regions and infer a phylogeny.", "-f", "--prefix", None),
@@ -19,7 +20,7 @@ COMMANDS = {
  "phylo-finder": ("Verify the case matrix and retrieve prepared Newick trees.", None, "-o", None),
 }
 
-VERSIONS = {"gtdbtk": "classroom-1.0", "iqtree2": "2.2.2", "run_gubbins.py": "3.3.5", "abricate": "1.0.1",
+VERSIONS = {"fastp": "classroom-1.0", "gtdbtk": "classroom-1.0", "iqtree2": "2.2.2", "run_gubbins.py": "3.3.5", "abricate": "1.0.1",
             "spades.py": "3.15.5", "quast.py": "5.2.0", "mlst": "2.23.0",
             "snp-finder": "1.4.2", "phylo-finder": "1.2.0"}
 
@@ -49,7 +50,15 @@ def parser(name: str) -> argparse.ArgumentParser:
         p.add_argument("--db", required=True)
         p.add_argument("--outdir", required=True, metavar="DIR")
         p.add_argument("fasta", metavar="FASTA")
-    elif name == "spades.py": p.add_argument("-1", dest="r1", required=True); p.add_argument("-2", dest="r2", required=True); p.add_argument("-o", required=True)
+    elif name == "fastp":
+        p.add_argument("--classe", required=True, help="pannello.csv del corso")
+        p.add_argument("-o", required=True, help="nuova cartella delle schede e del riepilogo")
+    elif name == "spades.py":
+        group = p.add_mutually_exclusive_group(required=True)
+        group.add_argument("--classe", help="cartella delle schede prodotte da fastp in LAB03")
+        group.add_argument("-1", dest="r1")
+        p.add_argument("-2", dest="r2")
+        p.add_argument("-o", required=True)
     elif name == "quast.py":
         p.add_argument("-o", "--output-dir", required=True, help="directory for the report files")
         p.add_argument("contigs", nargs="+", metavar="ASSEMBLY", help="one assembly or a panel of assemblies")
@@ -81,7 +90,15 @@ def main(argv: list[str] | None = None, command: str | None = None) -> int:
             replay("gubbins", ns.f, ns.prefix, {}, duration)
         elif command == "abricate":
             replay("abricate_vfdb", ns.fasta, ns.outdir, {"database": ns.db}, duration)
-        elif command == "spades.py": lab03_spades(ns.r1, ns.r2, ns.o, duration)
+        elif command in ("fastp", "spades.py") and ns.classe is not None:
+            from .trim_cards import run
+            if getattr(ns, "r2", None):
+                raise ValueError("Usa solo --classe per il pannello.")
+            run(command, ns.classe, ns.o, duration)
+        elif command == "spades.py":
+            if not ns.r2:
+                raise ValueError("W01 richiede entrambi i file.")
+            lab03_spades(ns.r1, ns.r2, ns.o, duration)
         elif command == "quast.py":
             if len(ns.contigs) == 1:
                 lab03_quast(ns.contigs[0], ns.output_dir, duration)

@@ -12,15 +12,14 @@ title-block-style: none
 
 <p class="lesson-lead">Due persone si sono sentite male dopo aver mangiato nello stesso ristorante e si sono rivolte all’ospedale per disturbi gastrointestinali. I Carabinieri dei NAS hanno quindi ispezionato il ristorante e fatto prelevare campioni di alimenti e superfici. Il laboratorio ha isolato ceppi batterici sia dai campioni clinici sia da quelli del ristorante. Rispetto a un singolo marcatore del metabarcoding, il sequenziamento dell’intero genoma (WGS) permette di confrontare molte più posizioni. Quali ceppi del ristorante sono più simili a quelli dei pazienti? Il registro dei prelievi è coerente con questa somiglianza?</p>
 
-FastQC, MultiQC e R lavorano sui file locali. Per gli altri passaggi userai i referti del fascicolo. [Materiali e metodi](#metodi-caso)
+R elabora le tabelle locali. I programmi d’aula riproducono i passaggi del fascicolo con dati predisposti. [Materiali e metodi](#metodi-caso)
 
 ## Gli strumenti dell'indagine
 
 | Strumento o risultato | A che cosa serve |
 |---|---|
-| `fastqc` | Controlla ogni file FASTQ e mostra, fra le altre misure, come cambia la qualità delle basi lungo le reads. |
-| `multiqc` | Riunisce i rapporti di FastQC in un’unica pagina per confrontare i campioni. |
-| `spades.py` | Assembla le reads in sequenze più lunghe, chiamate *contig*. |
+| `fastp` | Mostra il trimming e riassume quante reads e basi vengono scartate o mantenute per isolato. |
+| `spades.py` | Riceve le coppie filtrate del pannello e rende disponibili gli assemblaggi del fascicolo. |
 | `quast.py` | Valuta l’assemblaggio contando i contig e misurandone lunghezze, N50 e percentuale di basi G e C. |
 | `gtdbtk` | Riporta il genere e la specie assegnati a ciascun isolato nel pannello didattico. |
 | `mlst` | Confronta gli alleli di un gruppo di geni e assegna un tipo di sequenza (*sequence type*, ST). |
@@ -122,7 +121,7 @@ Le **reads** sono le sequenze di basi che il sequenziatore ricava dai frammenti 
 | FASTA | Sequenze, per esempio i contig ricostruiti | Un'intestazione che inizia con <code>&gt;</code>, seguita dalla sequenza |
 | Rapporto HTML o TSV | Statistiche dei file analizzati | Conteggi, lunghezze e indicatori di qualità |
 
-Useremo le reads di W01 per il controllo di qualità e l’assemblaggio. Nelle missioni successive useremo il pannello genomico completo per confrontare i campioni del caso.
+Usa W01 per riconoscere i record FASTQ e i contig. Il pannello del ristorante contiene invece dieci isolati, ciascuno rappresentato da una coppia di file R1 e R2.
 
 ### Preparare il terminale e controllare i file
 <p class="work-location">Terminale Linux · cartella principale del corso</p>
@@ -133,8 +132,9 @@ Apri il terminale dalla cartella del corso. Questi comandi attivano gli strument
 pwd
 conda activate micromol-aula
 source tools/classroom-replay/activate.sh
+man fastp
 man spades.py
-mkdir -p results/lab03/fastqc results/lab03/multiqc
+mkdir -p results/lab03
 ls materials/lab03/workflow
 ~~~
 
@@ -151,37 +151,47 @@ head -n 4 materials/lab03/workflow/W01_R2.fastq
 
 I nomi condividono la stessa parte identificativa e terminano con <code>/1</code> e <code>/2</code>. Qui i file non sono compressi: <code>head</code> può leggerli direttamente.
 
-### Controllare la qualità delle reads
+### Dal trimming alle statistiche di fastp
+
+Apri il pannello dei dieci campioni. Ogni riga rappresenta una coppia di file R1 e R2. Il comando d’aula mostra le fasi del trimming e, alla fine, stampa il bilancio di ciascun campione.
+
 ~~~bash
-fastqc --outdir results/lab03/fastqc materials/lab03/workflow/W01_R1.fastq materials/lab03/workflow/W01_R2.fastq
-multiqc results/lab03/fastqc -o results/lab03/multiqc
+head -n 3 materials/lab03/workflow/pannello.csv
+fastp --help
+fastp --classe materials/lab03/workflow/pannello.csv -o results/lab03/trim
+ls results/lab03/trim
+cat results/lab03/trim/riepilogo.csv
 ~~~
 
-FastQC crea un rapporto per ogni file; MultiQC li riunisce. Apri <code>results/lab03/multiqc/multiqc_report.html</code> nel browser dal gestore file. Guarda **Basic Statistics** e **Per base sequence quality** nei rapporti FastQC se vuoi il dettaglio.
+Leggi la riga di P01. Le colonne delle **reads** sommano R1 e R2. Le colonne in **bp** contano le basi. Il numero di basi rimosse comprende sia quelle delle reads scartate sia quelle tagliate dalle reads mantenute.
 
-Annota:
+- **% reads** = 100 × reads mantenute / reads iniziali.
+- **% bp** = 100 × basi mantenute / basi iniziali.
 
-- quante reads contiene ciascun file;
-- quanti campioni rappresenta questa coppia;
-- la lunghezza delle reads;
-- se la qualità varia lungo la sequenza.
+Confronta P01 e P02. Se la percentuale di reads mantenute è uguale, deve coincidere anche quella delle basi? Quale isolato ha perso la frazione maggiore di basi?
 
-Nel rapporto FastQC di W01 risultano **180 reads per file** e una lunghezza di **100 basi**. Usa questi valori per trovare le sezioni *Basic Statistics* e *Per base sequence quality*.
+<details class="lesson-solution">
+<summary>Verifica i calcoli</summary>
 
-### Avviare SPAdes e leggere i contig prodotti
+P01 conserva 2.304.000 reads su 2.400.000 (96%) e 331.776.000 basi su 360.000.000 (92,16%). P02 mantiene il 96% delle reads e l’88,32% delle basi. Le reads mantenute possono aver perso lunghezze diverse. E03 conserva l’83,41% delle basi, la quota più bassa del pannello.
+
+</details>
+
+### Avviare SPAdes e leggere i contig
+
+Passa a SPAdes la cartella appena creata. L’opzione `--classe` identifica il pannello dell’esercizio. Per ogni isolato devono esserci entrambe le schede filtrate, per esempio `P01_R1.csv` e `P01_R2.csv`.
+
 ~~~bash
 spades.py --help
-spades.py -1 materials/lab03/workflow/W01_R1.fastq -2 materials/lab03/workflow/W01_R2.fastq -o results/lab03/assembly
+spades.py --classe results/lab03/trim -o results/lab03/assembly
 ls results/lab03/assembly
-head -n 5 results/lab03/assembly/contigs.fasta
 ~~~
 
-| Parte del comando | Significato |
-|---|---|
-| <code>spades.py</code> | Programma eseguito nell'ambiente d'aula |
-| <code>-1</code> e <code>-2</code> | File R1 e R2 appaiati |
-| <code>-o</code> | Cartella in cui scrivere il risultato |
-| <code>contigs.fasta</code> | File delle sequenze ottenute, da usare nel passaggio successivo |
+In `results/lab03/assembly` trovi i dieci assemblaggi in formato FASTA compresso. Confronta gli identificativi con quelli del registro. Per leggere un esempio breve, torna ai contig di W01.
+
+~~~bash
+head -n 5 materials/lab03/workflow/contigs.fasta
+~~~
 
 Individua il primo carattere dell’intestazione. Il file contiene ancora le righe con i valori di qualità? In che cosa differisce dal FASTQ?
 
@@ -198,7 +208,7 @@ Individua il primo carattere dell’intestazione. Il file contiene ancora le rig
 
 L'intestazione FASTA inizia con <code>&gt;</code>. La sequenza può continuare su più righe: cinque righe stampate da <code>head</code> non corrispondono necessariamente a cinque contig. Il FASTA non contiene la stringa di qualità di ogni read. Nel FASTQ quattro righe descrivono una read, nel FASTA un'intestazione introduce una sequenza.
 
-Se <code>results/lab03/assembly</code> esiste già, scegli <code>results/lab03/assembly_prova2</code> e usa lo stesso percorso nel comando QUAST. L'interfaccia protegge le cartelle già esistenti.
+Se `trim` o `assembly` esistono già, scegli un nuovo nome dopo `-o` e riportalo anche nel comando successivo che legge quella cartella.
 
 
 ```{=html}
@@ -210,7 +220,7 @@ Se <code>results/lab03/assembly</code> esiste già, scegli <code>results/lab03/a
 ```{=html}
 <div class="quiz-card" data-quiz>
 <fieldset>
-<legend>FastQC riporta 180 reads in R1 e 180 in R2. Quale descrizione è corretta?</legend>
+<legend>W01 contiene 180 reads in R1 e 180 in R2. Quale descrizione è corretta?</legend>
 <label><input type="radio" name="l3-pairs" data-correct="true" data-feedback-it="Corretto. I due file contengono le reads appaiate dello stesso campione: 180 coppie, 360 reads complessive."> Un campione, 180 coppie, 360 reads complessive.</label>
 <label><input type="radio" name="l3-pairs" data-feedback-it="R1 e R2 indicano le due estremità lette, non due campioni indipendenti."> Due campioni, ciascuno con 180 coppie.</label>
 <label><input type="radio" name="l3-pairs" data-feedback-it="Una coppia richiede una read R1 e la corrispondente R2: non sommare i mate per contare le coppie."> Un campione, 360 coppie.</label>
@@ -221,7 +231,7 @@ Se <code>results/lab03/assembly</code> esiste già, scegli <code>results/lab03/a
 
 
 ### Prima di continuare
-A turno, una persona indica i file in ingresso e l’altra individua il risultato nel gestore file. Poi spiegate perché QUAST usa un file FASTA e non il rapporto HTML di FastQC.
+A turno, indica la cartella prodotta da fastp e quella prodotta da SPAdes. Perché il riepilogo delle reads non contiene le lunghezze dei contig?
 
 
 ```{=html}
@@ -256,11 +266,11 @@ Numero di contig e N50 descrivono la continuità, la lunghezza totale indica qua
 <p class="work-location">Terminale Linux · cartella principale del corso</p>
 
 ~~~bash
-quast.py -o results/lab03/workflow_quast results/lab03/assembly/contigs.fasta
+quast.py -o results/lab03/workflow_quast materials/lab03/workflow/contigs.fasta
 cat results/lab03/workflow_quast/report.tsv
 ~~~
 
-Apri anche <code>results/lab03/workflow_quast/report.html</code> nel browser. Il rapporto riassume l’assemblaggio W01 prodotto da SPAdes.
+Apri anche <code>results/lab03/workflow_quast/report.html</code> nel browser. Il rapporto riassume l’assemblaggio W01 predisposto per l’esempio.
 
 | Metrica | Significato | Valore osservato |
 |---|---|---:|
@@ -291,8 +301,8 @@ Apri anche <code>results/lab03/workflow_quast/report.html</code> nel browser. Il
 Il fascicolo contiene dieci genomi in formato FASTA compresso (`.fasta.gz`). Apri il riepilogo delle metriche per isolato.
 
 ~~~bash
-ls materials/lab03/caso_ristorante/genomes
-quast.py -o results/lab03/quast materials/lab03/caso_ristorante/genomes/*.fasta.gz
+ls results/lab03/assembly
+quast.py -o results/lab03/quast results/lab03/assembly/*.fasta.gz
 cat results/lab03/quast/case_quast_summary.csv
 ~~~
 
@@ -307,7 +317,15 @@ Apri `Microbiologia_Molecolare.Rproj` dalla cartella del corso. Apri `materials/
 # @lab03 registro
 ~~~
 
-`merge()` abbina le misure QUAST al registro tramite il codice dell’isolato. `table()` conta quanti assemblaggi hanno lo stesso numero di contig. Dividiamo l’N50 per un milione per passare dalle basi alle megabasi (Mb). Con `reorder()` ordiniamo gli isolati per N50.
+Riprendi il riepilogo di fastp. Ogni segmento collega le percentuali di basi e reads mantenute per lo stesso isolato. Ritrovi le differenze che hai annotato per P01 e P02?
+
+~~~r
+# @lab03 mantenute
+~~~
+
+![Percentuali di reads e basi mantenute nel pannello didattico.](figures/lab03/teaching/ritenzione.png){fig-alt="Confronto fra reads e basi mantenute per i dieci isolati" width="720" fig-align="center"}
+
+`list.files()` elenca gli assemblaggi di SPAdes. `sub()` toglie il suffisso `.fasta.gz` dal nome di ciascun file. `merge()` abbina i dieci identificativi al report QUAST e al registro. `table()` conta quanti assemblaggi hanno lo stesso numero di contig. Dividiamo l’N50 per un milione per passare dalle basi alle megabasi (Mb). Con `reorder()` ordiniamo gli isolati per N50.
 
 ~~~r
 # @lab03 quast
@@ -403,6 +421,14 @@ Torna allo script R e cerca eventuali tipi di sequenza non assegnati.
 ~~~
 
 Tutti gli isolati hanno uno ST assegnato? Cerca un trattino in `sequence_type`.
+
+Abbina i due referti tramite `sample_id`. Leggi la specie nella legenda e il tipo di sequenza sull’asse orizzontale.
+
+~~~r
+# @lab03 profili
+~~~
+
+![Specie e tipo di sequenza dei dieci isolati.](figures/lab03/teaching/profili.png){fig-alt="Assegnazioni tassonomiche e MLST per isolato" width="720" fig-align="center"}
 
 **Confrontatevi:** se tutti i candidati avessero lo stesso ST, basterebbe per individuare quello più simile ai pazienti? Quale confronto aggiuntivo sarebbe utile?
 
@@ -884,6 +910,8 @@ Mostra alla persona accanto il file prodotto da un programma e una cella della m
 
 <details id="metodi-caso" class="lesson-hint">
 <summary>Materiali, metodi e fonti</summary>
+
+I conteggi di `pannello.csv` sono illustrativi. I FASTQ originali dei dieci isolati non sono disponibili. `fastp --classe` produce schede CSV, senza elaborare sequenze. `spades.py --classe` verifica le venti schede e il riepilogo, poi crea collegamenti agli assemblaggi predisposti. Le percentuali di trimming non sono misure di qualità di questi genomi.
 
 W01 è un esempio separato dai dieci isolati. Il registro è in `materials/lab03/registro_campioni.csv`. Il riepilogo originale `downloads/lab03/case_quast_summary.csv` riporta un contig per genoma. Per confrontare gli N50, `case_quast_classroom.csv` introduce frammentazioni a lunghezza totale invariata. I FASTA restano intatti.
 

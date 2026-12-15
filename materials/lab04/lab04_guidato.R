@@ -28,9 +28,7 @@ candidati <- subset(screening, screening_result == "Positive")
 candidati
 
 # @lab04 richiesta
-if (!exists("lab04_output", inherits = FALSE)) {
-  lab04_output <- "results/lab04"
-}
+lab04_output <- "results/lab04"
 dir.create(lab04_output, recursive = TRUE, showWarnings = FALSE)
 write.csv(
   candidati,
@@ -41,21 +39,12 @@ write.csv(
 # @lab04 piastre
 # 02B - Importazione dei dati delle piastre ----
 placche <- read.csv("materials/lab04/caso/placche_B01.csv")
-esiti <- read.csv("materials/lab04/caso/risposte_ospiti.csv", row.names = 1)
 placche
 
 # @lab04 genomi
 # 03 - Annotazione funzionale dei genomi fagici ----
 # Prima esegui phage-annotate nel terminale.
-if (!exists("lab04_output_phages", inherits = FALSE)) {
-  lab04_output_phages <- "results/lab04/annotazione_fagi"
-}
-if (!file.exists(file.path(lab04_output_phages, "referto_genomi.csv"))) {
-  stop(paste0("Manca il referto dei fagi in ", lab04_output_phages,
-              ". Esegui prima nel terminale Linux:\n",
-              "phage-annotate -i materials/lab04/genomes/phages -o ",
-              shQuote(lab04_output_phages)), call. = FALSE)
-}
+lab04_output_phages <- "results/lab04/annotazione_fagi"
 genomi <- read.csv(file.path(lab04_output_phages, "referto_genomi.csv"))
 genomi
 
@@ -96,6 +85,7 @@ dev.off()
 # @lab04 esiti
 # 05 - Analisi degli esiti delle piastre ----
 # 1 = placche osservate, 0 = nessuna placca osservata.
+esiti <- read.csv("materials/lab04/caso/risposte_ospiti.csv", row.names = 1)
 esiti
 dim(esiti)
 
@@ -104,7 +94,7 @@ esiti["B01", "PB"]
 esiti["B02", "PB"]
 esiti$PB
 
-# @lab04 soluzione
+# @lab04 lettura_celle
 esiti["B04", "PB"]
 esiti["B03", ]
 
@@ -131,16 +121,8 @@ ggsave(file.path(lab04_output, "mappa_esiti.png"), plot = mappa_esiti,
 # @lab04 difese
 # 06 - Analisi dei sistemi di difesa ----
 # Prima esegui defense-scan nel terminale. Qui 1 indica un sistema segnalato.
-if (!exists("lab04_output_bacteria", inherits = FALSE)) {
-  lab04_output_bacteria <- "results/lab04/annotazione_batteri"
-}
+lab04_output_bacteria <- "results/lab04/annotazione_batteri"
 
-if (!file.exists(file.path(lab04_output_bacteria, "difese_ospiti.csv"))) {
-  stop(paste0("Manca il referto dei batteri in ", lab04_output_bacteria,
-              ". Esegui prima nel terminale Linux:\n",
-              "defense-scan -i materials/lab04/genomes/bacteria -o ",
-              shQuote(lab04_output_bacteria)), call. = FALSE)
-}
 difese <- read.csv(file.path(lab04_output_bacteria, "difese_ospiti.csv"), row.names = 1)
 difese
 
@@ -189,4 +171,3 @@ genomi
 
 # @lab04 b04
 esiti["B04", ]
-# Distingui le osservazioni dalle annotazioni. Quale dato manca per B05?

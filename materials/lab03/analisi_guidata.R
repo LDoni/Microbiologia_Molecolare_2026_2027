@@ -11,11 +11,33 @@ campioni <- read.csv("materials/lab03/registro_campioni.csv")
 head(campioni)
 dim(campioni)
 
+# @lab03 mantenute
+library(ggplot2)
+dir.create("results/lab03/plots", recursive = TRUE, showWarnings = FALSE)
+if (!interactive() && dev.cur() == 1) pdf(NULL)
+trim <- read.csv("results/lab03/trim/riepilogo.csv")
+trim[, c("sample_id", "reads_retained_pct", "bp_retained_pct")]
+grafico_trim <- ggplot(trim, aes(y = sample_id)) +
+  geom_segment(aes(x = bp_retained_pct, xend = reads_retained_pct,
+                   yend = sample_id), color = "grey65") +
+  geom_point(aes(x = reads_retained_pct, color = "Reads"), size = 3) +
+  geom_point(aes(x = bp_retained_pct, color = "Basi"), size = 3) +
+  scale_color_manual(values = c(Reads = "#185599", Basi = "#B64B09")) +
+  labs(x = "Percentuale mantenuta (%)", y = "Isolato", color = NULL) +
+  theme_minimal(base_size = 14)
+print(grafico_trim)
+ggsave("results/lab03/plots/ritenzione.png", plot = grafico_trim,
+       width = 8, height = 5, dpi = 150)
+
 # @lab03 quast
 # 2. Leggere le metriche dei genomi del fascicolo ----
-library(ggplot2)
 qc <- read.csv("results/lab03/quast/case_quast_summary.csv")
-quadro <- merge(qc, campioni, by = "sample_id")
+file_assembly <- list.files("results/lab03/assembly", pattern = "[.]fasta[.]gz$")
+assembly <- data.frame(sample_id = sub("[.]fasta[.]gz$", "", file_assembly),
+                       file = file_assembly)
+quadro <- merge(assembly, qc, by = "sample_id")
+quadro <- merge(quadro, campioni, by = "sample_id")
+quadro[, c("file", "contigs", "N50_bp")]
 table(quadro$contigs)
 
 grafico_quast <- ggplot(quadro, aes(x = N50_bp / 1000000,
@@ -26,9 +48,7 @@ grafico_quast <- ggplot(quadro, aes(x = N50_bp / 1000000,
                                 confronto = "#66548E", paziente = "#185599")) +
   labs(x = "N50 (Mb)", y = "Isolato", color = "Provenienza") +
   theme_minimal(base_size = 14)
-if (!interactive() && dev.cur() == 1) pdf(NULL)
 print(grafico_quast)
-dir.create("results/lab03/plots", recursive = TRUE, showWarnings = FALSE)
 ggsave("results/lab03/plots/quast_n50.png", plot = grafico_quast,
        width = 8, height = 5, dpi = 150)
 # @lab03 differenza
@@ -44,12 +64,21 @@ table(tassonomia$species)
 mlst <- read.csv("results/lab03/mlst/case_mlst_summary.csv")
 mlst
 
+# @lab03 profili
+profili <- merge(tassonomia, mlst, by = "sample_id")
+profili$tipo <- ifelse(profili$sequence_type == "-", "Non assegnato",
+                       paste0("ST", profili$sequence_type))
+grafico_profili <- ggplot(profili, aes(x = tipo, y = sample_id, color = species)) +
+  geom_point(size = 4) +
+  labs(x = "Tipo di sequenza", y = "Isolato", color = "Specie") +
+  theme_minimal(base_size = 14)
+print(grafico_profili)
+ggsave("results/lab03/plots/profili.png", plot = grafico_profili,
+       width = 8, height = 5, dpi = 150)
+
 # @lab03 referto
 # 3B. Importare il riepilogo didattico prodotto nel terminale ----
 # Terminale: VF-Annotator -i materials/lab03 -o results/lab03/virulence
-if (!file.exists("results/lab03/virulence/vf_results.csv")) {
-  stop("Esegui prima VF-Annotator nel terminale come indicato nella sezione 3B.")
-}
 vf <- read.csv("results/lab03/virulence/vf_results.csv")
 head(vf)
 dim(vf)
@@ -58,16 +87,10 @@ vf[, c("gene", "description", "frequency_pct")]
 
 # @lab03 matrice_vf
 # Trasporre la matrice ----
-stopifnot(identical(dim(vf), c(10L, 14L)),
-          identical(names(vf)[1:4], c("gene", "description", "frequency_n", "frequency_pct")),
-          setequal(names(vf)[5:14], campioni$sample_id))
 vf_matrix <- as.matrix(vf[, 5:14])
 rownames(vf_matrix) <- vf$gene
 vf_matrix
 vf_matrix <- t(vf_matrix)
-stopifnot(all(vf_matrix %in% 0:1),
-          all(colSums(vf_matrix) == vf$frequency_n),
-          all(100 * colMeans(vf_matrix) == vf$frequency_pct))
 vf_matrix
 
 # @lab03 heatmap
@@ -165,6 +188,7 @@ disegna_matrice <- function() {
   plot_matrice(matrice_dettaglio, "Dettaglio: pazienti, F01, E01", max(matrice_dettaglio))
   par(par_precedente)
 }
+if (interactive()) disegna_matrice()
 svg("results/lab03/plots/distanze_snp.svg", width = 11, height = 5.5)
 disegna_matrice()
 dev.off()
@@ -184,7 +208,7 @@ confronto <- data.frame(
 confronto
 
 # @lab03 p01
-# 7. Confronta prima P01, poi prova a sostituire SNP_P01 con SNP_P02 ----
+# 7. Distanze da P01 ----
 disegna_p01 <- function() {
   barplot(
     confronto$SNP_P01,
@@ -238,6 +262,7 @@ disegna_alberi <- function() {
        cex = 0.62, main = "Dopo il filtro")
   par(par_precedente)
 }
+if (interactive()) disegna_alberi()
 svg("results/lab03/plots/alberi_confronto.svg", width = 11, height = 5.5)
 disegna_alberi()
 dev.off()
@@ -245,6 +270,3 @@ png("results/lab03/plots/alberi_confronto.png",
     width = 11, height = 5.5, units = "in", res = 150)
 disegna_alberi()
 dev.off()
-
-# Conclusione da scrivere in un file di testo: una proposta, due numeri dal
-# dataset, una spiegazione alternativa e il dato indipendente che manca.
