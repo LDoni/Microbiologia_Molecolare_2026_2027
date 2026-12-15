@@ -174,10 +174,9 @@ Mentre il dispositivo PDF è aperto il grafico va nel file; dopo `dev.off()` R t
 | `readRDS("percorso.rds")` | Ricostruisce un oggetto R salvato |
 | `write.csv(tabella, "results/lab02/tabella.csv", row.names = FALSE)` | Scrive una tabella senza aggiungere una colonna di nomi delle righe |
 | `library(phyloseq)` | Carica le funzioni di un pacchetto già installato |
-| `source("scripts/lab02/funzioni_sea4blue.R")` | Esegue il file indicato; in questo caso definisce le funzioni del corso |
 | `?mean` | Apre l'aiuto della funzione |
 
-`source()` può eseguire un intero script. Nel corso lo usiamo per caricare il file delle **funzioni di supporto**; la traccia `tutorial_completo.R` va invece eseguita una sezione per volta per poter osservare i risultati.
+La traccia `tutorial_completo.R` va eseguita una sezione per volta per poter osservare i risultati.
 
 Non installare pacchetti durante la lezione: sono già nell'ambiente predisposto. Se `library()` non trova un pacchetto, controlla che RStudio usi l'R dell'ambiente del corso.
 

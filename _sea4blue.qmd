@@ -23,20 +23,13 @@ Nella prima lezione hai cercato lo stesso codice ASV nella tabella dei conteggi 
 Continua nello stesso script. Se hai riavviato R, esegui di nuovo la sezione 1A. Passa alla sezione 2. Controlla con `getwd()` di essere nella cartella del corso. `readRDS()` legge un oggetto R già salvato sul disco. Lo chiamiamo `ps`.
 
 ```r
-library(phyloseq)
-ps <- readRDS("materials/Sea4Blue/phyloseq.rds")
-ps
-nsamples(ps)
-ntaxa(ps)
+# @lab02 oggetto
 ```
 
 Trovi **17 campioni**, compresi i due controlli, e **1.312 ASV**. Qui `ntaxa()` conta le varianti di sequenza. Più varianti possono appartenere allo stesso genere.
 
 ```r
-head(sample_data(ps))
-head(tax_table(ps))
-taxa_are_rows(ps)
-head(otu_table(ps)[, 1:6])
+# @lab02 tabelle
 ```
 
 | Funzione | Che cosa cerchi |
@@ -53,9 +46,7 @@ head(otu_table(ps)[, 1:6])
 <summary>Segui i due identificativi</summary>
 
 ```r
-otu_table(ps)["sa1", "ASV1"]
-tax_table(ps)["ASV1", "Genus"]
-sample_data(ps)["sa1", "Zone"]
+# @lab02 casella
 ```
 
 In `sa1` (zona ANW) il conteggio di `ASV1` è **0**. La tabella tassonomica assegna a questa variante l’etichetta `Prochlorococcus MIT9313`. Lo zero riguarda solo questa ASV in questo campione. Altre ASV dello stesso genere potrebbero avere conteggi positivi. Per ricavare il totale del genere dovrai sommare i conteggi di tutte le ASV che gli sono assegnate.
@@ -64,207 +55,74 @@ In `sa1` (zona ANW) il conteggio di `ASV1` è **0**. La tabella tassonomica asse
 
 ### Preparare i grafici e le analisi
 
-Nello script i pacchetti sono già caricati nella sezione 1A. Per riprodurre i grafici direttamente dai blocchi della pagina, esegui anche questo blocco. `source()` esegue un file R locale che contiene le funzioni di supporto della lezione. `zone_colors` assegna lo stesso colore a ogni zona in tutti i grafici.
+Trasforma i metadati in una tabella chiamata `samdf`. Conserva gli identificativi in `Sample` per abbinare ogni campione alle sue coordinate e ai suoi conteggi.
 
 ```r
-library(ggplot2)
-library(dplyr)
-library(maps)
-library(ggrepel)
-library(ggside)
-library(metagenomeSeq)
-library(vegan)
-source("scripts/lab02/biostatistics_helpers.R")
-zone_colors <- c(ANW = "#4280fc", ANC = "#ffb452", ANE = "#f7170a")
+# @lab02 metadati
 ```
 
-**Percorso nello script.** Segui le sezioni 3–7 fino alla normalizzazione. Per la composizione passa alla 11, poi torna alle sezioni 8–10 per diversità e PCoA. Concludi con le sezioni 12–13. La RDA (14) è un approfondimento. Esegui infine la sezione 15 per salvare le informazioni sulla sessione. I grafici dello script sono salvati in `results/lab02/`. I blocchi della pagina illustrano gli stessi passaggi con alcune differenze grafiche. Nello script `ps_alpha` corrisponde a `ps_counts` e `ps_relative` esprime in percentuale le proporzioni di `ps_rel`.
+Da qui segui le sezioni 3–13 di `tutorial_completo.R` in ordine. La RDA è un approfondimento finale. I blocchi della pagina provengono dallo stesso script.
 
 ## Mappa del transetto
 
 Individua le stazioni occidentali e orientali. La linea segue l’ordine dei prelievi: distanza geografica e tempo trascorso durante il viaggio possono variare insieme.
 
 ```r
-# Convertiamo il metadata in tabella
-samdf <- as.data.frame(sample_data(ps))
-
-# I due controlli non hanno coordinate. Li escludiamo solo dalla mappa.
-samdf <- samdf[complete.cases(samdf$Longitude, samdf$Latitude), ]
-
-# Ordiniamo i campioni lungo il transetto
-samdf <- samdf[order(samdf$NavigationDay), ]
-
-# Recuperiamo la mappa del mondo
-world <- map_data("world")
-
-# Disegniamo il transetto
-ggplot() +
-  geom_polygon(
-    data = world,
-    aes(x = long, y = lat, group = group),
-    fill = "grey90",
-    color = "grey60"
-  ) +
-  geom_path(
-    data = samdf,
-    aes(x = Longitude, y = Latitude, group = 1),
-    color = "black",
-    linewidth = 1
-  ) +
-  geom_point(
-    data = samdf,
-    aes(x = Longitude, y = Latitude, color = Zone),
-    size = 3
-  ) +
-  coord_quickmap(xlim = c(-85, -5), ylim = c(20, 45)) +
-  scale_color_manual(values = zone_colors) +
-  labs(x = "Longitudine", y = "Latitudine", color = "Zona") +
-  theme_minimal()
+# @lab02 mappa
 ```
 
-![Stazioni del transetto in ordine di navigazione.](figures/biostatistica/02-transect.png){fig-alt="Stazioni lungo la rotta dalla Florida alle Azzorre, colorate per zona" fig-align="center" width="90%"}
+![Stazioni del transetto in ordine di navigazione.](figures/biostatistica/02_transetto.png){fig-alt="Stazioni lungo la rotta dalla Florida alle Azzorre, colorate per zona" fig-align="center" width="90%"}
 
 ## Profondità di sequenziamento e rarefazione {#profondità-di-sequenziamento-e-rarefaction-curves}
 
 Confronta il numero di reads dei 15 campioni ambientali e osserva separatamente i due controlli. Una maggiore profondità può rendere visibili ASV rare. I controlli non sono stazioni del transetto e saranno esclusi dai confronti ecologici.
 
 ```r
-# Usiamo i conteggi grezzi per stimare la profondità di sequenziamento
-depth_df <- data.frame(
-  Sample = sample_names(ps),
-  Reads = sample_sums(ps),
-  Zone = ifelse(is.na(sample_data(ps)$Zone), "Controllo", as.character(sample_data(ps)$Zone)),
-  SampleName = sample_data(ps)$SampleName
-)
-
-# Un controllo rapido della libreria
-ggplot(depth_df, aes(x = reorder(SampleName, Reads), y = Reads, fill = Zone)) +
-  geom_col(width = 0.8) +
-  coord_flip() +
-  scale_fill_manual(values = c(zone_colors, Controllo = "grey55")) +
-  labs(x = NULL, y = "Reads", title = "Library size") +
-  theme_bw()
+# @lab02 profondita
 ```
 
-![Profondità prima del filtraggio, con entrambi i controlli in grigio.](figures/biostatistica/01-depth.png){fig-alt="Numero di reads per campione ambientale e controllo" fig-align="center" width="90%"}
+![Profondità prima del filtraggio, con entrambi i controlli in grigio.](figures/biostatistica/01_profondita.png){fig-alt="Numero di reads per campione ambientale e controllo" fig-align="center" width="90%"}
 
 Il controllo negativo ha 43 reads e quello positivo 43.179. Il conteggio nel negativo, da solo, non identifica l’origine del segnale.
 
 ```r
-biostat <- prepare_biostatistics_ps(ps)
-ps_counts <- biostat$ps_counts
-ps_clean <- biostat$ps_clean
-c(ntaxa(ps_counts), ntaxa(ps_clean))
+# @lab02 filtri
 ```
 
-Entrambi gli oggetti escludono controlli, mitocondri, cloroplasti e varianti mai osservate nei campioni ambientali. `ps_counts` conserva **1.222 ASV**, incluse quelle rare. Per confrontare i risultati con le tabelle archiviate, `ps_clean` esclude anche le ASV con una sola read nell’intera tabella prima della separazione dei controlli. Restano **1.219 ASV**.
+`ps_alpha` contiene **15 campioni ambientali e 1.222 ASV**, dopo aver escluso controlli, mitocondri, cloroplasti e varianti mai osservate nei campioni ambientali. `ps_clean` esclude anche le ASV con una sola read complessiva nei 15 campioni. Restano **1.219 ASV**.
 
 <details class="lesson-hint">
 <summary>Approfondimento · Riprodurre le curve di rarefazione</summary>
 
 ```r
-curve <- calculate_rarefaction_curves(ps_counts, c(1, 10, 100, seq(1000, 60000, 1000)))
-curve <- merge(curve, data.frame(sample_data(ps_counts)),
-               by.x = "Sample", by.y = "row.names")
-ggplot(curve, aes(Depth, Expected, group = Sample, color = Zone)) +
-  geom_line(linewidth = 0.8) +
-  geom_text_repel(data = subset(curve, Depth == ave(Depth, Sample, FUN = max)),
-                  aes(label = SampleName), seed = 42, show.legend = FALSE) +
-  scale_color_manual(values = zone_colors) +
-  labs(x = "Reads considerate", y = "ASV attese") +
-  theme_bw()
+# @lab02 curve
 ```
 
 </details>
 
-![Ricchezza attesa a profondità crescenti, con campionamento senza reinserimento. Ogni curva termina alla profondità del campione.](figures/biostatistica/03-rarefaction.png){fig-alt="Curve di rarefazione per le 15 stazioni, fino alla profondità osservata" fig-align="center" width="90%"}
+![Ricchezza attesa a profondità crescenti, con campionamento senza reinserimento. Ogni curva termina alla profondità del campione.](figures/biostatistica/03_rarefazione.png){fig-alt="Curve di rarefazione per le 15 stazioni, fino alla profondità osservata" fig-align="center" width="90%"}
 
 Confronta le curve allo stesso numero di reads. Quando la curva si appiattisce, aggiungere reads alla profondità considerata fa emergere poche nuove ASV. Questo non dimostra che siano stati rilevati tutti i microrganismi.
 
 ## Normalizzazione
 
-Il filtraggio esclude campioni o sequenze. Una normalizzazione o una trasformazione cambia invece la rappresentazione numerica dei dati. Per la ricchezza useremo i conteggi di `ps_counts`. Per composizione e Bray-Curtis divideremo i conteggi non trasformati di `ps_clean` per il totale di ciascun campione.
+Il filtraggio esclude campioni o sequenze. La normalizzazione cambia il peso dei conteggi. Per confrontare i profili con Bray-Curtis, `cumNorm()` calcola i fattori CSS (*Cumulative Sum Scaling*) e `MRcounts()` restituisce i valori normalizzati e trasformati su scala logaritmica in `ps_css`.
 
 ```r
-ps_rel <- transform_sample_counts(ps_clean, function(x) x / sum(x))
-sample_sums(ps_rel)
+# @lab02 normalizzazione
 ```
 
-Verifica che ogni campione sommi a 1. Le proporzioni descrivono le reads del campione dopo il filtraggio, non la frazione di cellule.
-
-<details class="lesson-hint">
-<summary>Approfondimento · Normalizzazione CSS e trasformazione logaritmica</summary>
-
-```r
-ps_log_css <- prepare_log_css(ps_clean)
-head(sample_sums(ps_log_css))
-```
-
-La funzione usa `MRcounts(norm = TRUE, log = TRUE)`. I valori sono normalizzati con CSS e trasformati su scala logaritmica. Teniamo questo oggetto separato: arrotondarlo può cancellare valori positivi e le sue quote non sono percentuali di reads.
-
-</details>
-
-## Composizione della comunità
-
-Nel primo grafico del crash course ogni genere aveva una barra. Qui ogni barra rappresenta un campione e i segmenti colorati mostrano la percentuale di reads assegnate ai generi. Il grigio indica le assegnazioni mancanti. Nella seconda figura la legenda elenca i 20 generi con la somma più alta delle percentuali per campione. Confronta la quota occupata dai diversi generi tra i campioni della stessa zona e poi tra zone diverse.
-
-```r
-# Usiamo una funzione helper per preparare la composizione
-comp <- prepare_composition_data(ps_clean, top_n = 20)
-data_glom <- comp$data_glom
-topGenera <- comp$topGenera
-color <- comp$color
-
-# Barplot di tutti i generi
-ggplot(data = data_glom, aes(x = SampleName, y = Abundance, fill = Genus)) +
-  facet_grid(~Zone, scales = "free", space = "free") +
-  geom_col(width = 0.7) +
-  labs(x = "Campione", y = "Reads (%)", fill = "Genere") +
-  scale_fill_manual(values = color, na.value = "grey75") +
-  theme(axis.text.x = element_text(angle = 90, vjust = 0.5, hjust = 1), legend.position = "none")
-```
-
-![Distribuzione delle reads per genere e zona.](figures/biostatistica/08-composition-all.png){fig-alt="Barre impilate delle percentuali per genere nei campioni delle tre zone" fig-align="center" width="95%"}
-
-```r
-# Stesso grafico, ma con i top genera evidenziati
-ggplot(data = data_glom, aes(x = SampleName, y = Abundance, fill = Genus)) +
-  facet_grid(~Zone, scales = "free", space = "free") +
-  geom_col(width = 0.7) +
-  labs(x = "Campione", y = "Reads (%)", fill = "Genere") +
-  scale_fill_manual(values = color, na.value = "grey75", breaks = topGenera) +
-  theme(axis.text.x = element_text(angle = 90, vjust = 0.5, hjust = 1))
-```
-
-![Stessa composizione con legenda dei 20 generi principali.](figures/biostatistica/08-composition-top.png){fig-alt="Composizione per campione con i venti generi principali evidenziati" fig-align="center" width="95%"}
+Per la composizione usiamo invece `ps_relative`. Ogni campione somma a 100 perché dividiamo i conteggi di `ps_clean` per il totale delle reads del campione e moltiplichiamo per 100. Le percentuali descrivono le reads, senza misurare direttamente il numero di cellule.
 
 ## Diversità alfa {#alpha-diversity}
 
-Quante ASV sono state osservate in ogni campione? Conta i valori positivi prima del filtro sulle ASV rare. Controlla l’orientamento della tabella prima di sommare per riga.
+Quante ASV sono state osservate in ogni campione? `estimate_richness()` usa i conteggi originali di `ps_alpha`, incluse le varianti rare. Nella tabella `alpha` confronta `Observed` (ASV con almeno una read) con `Reads` (profondità del campione).
 
 ```r
-conteggi <- as(otu_table(ps_counts), "matrix")
-if (taxa_are_rows(ps_counts)) conteggi <- t(conteggi)
-alpha_df <- data.frame(Sample = rownames(conteggi),
-                       Observed = rowSums(conteggi > 0),
-                       Reads = rowSums(conteggi))
-alpha_df
-
-alpha_plot <- merge(alpha_df, data.frame(sample_data(ps_counts)),
-                    by.x = "Sample", by.y = "row.names")
-alpha_plot$Zone <- factor(alpha_plot$Zone, levels = c("ANW", "ANC", "ANE"))
-ggplot(alpha_plot, aes(Longitude, Observed)) +
-  theme_bw() +
-  theme(ggside.panel.scale.y = 0.4) +
-  geom_point(aes(colour = Zone), size = 2) +
-  scale_color_manual(values = zone_colors) +
-  geom_ysideboxplot(aes(x = Zone, y = Observed, colour = Zone), orientation = "x") +
-  scale_ysidex_discrete() +
-  geom_smooth(method = "loess", formula = y ~ x, colour = "black") +
-  labs(x = "Longitudine", y = "ASV osservate")
+# @lab02 alfa
 ```
 
-![Ricchezza osservata alle profondità effettive dei campioni. La linea riassume l’andamento lungo il transetto.](figures/biostatistica/05-alpha-richness.png){fig-alt="Numero di ASV osservate rispetto alla longitudine delle stazioni" fig-align="center" width="90%"}
+![Ricchezza osservata alle profondità effettive dei campioni. La linea riassume l’andamento lungo il transetto.](figures/biostatistica/05_richness.png){fig-alt="Numero di ASV osservate rispetto alla longitudine delle stazioni" fig-align="center" width="90%"}
 
 ::: {.callout-question title="Come interpreti le differenze?"}
 Confronta `Observed` e `Reads` per sa1 e sa15. La ricchezza osservata dipende anche dalla profondità. L’indice di Shannon, discusso nella [scheda di biostatistica](biostatistica.qmd), considera anche come si distribuiscono le abbondanze.
@@ -301,73 +159,41 @@ sum(abs(B - C)) / (sum(B) + sum(C))
 
 ### Dalle distanze alla PCoA del transetto
 
-Per SEA4BLUE confrontiamo ogni coppia di campioni usando le proporzioni di reads per ASV in `ps_rel`. L’**analisi delle coordinate principali (PCoA)** rappresenta queste distanze con punti. Ogni punto corrisponde a un campione. Cerca prima i punti vicini e poi guarda se hanno lo stesso colore, cioè se provengono dalla stessa zona.
+Per SEA4BLUE applichiamo la stessa misura ai profili log-CSS di `ps_css`. La trasformazione riduce il peso dei conteggi più grandi. Le distanze risultanti non coincidono necessariamente con quelle calcolate sulle percentuali di reads. Nella matrice `distanze` verifica che la diagonale sia zero e confronta due coppie di stazioni.
 
 I primi due assi mostrano solo una parte della variazione. La vicinanza sul grafico è un’approssimazione della somiglianza tra comunità. Gli assi non sono coordinate geografiche. Un raggruppamento visivo non dimostra una differenza statisticamente significativa tra zone.
 
 ```r
-# Calcoliamo l'ordinamento Bray-Curtis
-otu.ord <- ordinate(ps_rel, "PCoA", distance = "bray")
-
-# Disegniamo la PCoA con le etichette
-plot_ordination(ps_rel, otu.ord, color = "Zone", axes = c(1, 2)) +
-  scale_color_manual(values = zone_colors) +
-  geom_point(size = 3) +
-  geom_text_repel(aes(label = SampleName), max.overlaps = Inf, seed = 42, show.legend = FALSE) +
-  labs(title = "Beta Diversity based on Bray-Curtis") +
-  theme_bw()
+# @lab02 bray
 ```
 
-![PCoA delle dissimilarità di Bray-Curtis calcolate sulle proporzioni per ASV.](figures/biostatistica/06-pcoa-bray.png){fig-alt="Proiezione dei campioni sui primi due assi della PCoA di Bray-Curtis" fig-align="center" width="90%"}
+L’**analisi delle coordinate principali (PCoA)** rappresenta le dissimilarità di `bray` nel piano. Ogni punto corrisponde a un campione. Cerca prima i punti vicini e poi confronta le zone.
+
+```r
+# @lab02 pcoa
+```
+
+![PCoA delle dissimilarità di Bray-Curtis calcolate sui profili log-CSS.](figures/biostatistica/06_pcoa_bray.png){fig-alt="Proiezione dei campioni sui primi due assi della PCoA di Bray-Curtis" fig-align="center" width="90%"}
 
 ::: {.callout-question title="Domanda di interpretazione"}
 Quali stazioni risultano vicine nella PCoA? Confrontale con la composizione e la ricchezza. Puoi attribuire il raggruppamento alla zona escludendo l’effetto del momento del prelievo?
 :::
 
-## Analisi di ridondanza (RDA)
+## Composizione della comunità
 
-<details class="lesson-hint">
-<summary>Approfondimento · Interpretare la RDA</summary>
-
-Quale parte della variazione nella composizione della comunità è associata alla longitudine e al numero di ASV osservate (*richness*)? La RDA rappresenta la componente associata a queste due variabili. Usiamo la radice quadrata delle proporzioni (trasformazione di Hellinger). La ricchezza deriva dagli stessi dati e non è una misura ambientale indipendente. Il confronto è descrittivo. Segui la direzione di ciascuna freccia per individuare i campioni associati a valori più alti della variabile.
+Nel primo grafico del crash course ogni genere aveva una barra. Qui ogni barra rappresenta un campione e i segmenti colorati mostrano la frazione delle reads assegnate a ciascun genere (1 equivale al 100%). Le ASV senza genere assegnato restano nel totale come `Non assegnato`. Nella seconda figura la legenda elenca i 20 generi con la somma più alta delle percentuali per campione. Confronta la quota occupata dai diversi generi tra i campioni della stessa zona e poi tra zone diverse.
 
 ```r
-# Abbiniamo la ricchezza ai campioni per identificativo
-rda_data <- prepare_rda_data(ps_rel, alpha_df)
-RDA <- rda_data$RDA
-arrowdf <- rda_data$arrowdf
-
-# Primo grafico: campioni colorati per zona
-p2 <- plot_ordination(rda_data$ps_rda, RDA, color = "Zone") +
-  theme_bw() +
-  geom_text_repel(aes(label = SampleName, color = Zone), max.overlaps = Inf, seed = 42, show.legend = FALSE) +
-  geom_point(size = 4) +
-  scale_color_manual(values = zone_colors)
-
-# Aggiungiamo le frecce delle variabili esplicative
-arrowhead <- grid::arrow(length = grid::unit(0.05, "npc"))
-
-p2 +
-  geom_segment(
-    aes(xend = RDA1, yend = RDA2, x = 0, y = 0),
-    data = arrowdf,
-    inherit.aes = FALSE,
-    color = "black",
-    arrow = arrowhead,
-    linewidth = 1
-  ) +
-  geom_text(
-    aes(x = 1.7 * RDA1, y = 1.7 * RDA2, label = labels),
-    data = arrowdf,
-    inherit.aes = FALSE,
-    size = 4
-  )
+# @lab02 generi
 ```
 
-![RDA esplorativa delle proporzioni trasformate secondo Hellinger.](figures/biostatistica/09-rda.png){fig-alt="Stazioni nella RDA con frecce per longitudine e ricchezza" fig-align="center" width="90%"}
+![Distribuzione delle reads per genere e zona.](figures/biostatistica/08_composizione_tutti.png){fig-alt="Barre impilate delle percentuali per genere nei campioni delle tre zone" fig-align="center" width="95%"}
 
+```r
+# @lab02 top
+```
 
-</details>
+![Stessa composizione con legenda dei 20 generi principali.](figures/biostatistica/08_composizione_top20.png){fig-alt="Composizione per campione con i venti generi principali evidenziati" fig-align="center" width="95%"}
 
 ## Biogeografia microbica: due taxa a confronto {#esercizio-finale-una-distribuzione-a-est-e-una-a-ovest}
 
@@ -379,37 +205,19 @@ Usa `ps_clean`, l'oggetto creato durante la preparazione dei dati con i conteggi
 
 ### Esempio guidato con *Marinobacter*
 
-Parti dai conteggi di tutti i campioni. Con `subset_taxa()` scegli le ASV del genere che ti interessa. Con `sample_sums()` sommi le reads delle ASV in ogni campione. Per il denominatore usa sempre la comunità completa dopo i filtri.
+`mat_counts` contiene i conteggi di `ps_clean` con i campioni sulle righe. `selezione` identifica le colonne assegnate al genere. Confronta la somma di quelle colonne con il totale della riga.
 
 ```r
-totali <- sample_sums(ps_clean)
-marino <- subset_taxa(ps_clean, Genus == "Marinobacter")
-conteggi <- sample_sums(marino)
-campioni <- names(totali)
-metadata <- as.data.frame(sample_data(ps_clean))
-
-tab_marino <- data.frame(
-  Campione = campioni,
-  Taxon = "Marinobacter",
-  Abbondanza = 100 * conteggi[campioni] / totali,
-  Longitude = metadata[campioni, "Longitude"],
-  Latitude = metadata[campioni, "Latitude"],
-  Zone = metadata[campioni, "Zone"]
-)
-head(tab_marino)
+# @lab02 marino
 ```
 
-La tabella contiene **tutte le zone**. Con `[campioni]` e `[campioni, "Longitude"]` recuperi conteggi e coordinate nello stesso ordine. Verifica la prima riga dividendo il conteggio del primo campione per il suo totale e moltiplicando per 100.
+`ids` mantiene conteggi e coordinate nello stesso ordine. Verifica la percentuale del primo campione prima di interpretare il grafico.
 
 ```r
-primo <- campioni[1]
-100 * conteggi[primo] / totali[primo]
-tab_marino$Abbondanza[1]
-ggplot(tab_marino, aes(x = Longitude, y = Abbondanza, color = Zone)) +
-  geom_point(size = 3) +
-  scale_color_manual(values = zone_colors) +
-  theme_bw()
+# @lab02 longitudine
 ```
+
+![Abbondanza relativa di Marinobacter lungo il transetto.](figures/biostatistica/10_marino_longitudine.png){fig-alt="Percentuale di reads di Marinobacter per longitudine e zona"}
 
 ### Consegna
 
@@ -422,12 +230,12 @@ ggplot(tab_marino, aes(x = Longitude, y = Abbondanza, color = Zone)) +
 <details class="lesson-hint">
 <summary>Suggerimenti</summary>
 
-- `sample_sums(ps_clean)` fornisce il totale delle reads per campione.
-- `subset_taxa()` seleziona le ASV in base all'etichetta nella colonna `Genus`; `sample_sums()` somma le reads di quelle ASV.
+- `rowSums(mat_counts)` fornisce il totale delle reads per campione.
+- Usa `selezione_pro` per selezionare le colonne e `conteggi_pro` per i rispettivi conteggi per campione.
 - Abbina i conteggi al metadata usando i nomi dei campioni, non la posizione delle righe.
 - Riprendi il grafico dell’esempio con `biogeografia` e aggiungi `+ facet_wrap(~Taxon, scales = "free_y")`. Ogni pannello avrà una scala verticale diversa. Confronta i valori sugli assi.
 - Per la mappa riprendi il codice del transetto. Togli `geom_path()`, usa `biogeografia` in `geom_point()` e aggiungi `size = Abbondanza` dentro `aes()`. Separa i taxa con `+ facet_wrap(~Taxon)`.
-- Per le medie usa il blocco «Tabella riassuntiva per zona» della soluzione. `group_by(Taxon, Zone)` crea sei gruppi, uno per ciascuna combinazione di taxon e zona. `mean(Abbondanza)` calcola la media in ogni gruppo.
+- Per le medie usa la tabella `riepilogo` della soluzione. `group_by(Taxon, Zone)` crea sei gruppi, uno per ciascuna combinazione di taxon e zona. `mean(Abbondanza)` calcola la media in ogni gruppo.
 
 </details>
 
@@ -435,58 +243,43 @@ ggplot(tab_marino, aes(x = Longitude, y = Abbondanza, color = Zone)) +
 <summary>Soluzione espandibile</summary>
 
 ```r
-pro <- subset_taxa(ps_clean, Genus == "Prochlorococcus MIT9313")
-conteggi_pro <- sample_sums(pro)
-tab_pro <- data.frame(
-  Campione = campioni,
-  Taxon = "Prochlorococcus MIT9313",
-  Abbondanza = 100 * conteggi_pro[campioni] / totali,
-  Longitude = metadata[campioni, "Longitude"],
-  Latitude = metadata[campioni, "Latitude"],
-  Zone = metadata[campioni, "Zone"]
-)
-biogeografia <- rbind(tab_marino, tab_pro)
-dim(biogeografia)
-
-# Tabella riassuntiva per zona
-biogeografia |>
-  dplyr::group_by(Taxon, Zone) |>
-  dplyr::summarise(
-    Media_percentuale = mean(Abbondanza),
-    Campioni_con_reads = sum(Abbondanza > 0),
-    .groups = "drop"
-  )
-
-# Andamento lungo la longitudine
-ggplot(biogeografia, aes(x = Longitude, y = Abbondanza, color = Zone)) +
-  geom_point(size = 3) +
-  facet_wrap(~Taxon, scales = "free_y") +
-  scale_color_manual(values = zone_colors) +
-  labs(x = "Longitudine", y = "Abbondanza relativa (%)", color = "Zona") +
-  theme_bw()
-
-# Posizione dei campioni e abbondanza relativa sulla mappa
-world <- map_data("world")
-ggplot() +
-  geom_polygon(
-    data = world,
-    aes(x = long, y = lat, group = group),
-    fill = "grey90",
-    color = "grey60"
-  ) +
-  geom_point(
-    data = biogeografia,
-    aes(x = Longitude, y = Latitude, size = Abbondanza, color = Zone),
-    alpha = 0.8
-  ) +
-  facet_wrap(~Taxon) +
-  scale_size_area(max_size = 9, name = "Abbondanza relativa (%)") +
-  scale_color_manual(values = zone_colors) +
-  coord_quickmap(xlim = c(-85, -5), ylim = c(20, 45)) +
-  labs(x = "Longitudine", y = "Latitudine", color = "Zona") +
-  theme_bw()
+# @lab02 confronto
 ```
+
+```r
+# @lab02 distribuzione
+```
+
+![Confronto lungo il transetto. Leggi la scala verticale di ciascun pannello.](figures/biostatistica/11_biogeografia_longitudine.png){fig-alt="Abbondanze relative dei due taxa rispetto alla longitudine"}
+
+```r
+# @lab02 biomappa
+```
+
+![La dimensione dei punti indica la percentuale di reads per campione.](figures/biostatistica/12_biogeografia_mappa.png){fig-alt="Mappe dei due taxa lungo il transetto atlantico"}
 
 Con i dati filtrati della lezione, `Prochlorococcus MIT9313` ha una media di circa **25,5%** in ANE e **13,1%** in ANW; *Marinobacter* ha una media di circa **2,40%** in ANW e **0,02%** in ANE. Le medie descrivono questi campioni: non sono un test statistico né una misura assoluta della biomassa.
 
 </details>
+
+## Analisi di ridondanza (RDA)
+
+<details class="lesson-hint">
+<summary>Approfondimento · Interpretare la RDA</summary>
+
+Quale parte della variazione nella composizione della comunità è associata alla longitudine e al numero di ASV osservate (*richness*)? La RDA rappresenta la componente associata a queste due variabili. Usiamo la radice quadrata delle proporzioni (trasformazione di Hellinger). La ricchezza deriva dagli stessi dati e non è una misura ambientale indipendente. Il confronto è descrittivo. Segui la direzione di ciascuna freccia per individuare i campioni associati a valori più alti della variabile.
+
+```r
+# @lab02 rda
+```
+
+![RDA esplorativa delle proporzioni trasformate secondo Hellinger.](figures/biostatistica/09_rda.png){fig-alt="Stazioni nella RDA con frecce per longitudine e ricchezza" fig-align="center" width="90%"}
+
+
+</details>
+
+### Salvare le informazioni sulla sessione
+
+```r
+# @lab02 fine
+```

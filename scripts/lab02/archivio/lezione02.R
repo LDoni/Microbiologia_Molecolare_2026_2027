@@ -57,7 +57,7 @@ barplot(primi_tre$reads, names.arg = primi_tre$sample_id,
 # 2. Il dataset SEA4BLUE ---------------------------------------------------
 library(phyloseq)
 library(vegan)
-source("scripts/lab02/funzioni_sea4blue.R")
+source("scripts/lab02/archivio/funzioni_sea4blue.R")
 ps <- readRDS("materials/Sea4Blue/phyloseq.rds")
 nsamples(ps)
 ntaxa(ps)

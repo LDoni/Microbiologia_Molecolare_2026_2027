@@ -1,5 +1,7 @@
 ---
 pagetitle: "LAB 02 · R e il microbioma atlantico"
+filters:
+  - scripts/lab02/tutorial.lua
 toc: true
 toc-title: Indice
 toc-location: left
@@ -257,13 +259,14 @@ ggplot(comunita, aes(x = taxon, y = percentuale)) +
 
 Importiamo una tabella del dataset SEA4BLUE che contiene i metadati e il numero di sequenze di ciascun campione dopo il preprocessing.
 
+Esegui la sezione **1A** una volta all’inizio della sessione. Imposta i percorsi, carica i pacchetti e prepara `mostra_grafico()`, che mostra ogni grafico e ne salva una copia PNG in `results/lab02/`.
+
 ```r
-file.exists("data-curation/lab02/sequencing_depth.csv")
-campioni <- read.csv("data-curation/lab02/sequencing_depth.csv")
-dim(campioni)
-head(campioni, 3)
-str(campioni)
-names(campioni)
+# @lab02 avvio
+```
+
+```r
+# @lab02 csv
 ```
 
 | Funzione | Risultato |
@@ -278,9 +281,7 @@ names(campioni)
 Se `file.exists()` restituisce `FALSE`, controlla la cartella di lavoro con `getwd()` e il percorso del file prima di proseguire.
 
 ```r
-campioni[1:3, c("sample_id", "reads", "Zone")]
-controlli <- campioni[campioni$sample_type == "Control", ]
-controlli[, c("sample_id", "SampleName", "reads")]
+# @lab02 controlli
 ```
 
 `1:3` seleziona le righe dalla prima alla terza. `controlli` contiene solo le righe in cui `sample_type` è uguale a `Control`. La tabella originale `campioni` non viene modificata.
@@ -292,9 +293,7 @@ controlli[, c("sample_id", "SampleName", "reads")]
 ```
 
 ```r
-ambientali <- campioni[campioni$sample_type == "Environmental", ]
-nrow(ambientali)
-table(ambientali$Zone)
+# @lab02 ambientali
 ```
 
 15 campioni ambientali: 6 ANW, 5 ANC e 4 ANE. I controlli sono sa16 (negativo) e sa17 (positivo).
@@ -308,8 +307,7 @@ table(ambientali$Zone)
 In R `NA` indica un valore mancante, non uno zero. I due controlli non hanno una zona geografica assegnata.
 
 ```r
-is.na(campioni$Zone)
-sum(is.na(campioni$Zone))
+# @lab02 na
 ```
 
 `is.na()` identifica i valori mancanti; `sum()` conta i due valori `TRUE`.
@@ -319,9 +317,7 @@ sum(is.na(campioni$Zone))
 Prima ogni barra rappresentava un genere nello stesso campione. Ora ogni barra rappresenta un campione diverso e la sua altezza indica il totale delle reads.
 
 ```r
-primi_tre <- campioni[1:3, ]
-barplot(primi_tre$reads, names.arg = primi_tre$sample_id,
-        ylab = "Reads", col = "steelblue")
+# @lab02 prime
 ```
 
 Il grafico compare nel pannello Plots. `names.arg` specifica i nomi delle barre, `ylab` l'etichetta dell'asse verticale e `col` il colore.
@@ -333,9 +329,7 @@ Il grafico compare nel pannello Plots. `names.arg` specifica i nomi delle barre,
 ```
 
 ```r
-altri_tre <- campioni[4:6, ]
-barplot(altri_tre$reads, names.arg = altri_tre$sample_id,
-        ylab = "Reads", col = "darkcyan")
+# @lab02 altre
 ```
 
 Il campione sa6 ha il conteggio più alto (53.093).

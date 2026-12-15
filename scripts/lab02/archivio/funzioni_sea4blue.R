@@ -1,6 +1,6 @@
 # Funzioni di supporto per LAB02.
 # source() carica le definizioni; non avvia l'intera lezione.
-# Input/output e filtri corrispondono a scripts/lab02/analyze_lab02.R.
+# Input/output e filtri corrispondono a scripts/lab02/archivio/analyze_lab02.R.
 
 # Per la ricchezza conserviamo anche le ASV osservate una sola volta.
 conteggi_ambientali <- function(ps) {

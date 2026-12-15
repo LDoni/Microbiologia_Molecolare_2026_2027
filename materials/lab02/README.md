@@ -6,28 +6,23 @@ Apri soltanto `materials/lab02/tutorial_completo.R`. Salva la copia di lavoro in
 
 ## Dati e verifiche
 
-La ricchezza e la rarefazione usano 1.222 ASV ambientali prima del filtro sulle rare. I riferimenti seguenti riguardano il pannello filtrato.
-
-I valori descritti nella lezione sono stati confrontati con le tabelle archiviate: 17 campioni e 1.312 ASV iniziali, 15 campioni e 1.219 ASV dopo i filtri; PERMANOVA R² 0,487205308355249 e p 0,001; dispersione per permutazione p 0,09. Questi sono i risultati di riferimento dei file, non un nuovo run R eseguito nella revisione editoriale.
-
-I conteggi del controllo negativo e positivo sono 43 e 43.179. sa4 e sa6 hanno rispettivamente 205 e 271 ASV, Shannon 3,70015690482814 e 3,69393995038382; le proporzioni di Alteromonas sono lette da `genus_composition_top12.csv`.
-
-L'ordine dei campioni è allineato esplicitamente tra matrice e metadati prima dei test. La PCoA archiviata usa `cmdscale(..., add = TRUE)`, come l'analisi di riferimento, e il disegno mantiene la stessa scala sui due assi. La funzione dei filtri replica l'ordine di `scripts/lab02/analyze_lab02.R`.
+La ricchezza e la rarefazione usano 1.222 ASV ambientali prima del filtro sulle rare. Le percentuali e la normalizzazione CSS partono dalle 1.219 ASV filtrate. La PCoA usa le distanze Bray-Curtis su log-CSS. Le vecchie coordinate archiviate in data-curation si riferiscono a un’altra trasformazione.
 
 ## Anomalia del registro da verificare
 
 Per sa9, `NavigationDay` è 4 ma `Date` è `26/06/2022`; per sa1 il giorno 1 è `23/05/2022`. Non è stata corretta una data per deduzione. La discrepanza diventa un breve esercizio di controllo dei metadati. I grafici delle stazioni seguono `NavigationDay`; la data originale resta nel dataset.
 
-## Figure
+## Aggiornamento del sito
 
-- `figures/lab02/rstudio_schema_it.svg`: schema originale, orientativo, dei pannelli RStudio; non è uno screenshot.
-- `figures/lab02/lab02_profondita_it.svg`: conteggi della tabella iniziale.
-- `figures/lab02/lab02_diversita_it.svg`: ricchezza e Shannon dai CSV.
-- `figures/lab02/lab02_composizione_it.svg`: composizione dei generi; le righe per campione sommano a uno prima della conversione in percentuali, verificata dallo script.
-- `figures/lab02/lab02_pcoa_it.svg`: coordinate archiviate, senza ricalcolare l'ordinamento.
+Il filtro `scripts/lab02/tutorial.lua` legge le sezioni delimitate da `# @lab02 nome` nello script. Modifica il codice R solo in `tutorial_completo.R`. Mantieni i delimitatori per collegare lo script ai blocchi della pagina.
 
-Le corrispondenti PNG sono disponibili per l'ispezione e le diapositive. Transetto e gel sono riusati dal materiale SEA4BLUE già incluso nel corso, con attribuzione nella pagina. Il gel non viene interpretato come identificazione tassonomica, quantificazione assoluta o prova della natura del segnale nel controllo N.
+Per aggiornare le figure, esegui dalla radice in una copia di lavoro pulita, senza risultati degli studenti.
 
-## Verifica su una postazione d'aula
+```bash
+Rscript --vanilla materials/lab02/tutorial_completo.R
+Rscript --vanilla export_biostatistica_figures.R
+Rscript --vanilla scripts/lab02/verifica_lab02.R
+quarto render
+```
 
-Nell'ambiente `micromol-aula`, eseguire la traccia a sezioni da una sessione R pulita e verificare conteggi, grafici e tre statistiche contro il CSV di riferimento. Controllare anche RStudio Desktop e la cartella di lavoro impostata dal progetto. Le analisi sono reali su un dataset piccolo; non è richiesto un download in aula.
+Il render legge il codice e i PNG locali senza rieseguire l’analisi.
