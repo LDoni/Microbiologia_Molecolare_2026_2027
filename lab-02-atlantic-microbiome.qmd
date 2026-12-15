@@ -99,6 +99,8 @@ dir.create("results/lab02", recursive = TRUE, showWarnings = FALSE)
 
 In RStudio seleziona **File → New File → R Script**, poi **File → Save As**. Salva il file con il nome `lezione02.R` nella cartella `results/lab02/`.
 
+Per ritrovare tutto il codice della pagina, apri anche `materials/lab02/tutorial_completo.R`. Esegui un blocco alla volta con **Ctrl+Invio**. Prima di SEA4BLUE salva il lavoro e riavvia R con **Session → Restart R**.
+
 Da questo momento scrivi il codice nello script. Per eseguire una riga, posiziona il cursore su di essa e premi <kbd>Ctrl</kbd> + <kbd>Invio</kbd>. Per eseguire più righe, selezionale prima. Salva lo script con <kbd>Ctrl</kbd> + <kbd>S</kbd>.
 
 **Esercizio.** Scrivi `10 / 2` nello script ed esegui la riga. Verifica il risultato nella Console.

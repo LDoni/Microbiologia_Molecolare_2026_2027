@@ -290,6 +290,34 @@ Nel CSV, ogni riga corrisponde a un isolato e ogni colonna a una metrica. Il fil
 
 Tutti e dieci gli assemblaggi del fascicolo sono formati da un solo contig. QUAST permette qui di confrontarne le dimensioni, ma queste metriche da sole non stabiliscono quale isolato sia più simile a quelli dei pazienti.
 
+### Confrontare gli N50 in RStudio
+
+Apri `Microbiologia_Molecolare.Rproj` dalla cartella del corso. Apri `materials/lab03/analisi_guidata.R` e salva una copia in `results/lab03/analisi_guidata.R`. Esegui le sezioni 1 e 2 con **Ctrl+Invio**.
+
+`merge()` abbina le misure QUAST al registro tramite il codice dell’isolato. `table()` conta quanti assemblaggi hanno lo stesso numero di contig. Dividiamo l’N50 per un milione per passare dalle basi alle megabasi (Mb). Con `reorder()` ordiniamo gli isolati per N50.
+
+~~~r
+library(ggplot2)
+qc <- read.csv("results/lab03/quast/case_quast_summary.csv")
+campioni <- read.csv("materials/lab03/registro_campioni.csv")
+quadro <- merge(qc, campioni, by = "sample_id")
+table(quadro$contigs)
+
+grafico_quast <- ggplot(quadro, aes(x = N50_bp / 1000000,
+                                   y = reorder(sample_id, N50_bp),
+                                   color = origine)) +
+  geom_point(size = 4) +
+  scale_color_manual(values = c(alimento = "#B64B09", ambiente = "#007D73",
+                                confronto = "#66548E", paziente = "#185599")) +
+  labs(x = "N50 (Mb)", y = "Isolato", color = "Provenienza") +
+  theme_minimal(base_size = 14)
+print(grafico_quast)
+~~~
+
+![N50 dei dieci assemblaggi per provenienza. I punti allineati sulla stessa verticale indicano valori uguali.](figures/lab03/teaching/grafico_quast.png){width="720" fig-align="center"}
+
+Quali isolati del ristorante hanno lo stesso N50 dei due pazienti? Annota i loro codici. Quando avrai la matrice delle distanze, verifica se anche le distanze dai pazienti coincidono.
+
 Cerca P01 ed E03 nella tabella:
 
 | Isolato | Lunghezza totale | Numero di contig | N50 |
@@ -310,7 +338,7 @@ Calcola la differenza di lunghezza. Poi rispondi: un assemblaggio formato da un 
 ```
 
 
-La differenza è **4.287 bp**. Con un solo contig N50 coincide con la sua lunghezza. Queste metriche descrivono la continuità dell’assemblaggio, ma non dimostrano l'assenza di errori o l'identità delle sequenze. Due testi possono avere lo stesso numero di lettere e parole diverse; anche due sequenze della stessa lunghezza possono differire in molte posizioni.
+F01 ed E01 hanno lo stesso N50 di P01 e P02. La differenza fra P01 ed E03 è **4.287 bp**. Con un solo contig N50 coincide con la sua lunghezza. Queste metriche descrivono la continuità dell’assemblaggio, ma non dimostrano l'assenza di errori o l'identità delle sequenze. Due testi possono avere lo stesso numero di lettere e parole diverse; anche due sequenze della stessa lunghezza possono differire in molte posizioni.
 
 
 ```{=html}
@@ -371,7 +399,7 @@ Lo stesso ST non implica che l'intero genoma sia identico. Il confronto delle di
 
 
 ### Pausa
-Lascia aperti i rapporti e le cartelle. Al rientro, scambiatevi il turno alla tastiera e aprite RStudio.
+Lascia aperti i rapporti e le cartelle. Al rientro, scambiatevi il turno alla tastiera e tornate a RStudio.
 
 
 ```{=html}
@@ -419,7 +447,7 @@ ls results/lab03/tree
 Il primo comando crea la matrice che analizzerai in R. Il secondo salva i due alberi in formato Newick, che confronterai nella missione 6. Consulta <code>man snp-finder</code> e <code>man phylo-finder</code> per rivedere la sintassi dei comandi. **0 core-SNP significa zero differenze nelle posizioni confrontate**; non certifica che due genomi completi siano identici in ogni base o nel repertorio di geni.
 
 ### Aprire la matrice in RStudio
-Apri <code>Microbiologia_Molecolare.Rproj</code> dalla cartella principale. Poi apri lo script <code>materials/lab03/analisi_guidata.R</code> e usa File → Save As per salvarne una copia in <code>results/lab03/analisi_guidata.R</code>. Come nella lezione 2, usa **Ctrl+Invio** per eseguire una riga per volta. In questa missione puoi iniziare dalla sezione 4 dello script.
+Riprendi la copia dello script salvata durante il confronto degli N50. Leggi la tabella MLST nella sezione 3 e passa alla sezione 4 per aprire la matrice.
 
 <p class="work-location">Script R in RStudio · progetto principale del corso</p>
 

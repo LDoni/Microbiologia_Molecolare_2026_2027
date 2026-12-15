@@ -10,7 +10,21 @@ head(campioni)
 dim(campioni)
 
 # 2. Leggere le metriche dei genomi del fascicolo.
+library(ggplot2)
 qc <- read.csv("results/lab03/quast/case_quast_summary.csv")
+campioni <- read.csv("materials/lab03/registro_campioni.csv")
+quadro <- merge(qc, campioni, by = "sample_id")
+table(quadro$contigs)
+
+grafico_quast <- ggplot(quadro, aes(x = N50_bp / 1000000,
+                                   y = reorder(sample_id, N50_bp),
+                                   color = origine)) +
+  geom_point(size = 4) +
+  scale_color_manual(values = c(alimento = "#B64B09", ambiente = "#007D73",
+                                confronto = "#66548E", paziente = "#185599")) +
+  labs(x = "N50 (Mb)", y = "Isolato", color = "Provenienza") +
+  theme_minimal(base_size = 14)
+print(grafico_quast)
 qc
 qc$total_length_bp[qc$sample_id == "P01"] - qc$total_length_bp[qc$sample_id == "E03"]
 

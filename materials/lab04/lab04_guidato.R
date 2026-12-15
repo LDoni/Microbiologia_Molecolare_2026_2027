@@ -3,7 +3,7 @@
 # Salva subito una copia in results/lab04/lab04_appunti.R.
 # Esegui una riga o un piccolo blocco con Ctrl+Invio, seguendo la pagina.
 # I dati del fascicolo sono descritti in caso/PROVENIENZA.md.
-# Lo script usa solo R base. Non esegue un'annotazione genomica.
+# Lo script usa R base e ggplot2. Non esegue un'annotazione genomica.
 
 # CARTELLE DEGLI OUTPUT
 # Usa i comandi Linux della pagina prima delle sezioni 2 e 4.
@@ -64,6 +64,20 @@ sum(esiti$PB)
 # Quale isolato ha un esito positivo con PC e negativo con PB?
 
 library(ggplot2)
+esiti <- read.csv("materials/lab04/caso/risposte_ospiti.csv", row.names = 1)
+totali <- data.frame(Fago = names(esiti), Positivi = colSums(esiti))
+totali
+
+grafico_totali <- ggplot(totali, aes(x = Fago, y = Positivi)) +
+  geom_col(width = 0.55, fill = "#176B80") +
+  geom_text(aes(label = Positivi), vjust = -0.5, size = 5) +
+  scale_y_continuous(breaks = 0:nrow(esiti), limits = c(0, nrow(esiti)),
+                     expand = expansion(mult = c(0, 0.1))) +
+  labs(y = "Isolati con placche", x = "Fago") +
+  theme_minimal(base_size = 14)
+print(grafico_totali)
+
+library(ggplot2)
 placche_lunghe <- stack(esiti)
 placche_lunghe$Isolato <- rep(rownames(esiti), times = ncol(esiti))
 
@@ -112,6 +126,27 @@ grafico_difese <- ggplot(confronto, aes(x = Isolato, y = PB)) +
   labs(y = "Placche con PB", shape = "CRISPR-Cas") +
   theme_minimal(base_size = 14)
 print(grafico_difese)
+
+library(ggplot2)
+esiti <- read.csv("materials/lab04/caso/risposte_ospiti.csv", row.names = 1)
+difese <- read.csv(file.path(lab04_output_bacteria, "difese_ospiti.csv"),
+                   row.names = 1)
+difese <- difese[rownames(esiti), ]
+pannello <- cbind(esiti, difese)
+names(pannello) <- c("PA", "PB", "PC", "CRISPR-Cas", "R-M")
+dati <- stack(pannello)
+dati$Isolato <- rep(rownames(pannello), times = ncol(pannello))
+dati$Fonte <- ifelse(dati$ind %in% names(esiti), "1. Placche", "2. Annotazioni")
+
+grafico_referti <- ggplot(dati, aes(x = ind, y = Isolato)) +
+  geom_tile(aes(fill = factor(values)), color = "white", linewidth = 1) +
+  geom_text(aes(label = values), size = 5) +
+  facet_grid(~Fonte, scales = "free_x", space = "free_x") +
+  scale_fill_manual(values = c("0" = "#EDF2F7", "1" = "#63C6BB"), guide = "none") +
+  scale_y_discrete(limits = rev(rownames(pannello))) +
+  labs(x = NULL, y = "Isolato") +
+  theme_minimal(base_size = 14)
+print(grafico_referti)
 # Completa la scheda del caso e confronta B02 con B04.
 
 # 5. CHIUSURA DEL FASCICOLO

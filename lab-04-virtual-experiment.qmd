@@ -382,6 +382,30 @@ PB è positivo su B01 e B04; PC su B03 e B04. Entrambi hanno due esiti positivi,
 </details>
 ```
 
+### Quanti isolati mostrano placche per ciascun fago?
+
+Ogni colonna contiene quattro valori, uno per isolato. Con `colSums()` sommi gli 1 in ciascuna colonna. `geom_col()` usa il totale come altezza della barra. Prima di eseguire il codice, prova a prevedere le tre altezze.
+
+```r
+library(ggplot2)
+esiti <- read.csv("materials/lab04/caso/risposte_ospiti.csv", row.names = 1)
+totali <- data.frame(Fago = names(esiti), Positivi = colSums(esiti))
+totali
+
+grafico_totali <- ggplot(totali, aes(x = Fago, y = Positivi)) +
+  geom_col(width = 0.55, fill = "#176B80") +
+  geom_text(aes(label = Positivi), vjust = -0.5, size = 5) +
+  scale_y_continuous(breaks = 0:nrow(esiti), limits = c(0, nrow(esiti)),
+                     expand = expansion(mult = c(0, 0.1))) +
+  labs(y = "Isolati con placche", x = "Fago") +
+  theme_minimal(base_size = 14)
+print(grafico_totali)
+```
+
+![Numero di isolati con placche sui quattro osservati. Le tre barre raggiungono lo stesso valore.](figures/lab04/grafico_totali.png){width="680" fig-align="center"}
+
+Puoi ricostruire da queste barre quali isolati hanno dato un esito positivo? Controlla la tua risposta nella mappa di calore.
+
 ### Confrontare i tre fagi in una mappa di calore
 
 Quali isolati hanno lo stesso numero di esiti positivi, ma con fagi diversi? Prima fai una previsione con la tabella. Poi controllala nel grafico.
@@ -519,6 +543,37 @@ print(grafico_difese)
 ```
 
 ![Confronto tra placche con PB e segnalazione di CRISPR-Cas. Cerca i due punti pieni e confrontane l’altezza.](figures/lab04/grafico_difese.png){width="680" fig-align="center"}
+
+### Leggere insieme gli esiti e i referti
+
+Riordina le righe per codice dell’isolato e affianca le colonne con `cbind()`. Come nella prima mappa, `stack()` crea una riga per casella. `facet_grid()` separa i due tipi di informazione. R-M indica il sistema di restrizione-modificazione.
+
+```r
+library(ggplot2)
+esiti <- read.csv("materials/lab04/caso/risposte_ospiti.csv", row.names = 1)
+difese <- read.csv("results/lab04/annotazione_batteri/difese_ospiti.csv",
+                   row.names = 1)
+difese <- difese[rownames(esiti), ]
+pannello <- cbind(esiti, difese)
+names(pannello) <- c("PA", "PB", "PC", "CRISPR-Cas", "R-M")
+dati <- stack(pannello)
+dati$Isolato <- rep(rownames(pannello), times = ncol(pannello))
+dati$Fonte <- ifelse(dati$ind %in% names(esiti), "1. Placche", "2. Annotazioni")
+
+grafico_referti <- ggplot(dati, aes(x = ind, y = Isolato)) +
+  geom_tile(aes(fill = factor(values)), color = "white", linewidth = 1) +
+  geom_text(aes(label = values), size = 5) +
+  facet_grid(~Fonte, scales = "free_x", space = "free_x") +
+  scale_fill_manual(values = c("0" = "#EDF2F7", "1" = "#63C6BB"), guide = "none") +
+  scale_y_discrete(limits = rev(rownames(pannello))) +
+  labs(x = NULL, y = "Isolato") +
+  theme_minimal(base_size = 14)
+print(grafico_referti)
+```
+
+![A sinistra 1 indica placche osservate, a destra indica un sistema segnalato nel referto. Lo zero indica rispettivamente placche assenti o sistema non rilevato.](figures/lab04/grafico_referti.png){width="720" fig-align="center"}
+
+Cerca due righe uguali a destra e confrontale a sinistra. Quale informazione perderesti se avessi soltanto il referto?
 
 Completa nella scheda le colonne delle difese e confrontale con gli esiti. B02 e B04 hanno entrambi CRISPR-Cas nel referto. Il risultato con PB è lo stesso?
 
