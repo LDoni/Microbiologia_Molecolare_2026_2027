@@ -30,6 +30,8 @@
     "case_mlst_summary.csv": "05ee89c583dcc1b5130efef53cc7791ffd7139e0e5cfdcbaba5d55613c96a432",
     "case_snp_distances.csv": "db72cf8c906d0d448279cf0b9c44e3b896f3353c6c54854b91f7bbe7b61d32ff",
     "case_tree_original.nwk": "12756033347398b8b8d3399c7f192f55648aa36ac0033c03029b92a0eda848a8",
-    "case_tree_filtered.nwk": "0cc802150496315fb250861256e9420e3f62619ba35aa1fa224c54bb16963f9d"
+    "case_tree_filtered.nwk": "0cc802150496315fb250861256e9420e3f62619ba35aa1fa224c54bb16963f9d",
+    "case_taxonomy.tsv": "fd5f4cb8ed31d1f3bc9a0bc505327326db42bc4afe57c37fa37989e10dfca508",
+    "case_quast_classroom.csv": "2de37fe2a1197505f083c04d2e798a60f144e85a639e8e60ba5b75038f86c0c4"
   }
 }

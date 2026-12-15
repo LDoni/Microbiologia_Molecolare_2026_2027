@@ -150,7 +150,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>
         <li>
     <a class="dropdown-item" href="./lab-03-interactive-investigation.html">
- <span class="dropdown-text">LAB 03 · Un’indagine con i genomi</span></a>
+ <span class="dropdown-text">LAB 03 · Epidemiologia genomica: un’indagine microbiologica</span></a>
   </li>
         <li>
     <a class="dropdown-item" href="./lab-04-virtual-experiment.html">
@@ -210,12 +210,13 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#b.-creazione-di-uno-script-r" id="toc-b.-creazione-di-uno-script-r" class="nav-link" data-scroll-target="#b.-creazione-di-uno-script-r">1B. Creazione di uno script R</a></li>
   <li><a href="#c.-oggetti-assegnazioni-e-funzioni" id="toc-c.-oggetti-assegnazioni-e-funzioni" class="nav-link" data-scroll-target="#c.-oggetti-assegnazioni-e-funzioni">1C. Oggetti, assegnazioni e funzioni</a></li>
   <li><a href="#d.-documentazione-delle-funzioni" id="toc-d.-documentazione-delle-funzioni" class="nav-link" data-scroll-target="#d.-documentazione-delle-funzioni">1D. Documentazione delle funzioni</a></li>
-  <li><a href="#e.-vettori" id="toc-e.-vettori" class="nav-link" data-scroll-target="#e.-vettori">1E. Vettori</a></li>
-  <li><a href="#f.-data-frame" id="toc-f.-data-frame" class="nav-link" data-scroll-target="#f.-data-frame">1F. Data frame</a></li>
-  <li><a href="#g.-importazione-e-selezione-dei-dati" id="toc-g.-importazione-e-selezione-dei-dati" class="nav-link" data-scroll-target="#g.-importazione-e-selezione-dei-dati">1G. Importazione e selezione dei dati</a></li>
-  <li><a href="#h.-valori-mancanti" id="toc-h.-valori-mancanti" class="nav-link" data-scroll-target="#h.-valori-mancanti">1H. Valori mancanti</a></li>
-  <li><a href="#i.-grafici-a-barre" id="toc-i.-grafici-a-barre" class="nav-link" data-scroll-target="#i.-grafici-a-barre">1I. Grafici a barre</a></li>
-  <li><a href="#j.-errori-comuni-in-r" id="toc-j.-errori-comuni-in-r" class="nav-link" data-scroll-target="#j.-errori-comuni-in-r">1J. Errori comuni in R</a></li>
+  <li><a href="#e.-vettori-e-abbondanze-relative" id="toc-e.-vettori-e-abbondanze-relative" class="nav-link" data-scroll-target="#e.-vettori-e-abbondanze-relative">1E. Vettori e abbondanze relative</a></li>
+  <li><a href="#f.-dal-data-frame-al-primo-grafico" id="toc-f.-dal-data-frame-al-primo-grafico" class="nav-link" data-scroll-target="#f.-dal-data-frame-al-primo-grafico">1F. Dal data frame al primo grafico</a></li>
+  <li><a href="#g.-i-pacchetti-di-r-e-il-primo-grafico-con-ggplot2" id="toc-g.-i-pacchetti-di-r-e-il-primo-grafico-con-ggplot2" class="nav-link" data-scroll-target="#g.-i-pacchetti-di-r-e-il-primo-grafico-con-ggplot2">1G. I pacchetti di R e il primo grafico con ggplot2</a></li>
+  <li><a href="#h.-importazione-e-selezione-dei-dati" id="toc-h.-importazione-e-selezione-dei-dati" class="nav-link" data-scroll-target="#h.-importazione-e-selezione-dei-dati">1H. Importazione e selezione dei dati</a></li>
+  <li><a href="#i.-valori-mancanti" id="toc-i.-valori-mancanti" class="nav-link" data-scroll-target="#i.-valori-mancanti">1I. Valori mancanti</a></li>
+  <li><a href="#j.-confrontare-la-profondità-di-sequenziamento" id="toc-j.-confrontare-la-profondità-di-sequenziamento" class="nav-link" data-scroll-target="#j.-confrontare-la-profondità-di-sequenziamento">1J. Confrontare la profondità di sequenziamento</a></li>
+  <li><a href="#k.-errori-comuni-in-r" id="toc-k.-errori-comuni-in-r" class="nav-link" data-scroll-target="#k.-errori-comuni-in-r">1K. Errori comuni in R</a></li>
   </ul></li>
   <li><a href="#indice-sea4blue" id="toc-indice-sea4blue" class="nav-link" data-scroll-target="#indice-sea4blue">2. Analisi SEA4BLUE</a></li>
   </ul></li>
@@ -224,14 +225,18 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#i-dati-che-useremo-sono-già-stati-pre-processati-con-dada2-e-la-tassonomia-è-stata-assegnata-con-silva-db" id="toc-i-dati-che-useremo-sono-già-stati-pre-processati-con-dada2-e-la-tassonomia-è-stata-assegnata-con-silva-db" class="nav-link" data-scroll-target="#i-dati-che-useremo-sono-già-stati-pre-processati-con-dada2-e-la-tassonomia-è-stata-assegnata-con-silva-db">I dati che useremo sono già stati pre-processati con DADA2 e la tassonomia è stata assegnata con Silva DB</a></li>
   <li><a href="#analisi-in-r" id="toc-analisi-in-r" class="nav-link" data-scroll-target="#analisi-in-r">Analisi in R</a>
   <ul class="collapse">
-  <li><a href="#controllo-rapido-delloggetto-phyloseq" id="toc-controllo-rapido-delloggetto-phyloseq" class="nav-link" data-scroll-target="#controllo-rapido-delloggetto-phyloseq">Controllo rapido dell’oggetto <code>phyloseq</code></a></li>
-  <li><a href="#mini-esercizio-guidato" id="toc-mini-esercizio-guidato" class="nav-link" data-scroll-target="#mini-esercizio-guidato">Mini-esercizio guidato</a></li>
+  <li><a href="#dalle-tabelle-di-ampwrap-a-phyloseq" id="toc-dalle-tabelle-di-ampwrap-a-phyloseq" class="nav-link" data-scroll-target="#dalle-tabelle-di-ampwrap-a-phyloseq">Dalle tabelle di AmpWrap a phyloseq</a></li>
+  <li><a href="#preparare-i-grafici-e-le-analisi" id="toc-preparare-i-grafici-e-le-analisi" class="nav-link" data-scroll-target="#preparare-i-grafici-e-le-analisi">Preparare i grafici e le analisi</a></li>
   </ul></li>
   <li><a href="#mappa-del-transetto" id="toc-mappa-del-transetto" class="nav-link" data-scroll-target="#mappa-del-transetto">Mappa del transetto</a></li>
   <li><a href="#profondità-di-sequenziamento-e-rarefaction-curves" id="toc-profondità-di-sequenziamento-e-rarefaction-curves" class="nav-link" data-scroll-target="#profondità-di-sequenziamento-e-rarefaction-curves">Profondità di sequenziamento e rarefaction curves</a></li>
   <li><a href="#normalizzazione" id="toc-normalizzazione" class="nav-link" data-scroll-target="#normalizzazione">Normalizzazione</a></li>
   <li><a href="#alpha-diversity" id="toc-alpha-diversity" class="nav-link" data-scroll-target="#alpha-diversity">Alpha diversity</a></li>
-  <li><a href="#beta-diversity" id="toc-beta-diversity" class="nav-link" data-scroll-target="#beta-diversity">Beta diversity</a></li>
+  <li><a href="#diversità-beta-e-pcoa" id="toc-diversità-beta-e-pcoa" class="nav-link" data-scroll-target="#diversità-beta-e-pcoa">Diversità beta e PCoA</a>
+  <ul class="collapse">
+  <li><a href="#quanto-sono-diverse-due-comunità" id="toc-quanto-sono-diverse-due-comunità" class="nav-link" data-scroll-target="#quanto-sono-diverse-due-comunità">Quanto sono diverse due comunità?</a></li>
+  <li><a href="#dalle-distanze-alla-pcoa-del-transetto" id="toc-dalle-distanze-alla-pcoa-del-transetto" class="nav-link" data-scroll-target="#dalle-distanze-alla-pcoa-del-transetto">Dalle distanze alla PCoA del transetto</a></li>
+  </ul></li>
   <li><a href="#composizione-della-comunità" id="toc-composizione-della-comunità" class="nav-link" data-scroll-target="#composizione-della-comunità">Composizione della comunità</a></li>
   <li><a href="#analisi-di-ridondanza-rda" id="toc-analisi-di-ridondanza-rda" class="nav-link" data-scroll-target="#analisi-di-ridondanza-rda">Analisi di ridondanza (RDA)</a></li>
   <li><a href="#esercizio-finale-una-distribuzione-a-est-e-una-a-ovest" id="toc-esercizio-finale-una-distribuzione-a-est-e-una-a-ovest" class="nav-link" data-scroll-target="#esercizio-finale-una-distribuzione-a-est-e-una-a-ovest">Esercizio finale: una distribuzione a est e una a ovest</a>
@@ -258,7 +263,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 LAB 02 · R e RStudio
 </p>
 <h2 id="introduzione-allanalisi-di-metabarcoding" class="anchored">Introduzione all’analisi di metabarcoding</h2>
-<p>Dopo il preprocessing dei dati di metabarcoding possiamo utilizzare le ASV per studiare la composizione e la diversità delle comunità microbiche.</p>
+<p>In due campioni di acqua marina troviamo gli stessi tre generi batterici. Nel primo, quasi tutte le reads appartengono a un solo genere. Nel secondo sono distribuite in parti uguali. Quanto si assomigliano le due comunità?</p>
+<p>Nella prima lezione hai visto come AmpWrap produce una tabella di conteggi e una tabella tassonomica. Per confrontare le comunità lungo il transetto atlantico collegheremo queste informazioni al luogo e alla data di ogni prelievo.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -370,14 +376,93 @@ LAB 02 · R e RStudio
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>?round</span>
 <span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="fu">help</span>(<span class="st">"round"</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Entrambi i comandi aprono la documentazione nel pannello Help. Le sezioni <em>Usage</em>, <em>Arguments</em> ed <em>Examples</em> mostrano rispettivamente la sintassi, gli argomenti e alcuni esempi.</p>
-<h3 id="e.-vettori" class="anchored">1E. Vettori</h3>
-<p>Un <strong>vettore</strong> contiene una sequenza di valori. La funzione <code>c()</code> combina i valori in un vettore. In un vettore atomico i valori hanno lo stesso tipo.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>reads_demo <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">120</span>, <span class="dv">90</span>, <span class="dv">150</span>)</span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>reads_demo</span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>reads_demo[<span class="dv">2</span>]</span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(reads_demo)</span>
-<span id="cb8-5"><a href="#cb8-5" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(reads_demo)</span>
-<span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a><span class="fu">length</span>(reads_demo)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<h3 id="e.-vettori-e-abbondanze-relative" class="anchored">1E. Vettori e abbondanze relative</h3>
+<p>Immagina un campione di acqua marina in cui tutte le reads siano assegnate a tre generi. Usiamo conteggi di esempio. Finora <code>reads</code> conteneva un solo numero. Ora lo sostituiamo con un <strong>vettore</strong>, una sequenza ordinata di valori che costruiamo con <code>c()</code>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>taxa <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Alteromonas"</span>, <span class="st">"Marinobacter"</span>, <span class="st">"Prochlorococcus"</span>)</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>reads <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">120</span>, <span class="dv">90</span>, <span class="dv">150</span>)</span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>taxa[<span class="dv">2</span>]</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>reads[<span class="dv">2</span>]</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Nel primo vettore i nomi sono testi tra virgolette, nel secondo i conteggi sono numeri. R inizia a contare da 1. La seconda posizione associa <em>Marinobacter</em> a 90 reads. Se cambi l’ordine dei nomi, devi riordinare anche i conteggi.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(reads)</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(reads)</span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="fu">length</span>(reads)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Funzione</th>
+<th>Domanda</th>
+<th>Risultato</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>sum(reads)</code></td>
+<td>Quante reads abbiamo in tutto?</td>
+<td>360</td>
+</tr>
+<tr class="even">
+<td><code>mean(reads)</code></td>
+<td>Quante reads ci sono in media per genere?</td>
+<td>120</td>
+</tr>
+<tr class="odd">
+<td><code>length(reads)</code></td>
+<td>Quanti elementi contiene il vettore?</td>
+<td>3, uno per genere</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Quale quota delle reads appartiene a <em>Marinobacter</em>?</strong> Dividi 90 per 360 e moltiplica per 100. In R puoi eseguire il calcolo sui tre conteggi insieme. R divide ogni elemento per lo stesso totale.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>percentuali <span class="ot">&lt;-</span> <span class="dv">100</span> <span class="sc">*</span> reads <span class="sc">/</span> <span class="fu">sum</span>(reads)</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>percentuali</span>
+<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(percentuali)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Ottieni circa 33,33%, 25% e 41,67%. La somma è 100%. Qui l’<strong>abbondanza relativa</strong> descrive la quota di reads assegnate a un genere nel campione. Per stimare il numero di cellule servirebbero altre informazioni.</p>
+<p><strong>Prova tu.</strong> Immagina di ottenere il doppio delle reads per ciascun genere. Prevedi che cosa succede alle percentuali, poi verifica su una copia dei conteggi.</p>
+<details class="lesson-solution">
+<summary>
+Controlla il calcolo
+</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>doppie <span class="ot">&lt;-</span> <span class="dv">2</span> <span class="sc">*</span> reads</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(doppie)</span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="dv">100</span> <span class="sc">*</span> doppie <span class="sc">/</span> <span class="fu">sum</span>(doppie)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Le reads totali diventano 720. Per <em>Marinobacter</em> il rapporto passa da 90/360 a 180/720. La quota resta il 25%.</p>
+</details>
+<h3 id="f.-dal-data-frame-al-primo-grafico" class="anchored">1F. Dal data frame al primo grafico</h3>
+<p>Un <strong>data frame</strong> raccoglie più vettori in una tabella. Ogni riga descrive un genere. La prima colonna contiene testo, le altre due contengono numeri.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>comunita <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">taxon =</span> taxa,</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">reads =</span> reads,</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">percentuale =</span> percentuali</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>comunita</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Con <code>$</code> selezioni una colonna per nome. Tra parentesi quadre indichi prima la riga, poi la colonna. Prima di eseguire il secondo comando, prevedi il valore per <em>Marinobacter</em>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>comunita<span class="sc">$</span>reads</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>comunita[<span class="dv">2</span>, <span class="st">"percentuale"</span>]</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>comunita<span class="sc">$</span>reads <span class="sc">&gt;</span> <span class="dv">100</span></span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>comunita[comunita<span class="sc">$</span>reads <span class="sc">&gt;</span> <span class="dv">100</span>, ]</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Il confronto con 100 restituisce <code>TRUE</code>, <code>FALSE</code>, <code>TRUE</code>. L’ultima riga conserva <em>Alteromonas</em> e <em>Prochlorococcus</em>. Lo spazio vuoto dopo la virgola indica che vuoi tutte le colonne.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">barplot</span>(</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>  comunita<span class="sc">$</span>percentuale,</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">names.arg =</span> comunita<span class="sc">$</span>taxon,</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">ylab =</span> <span class="st">"Abbondanza relativa (%)"</span></span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Guarda il pannello <strong>Plots</strong>. L’altezza di ogni barra rappresenta una percentuale. <code>names.arg</code> scrive i nomi dei generi sotto le barre e <code>ylab</code> indica l’unità sull’asse verticale. A quale genere corrisponde la barra più alta?</p>
+<h3 id="g.-i-pacchetti-di-r-e-il-primo-grafico-con-ggplot2" class="anchored">1G. I pacchetti di R e il primo grafico con ggplot2</h3>
+<p>Un <strong>pacchetto</strong> raccoglie funzioni e documentazione per uno scopo specifico. Quando avvii R, alcuni pacchetti sono già caricati. Per questo puoi usare subito <code>barplot()</code>. La funzione <code>ggplot()</code> appartiene invece al pacchetto <code>ggplot2</code>.</p>
+<ul>
+<li><strong>Installare</strong> un pacchetto significa salvarlo sul computer per poterlo riutilizzare. I pacchetti del corso sono già installati nell’ambiente Conda.</li>
+<li><strong>Caricare</strong> un pacchetto con <code>library()</code> rende disponibili le sue funzioni nella sessione corrente. Dopo aver riavviato R, esegui di nuovo <code>library()</code> per i pacchetti che ti servono.</li>
+</ul>
+<p>Ricrea il grafico usando la stessa tabella. Seleziona insieme le due righe che iniziano con <code>ggplot</code> e <code>geom_col</code> e premi <strong>Ctrl+Invio</strong> dopo aver caricato il pacchetto.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(comunita, <span class="fu">aes</span>(<span class="at">x =</span> taxon, <span class="at">y =</span> percentuale)) <span class="sc">+</span></span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>()</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -385,60 +470,38 @@ LAB 02 · R e RStudio
 </colgroup>
 <thead>
 <tr class="header">
-<th>Codice</th>
-<th>Funzione</th>
+<th>Elemento</th>
+<th>Che cosa fa</th>
 </tr>
 </thead>
 <tbody>
 <tr class="odd">
-<td><code>reads_demo[2]</code></td>
-<td>Seleziona il secondo elemento (in R gli indici iniziano da 1)</td>
+<td><code>ggplot()</code></td>
+<td>Inizializza il grafico usando la tabella <code>comunita</code>.</td>
 </tr>
 <tr class="even">
-<td><code>sum()</code></td>
-<td>Somma dei valori</td>
+<td><code>aes()</code></td>
+<td>Associa <code>taxon</code> all’asse X e <code>percentuale</code> all’asse Y.</td>
 </tr>
 <tr class="odd">
-<td><code>mean()</code></td>
-<td>Media dei valori</td>
+<td><code>geom_col()</code></td>
+<td>Disegna barre alte quanto i valori della colonna scelta.</td>
 </tr>
 <tr class="even">
-<td><code>length()</code></td>
-<td>Numero di elementi</td>
+<td><code>+</code></td>
+<td>Aggiunge un elemento al grafico.</td>
 </tr>
 </tbody>
 </table>
-<p>I valori testuali sono racchiusi tra virgolette, per esempio <code>c("A", "B", "C")</code>.</p>
-<p><strong>Esercizio.</strong> Calcola la percentuale di ciascun valore rispetto alla somma del vettore. Modifica poi il secondo valore da <code>90</code> a <code>180</code> e calcola la nuova media.</p>
-<details class="lesson-solution"><summary>Soluzione</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="dv">100</span> <span class="sc">*</span> reads_demo <span class="sc">/</span> <span class="fu">sum</span>(reads_demo)</span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>reads_demo[<span class="dv">2</span>] <span class="ot">&lt;-</span> <span class="dv">180</span></span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a><span class="fu">mean</span>(reads_demo)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Le percentuali iniziali sono circa 33,33%, 25% e 41,67%. La nuova media è 150.</p>
-</details>
-<h3 id="f.-data-frame" class="anchored">1F. Data frame</h3>
-<p>Un <strong>data frame</strong> è una tabella con righe e colonne. Ogni colonna contiene valori dello stesso tipo; colonne diverse possono contenere numeri, testo o altri tipi di dato.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>reads_demo <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">120</span>, <span class="dv">90</span>, <span class="dv">150</span>)</span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>mini <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">campione =</span> <span class="fu">c</span>(<span class="st">"A"</span>, <span class="st">"B"</span>, <span class="st">"C"</span>),</span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">reads =</span> reads_demo</span>
-<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a>mini</span>
-<span id="cb10-7"><a href="#cb10-7" aria-hidden="true" tabindex="-1"></a>mini<span class="sc">$</span>reads</span>
-<span id="cb10-8"><a href="#cb10-8" aria-hidden="true" tabindex="-1"></a>mini[<span class="dv">2</span>, <span class="st">"reads"</span>]</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
-<p><code>$</code> seleziona una colonna per nome. La sintassi <code>[righe, colonne]</code> permette di selezionare righe e colonne. <code>mini[2, "reads"]</code> restituisce il valore della seconda riga nella colonna <code>reads</code>.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>mini<span class="sc">$</span>reads <span class="sc">&gt;</span> <span class="dv">100</span></span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>mini[mini<span class="sc">$</span>reads <span class="sc">&gt;</span> <span class="dv">100</span>, ]</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Il primo comando confronta ogni valore con <code>100</code> e restituisce <code>TRUE</code> (vero) o <code>FALSE</code> (falso). Il secondo seleziona le righe per cui la condizione è vera. Lasciando vuoto lo spazio dopo la virgola, selezioniamo tutte le colonne.</p>
-<p>L’operatore <code>==</code> confronta due valori; <code>&lt;-</code> assegna un valore.</p>
-<h3 id="g.-importazione-e-selezione-dei-dati" class="anchored">1G. Importazione e selezione dei dati</h3>
+<p><strong>Prova tu.</strong> Sostituisci <code>y = percentuale</code> con <code>y = reads</code>. La barra di <em>Prochlorococcus</em> passa da circa 41,67 a 150. Perché resta la più alta?</p>
+<h3 id="h.-importazione-e-selezione-dei-dati" class="anchored">1H. Importazione e selezione dei dati</h3>
 <p>Importiamo una tabella del dataset SEA4BLUE che contiene i metadati e il numero di sequenze di ciascun campione dopo il preprocessing.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">file.exists</span>(<span class="st">"data-curation/lab02/sequencing_depth.csv"</span>)</span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>campioni <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data-curation/lab02/sequencing_depth.csv"</span>)</span>
-<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(campioni)</span>
-<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(campioni, <span class="dv">3</span>)</span>
-<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(campioni)</span>
-<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(campioni)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">file.exists</span>(<span class="st">"data-curation/lab02/sequencing_depth.csv"</span>)</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>campioni <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"data-curation/lab02/sequencing_depth.csv"</span>)</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(campioni)</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(campioni, <span class="dv">3</span>)</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(campioni)</span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(campioni)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -474,36 +537,36 @@ LAB 02 · R e RStudio
 </tbody>
 </table>
 <p>Se <code>file.exists()</code> restituisce <code>FALSE</code>, controlla la cartella di lavoro con <code>getwd()</code> e il percorso del file prima di proseguire.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>campioni[<span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>, <span class="fu">c</span>(<span class="st">"sample_id"</span>, <span class="st">"reads"</span>, <span class="st">"Zone"</span>)]</span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>controlli <span class="ot">&lt;-</span> campioni[campioni<span class="sc">$</span>sample_type <span class="sc">==</span> <span class="st">"Control"</span>, ]</span>
-<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>controlli[, <span class="fu">c</span>(<span class="st">"sample_id"</span>, <span class="st">"SampleName"</span>, <span class="st">"reads"</span>)]</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>campioni[<span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>, <span class="fu">c</span>(<span class="st">"sample_id"</span>, <span class="st">"reads"</span>, <span class="st">"Zone"</span>)]</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>controlli <span class="ot">&lt;-</span> campioni[campioni<span class="sc">$</span>sample_type <span class="sc">==</span> <span class="st">"Control"</span>, ]</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>controlli[, <span class="fu">c</span>(<span class="st">"sample_id"</span>, <span class="st">"SampleName"</span>, <span class="st">"reads"</span>)]</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p><code>1:3</code> seleziona le righe dalla prima alla terza. <code>controlli</code> contiene solo le righe in cui <code>sample_type</code> è uguale a <code>Control</code>. La tabella originale <code>campioni</code> non viene modificata.</p>
 <p><strong>Esercizio.</strong> Crea un data frame chiamato <code>ambientali</code> selezionando i campioni con <code>sample_type</code> uguale a <code>Environmental</code>. Usa <code>nrow(ambientali)</code> per contare i campioni e <code>table(ambientali$Zone)</code> per contare i campioni di ciascuna zona.</p>
 <details class="lesson-solution"><summary>Soluzione</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>ambientali <span class="ot">&lt;-</span> campioni[campioni<span class="sc">$</span>sample_type <span class="sc">==</span> <span class="st">"Environmental"</span>, ]</span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(ambientali)</span>
-<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(ambientali<span class="sc">$</span>Zone)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>ambientali <span class="ot">&lt;-</span> campioni[campioni<span class="sc">$</span>sample_type <span class="sc">==</span> <span class="st">"Environmental"</span>, ]</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="fu">nrow</span>(ambientali)</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(ambientali<span class="sc">$</span>Zone)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p>15 campioni ambientali: 6 ANW, 5 ANC e 4 ANE. I controlli sono sa16 (negativo) e sa17 (positivo).</p>
 </details>
-<h3 id="h.-valori-mancanti" class="anchored">1H. Valori mancanti</h3>
+<h3 id="i.-valori-mancanti" class="anchored">1I. Valori mancanti</h3>
 <p>In R <code>NA</code> indica un valore mancante, non uno zero. I due controlli non hanno una zona geografica assegnata.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">is.na</span>(campioni<span class="sc">$</span>Zone)</span>
-<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(<span class="fu">is.na</span>(campioni<span class="sc">$</span>Zone))</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">is.na</span>(campioni<span class="sc">$</span>Zone)</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(<span class="fu">is.na</span>(campioni<span class="sc">$</span>Zone))</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p><code>is.na()</code> identifica i valori mancanti; <code>sum()</code> conta i due valori <code>TRUE</code>.</p>
-<h3 id="i.-grafici-a-barre" class="anchored">1I. Grafici a barre</h3>
-<p>La funzione <code>barplot()</code> crea un grafico a barre. Rappresentiamo i conteggi dei primi tre campioni.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>primi_tre <span class="ot">&lt;-</span> campioni[<span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>, ]</span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="fu">barplot</span>(primi_tre<span class="sc">$</span>reads, <span class="at">names.arg =</span> primi_tre<span class="sc">$</span>sample_id,</span>
-<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>        <span class="at">ylab =</span> <span class="st">"Reads"</span>, <span class="at">col =</span> <span class="st">"steelblue"</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<h3 id="j.-confrontare-la-profondità-di-sequenziamento" class="anchored">1J. Confrontare la profondità di sequenziamento</h3>
+<p>Prima ogni barra rappresentava un genere nello stesso campione. Ora ogni barra rappresenta un campione diverso e la sua altezza indica il totale delle reads.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>primi_tre <span class="ot">&lt;-</span> campioni[<span class="dv">1</span><span class="sc">:</span><span class="dv">3</span>, ]</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="fu">barplot</span>(primi_tre<span class="sc">$</span>reads, <span class="at">names.arg =</span> primi_tre<span class="sc">$</span>sample_id,</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>        <span class="at">ylab =</span> <span class="st">"Reads"</span>, <span class="at">col =</span> <span class="st">"steelblue"</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Il grafico compare nel pannello Plots. <code>names.arg</code> specifica i nomi delle barre, <code>ylab</code> l’etichetta dell’asse verticale e <code>col</code> il colore.</p>
 <p><strong>Esercizio.</strong> Seleziona le righe dalla quarta alla sesta della tabella <code>campioni</code> e crea un grafico a barre. Quale dei tre campioni ha il maggior numero di reads?</p>
 <details class="lesson-solution"><summary>Soluzione</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>altri_tre <span class="ot">&lt;-</span> campioni[<span class="dv">4</span><span class="sc">:</span><span class="dv">6</span>, ]</span>
-<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="fu">barplot</span>(altri_tre<span class="sc">$</span>reads, <span class="at">names.arg =</span> altri_tre<span class="sc">$</span>sample_id,</span>
-<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>        <span class="at">ylab =</span> <span class="st">"Reads"</span>, <span class="at">col =</span> <span class="st">"darkcyan"</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a>altri_tre <span class="ot">&lt;-</span> campioni[<span class="dv">4</span><span class="sc">:</span><span class="dv">6</span>, ]</span>
+<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a><span class="fu">barplot</span>(altri_tre<span class="sc">$</span>reads, <span class="at">names.arg =</span> altri_tre<span class="sc">$</span>sample_id,</span>
+<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>        <span class="at">ylab =</span> <span class="st">"Reads"</span>, <span class="at">col =</span> <span class="st">"darkcyan"</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Il campione sa6 ha il conteggio più alto (53.093).</p>
 </details>
-<h3 id="j.-errori-comuni-in-r" class="anchored">1J. Errori comuni in R</h3>
+<h3 id="k.-errori-comuni-in-r" class="anchored">1K. Errori comuni in R</h3>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -517,18 +580,22 @@ LAB 02 · R e RStudio
 </thead>
 <tbody>
 <tr class="odd">
+<td><code>could not find function "ggplot"</code></td>
+<td>Esegui <code>library(ggplot2)</code> nella sessione corrente.</td>
+</tr>
+<tr class="even">
 <td><code>object '...' not found</code></td>
 <td>Verifica di aver creato l’oggetto e scritto correttamente il nome</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>cannot open file</code></td>
 <td>Controlla la cartella di lavoro (<code>getwd()</code>) e il percorso del file</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Nella Console compare <code>+</code></td>
 <td>Manca una parte del comando, per esempio una parentesi o una virgoletta. Premi Esc e riesegui il comando completo</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Il grafico non compare</td>
 <td>Esegui il codice con Ctrl+Invio e controlla il pannello Plots</td>
 </tr>
@@ -579,107 +646,104 @@ LAB 02 · R e RStudio
 <li>tabella ASV;</li>
 <li>sequenze rappresentative.</li>
 </ul>
-<p>Che cosa serve a <code>phyloseq</code>?</p>
-<ul>
-<li>tabella ASV;</li>
-<li>sequenze rappresentative;</li>
-<li>tabella tassonomica;</li>
-<li>metadata.</li>
-</ul>
 <h2 id="analisi-in-r" class="anchored">Analisi in R</h2>
-<p>Questa pagina è volutamente statica: il codice serve da guida, ma i grafici sono già pronti e mostrati nel flusso della lezione.</p>
-<p>Il dataset è in <code>materials/Sea4Blue/</code>. Apri RStudio dalla cartella del corso.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Puliamo la sessione</span></span>
-<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="fu">rm</span>(<span class="at">list =</span> <span class="fu">ls</span>())</span>
-<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Carichiamo i pacchetti necessari</span></span>
-<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(phyloseq)</span>
-<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
-<span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
-<span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(maps)</span>
-<span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggrepel)</span>
-<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggside)</span>
-<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(metagenomeSeq)</span>
-<span id="cb18-12"><a href="#cb18-12" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(vegan)</span>
-<span id="cb18-13"><a href="#cb18-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-14"><a href="#cb18-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Carichiamo le funzioni di supporto del dataset</span></span>
-<span id="cb18-15"><a href="#cb18-15" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"materials/Sea4Blue/biostatistics_helpers.R"</span>)</span>
-<span id="cb18-16"><a href="#cb18-16" aria-hidden="true" tabindex="-1"></a>zone_colors <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">ANW =</span> <span class="st">"#4280fc"</span>, <span class="at">ANC =</span> <span class="st">"#ffb452"</span>, <span class="at">ANE =</span> <span class="st">"#f7170a"</span>)</span>
-<span id="cb18-17"><a href="#cb18-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-18"><a href="#cb18-18" aria-hidden="true" tabindex="-1"></a><span class="co"># Carichiamo l'oggetto phyloseq già pronto</span></span>
-<span id="cb18-19"><a href="#cb18-19" aria-hidden="true" tabindex="-1"></a>ps <span class="ot">&lt;-</span> <span class="fu">readRDS</span>(<span class="st">"materials/Sea4Blue/phyloseq.rds"</span>)</span>
-<span id="cb18-20"><a href="#cb18-20" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-21"><a href="#cb18-21" aria-hidden="true" tabindex="-1"></a><span class="co"># Controlliamo che tutto sia a posto</span></span>
-<span id="cb18-22"><a href="#cb18-22" aria-hidden="true" tabindex="-1"></a>ps</span>
-<span id="cb18-23"><a href="#cb18-23" aria-hidden="true" tabindex="-1"></a><span class="fu">sample_data</span>(ps)</span>
-<span id="cb18-24"><a href="#cb18-24" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(<span class="fu">t</span>(<span class="fu">otu_table</span>(ps)))</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="callout callout-style-default callout-tip callout-titled">
-<div class="callout-header d-flex align-content-center">
-<div class="callout-icon-container">
-<i class="callout-icon"></i>
-</div>
-<div class="callout-title-container flex-fill">
-Consiglio
-</div>
-</div>
-<div class="callout-body-container callout-body">
-<p>Verifica con <code>getwd()</code> di essere nella radice del clone prima di usare i percorsi qui sopra.</p>
-</div>
-</div>
-<h3 id="controllo-rapido-delloggetto-phyloseq" class="anchored">Controllo rapido dell’oggetto <code>phyloseq</code></h3>
-<p>Se volete capire subito cosa state caricando, guardate queste tre parti dell’oggetto:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Metadata dei campioni</span></span>
-<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sample_data</span>(ps)</span>
-<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Tabella dei taxa</span></span>
-<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(<span class="fu">tax_table</span>(ps))</span>
-<span id="cb19-6"><a href="#cb19-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb19-7"><a href="#cb19-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Tabella di abbondanza</span></span>
-<span id="cb19-8"><a href="#cb19-8" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(<span class="fu">t</span>(<span class="fu">otu_table</span>(ps)))</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
-<h3 id="mini-esercizio-guidato" class="anchored">Mini-esercizio guidato</h3>
-<p>Prima di andare avanti, fate questi tre controlli e rispondete a voce:</p>
-<ol type="1">
-<li>Quanti campioni vedete in <code>sample_data(ps)</code>?</li>
-<li>Che cosa vi dice <code>tax_table(ps)</code> sulla tassonomia disponibile?</li>
-<li>La tabella <code>otu_table(ps)</code> ha taxa sulle righe o sui campioni?</li>
-</ol>
-<p>Se un risultato vi sorprende, fermatevi e verificate il contenuto dell’oggetto invece di andare avanti subito.</p>
+<h3 id="dalle-tabelle-di-ampwrap-a-phyloseq" class="anchored">Dalle tabelle di AmpWrap a phyloseq</h3>
+<p>Nella prima lezione hai cercato lo stesso codice ASV nella tabella dei conteggi e in quella tassonomica. Qui <code>phyloseq</code> tiene insieme le tabelle usando due chiavi. Il codice <strong>ASV</strong> collega conteggi e tassonomia. Il codice <strong>campione</strong> collega conteggi e informazioni sul prelievo.</p>
+<p>Salva lo script del crash course e riavvia R con <strong>Session → Restart R</strong>. Controlla con <code>getwd()</code> di essere nella cartella del corso. <code>readRDS()</code> legge un oggetto R già salvato sul disco. Lo chiamiamo <code>ps</code>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(phyloseq)</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>ps <span class="ot">&lt;-</span> <span class="fu">readRDS</span>(<span class="st">"materials/Sea4Blue/phyloseq.rds"</span>)</span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>ps</span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a><span class="fu">nsamples</span>(ps)</span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a><span class="fu">ntaxa</span>(ps)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Trovi <strong>17 campioni</strong>, compresi i due controlli, e <strong>1.312 ASV</strong>. Qui <code>ntaxa()</code> conta le varianti di sequenza. Più varianti possono appartenere allo stesso genere.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(<span class="fu">sample_data</span>(ps))</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(<span class="fu">tax_table</span>(ps))</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a><span class="fu">taxa_are_rows</span>(ps)</span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(<span class="fu">otu_table</span>(ps)[, <span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>])</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Funzione</th>
+<th>Che cosa cerchi</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>sample_data(ps)</code></td>
+<td>Una riga per campione con le informazioni del prelievo, come zona e longitudine.</td>
+</tr>
+<tr class="even">
+<td><code>tax_table(ps)</code></td>
+<td>Una riga per ASV con la classificazione tassonomica, compresa la colonna <code>Genus</code>.</td>
+</tr>
+<tr class="odd">
+<td><code>otu_table(ps)</code></td>
+<td>Il numero di reads per ogni combinazione di campione e ASV. Il nome della funzione è lo stesso anche quando si lavora con ASV.</td>
+</tr>
+</tbody>
+</table>
+<p><code>taxa_are_rows(ps)</code> restituisce <code>FALSE</code>. I campioni sono sulle righe e le ASV sulle colonne. Con <code>head(otu_table(ps))</code> vedresti le prime sei righe con tutte le 1.312 colonne. Per leggere la tabella nella Console abbiamo limitato anche le colonne alle prime sei con <code>[, 1:6]</code>.</p>
+<p><strong>Prova tu.</strong> Cerca la casella all’incrocio tra <code>sa1</code> e <code>ASV1</code>. Quale numero contiene? Come puoi risalire al genere e alla zona di campionamento?</p>
+<details class="lesson-solution">
+<summary>
+Segui i due identificativi
+</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu">otu_table</span>(ps)[<span class="st">"sa1"</span>, <span class="st">"ASV1"</span>]</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a><span class="fu">tax_table</span>(ps)[<span class="st">"ASV1"</span>, <span class="st">"Genus"</span>]</span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a><span class="fu">sample_data</span>(ps)[<span class="st">"sa1"</span>, <span class="st">"Zone"</span>]</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>In <code>sa1</code> (zona ANW) il conteggio di <code>ASV1</code> è <strong>0</strong>. La tabella tassonomica assegna a questa variante l’etichetta <code>Prochlorococcus MIT9313</code>. Lo zero riguarda solo questa ASV in questo campione. Altre ASV dello stesso genere potrebbero avere conteggi positivi. Per ricavare il totale del genere dovrai sommare i conteggi di tutte le ASV che gli sono assegnate.</p>
+</details>
+<h3 id="preparare-i-grafici-e-le-analisi" class="anchored">Preparare i grafici e le analisi</h3>
+<p>Ricarica <code>ggplot2</code> dopo il riavvio e aggiungi i pacchetti per le tabelle, la cartografia e le analisi della comunità. <code>source()</code> esegue un file R locale che contiene le funzioni di supporto della lezione. <code>zone_colors</code> assegna lo stesso colore a ogni zona in tutti i grafici.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(dplyr)</span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(maps)</span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggrepel)</span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggside)</span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(metagenomeSeq)</span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(vegan)</span>
+<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"materials/Sea4Blue/biostatistics_helpers.R"</span>)</span>
+<span id="cb25-9"><a href="#cb25-9" aria-hidden="true" tabindex="-1"></a>zone_colors <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">ANW =</span> <span class="st">"#4280fc"</span>, <span class="at">ANC =</span> <span class="st">"#ffb452"</span>, <span class="at">ANE =</span> <span class="st">"#f7170a"</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <h2 id="mappa-del-transetto" class="anchored">Mappa del transetto</h2>
 <p>Questa è la prima vista utile: mostra i siti di campionamento lungo il transetto e aiuta a leggere tutti i grafici successivi.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Convertiamo il metadata in tabella</span></span>
-<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>samdf <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(<span class="fu">sample_data</span>(ps))</span>
-<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a><span class="co"># I due controlli non hanno coordinate. Li escludiamo solo dalla mappa.</span></span>
-<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>samdf <span class="ot">&lt;-</span> samdf[<span class="fu">complete.cases</span>(samdf<span class="sc">$</span>Longitude, samdf<span class="sc">$</span>Latitude), ]</span>
-<span id="cb20-6"><a href="#cb20-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-7"><a href="#cb20-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Ordiniamo i campioni lungo il transetto</span></span>
-<span id="cb20-8"><a href="#cb20-8" aria-hidden="true" tabindex="-1"></a>samdf <span class="ot">&lt;-</span> samdf[<span class="fu">order</span>(samdf<span class="sc">$</span>NavigationDay), ]</span>
-<span id="cb20-9"><a href="#cb20-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-10"><a href="#cb20-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Recuperiamo la mappa del mondo</span></span>
-<span id="cb20-11"><a href="#cb20-11" aria-hidden="true" tabindex="-1"></a>world <span class="ot">&lt;-</span> <span class="fu">map_data</span>(<span class="st">"world"</span>)</span>
-<span id="cb20-12"><a href="#cb20-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb20-13"><a href="#cb20-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Disegniamo il transetto</span></span>
-<span id="cb20-14"><a href="#cb20-14" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb20-15"><a href="#cb20-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_polygon</span>(</span>
-<span id="cb20-16"><a href="#cb20-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">data =</span> world,</span>
-<span id="cb20-17"><a href="#cb20-17" aria-hidden="true" tabindex="-1"></a>    <span class="fu">aes</span>(<span class="at">x =</span> long, <span class="at">y =</span> lat, <span class="at">group =</span> group),</span>
-<span id="cb20-18"><a href="#cb20-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">fill =</span> <span class="st">"grey90"</span>,</span>
-<span id="cb20-19"><a href="#cb20-19" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"grey60"</span></span>
-<span id="cb20-20"><a href="#cb20-20" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb20-21"><a href="#cb20-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_path</span>(</span>
-<span id="cb20-22"><a href="#cb20-22" aria-hidden="true" tabindex="-1"></a>    <span class="at">data =</span> samdf,</span>
-<span id="cb20-23"><a href="#cb20-23" aria-hidden="true" tabindex="-1"></a>    <span class="fu">aes</span>(<span class="at">x =</span> Longitude, <span class="at">y =</span> Latitude, <span class="at">group =</span> <span class="dv">1</span>),</span>
-<span id="cb20-24"><a href="#cb20-24" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"black"</span>,</span>
-<span id="cb20-25"><a href="#cb20-25" aria-hidden="true" tabindex="-1"></a>    <span class="at">linewidth =</span> <span class="dv">1</span></span>
-<span id="cb20-26"><a href="#cb20-26" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb20-27"><a href="#cb20-27" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(</span>
-<span id="cb20-28"><a href="#cb20-28" aria-hidden="true" tabindex="-1"></a>    <span class="at">data =</span> samdf,</span>
-<span id="cb20-29"><a href="#cb20-29" aria-hidden="true" tabindex="-1"></a>    <span class="fu">aes</span>(<span class="at">x =</span> Longitude, <span class="at">y =</span> Latitude, <span class="at">color =</span> Zone),</span>
-<span id="cb20-30"><a href="#cb20-30" aria-hidden="true" tabindex="-1"></a>    <span class="at">size =</span> <span class="dv">3</span></span>
-<span id="cb20-31"><a href="#cb20-31" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb20-32"><a href="#cb20-32" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_quickmap</span>(<span class="at">xlim =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">85</span>, <span class="sc">-</span><span class="dv">5</span>), <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">20</span>, <span class="dv">45</span>)) <span class="sc">+</span></span>
-<span id="cb20-33"><a href="#cb20-33" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Longitudine"</span>, <span class="at">y =</span> <span class="st">"Latitudine"</span>, <span class="at">color =</span> <span class="st">"Zona"</span>) <span class="sc">+</span></span>
-<span id="cb20-34"><a href="#cb20-34" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Convertiamo il metadata in tabella</span></span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>samdf <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(<span class="fu">sample_data</span>(ps))</span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a><span class="co"># I due controlli non hanno coordinate. Li escludiamo solo dalla mappa.</span></span>
+<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a>samdf <span class="ot">&lt;-</span> samdf[<span class="fu">complete.cases</span>(samdf<span class="sc">$</span>Longitude, samdf<span class="sc">$</span>Latitude), ]</span>
+<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Ordiniamo i campioni lungo il transetto</span></span>
+<span id="cb26-8"><a href="#cb26-8" aria-hidden="true" tabindex="-1"></a>samdf <span class="ot">&lt;-</span> samdf[<span class="fu">order</span>(samdf<span class="sc">$</span>NavigationDay), ]</span>
+<span id="cb26-9"><a href="#cb26-9" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-10"><a href="#cb26-10" aria-hidden="true" tabindex="-1"></a><span class="co"># Recuperiamo la mappa del mondo</span></span>
+<span id="cb26-11"><a href="#cb26-11" aria-hidden="true" tabindex="-1"></a>world <span class="ot">&lt;-</span> <span class="fu">map_data</span>(<span class="st">"world"</span>)</span>
+<span id="cb26-12"><a href="#cb26-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb26-13"><a href="#cb26-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Disegniamo il transetto</span></span>
+<span id="cb26-14"><a href="#cb26-14" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb26-15"><a href="#cb26-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_polygon</span>(</span>
+<span id="cb26-16"><a href="#cb26-16" aria-hidden="true" tabindex="-1"></a>    <span class="at">data =</span> world,</span>
+<span id="cb26-17"><a href="#cb26-17" aria-hidden="true" tabindex="-1"></a>    <span class="fu">aes</span>(<span class="at">x =</span> long, <span class="at">y =</span> lat, <span class="at">group =</span> group),</span>
+<span id="cb26-18"><a href="#cb26-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">fill =</span> <span class="st">"grey90"</span>,</span>
+<span id="cb26-19"><a href="#cb26-19" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"grey60"</span></span>
+<span id="cb26-20"><a href="#cb26-20" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb26-21"><a href="#cb26-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_path</span>(</span>
+<span id="cb26-22"><a href="#cb26-22" aria-hidden="true" tabindex="-1"></a>    <span class="at">data =</span> samdf,</span>
+<span id="cb26-23"><a href="#cb26-23" aria-hidden="true" tabindex="-1"></a>    <span class="fu">aes</span>(<span class="at">x =</span> Longitude, <span class="at">y =</span> Latitude, <span class="at">group =</span> <span class="dv">1</span>),</span>
+<span id="cb26-24"><a href="#cb26-24" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"black"</span>,</span>
+<span id="cb26-25"><a href="#cb26-25" aria-hidden="true" tabindex="-1"></a>    <span class="at">linewidth =</span> <span class="dv">1</span></span>
+<span id="cb26-26"><a href="#cb26-26" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb26-27"><a href="#cb26-27" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(</span>
+<span id="cb26-28"><a href="#cb26-28" aria-hidden="true" tabindex="-1"></a>    <span class="at">data =</span> samdf,</span>
+<span id="cb26-29"><a href="#cb26-29" aria-hidden="true" tabindex="-1"></a>    <span class="fu">aes</span>(<span class="at">x =</span> Longitude, <span class="at">y =</span> Latitude, <span class="at">color =</span> Zone),</span>
+<span id="cb26-30"><a href="#cb26-30" aria-hidden="true" tabindex="-1"></a>    <span class="at">size =</span> <span class="dv">3</span></span>
+<span id="cb26-31"><a href="#cb26-31" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb26-32"><a href="#cb26-32" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_quickmap</span>(<span class="at">xlim =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">85</span>, <span class="sc">-</span><span class="dv">5</span>), <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">20</span>, <span class="dv">45</span>)) <span class="sc">+</span></span>
+<span id="cb26-33"><a href="#cb26-33" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Longitudine"</span>, <span class="at">y =</span> <span class="st">"Latitudine"</span>, <span class="at">color =</span> <span class="st">"Zona"</span>) <span class="sc">+</span></span>
+<span id="cb26-34"><a href="#cb26-34" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="figures/biostatistica/02-transect.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:90.0%"></p>
@@ -687,76 +751,76 @@ Consiglio
 </div>
 <h2 id="profondità-di-sequenziamento-e-rarefaction-curves" class="anchored">Profondità di sequenziamento e rarefaction curves</h2>
 <p>Qui conviene ragionare in due passaggi: prima guardiamo quante reads ha ogni campione, poi verifichiamo se la profondità di sequenziamento è sufficiente per confrontare i campioni in modo equo.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Usiamo i conteggi grezzi per stimare la profondità di sequenziamento</span></span>
-<span id="cb21-2"><a href="#cb21-2" aria-hidden="true" tabindex="-1"></a>depth_df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb21-3"><a href="#cb21-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">Sample =</span> <span class="fu">sample_names</span>(ps),</span>
-<span id="cb21-4"><a href="#cb21-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">Reads =</span> <span class="fu">sample_sums</span>(ps),</span>
-<span id="cb21-5"><a href="#cb21-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">Zone =</span> <span class="fu">sample_data</span>(ps)<span class="sc">$</span>Zone,</span>
-<span id="cb21-6"><a href="#cb21-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">SampleName =</span> <span class="fu">sample_data</span>(ps)<span class="sc">$</span>SampleName</span>
-<span id="cb21-7"><a href="#cb21-7" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb21-8"><a href="#cb21-8" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb21-9"><a href="#cb21-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Un controllo rapido della libreria</span></span>
-<span id="cb21-10"><a href="#cb21-10" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(depth_df, <span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">reorder</span>(SampleName, Reads), <span class="at">y =</span> Reads, <span class="at">fill =</span> Zone)) <span class="sc">+</span></span>
-<span id="cb21-11"><a href="#cb21-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">width =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
-<span id="cb21-12"><a href="#cb21-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_flip</span>() <span class="sc">+</span></span>
-<span id="cb21-13"><a href="#cb21-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> zone_colors, <span class="at">na.translate =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
-<span id="cb21-14"><a href="#cb21-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="st">"Reads"</span>, <span class="at">title =</span> <span class="st">"Library size"</span>) <span class="sc">+</span></span>
-<span id="cb21-15"><a href="#cb21-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Usiamo i conteggi grezzi per stimare la profondità di sequenziamento</span></span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>depth_df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">Sample =</span> <span class="fu">sample_names</span>(ps),</span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">Reads =</span> <span class="fu">sample_sums</span>(ps),</span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">Zone =</span> <span class="fu">sample_data</span>(ps)<span class="sc">$</span>Zone,</span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">SampleName =</span> <span class="fu">sample_data</span>(ps)<span class="sc">$</span>SampleName</span>
+<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb27-9"><a href="#cb27-9" aria-hidden="true" tabindex="-1"></a><span class="co"># Un controllo rapido della libreria</span></span>
+<span id="cb27-10"><a href="#cb27-10" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(depth_df, <span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">reorder</span>(SampleName, Reads), <span class="at">y =</span> Reads, <span class="at">fill =</span> Zone)) <span class="sc">+</span></span>
+<span id="cb27-11"><a href="#cb27-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">width =</span> <span class="fl">0.8</span>) <span class="sc">+</span></span>
+<span id="cb27-12"><a href="#cb27-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_flip</span>() <span class="sc">+</span></span>
+<span id="cb27-13"><a href="#cb27-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> zone_colors, <span class="at">na.translate =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
+<span id="cb27-14"><a href="#cb27-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="cn">NULL</span>, <span class="at">y =</span> <span class="st">"Reads"</span>, <span class="at">title =</span> <span class="st">"Library size"</span>) <span class="sc">+</span></span>
+<span id="cb27-15"><a href="#cb27-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="figures/biostatistica/01-depth.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:90.0%"></p>
 </figure>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Fissiamo il seed per rendere riproducibile il downsampling</span></span>
-<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
-<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Prepariamo i dati filtrati e normalizzati</span></span>
-<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>biostat <span class="ot">&lt;-</span> <span class="fu">prepare_biostatistics_ps</span>(ps)</span>
-<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>ps_clean <span class="ot">&lt;-</span> biostat<span class="sc">$</span>ps_clean</span>
-<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Teniamo solo i campioni con zona assegnata</span></span>
-<span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a>ps_rarefaction <span class="ot">&lt;-</span> ps_clean</span>
-<span id="cb22-10"><a href="#cb22-10" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb22-11"><a href="#cb22-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Calcoliamo le curve con la funzione helper</span></span>
-<span id="cb22-12"><a href="#cb22-12" aria-hidden="true" tabindex="-1"></a>rarefaction_curve_data <span class="ot">&lt;-</span> <span class="fu">calculate_rarefaction_curves</span>(</span>
-<span id="cb22-13"><a href="#cb22-13" aria-hidden="true" tabindex="-1"></a>  ps_rarefaction,</span>
-<span id="cb22-14"><a href="#cb22-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="st">"Observed"</span>),</span>
-<span id="cb22-15"><a href="#cb22-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rep</span>(<span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">10</span>, <span class="dv">100</span>, <span class="dv">1000</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">100</span> <span class="sc">*</span> <span class="dv">10000</span>), <span class="at">each =</span> <span class="dv">10</span>)</span>
-<span id="cb22-16"><a href="#cb22-16" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb22-17"><a href="#cb22-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb22-18"><a href="#cb22-18" aria-hidden="true" tabindex="-1"></a><span class="co"># Riassumiamo i valori per il grafico</span></span>
-<span id="cb22-19"><a href="#cb22-19" aria-hidden="true" tabindex="-1"></a>rarefaction_curve_data_summary <span class="ot">&lt;-</span> plyr<span class="sc">::</span><span class="fu">ddply</span>(</span>
-<span id="cb22-20"><a href="#cb22-20" aria-hidden="true" tabindex="-1"></a>  rarefaction_curve_data,</span>
-<span id="cb22-21"><a href="#cb22-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="st">"Depth"</span>, <span class="st">"Sample"</span>, <span class="st">"Measure"</span>),</span>
-<span id="cb22-22"><a href="#cb22-22" aria-hidden="true" tabindex="-1"></a>  summarise,</span>
-<span id="cb22-23"><a href="#cb22-23" aria-hidden="true" tabindex="-1"></a>  <span class="at">Alpha_diversity_mean =</span> <span class="fu">mean</span>(Alpha_diversity),</span>
-<span id="cb22-24"><a href="#cb22-24" aria-hidden="true" tabindex="-1"></a>  <span class="at">Alpha_diversity_sd =</span> <span class="fu">sd</span>(Alpha_diversity)</span>
-<span id="cb22-25"><a href="#cb22-25" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb22-26"><a href="#cb22-26" aria-hidden="true" tabindex="-1"></a>rarefaction_curve_data_summary_verbose <span class="ot">&lt;-</span> <span class="fu">merge</span>(</span>
-<span id="cb22-27"><a href="#cb22-27" aria-hidden="true" tabindex="-1"></a>  rarefaction_curve_data_summary,</span>
-<span id="cb22-28"><a href="#cb22-28" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(<span class="fu">sample_data</span>(ps_rarefaction)),</span>
-<span id="cb22-29"><a href="#cb22-29" aria-hidden="true" tabindex="-1"></a>  <span class="at">by.x =</span> <span class="st">"Sample"</span>,</span>
-<span id="cb22-30"><a href="#cb22-30" aria-hidden="true" tabindex="-1"></a>  <span class="at">by.y =</span> <span class="st">"row.names"</span></span>
-<span id="cb22-31"><a href="#cb22-31" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb22-32"><a href="#cb22-32" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb22-33"><a href="#cb22-33" aria-hidden="true" tabindex="-1"></a><span class="co"># Disegniamo le curve colorandole per zona</span></span>
-<span id="cb22-34"><a href="#cb22-34" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(</span>
-<span id="cb22-35"><a href="#cb22-35" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> rarefaction_curve_data_summary_verbose,</span>
-<span id="cb22-36"><a href="#cb22-36" aria-hidden="true" tabindex="-1"></a>  <span class="fu">aes</span>(<span class="at">x =</span> Depth, <span class="at">y =</span> Alpha_diversity_mean, <span class="at">group =</span> Sample, <span class="at">color =</span> Zone)</span>
-<span id="cb22-37"><a href="#cb22-37" aria-hidden="true" tabindex="-1"></a>) <span class="sc">+</span></span>
-<span id="cb22-38"><a href="#cb22-38" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
-<span id="cb22-39"><a href="#cb22-39" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="fl">2.5</span>) <span class="sc">+</span></span>
-<span id="cb22-40"><a href="#cb22-40" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_label_repel</span>(</span>
-<span id="cb22-41"><a href="#cb22-41" aria-hidden="true" tabindex="-1"></a>    <span class="at">data =</span> rarefaction_curve_data_summary_verbose <span class="sc">|&gt;</span></span>
-<span id="cb22-42"><a href="#cb22-42" aria-hidden="true" tabindex="-1"></a>      dplyr<span class="sc">::</span><span class="fu">group_by</span>(Sample) <span class="sc">|&gt;</span></span>
-<span id="cb22-43"><a href="#cb22-43" aria-hidden="true" tabindex="-1"></a>      dplyr<span class="sc">::</span><span class="fu">filter</span>(Alpha_diversity_mean <span class="sc">==</span> <span class="fu">max</span>(Alpha_diversity_mean)),</span>
-<span id="cb22-44"><a href="#cb22-44" aria-hidden="true" tabindex="-1"></a>    <span class="fu">aes</span>(<span class="at">label =</span> SampleName),</span>
-<span id="cb22-45"><a href="#cb22-45" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"black"</span>,</span>
-<span id="cb22-46"><a href="#cb22-46" aria-hidden="true" tabindex="-1"></a>    <span class="at">show.legend =</span> <span class="cn">FALSE</span></span>
-<span id="cb22-47"><a href="#cb22-47" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb22-48"><a href="#cb22-48" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> zone_colors) <span class="sc">+</span></span>
-<span id="cb22-49"><a href="#cb22-49" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Profondità"</span>, <span class="at">y =</span> <span class="st">"ASV osservate"</span>, <span class="at">title =</span> <span class="st">"Rarefaction Curves"</span>) <span class="sc">+</span></span>
-<span id="cb22-50"><a href="#cb22-50" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Fissiamo il seed per rendere riproducibile il downsampling</span></span>
+<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">42</span>)</span>
+<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Prepariamo i dati filtrati e normalizzati</span></span>
+<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a>biostat <span class="ot">&lt;-</span> <span class="fu">prepare_biostatistics_ps</span>(ps)</span>
+<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a>ps_clean <span class="ot">&lt;-</span> biostat<span class="sc">$</span>ps_clean</span>
+<span id="cb28-7"><a href="#cb28-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-8"><a href="#cb28-8" aria-hidden="true" tabindex="-1"></a><span class="co"># Teniamo solo i campioni con zona assegnata</span></span>
+<span id="cb28-9"><a href="#cb28-9" aria-hidden="true" tabindex="-1"></a>ps_rarefaction <span class="ot">&lt;-</span> ps_clean</span>
+<span id="cb28-10"><a href="#cb28-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-11"><a href="#cb28-11" aria-hidden="true" tabindex="-1"></a><span class="co"># Calcoliamo le curve con la funzione helper</span></span>
+<span id="cb28-12"><a href="#cb28-12" aria-hidden="true" tabindex="-1"></a>rarefaction_curve_data <span class="ot">&lt;-</span> <span class="fu">calculate_rarefaction_curves</span>(</span>
+<span id="cb28-13"><a href="#cb28-13" aria-hidden="true" tabindex="-1"></a>  ps_rarefaction,</span>
+<span id="cb28-14"><a href="#cb28-14" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="st">"Observed"</span>),</span>
+<span id="cb28-15"><a href="#cb28-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">rep</span>(<span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">10</span>, <span class="dv">100</span>, <span class="dv">1000</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">100</span> <span class="sc">*</span> <span class="dv">10000</span>), <span class="at">each =</span> <span class="dv">10</span>)</span>
+<span id="cb28-16"><a href="#cb28-16" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb28-17"><a href="#cb28-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-18"><a href="#cb28-18" aria-hidden="true" tabindex="-1"></a><span class="co"># Riassumiamo i valori per il grafico</span></span>
+<span id="cb28-19"><a href="#cb28-19" aria-hidden="true" tabindex="-1"></a>rarefaction_curve_data_summary <span class="ot">&lt;-</span> plyr<span class="sc">::</span><span class="fu">ddply</span>(</span>
+<span id="cb28-20"><a href="#cb28-20" aria-hidden="true" tabindex="-1"></a>  rarefaction_curve_data,</span>
+<span id="cb28-21"><a href="#cb28-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">c</span>(<span class="st">"Depth"</span>, <span class="st">"Sample"</span>, <span class="st">"Measure"</span>),</span>
+<span id="cb28-22"><a href="#cb28-22" aria-hidden="true" tabindex="-1"></a>  summarise,</span>
+<span id="cb28-23"><a href="#cb28-23" aria-hidden="true" tabindex="-1"></a>  <span class="at">Alpha_diversity_mean =</span> <span class="fu">mean</span>(Alpha_diversity),</span>
+<span id="cb28-24"><a href="#cb28-24" aria-hidden="true" tabindex="-1"></a>  <span class="at">Alpha_diversity_sd =</span> <span class="fu">sd</span>(Alpha_diversity)</span>
+<span id="cb28-25"><a href="#cb28-25" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb28-26"><a href="#cb28-26" aria-hidden="true" tabindex="-1"></a>rarefaction_curve_data_summary_verbose <span class="ot">&lt;-</span> <span class="fu">merge</span>(</span>
+<span id="cb28-27"><a href="#cb28-27" aria-hidden="true" tabindex="-1"></a>  rarefaction_curve_data_summary,</span>
+<span id="cb28-28"><a href="#cb28-28" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(<span class="fu">sample_data</span>(ps_rarefaction)),</span>
+<span id="cb28-29"><a href="#cb28-29" aria-hidden="true" tabindex="-1"></a>  <span class="at">by.x =</span> <span class="st">"Sample"</span>,</span>
+<span id="cb28-30"><a href="#cb28-30" aria-hidden="true" tabindex="-1"></a>  <span class="at">by.y =</span> <span class="st">"row.names"</span></span>
+<span id="cb28-31"><a href="#cb28-31" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb28-32"><a href="#cb28-32" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb28-33"><a href="#cb28-33" aria-hidden="true" tabindex="-1"></a><span class="co"># Disegniamo le curve colorandole per zona</span></span>
+<span id="cb28-34"><a href="#cb28-34" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(</span>
+<span id="cb28-35"><a href="#cb28-35" aria-hidden="true" tabindex="-1"></a>  <span class="at">data =</span> rarefaction_curve_data_summary_verbose,</span>
+<span id="cb28-36"><a href="#cb28-36" aria-hidden="true" tabindex="-1"></a>  <span class="fu">aes</span>(<span class="at">x =</span> Depth, <span class="at">y =</span> Alpha_diversity_mean, <span class="at">group =</span> Sample, <span class="at">color =</span> Zone)</span>
+<span id="cb28-37"><a href="#cb28-37" aria-hidden="true" tabindex="-1"></a>) <span class="sc">+</span></span>
+<span id="cb28-38"><a href="#cb28-38" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb28-39"><a href="#cb28-39" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="fl">2.5</span>) <span class="sc">+</span></span>
+<span id="cb28-40"><a href="#cb28-40" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_label_repel</span>(</span>
+<span id="cb28-41"><a href="#cb28-41" aria-hidden="true" tabindex="-1"></a>    <span class="at">data =</span> rarefaction_curve_data_summary_verbose <span class="sc">|&gt;</span></span>
+<span id="cb28-42"><a href="#cb28-42" aria-hidden="true" tabindex="-1"></a>      dplyr<span class="sc">::</span><span class="fu">group_by</span>(Sample) <span class="sc">|&gt;</span></span>
+<span id="cb28-43"><a href="#cb28-43" aria-hidden="true" tabindex="-1"></a>      dplyr<span class="sc">::</span><span class="fu">filter</span>(Alpha_diversity_mean <span class="sc">==</span> <span class="fu">max</span>(Alpha_diversity_mean)),</span>
+<span id="cb28-44"><a href="#cb28-44" aria-hidden="true" tabindex="-1"></a>    <span class="fu">aes</span>(<span class="at">label =</span> SampleName),</span>
+<span id="cb28-45"><a href="#cb28-45" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"black"</span>,</span>
+<span id="cb28-46"><a href="#cb28-46" aria-hidden="true" tabindex="-1"></a>    <span class="at">show.legend =</span> <span class="cn">FALSE</span></span>
+<span id="cb28-47"><a href="#cb28-47" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb28-48"><a href="#cb28-48" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> zone_colors) <span class="sc">+</span></span>
+<span id="cb28-49"><a href="#cb28-49" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Profondità"</span>, <span class="at">y =</span> <span class="st">"ASV osservate"</span>, <span class="at">title =</span> <span class="st">"Rarefaction Curves"</span>) <span class="sc">+</span></span>
+<span id="cb28-50"><a href="#cb28-50" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="figures/biostatistica/03-rarefaction.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:90.0%"></p>
@@ -764,42 +828,42 @@ Consiglio
 </div>
 <h2 id="normalizzazione" class="anchored">Normalizzazione</h2>
 <p>Qui facciamo i passaggi che servono davvero per la lezione: togliamo i taxa indesiderati, filtriamo i singletons, escludiamo i controlli e applichiamo CSS.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Recuperiamo gli oggetti prodotti dalla funzione helper</span></span>
-<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>ps_css <span class="ot">&lt;-</span> biostat<span class="sc">$</span>ps_css</span>
-<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>ps_css_round <span class="ot">&lt;-</span> biostat<span class="sc">$</span>ps_css_round</span>
-<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Manteniamo i nomi usati nei blocchi successivi</span></span>
-<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>phyloseq_obj <span class="ot">&lt;-</span> ps_clean</span>
-<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a>phyloseq_obj_css <span class="ot">&lt;-</span> ps_css</span>
-<span id="cb23-8"><a href="#cb23-8" aria-hidden="true" tabindex="-1"></a>phyloseq_obj_css_round <span class="ot">&lt;-</span> ps_css_round</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Recuperiamo gli oggetti prodotti dalla funzione helper</span></span>
+<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>ps_css <span class="ot">&lt;-</span> biostat<span class="sc">$</span>ps_css</span>
+<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>ps_css_round <span class="ot">&lt;-</span> biostat<span class="sc">$</span>ps_css_round</span>
+<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Manteniamo i nomi usati nei blocchi successivi</span></span>
+<span id="cb29-6"><a href="#cb29-6" aria-hidden="true" tabindex="-1"></a>phyloseq_obj <span class="ot">&lt;-</span> ps_clean</span>
+<span id="cb29-7"><a href="#cb29-7" aria-hidden="true" tabindex="-1"></a>phyloseq_obj_css <span class="ot">&lt;-</span> ps_css</span>
+<span id="cb29-8"><a href="#cb29-8" aria-hidden="true" tabindex="-1"></a>phyloseq_obj_css_round <span class="ot">&lt;-</span> ps_css_round</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <h2 id="alpha-diversity" class="anchored">Alpha diversity</h2>
 <p>In questa pagina teniamo la stessa logica della lezione originale: prima arrotondiamo i conteggi normalizzati, poi stimiamo la richness e infine la leggiamo lungo il transetto.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Arrotondiamo i conteggi normalizzati per la richness</span></span>
-<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>phyloseq_obj_css_round <span class="ot">&lt;-</span> phyloseq_obj_css</span>
-<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a><span class="fu">otu_table</span>(phyloseq_obj_css_round) <span class="ot">&lt;-</span> <span class="fu">round</span>(<span class="fu">otu_table</span>(phyloseq_obj_css), <span class="at">digits =</span> <span class="dv">0</span>)</span>
-<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Calcoliamo la richness osservata</span></span>
-<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>p1 <span class="ot">&lt;-</span> <span class="fu">plot_richness</span>(</span>
-<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a>  phyloseq_obj_css_round,</span>
-<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">x =</span> <span class="st">"Longitude"</span>,</span>
-<span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">color =</span> <span class="st">"Zone"</span>,</span>
-<span id="cb24-10"><a href="#cb24-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">measures =</span> <span class="fu">c</span>(<span class="st">"Observed"</span>)</span>
-<span id="cb24-11"><a href="#cb24-11" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb24-12"><a href="#cb24-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-13"><a href="#cb24-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Ordiniamo le zone come nel corso</span></span>
-<span id="cb24-14"><a href="#cb24-14" aria-hidden="true" tabindex="-1"></a>newSTorder <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"ANW"</span>, <span class="st">"ANC"</span>, <span class="st">"ANE"</span>)</span>
-<span id="cb24-15"><a href="#cb24-15" aria-hidden="true" tabindex="-1"></a>p1<span class="sc">$</span>data<span class="sc">$</span>Zone <span class="ot">&lt;-</span> <span class="fu">factor</span>(<span class="fu">as.character</span>(p1<span class="sc">$</span>data<span class="sc">$</span>Zone), <span class="at">levels =</span> newSTorder)</span>
-<span id="cb24-16"><a href="#cb24-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb24-17"><a href="#cb24-17" aria-hidden="true" tabindex="-1"></a><span class="co"># Disegno finale</span></span>
-<span id="cb24-18"><a href="#cb24-18" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(p1<span class="sc">$</span>data, <span class="fu">aes</span>(Longitude, value)) <span class="sc">+</span></span>
-<span id="cb24-19"><a href="#cb24-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb24-20"><a href="#cb24-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">plot.title =</span> <span class="fu">element_text</span>(<span class="at">hjust =</span> <span class="fl">0.5</span>), <span class="at">ggside.panel.scale.y =</span> <span class="fl">0.4</span>) <span class="sc">+</span></span>
-<span id="cb24-21"><a href="#cb24-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">colour =</span> Zone), <span class="at">alpha =</span> <span class="fl">0.45</span>) <span class="sc">+</span></span>
-<span id="cb24-22"><a href="#cb24-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(zone_colors, <span class="at">Observed =</span> <span class="st">"black"</span>)) <span class="sc">+</span></span>
-<span id="cb24-23"><a href="#cb24-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_ysideboxplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> Zone, <span class="at">y =</span> value, <span class="at">colour =</span> Zone), <span class="at">orientation =</span> <span class="st">"x"</span>) <span class="sc">+</span></span>
-<span id="cb24-24"><a href="#cb24-24" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_ysidex_discrete</span>() <span class="sc">+</span></span>
-<span id="cb24-25"><a href="#cb24-25" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="fu">aes</span>(<span class="at">colour =</span> variable), <span class="at">linewidth =</span> <span class="fl">1.5</span>) <span class="sc">+</span></span>
-<span id="cb24-26"><a href="#cb24-26" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ylab</span>(<span class="st">"Richness"</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Arrotondiamo i conteggi normalizzati per la richness</span></span>
+<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>phyloseq_obj_css_round <span class="ot">&lt;-</span> phyloseq_obj_css</span>
+<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a><span class="fu">otu_table</span>(phyloseq_obj_css_round) <span class="ot">&lt;-</span> <span class="fu">round</span>(<span class="fu">otu_table</span>(phyloseq_obj_css), <span class="at">digits =</span> <span class="dv">0</span>)</span>
+<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Calcoliamo la richness osservata</span></span>
+<span id="cb30-6"><a href="#cb30-6" aria-hidden="true" tabindex="-1"></a>p1 <span class="ot">&lt;-</span> <span class="fu">plot_richness</span>(</span>
+<span id="cb30-7"><a href="#cb30-7" aria-hidden="true" tabindex="-1"></a>  phyloseq_obj_css_round,</span>
+<span id="cb30-8"><a href="#cb30-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">x =</span> <span class="st">"Longitude"</span>,</span>
+<span id="cb30-9"><a href="#cb30-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">color =</span> <span class="st">"Zone"</span>,</span>
+<span id="cb30-10"><a href="#cb30-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">measures =</span> <span class="fu">c</span>(<span class="st">"Observed"</span>)</span>
+<span id="cb30-11"><a href="#cb30-11" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb30-12"><a href="#cb30-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-13"><a href="#cb30-13" aria-hidden="true" tabindex="-1"></a><span class="co"># Ordiniamo le zone come nel corso</span></span>
+<span id="cb30-14"><a href="#cb30-14" aria-hidden="true" tabindex="-1"></a>newSTorder <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"ANW"</span>, <span class="st">"ANC"</span>, <span class="st">"ANE"</span>)</span>
+<span id="cb30-15"><a href="#cb30-15" aria-hidden="true" tabindex="-1"></a>p1<span class="sc">$</span>data<span class="sc">$</span>Zone <span class="ot">&lt;-</span> <span class="fu">factor</span>(<span class="fu">as.character</span>(p1<span class="sc">$</span>data<span class="sc">$</span>Zone), <span class="at">levels =</span> newSTorder)</span>
+<span id="cb30-16"><a href="#cb30-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb30-17"><a href="#cb30-17" aria-hidden="true" tabindex="-1"></a><span class="co"># Disegno finale</span></span>
+<span id="cb30-18"><a href="#cb30-18" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(p1<span class="sc">$</span>data, <span class="fu">aes</span>(Longitude, value)) <span class="sc">+</span></span>
+<span id="cb30-19"><a href="#cb30-19" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
+<span id="cb30-20"><a href="#cb30-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">plot.title =</span> <span class="fu">element_text</span>(<span class="at">hjust =</span> <span class="fl">0.5</span>), <span class="at">ggside.panel.scale.y =</span> <span class="fl">0.4</span>) <span class="sc">+</span></span>
+<span id="cb30-21"><a href="#cb30-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="fu">aes</span>(<span class="at">colour =</span> Zone), <span class="at">alpha =</span> <span class="fl">0.45</span>) <span class="sc">+</span></span>
+<span id="cb30-22"><a href="#cb30-22" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> <span class="fu">c</span>(zone_colors, <span class="at">Observed =</span> <span class="st">"black"</span>)) <span class="sc">+</span></span>
+<span id="cb30-23"><a href="#cb30-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_ysideboxplot</span>(<span class="fu">aes</span>(<span class="at">x =</span> Zone, <span class="at">y =</span> value, <span class="at">colour =</span> Zone), <span class="at">orientation =</span> <span class="st">"x"</span>) <span class="sc">+</span></span>
+<span id="cb30-24"><a href="#cb30-24" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_ysidex_discrete</span>() <span class="sc">+</span></span>
+<span id="cb30-25"><a href="#cb30-25" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_smooth</span>(<span class="fu">aes</span>(<span class="at">colour =</span> variable), <span class="at">linewidth =</span> <span class="fl">1.5</span>) <span class="sc">+</span></span>
+<span id="cb30-26"><a href="#cb30-26" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ylab</span>(<span class="st">"Richness"</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="figures/biostatistica/05-alpha-richness.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:90.0%"></p>
@@ -808,20 +872,46 @@ Consiglio
 <div class="callout-question" title="Cosa osservate?">
 <p>La richness cambia in modo coerente con la posizione lungo il transetto?</p>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Salviamo la richness nei metadata: ci servirà dopo</span></span>
-<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sample_data</span>(phyloseq_obj_css)<span class="sc">$</span>Richness <span class="ot">&lt;-</span> p1<span class="sc">$</span>data<span class="sc">$</span>value</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
-<h2 id="beta-diversity" class="anchored">Beta diversity</h2>
-<p>Qui ci fermiamo alla PCoA su Bray-Curtis. La lezione originale mostrava anche il controllo sulle dispersioni, ma in questa versione didattica lo togliamo per mantenere il flusso più lineare.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Calcoliamo l'ordinamento Bray-Curtis</span></span>
-<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>otu.ord <span class="ot">&lt;-</span> <span class="fu">ordinate</span>(phyloseq_obj_css, <span class="st">"PCoA"</span>, <span class="at">distance =</span> <span class="st">"bray"</span>)</span>
-<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb26-4"><a href="#cb26-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Disegniamo la PCoA con le etichette</span></span>
-<span id="cb26-5"><a href="#cb26-5" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_ordination</span>(phyloseq_obj_css, otu.ord, <span class="at">color =</span> <span class="st">"Zone"</span>, <span class="at">axes =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>)) <span class="sc">+</span></span>
-<span id="cb26-6"><a href="#cb26-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> zone_colors) <span class="sc">+</span></span>
-<span id="cb26-7"><a href="#cb26-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
-<span id="cb26-8"><a href="#cb26-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text_repel</span>(<span class="fu">aes</span>(<span class="at">label =</span> SampleName), <span class="at">max.overlaps =</span> <span class="cn">Inf</span>, <span class="at">show.legend =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
-<span id="cb26-9"><a href="#cb26-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Beta Diversity based on Bray-Curtis"</span>) <span class="sc">+</span></span>
-<span id="cb26-10"><a href="#cb26-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Salviamo la richness nei metadata: ci servirà dopo</span></span>
+<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a><span class="fu">sample_data</span>(phyloseq_obj_css)<span class="sc">$</span>Richness <span class="ot">&lt;-</span> p1<span class="sc">$</span>data<span class="sc">$</span>value</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<h2 id="diversità-beta-e-pcoa" class="anchored">Diversità beta e PCoA</h2>
+<h3 id="quanto-sono-diverse-due-comunità" class="anchored">Quanto sono diverse due comunità?</h3>
+<p>La diversità alfa descrive un campione alla volta. La <strong>diversità beta</strong> riguarda le differenze tra comunità. Nell’esempio seguente ogni colore identifica un taxon e ogni barra rappresenta il 100% delle reads di un campione. Tutti e tre i campioni contengono gli stessi tre taxa. Quali due hanno le proporzioni più simili?</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/lab02/bray-curtis.svg" class="img-fluid figure-img" width="560"></p>
+<figcaption>Composizione di tre comunità di esempio. Da sinistra a destra, le quote dei tre taxa sono 50%, 30%, 20% in A, 45%, 35%, 20% in B e 5%, 5%, 90% in C.</figcaption>
+</figure>
+</div>
+<p>La <strong>dissimilarità di Bray-Curtis</strong> vale 0 per profili identici e 1 quando i due campioni non condividono alcun taxon. Per calcolarla, somma le differenze in valore assoluto tra i conteggi dei taxa corrispondenti e dividi per la somma dei due totali. Qui usiamo percentuali, quindi il denominatore è 200.</p>
+<ul>
+<li>Tra A e B le differenze sono 5, 5 e 0 punti percentuali. Ottieni 10/200 = <strong>0,05</strong>.</li>
+<li>Tra A e C le differenze sono 45, 25 e 70 punti percentuali. Ottieni 140/200 = <strong>0,70</strong>.</li>
+</ul>
+<p><strong>Prova tu.</strong> Calcola la distanza tra B e C. Quale campione ti aspetti di vedere separato dagli altri due nella PCoA?</p>
+<details class="lesson-solution">
+<summary>
+Verifica il calcolo in R
+</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>A <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">50</span>, <span class="dv">30</span>, <span class="dv">20</span>)</span>
+<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>B <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">45</span>, <span class="dv">35</span>, <span class="dv">20</span>)</span>
+<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>C <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">5</span>, <span class="dv">90</span>)</span>
+<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a><span class="fu">sum</span>(<span class="fu">abs</span>(B <span class="sc">-</span> C)) <span class="sc">/</span> (<span class="fu">sum</span>(B) <span class="sc">+</span> <span class="fu">sum</span>(C))</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>abs()</code> trasforma le differenze in valori assoluti. Ottieni (40 + 30 + 70) / 200 = <strong>0,70</strong>. C è distante sia da A sia da B, mentre A e B sono vicini.</p>
+</details>
+<h3 id="dalle-distanze-alla-pcoa-del-transetto" class="anchored">Dalle distanze alla PCoA del transetto</h3>
+<p>Per SEA4BLUE confrontiamo ogni coppia di campioni usando la tabella normalizzata della lezione. L’<strong>analisi delle coordinate principali (PCoA)</strong> rappresenta queste distanze con punti. Ogni punto corrisponde a un campione. Cerca prima i punti vicini e poi guarda se hanno lo stesso colore, cioè se provengono dalla stessa zona.</p>
+<p>I primi due assi mostrano solo una parte della variazione. La vicinanza sul grafico è un’approssimazione della somiglianza tra comunità. Gli assi non sono coordinate geografiche.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb33"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb33-1"><a href="#cb33-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Calcoliamo l'ordinamento Bray-Curtis</span></span>
+<span id="cb33-2"><a href="#cb33-2" aria-hidden="true" tabindex="-1"></a>otu.ord <span class="ot">&lt;-</span> <span class="fu">ordinate</span>(phyloseq_obj_css, <span class="st">"PCoA"</span>, <span class="at">distance =</span> <span class="st">"bray"</span>)</span>
+<span id="cb33-3"><a href="#cb33-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb33-4"><a href="#cb33-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Disegniamo la PCoA con le etichette</span></span>
+<span id="cb33-5"><a href="#cb33-5" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_ordination</span>(phyloseq_obj_css, otu.ord, <span class="at">color =</span> <span class="st">"Zone"</span>, <span class="at">axes =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>)) <span class="sc">+</span></span>
+<span id="cb33-6"><a href="#cb33-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> zone_colors) <span class="sc">+</span></span>
+<span id="cb33-7"><a href="#cb33-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb33-8"><a href="#cb33-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text_repel</span>(<span class="fu">aes</span>(<span class="at">label =</span> SampleName), <span class="at">max.overlaps =</span> <span class="cn">Inf</span>, <span class="at">show.legend =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
+<span id="cb33-9"><a href="#cb33-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">title =</span> <span class="st">"Beta Diversity based on Bray-Curtis"</span>) <span class="sc">+</span></span>
+<span id="cb33-10"><a href="#cb33-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="figures/biostatistica/06-pcoa-bray.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:90.0%"></p>
@@ -831,30 +921,30 @@ Consiglio
 <p>Guardando alpha e beta diversity insieme, quali campioni vi sembrano più diversi dagli altri lungo il transetto? La differenza osservata sembra dipendere più dalla zona geografica o da un campione particolare?</p>
 </div>
 <h2 id="composizione-della-comunità" class="anchored">Composizione della comunità</h2>
-<p>Ogni barra rappresenta un campione. Confronta la quota occupata dai diversi generi tra i campioni della stessa zona e poi tra zone diverse.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Usiamo una funzione helper per preparare la composizione</span></span>
-<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>comp <span class="ot">&lt;-</span> <span class="fu">prepare_composition_data</span>(phyloseq_obj_css, <span class="at">top_n =</span> <span class="dv">20</span>)</span>
-<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a>data_glom <span class="ot">&lt;-</span> comp<span class="sc">$</span>data_glom</span>
-<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a>topGenera <span class="ot">&lt;-</span> comp<span class="sc">$</span>topGenera</span>
-<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a>color <span class="ot">&lt;-</span> comp<span class="sc">$</span>color</span>
-<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Barplot di tutti i generi</span></span>
-<span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> data_glom, <span class="fu">aes</span>(<span class="at">x =</span> Sample, <span class="at">y =</span> Abundance, <span class="at">fill =</span> Genus)) <span class="sc">+</span></span>
-<span id="cb27-9"><a href="#cb27-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_grid</span>(<span class="sc">~</span>Zone, <span class="at">scales =</span> <span class="st">"free"</span>) <span class="sc">+</span></span>
-<span id="cb27-10"><a href="#cb27-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_bar</span>(<span class="at">stat =</span> <span class="st">"identity"</span>, <span class="at">position =</span> <span class="st">"fill"</span>, <span class="at">width =</span> <span class="fl">0.7</span>) <span class="sc">+</span></span>
-<span id="cb27-11"><a href="#cb27-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">sample</span>(color, <span class="fu">length</span>(<span class="fu">unique</span>(data_glom<span class="sc">$</span>Genus)))) <span class="sc">+</span></span>
-<span id="cb27-12"><a href="#cb27-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">axis.text.x =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">90</span>, <span class="at">vjust =</span> <span class="fl">0.5</span>, <span class="at">hjust =</span> <span class="dv">1</span>), <span class="at">legend.position =</span> <span class="st">"none"</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Nel primo grafico del crash course ogni genere aveva una barra. Qui ogni barra rappresenta un campione e i segmenti colorati mostrano le quote dei generi. Confronta la quota occupata dai diversi generi tra i campioni della stessa zona e poi tra zone diverse.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb34"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Usiamo una funzione helper per preparare la composizione</span></span>
+<span id="cb34-2"><a href="#cb34-2" aria-hidden="true" tabindex="-1"></a>comp <span class="ot">&lt;-</span> <span class="fu">prepare_composition_data</span>(phyloseq_obj_css, <span class="at">top_n =</span> <span class="dv">20</span>)</span>
+<span id="cb34-3"><a href="#cb34-3" aria-hidden="true" tabindex="-1"></a>data_glom <span class="ot">&lt;-</span> comp<span class="sc">$</span>data_glom</span>
+<span id="cb34-4"><a href="#cb34-4" aria-hidden="true" tabindex="-1"></a>topGenera <span class="ot">&lt;-</span> comp<span class="sc">$</span>topGenera</span>
+<span id="cb34-5"><a href="#cb34-5" aria-hidden="true" tabindex="-1"></a>color <span class="ot">&lt;-</span> comp<span class="sc">$</span>color</span>
+<span id="cb34-6"><a href="#cb34-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb34-7"><a href="#cb34-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Barplot di tutti i generi</span></span>
+<span id="cb34-8"><a href="#cb34-8" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> data_glom, <span class="fu">aes</span>(<span class="at">x =</span> Sample, <span class="at">y =</span> Abundance, <span class="at">fill =</span> Genus)) <span class="sc">+</span></span>
+<span id="cb34-9"><a href="#cb34-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_grid</span>(<span class="sc">~</span>Zone, <span class="at">scales =</span> <span class="st">"free"</span>) <span class="sc">+</span></span>
+<span id="cb34-10"><a href="#cb34-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_bar</span>(<span class="at">stat =</span> <span class="st">"identity"</span>, <span class="at">position =</span> <span class="st">"fill"</span>, <span class="at">width =</span> <span class="fl">0.7</span>) <span class="sc">+</span></span>
+<span id="cb34-11"><a href="#cb34-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">sample</span>(color, <span class="fu">length</span>(<span class="fu">unique</span>(data_glom<span class="sc">$</span>Genus)))) <span class="sc">+</span></span>
+<span id="cb34-12"><a href="#cb34-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">axis.text.x =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">90</span>, <span class="at">vjust =</span> <span class="fl">0.5</span>, <span class="at">hjust =</span> <span class="dv">1</span>), <span class="at">legend.position =</span> <span class="st">"none"</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="figures/biostatistica/08-composition-all.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:95.0%"></p>
 </figure>
 </div>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Stesso grafico, ma con i top genera evidenziati</span></span>
-<span id="cb28-2"><a href="#cb28-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> data_glom, <span class="fu">aes</span>(<span class="at">x =</span> Sample, <span class="at">y =</span> Abundance, <span class="at">fill =</span> Genus)) <span class="sc">+</span></span>
-<span id="cb28-3"><a href="#cb28-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_grid</span>(<span class="sc">~</span>Zone, <span class="at">scales =</span> <span class="st">"free"</span>) <span class="sc">+</span></span>
-<span id="cb28-4"><a href="#cb28-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_bar</span>(<span class="at">stat =</span> <span class="st">"identity"</span>, <span class="at">position =</span> <span class="st">"fill"</span>, <span class="at">width =</span> <span class="fl">0.7</span>) <span class="sc">+</span></span>
-<span id="cb28-5"><a href="#cb28-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">sample</span>(color, <span class="fu">length</span>(<span class="fu">unique</span>(data_glom<span class="sc">$</span>Genus))), <span class="at">breaks =</span> topGenera) <span class="sc">+</span></span>
-<span id="cb28-6"><a href="#cb28-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">axis.text.x =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">90</span>, <span class="at">vjust =</span> <span class="fl">0.5</span>, <span class="at">hjust =</span> <span class="dv">1</span>))</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Stesso grafico, ma con i top genera evidenziati</span></span>
+<span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data =</span> data_glom, <span class="fu">aes</span>(<span class="at">x =</span> Sample, <span class="at">y =</span> Abundance, <span class="at">fill =</span> Genus)) <span class="sc">+</span></span>
+<span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_grid</span>(<span class="sc">~</span>Zone, <span class="at">scales =</span> <span class="st">"free"</span>) <span class="sc">+</span></span>
+<span id="cb35-4"><a href="#cb35-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_bar</span>(<span class="at">stat =</span> <span class="st">"identity"</span>, <span class="at">position =</span> <span class="st">"fill"</span>, <span class="at">width =</span> <span class="fl">0.7</span>) <span class="sc">+</span></span>
+<span id="cb35-5"><a href="#cb35-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_fill_manual</span>(<span class="at">values =</span> <span class="fu">sample</span>(color, <span class="fu">length</span>(<span class="fu">unique</span>(data_glom<span class="sc">$</span>Genus))), <span class="at">breaks =</span> topGenera) <span class="sc">+</span></span>
+<span id="cb35-6"><a href="#cb35-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">axis.text.x =</span> <span class="fu">element_text</span>(<span class="at">angle =</span> <span class="dv">90</span>, <span class="at">vjust =</span> <span class="fl">0.5</span>, <span class="at">hjust =</span> <span class="dv">1</span>))</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="figures/biostatistica/08-composition-top.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:95.0%"></p>
@@ -862,37 +952,37 @@ Consiglio
 </div>
 <h2 id="analisi-di-ridondanza-rda" class="anchored">Analisi di ridondanza (RDA)</h2>
 <p>Quale parte della variazione nella composizione della comunità è associata alla longitudine e al numero di ASV osservate (<em>richness</em>)? La RDA rappresenta la componente associata a queste due variabili. Nel secondo grafico, segui la direzione di ciascuna freccia per individuare i campioni associati a valori più alti della variabile.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Prepariamo la tabella minima della richness e calcoliamo la RDA con un helper</span></span>
-<span id="cb29-2"><a href="#cb29-2" aria-hidden="true" tabindex="-1"></a>alpha_df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">Sample =</span> p1<span class="sc">$</span>data<span class="sc">$</span>samples, <span class="at">Observed =</span> p1<span class="sc">$</span>data<span class="sc">$</span>value)</span>
-<span id="cb29-3"><a href="#cb29-3" aria-hidden="true" tabindex="-1"></a>rda_data <span class="ot">&lt;-</span> <span class="fu">prepare_rda_data</span>(phyloseq_obj_css_round, alpha_df)</span>
-<span id="cb29-4"><a href="#cb29-4" aria-hidden="true" tabindex="-1"></a>RDA <span class="ot">&lt;-</span> rda_data<span class="sc">$</span>RDA</span>
-<span id="cb29-5"><a href="#cb29-5" aria-hidden="true" tabindex="-1"></a>arrowdf <span class="ot">&lt;-</span> rda_data<span class="sc">$</span>arrowdf</span>
-<span id="cb29-6"><a href="#cb29-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb29-7"><a href="#cb29-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Primo grafico: campioni colorati per zona</span></span>
-<span id="cb29-8"><a href="#cb29-8" aria-hidden="true" tabindex="-1"></a>p2 <span class="ot">&lt;-</span> <span class="fu">plot_ordination</span>(phyloseq_obj_css, RDA, <span class="at">color =</span> <span class="st">"Zone"</span>) <span class="sc">+</span></span>
-<span id="cb29-9"><a href="#cb29-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
-<span id="cb29-10"><a href="#cb29-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text_repel</span>(<span class="fu">aes</span>(<span class="at">label =</span> SampleName, <span class="at">color =</span> Zone), <span class="at">max.overlaps =</span> <span class="cn">Inf</span>, <span class="at">show.legend =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
-<span id="cb29-11"><a href="#cb29-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">4</span>) <span class="sc">+</span></span>
-<span id="cb29-12"><a href="#cb29-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> zone_colors)</span>
-<span id="cb29-13"><a href="#cb29-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb29-14"><a href="#cb29-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Aggiungiamo le frecce delle variabili esplicative</span></span>
-<span id="cb29-15"><a href="#cb29-15" aria-hidden="true" tabindex="-1"></a>arrowhead <span class="ot">&lt;-</span> grid<span class="sc">::</span><span class="fu">arrow</span>(<span class="at">length =</span> grid<span class="sc">::</span><span class="fu">unit</span>(<span class="fl">0.05</span>, <span class="st">"npc"</span>))</span>
-<span id="cb29-16"><a href="#cb29-16" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb29-17"><a href="#cb29-17" aria-hidden="true" tabindex="-1"></a>p2 <span class="sc">+</span></span>
-<span id="cb29-18"><a href="#cb29-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_segment</span>(</span>
-<span id="cb29-19"><a href="#cb29-19" aria-hidden="true" tabindex="-1"></a>    <span class="fu">aes</span>(<span class="at">xend =</span> RDA1, <span class="at">yend =</span> RDA2, <span class="at">x =</span> <span class="dv">0</span>, <span class="at">y =</span> <span class="dv">0</span>),</span>
-<span id="cb29-20"><a href="#cb29-20" aria-hidden="true" tabindex="-1"></a>    <span class="at">data =</span> arrowdf,</span>
-<span id="cb29-21"><a href="#cb29-21" aria-hidden="true" tabindex="-1"></a>    <span class="at">inherit.aes =</span> <span class="cn">FALSE</span>,</span>
-<span id="cb29-22"><a href="#cb29-22" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"black"</span>,</span>
-<span id="cb29-23"><a href="#cb29-23" aria-hidden="true" tabindex="-1"></a>    <span class="at">arrow =</span> arrowhead,</span>
-<span id="cb29-24"><a href="#cb29-24" aria-hidden="true" tabindex="-1"></a>    <span class="at">linewidth =</span> <span class="dv">1</span></span>
-<span id="cb29-25"><a href="#cb29-25" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb29-26"><a href="#cb29-26" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text</span>(</span>
-<span id="cb29-27"><a href="#cb29-27" aria-hidden="true" tabindex="-1"></a>    <span class="fu">aes</span>(<span class="at">x =</span> <span class="fl">1.7</span> <span class="sc">*</span> RDA1, <span class="at">y =</span> <span class="fl">1.7</span> <span class="sc">*</span> RDA2, <span class="at">label =</span> labels),</span>
-<span id="cb29-28"><a href="#cb29-28" aria-hidden="true" tabindex="-1"></a>    <span class="at">data =</span> arrowdf,</span>
-<span id="cb29-29"><a href="#cb29-29" aria-hidden="true" tabindex="-1"></a>    <span class="at">inherit.aes =</span> <span class="cn">FALSE</span>,</span>
-<span id="cb29-30"><a href="#cb29-30" aria-hidden="true" tabindex="-1"></a>    <span class="at">size =</span> <span class="dv">4</span></span>
-<span id="cb29-31"><a href="#cb29-31" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb36"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb36-1"><a href="#cb36-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Prepariamo la tabella minima della richness e calcoliamo la RDA con un helper</span></span>
+<span id="cb36-2"><a href="#cb36-2" aria-hidden="true" tabindex="-1"></a>alpha_df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">Sample =</span> p1<span class="sc">$</span>data<span class="sc">$</span>samples, <span class="at">Observed =</span> p1<span class="sc">$</span>data<span class="sc">$</span>value)</span>
+<span id="cb36-3"><a href="#cb36-3" aria-hidden="true" tabindex="-1"></a>rda_data <span class="ot">&lt;-</span> <span class="fu">prepare_rda_data</span>(phyloseq_obj_css_round, alpha_df)</span>
+<span id="cb36-4"><a href="#cb36-4" aria-hidden="true" tabindex="-1"></a>RDA <span class="ot">&lt;-</span> rda_data<span class="sc">$</span>RDA</span>
+<span id="cb36-5"><a href="#cb36-5" aria-hidden="true" tabindex="-1"></a>arrowdf <span class="ot">&lt;-</span> rda_data<span class="sc">$</span>arrowdf</span>
+<span id="cb36-6"><a href="#cb36-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb36-7"><a href="#cb36-7" aria-hidden="true" tabindex="-1"></a><span class="co"># Primo grafico: campioni colorati per zona</span></span>
+<span id="cb36-8"><a href="#cb36-8" aria-hidden="true" tabindex="-1"></a>p2 <span class="ot">&lt;-</span> <span class="fu">plot_ordination</span>(phyloseq_obj_css, RDA, <span class="at">color =</span> <span class="st">"Zone"</span>) <span class="sc">+</span></span>
+<span id="cb36-9"><a href="#cb36-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>() <span class="sc">+</span></span>
+<span id="cb36-10"><a href="#cb36-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text_repel</span>(<span class="fu">aes</span>(<span class="at">label =</span> SampleName, <span class="at">color =</span> Zone), <span class="at">max.overlaps =</span> <span class="cn">Inf</span>, <span class="at">show.legend =</span> <span class="cn">FALSE</span>) <span class="sc">+</span></span>
+<span id="cb36-11"><a href="#cb36-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">4</span>) <span class="sc">+</span></span>
+<span id="cb36-12"><a href="#cb36-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> zone_colors)</span>
+<span id="cb36-13"><a href="#cb36-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb36-14"><a href="#cb36-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Aggiungiamo le frecce delle variabili esplicative</span></span>
+<span id="cb36-15"><a href="#cb36-15" aria-hidden="true" tabindex="-1"></a>arrowhead <span class="ot">&lt;-</span> grid<span class="sc">::</span><span class="fu">arrow</span>(<span class="at">length =</span> grid<span class="sc">::</span><span class="fu">unit</span>(<span class="fl">0.05</span>, <span class="st">"npc"</span>))</span>
+<span id="cb36-16"><a href="#cb36-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb36-17"><a href="#cb36-17" aria-hidden="true" tabindex="-1"></a>p2 <span class="sc">+</span></span>
+<span id="cb36-18"><a href="#cb36-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_segment</span>(</span>
+<span id="cb36-19"><a href="#cb36-19" aria-hidden="true" tabindex="-1"></a>    <span class="fu">aes</span>(<span class="at">xend =</span> RDA1, <span class="at">yend =</span> RDA2, <span class="at">x =</span> <span class="dv">0</span>, <span class="at">y =</span> <span class="dv">0</span>),</span>
+<span id="cb36-20"><a href="#cb36-20" aria-hidden="true" tabindex="-1"></a>    <span class="at">data =</span> arrowdf,</span>
+<span id="cb36-21"><a href="#cb36-21" aria-hidden="true" tabindex="-1"></a>    <span class="at">inherit.aes =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb36-22"><a href="#cb36-22" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"black"</span>,</span>
+<span id="cb36-23"><a href="#cb36-23" aria-hidden="true" tabindex="-1"></a>    <span class="at">arrow =</span> arrowhead,</span>
+<span id="cb36-24"><a href="#cb36-24" aria-hidden="true" tabindex="-1"></a>    <span class="at">linewidth =</span> <span class="dv">1</span></span>
+<span id="cb36-25"><a href="#cb36-25" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb36-26"><a href="#cb36-26" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text</span>(</span>
+<span id="cb36-27"><a href="#cb36-27" aria-hidden="true" tabindex="-1"></a>    <span class="fu">aes</span>(<span class="at">x =</span> <span class="fl">1.7</span> <span class="sc">*</span> RDA1, <span class="at">y =</span> <span class="fl">1.7</span> <span class="sc">*</span> RDA2, <span class="at">label =</span> labels),</span>
+<span id="cb36-28"><a href="#cb36-28" aria-hidden="true" tabindex="-1"></a>    <span class="at">data =</span> arrowdf,</span>
+<span id="cb36-29"><a href="#cb36-29" aria-hidden="true" tabindex="-1"></a>    <span class="at">inherit.aes =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb36-30"><a href="#cb36-30" aria-hidden="true" tabindex="-1"></a>    <span class="at">size =</span> <span class="dv">4</span></span>
+<span id="cb36-31"><a href="#cb36-31" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="figures/biostatistica/09-rda.png" class="img-fluid quarto-figure quarto-figure-center figure-img" style="width:90.0%"></p>
@@ -904,29 +994,29 @@ Consiglio
 <p><strong>Abbondanza relativa (%) = 100 × reads assegnate al taxon ÷ reads totali del campione.</strong></p>
 <h3 id="esempio-guidato-con-marinobacter" class="anchored">Esempio guidato con <em>Marinobacter</em></h3>
 <p>Parti dai conteggi di tutti i campioni. Con <code>subset_taxa()</code> scegli le ASV del genere che ti interessa. Con <code>sample_sums()</code> sommi le reads delle ASV in ogni campione. Per il denominatore usa sempre la comunità completa dopo i filtri.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb30"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb30-1"><a href="#cb30-1" aria-hidden="true" tabindex="-1"></a>totali <span class="ot">&lt;-</span> <span class="fu">sample_sums</span>(ps_clean)</span>
-<span id="cb30-2"><a href="#cb30-2" aria-hidden="true" tabindex="-1"></a>marino <span class="ot">&lt;-</span> <span class="fu">subset_taxa</span>(ps_clean, Genus <span class="sc">==</span> <span class="st">"Marinobacter"</span>)</span>
-<span id="cb30-3"><a href="#cb30-3" aria-hidden="true" tabindex="-1"></a>conteggi <span class="ot">&lt;-</span> <span class="fu">sample_sums</span>(marino)</span>
-<span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a>campioni <span class="ot">&lt;-</span> <span class="fu">names</span>(totali)</span>
-<span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a>metadata <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(<span class="fu">sample_data</span>(ps_clean))</span>
-<span id="cb30-6"><a href="#cb30-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb30-7"><a href="#cb30-7" aria-hidden="true" tabindex="-1"></a>tab_marino <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb30-8"><a href="#cb30-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">Campione =</span> campioni,</span>
-<span id="cb30-9"><a href="#cb30-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">Taxon =</span> <span class="st">"Marinobacter"</span>,</span>
-<span id="cb30-10"><a href="#cb30-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">Abbondanza =</span> <span class="dv">100</span> <span class="sc">*</span> conteggi[campioni] <span class="sc">/</span> totali,</span>
-<span id="cb30-11"><a href="#cb30-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">Longitude =</span> metadata[campioni, <span class="st">"Longitude"</span>],</span>
-<span id="cb30-12"><a href="#cb30-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">Latitude =</span> metadata[campioni, <span class="st">"Latitude"</span>],</span>
-<span id="cb30-13"><a href="#cb30-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">Zone =</span> metadata[campioni, <span class="st">"Zone"</span>]</span>
-<span id="cb30-14"><a href="#cb30-14" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb30-15"><a href="#cb30-15" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(tab_marino)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>totali <span class="ot">&lt;-</span> <span class="fu">sample_sums</span>(ps_clean)</span>
+<span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>marino <span class="ot">&lt;-</span> <span class="fu">subset_taxa</span>(ps_clean, Genus <span class="sc">==</span> <span class="st">"Marinobacter"</span>)</span>
+<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a>conteggi <span class="ot">&lt;-</span> <span class="fu">sample_sums</span>(marino)</span>
+<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a>campioni <span class="ot">&lt;-</span> <span class="fu">names</span>(totali)</span>
+<span id="cb37-5"><a href="#cb37-5" aria-hidden="true" tabindex="-1"></a>metadata <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(<span class="fu">sample_data</span>(ps_clean))</span>
+<span id="cb37-6"><a href="#cb37-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb37-7"><a href="#cb37-7" aria-hidden="true" tabindex="-1"></a>tab_marino <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb37-8"><a href="#cb37-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">Campione =</span> campioni,</span>
+<span id="cb37-9"><a href="#cb37-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">Taxon =</span> <span class="st">"Marinobacter"</span>,</span>
+<span id="cb37-10"><a href="#cb37-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">Abbondanza =</span> <span class="dv">100</span> <span class="sc">*</span> conteggi[campioni] <span class="sc">/</span> totali,</span>
+<span id="cb37-11"><a href="#cb37-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">Longitude =</span> metadata[campioni, <span class="st">"Longitude"</span>],</span>
+<span id="cb37-12"><a href="#cb37-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">Latitude =</span> metadata[campioni, <span class="st">"Latitude"</span>],</span>
+<span id="cb37-13"><a href="#cb37-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">Zone =</span> metadata[campioni, <span class="st">"Zone"</span>]</span>
+<span id="cb37-14"><a href="#cb37-14" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb37-15"><a href="#cb37-15" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(tab_marino)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p>La tabella contiene <strong>tutte le zone</strong>. Con <code>[campioni]</code> e <code>[campioni, "Longitude"]</code> recuperi conteggi e coordinate nello stesso ordine. Verifica la prima riga dividendo il conteggio del primo campione per il suo totale e moltiplicando per 100.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb31"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb31-1"><a href="#cb31-1" aria-hidden="true" tabindex="-1"></a>primo <span class="ot">&lt;-</span> campioni[<span class="dv">1</span>]</span>
-<span id="cb31-2"><a href="#cb31-2" aria-hidden="true" tabindex="-1"></a><span class="dv">100</span> <span class="sc">*</span> conteggi[primo] <span class="sc">/</span> totali[primo]</span>
-<span id="cb31-3"><a href="#cb31-3" aria-hidden="true" tabindex="-1"></a>tab_marino<span class="sc">$</span>Abbondanza[<span class="dv">1</span>]</span>
-<span id="cb31-4"><a href="#cb31-4" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(tab_marino, <span class="fu">aes</span>(<span class="at">x =</span> Longitude, <span class="at">y =</span> Abbondanza, <span class="at">color =</span> Zone)) <span class="sc">+</span></span>
-<span id="cb31-5"><a href="#cb31-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
-<span id="cb31-6"><a href="#cb31-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> zone_colors) <span class="sc">+</span></span>
-<span id="cb31-7"><a href="#cb31-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a>primo <span class="ot">&lt;-</span> campioni[<span class="dv">1</span>]</span>
+<span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a><span class="dv">100</span> <span class="sc">*</span> conteggi[primo] <span class="sc">/</span> totali[primo]</span>
+<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a>tab_marino<span class="sc">$</span>Abbondanza[<span class="dv">1</span>]</span>
+<span id="cb38-4"><a href="#cb38-4" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(tab_marino, <span class="fu">aes</span>(<span class="at">x =</span> Longitude, <span class="at">y =</span> Abbondanza, <span class="at">color =</span> Zone)) <span class="sc">+</span></span>
+<span id="cb38-5"><a href="#cb38-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb38-6"><a href="#cb38-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> zone_colors) <span class="sc">+</span></span>
+<span id="cb38-7"><a href="#cb38-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <h3 id="consegna" class="anchored">Consegna</h3>
 <ol type="1">
 <li>Duplica il primo blocco per <code>Prochlorococcus MIT9313</code>. Cambia il nome del taxon sia nella selezione sia nella tabella. Salva la nuova tabella come <code>tab_pro</code> e unisci le righe con <code>biogeografia &lt;- rbind(tab_marino, tab_pro)</code>. Controlla con <code>dim(biogeografia)</code> di avere 30 righe, due per campione.</li>
@@ -952,56 +1042,56 @@ Suggerimenti
 <summary>
 Soluzione espandibile
 </summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a>pro <span class="ot">&lt;-</span> <span class="fu">subset_taxa</span>(ps_clean, Genus <span class="sc">==</span> <span class="st">"Prochlorococcus MIT9313"</span>)</span>
-<span id="cb32-2"><a href="#cb32-2" aria-hidden="true" tabindex="-1"></a>conteggi_pro <span class="ot">&lt;-</span> <span class="fu">sample_sums</span>(pro)</span>
-<span id="cb32-3"><a href="#cb32-3" aria-hidden="true" tabindex="-1"></a>tab_pro <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb32-4"><a href="#cb32-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">Campione =</span> campioni,</span>
-<span id="cb32-5"><a href="#cb32-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">Taxon =</span> <span class="st">"Prochlorococcus MIT9313"</span>,</span>
-<span id="cb32-6"><a href="#cb32-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">Abbondanza =</span> <span class="dv">100</span> <span class="sc">*</span> conteggi_pro[campioni] <span class="sc">/</span> totali,</span>
-<span id="cb32-7"><a href="#cb32-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">Longitude =</span> metadata[campioni, <span class="st">"Longitude"</span>],</span>
-<span id="cb32-8"><a href="#cb32-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">Latitude =</span> metadata[campioni, <span class="st">"Latitude"</span>],</span>
-<span id="cb32-9"><a href="#cb32-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">Zone =</span> metadata[campioni, <span class="st">"Zone"</span>]</span>
-<span id="cb32-10"><a href="#cb32-10" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb32-11"><a href="#cb32-11" aria-hidden="true" tabindex="-1"></a>biogeografia <span class="ot">&lt;-</span> <span class="fu">rbind</span>(tab_marino, tab_pro)</span>
-<span id="cb32-12"><a href="#cb32-12" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(biogeografia)</span>
-<span id="cb32-13"><a href="#cb32-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb32-14"><a href="#cb32-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Tabella riassuntiva per zona</span></span>
-<span id="cb32-15"><a href="#cb32-15" aria-hidden="true" tabindex="-1"></a>biogeografia <span class="sc">|&gt;</span></span>
-<span id="cb32-16"><a href="#cb32-16" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">group_by</span>(Taxon, Zone) <span class="sc">|&gt;</span></span>
-<span id="cb32-17"><a href="#cb32-17" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">summarise</span>(</span>
-<span id="cb32-18"><a href="#cb32-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">Media_percentuale =</span> <span class="fu">mean</span>(Abbondanza),</span>
-<span id="cb32-19"><a href="#cb32-19" aria-hidden="true" tabindex="-1"></a>    <span class="at">Campioni_con_reads =</span> <span class="fu">sum</span>(Abbondanza <span class="sc">&gt;</span> <span class="dv">0</span>),</span>
-<span id="cb32-20"><a href="#cb32-20" aria-hidden="true" tabindex="-1"></a>    <span class="at">.groups =</span> <span class="st">"drop"</span></span>
-<span id="cb32-21"><a href="#cb32-21" aria-hidden="true" tabindex="-1"></a>  )</span>
-<span id="cb32-22"><a href="#cb32-22" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb32-23"><a href="#cb32-23" aria-hidden="true" tabindex="-1"></a><span class="co"># Andamento lungo la longitudine</span></span>
-<span id="cb32-24"><a href="#cb32-24" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(biogeografia, <span class="fu">aes</span>(<span class="at">x =</span> Longitude, <span class="at">y =</span> Abbondanza, <span class="at">color =</span> Zone)) <span class="sc">+</span></span>
-<span id="cb32-25"><a href="#cb32-25" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
-<span id="cb32-26"><a href="#cb32-26" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>Taxon, <span class="at">scales =</span> <span class="st">"free_y"</span>) <span class="sc">+</span></span>
-<span id="cb32-27"><a href="#cb32-27" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> zone_colors) <span class="sc">+</span></span>
-<span id="cb32-28"><a href="#cb32-28" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Longitudine"</span>, <span class="at">y =</span> <span class="st">"Abbondanza relativa (%)"</span>, <span class="at">color =</span> <span class="st">"Zona"</span>) <span class="sc">+</span></span>
-<span id="cb32-29"><a href="#cb32-29" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span>
-<span id="cb32-30"><a href="#cb32-30" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb32-31"><a href="#cb32-31" aria-hidden="true" tabindex="-1"></a><span class="co"># Posizione dei campioni e abbondanza relativa sulla mappa</span></span>
-<span id="cb32-32"><a href="#cb32-32" aria-hidden="true" tabindex="-1"></a>world <span class="ot">&lt;-</span> <span class="fu">map_data</span>(<span class="st">"world"</span>)</span>
-<span id="cb32-33"><a href="#cb32-33" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>() <span class="sc">+</span></span>
-<span id="cb32-34"><a href="#cb32-34" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_polygon</span>(</span>
-<span id="cb32-35"><a href="#cb32-35" aria-hidden="true" tabindex="-1"></a>    <span class="at">data =</span> world,</span>
-<span id="cb32-36"><a href="#cb32-36" aria-hidden="true" tabindex="-1"></a>    <span class="fu">aes</span>(<span class="at">x =</span> long, <span class="at">y =</span> lat, <span class="at">group =</span> group),</span>
-<span id="cb32-37"><a href="#cb32-37" aria-hidden="true" tabindex="-1"></a>    <span class="at">fill =</span> <span class="st">"grey90"</span>,</span>
-<span id="cb32-38"><a href="#cb32-38" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"grey60"</span></span>
-<span id="cb32-39"><a href="#cb32-39" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb32-40"><a href="#cb32-40" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(</span>
-<span id="cb32-41"><a href="#cb32-41" aria-hidden="true" tabindex="-1"></a>    <span class="at">data =</span> biogeografia,</span>
-<span id="cb32-42"><a href="#cb32-42" aria-hidden="true" tabindex="-1"></a>    <span class="fu">aes</span>(<span class="at">x =</span> Longitude, <span class="at">y =</span> Latitude, <span class="at">size =</span> Abbondanza, <span class="at">color =</span> Zone),</span>
-<span id="cb32-43"><a href="#cb32-43" aria-hidden="true" tabindex="-1"></a>    <span class="at">alpha =</span> <span class="fl">0.8</span></span>
-<span id="cb32-44"><a href="#cb32-44" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
-<span id="cb32-45"><a href="#cb32-45" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>Taxon) <span class="sc">+</span></span>
-<span id="cb32-46"><a href="#cb32-46" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_size_area</span>(<span class="at">max_size =</span> <span class="dv">9</span>, <span class="at">name =</span> <span class="st">"Abbondanza relativa (%)"</span>) <span class="sc">+</span></span>
-<span id="cb32-47"><a href="#cb32-47" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> zone_colors) <span class="sc">+</span></span>
-<span id="cb32-48"><a href="#cb32-48" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_quickmap</span>(<span class="at">xlim =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">85</span>, <span class="sc">-</span><span class="dv">5</span>), <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">20</span>, <span class="dv">45</span>)) <span class="sc">+</span></span>
-<span id="cb32-49"><a href="#cb32-49" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Longitudine"</span>, <span class="at">y =</span> <span class="st">"Latitudine"</span>, <span class="at">color =</span> <span class="st">"Zona"</span>) <span class="sc">+</span></span>
-<span id="cb32-50"><a href="#cb32-50" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb39"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb39-1"><a href="#cb39-1" aria-hidden="true" tabindex="-1"></a>pro <span class="ot">&lt;-</span> <span class="fu">subset_taxa</span>(ps_clean, Genus <span class="sc">==</span> <span class="st">"Prochlorococcus MIT9313"</span>)</span>
+<span id="cb39-2"><a href="#cb39-2" aria-hidden="true" tabindex="-1"></a>conteggi_pro <span class="ot">&lt;-</span> <span class="fu">sample_sums</span>(pro)</span>
+<span id="cb39-3"><a href="#cb39-3" aria-hidden="true" tabindex="-1"></a>tab_pro <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb39-4"><a href="#cb39-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">Campione =</span> campioni,</span>
+<span id="cb39-5"><a href="#cb39-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">Taxon =</span> <span class="st">"Prochlorococcus MIT9313"</span>,</span>
+<span id="cb39-6"><a href="#cb39-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">Abbondanza =</span> <span class="dv">100</span> <span class="sc">*</span> conteggi_pro[campioni] <span class="sc">/</span> totali,</span>
+<span id="cb39-7"><a href="#cb39-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">Longitude =</span> metadata[campioni, <span class="st">"Longitude"</span>],</span>
+<span id="cb39-8"><a href="#cb39-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">Latitude =</span> metadata[campioni, <span class="st">"Latitude"</span>],</span>
+<span id="cb39-9"><a href="#cb39-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">Zone =</span> metadata[campioni, <span class="st">"Zone"</span>]</span>
+<span id="cb39-10"><a href="#cb39-10" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb39-11"><a href="#cb39-11" aria-hidden="true" tabindex="-1"></a>biogeografia <span class="ot">&lt;-</span> <span class="fu">rbind</span>(tab_marino, tab_pro)</span>
+<span id="cb39-12"><a href="#cb39-12" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(biogeografia)</span>
+<span id="cb39-13"><a href="#cb39-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb39-14"><a href="#cb39-14" aria-hidden="true" tabindex="-1"></a><span class="co"># Tabella riassuntiva per zona</span></span>
+<span id="cb39-15"><a href="#cb39-15" aria-hidden="true" tabindex="-1"></a>biogeografia <span class="sc">|&gt;</span></span>
+<span id="cb39-16"><a href="#cb39-16" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">group_by</span>(Taxon, Zone) <span class="sc">|&gt;</span></span>
+<span id="cb39-17"><a href="#cb39-17" aria-hidden="true" tabindex="-1"></a>  dplyr<span class="sc">::</span><span class="fu">summarise</span>(</span>
+<span id="cb39-18"><a href="#cb39-18" aria-hidden="true" tabindex="-1"></a>    <span class="at">Media_percentuale =</span> <span class="fu">mean</span>(Abbondanza),</span>
+<span id="cb39-19"><a href="#cb39-19" aria-hidden="true" tabindex="-1"></a>    <span class="at">Campioni_con_reads =</span> <span class="fu">sum</span>(Abbondanza <span class="sc">&gt;</span> <span class="dv">0</span>),</span>
+<span id="cb39-20"><a href="#cb39-20" aria-hidden="true" tabindex="-1"></a>    <span class="at">.groups =</span> <span class="st">"drop"</span></span>
+<span id="cb39-21"><a href="#cb39-21" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb39-22"><a href="#cb39-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb39-23"><a href="#cb39-23" aria-hidden="true" tabindex="-1"></a><span class="co"># Andamento lungo la longitudine</span></span>
+<span id="cb39-24"><a href="#cb39-24" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(biogeografia, <span class="fu">aes</span>(<span class="at">x =</span> Longitude, <span class="at">y =</span> Abbondanza, <span class="at">color =</span> Zone)) <span class="sc">+</span></span>
+<span id="cb39-25"><a href="#cb39-25" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="dv">3</span>) <span class="sc">+</span></span>
+<span id="cb39-26"><a href="#cb39-26" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>Taxon, <span class="at">scales =</span> <span class="st">"free_y"</span>) <span class="sc">+</span></span>
+<span id="cb39-27"><a href="#cb39-27" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> zone_colors) <span class="sc">+</span></span>
+<span id="cb39-28"><a href="#cb39-28" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Longitudine"</span>, <span class="at">y =</span> <span class="st">"Abbondanza relativa (%)"</span>, <span class="at">color =</span> <span class="st">"Zona"</span>) <span class="sc">+</span></span>
+<span id="cb39-29"><a href="#cb39-29" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span>
+<span id="cb39-30"><a href="#cb39-30" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb39-31"><a href="#cb39-31" aria-hidden="true" tabindex="-1"></a><span class="co"># Posizione dei campioni e abbondanza relativa sulla mappa</span></span>
+<span id="cb39-32"><a href="#cb39-32" aria-hidden="true" tabindex="-1"></a>world <span class="ot">&lt;-</span> <span class="fu">map_data</span>(<span class="st">"world"</span>)</span>
+<span id="cb39-33"><a href="#cb39-33" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>() <span class="sc">+</span></span>
+<span id="cb39-34"><a href="#cb39-34" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_polygon</span>(</span>
+<span id="cb39-35"><a href="#cb39-35" aria-hidden="true" tabindex="-1"></a>    <span class="at">data =</span> world,</span>
+<span id="cb39-36"><a href="#cb39-36" aria-hidden="true" tabindex="-1"></a>    <span class="fu">aes</span>(<span class="at">x =</span> long, <span class="at">y =</span> lat, <span class="at">group =</span> group),</span>
+<span id="cb39-37"><a href="#cb39-37" aria-hidden="true" tabindex="-1"></a>    <span class="at">fill =</span> <span class="st">"grey90"</span>,</span>
+<span id="cb39-38"><a href="#cb39-38" aria-hidden="true" tabindex="-1"></a>    <span class="at">color =</span> <span class="st">"grey60"</span></span>
+<span id="cb39-39"><a href="#cb39-39" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb39-40"><a href="#cb39-40" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(</span>
+<span id="cb39-41"><a href="#cb39-41" aria-hidden="true" tabindex="-1"></a>    <span class="at">data =</span> biogeografia,</span>
+<span id="cb39-42"><a href="#cb39-42" aria-hidden="true" tabindex="-1"></a>    <span class="fu">aes</span>(<span class="at">x =</span> Longitude, <span class="at">y =</span> Latitude, <span class="at">size =</span> Abbondanza, <span class="at">color =</span> Zone),</span>
+<span id="cb39-43"><a href="#cb39-43" aria-hidden="true" tabindex="-1"></a>    <span class="at">alpha =</span> <span class="fl">0.8</span></span>
+<span id="cb39-44"><a href="#cb39-44" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">+</span></span>
+<span id="cb39-45"><a href="#cb39-45" aria-hidden="true" tabindex="-1"></a>  <span class="fu">facet_wrap</span>(<span class="sc">~</span>Taxon) <span class="sc">+</span></span>
+<span id="cb39-46"><a href="#cb39-46" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_size_area</span>(<span class="at">max_size =</span> <span class="dv">9</span>, <span class="at">name =</span> <span class="st">"Abbondanza relativa (%)"</span>) <span class="sc">+</span></span>
+<span id="cb39-47"><a href="#cb39-47" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_color_manual</span>(<span class="at">values =</span> zone_colors) <span class="sc">+</span></span>
+<span id="cb39-48"><a href="#cb39-48" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_quickmap</span>(<span class="at">xlim =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="dv">85</span>, <span class="sc">-</span><span class="dv">5</span>), <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">20</span>, <span class="dv">45</span>)) <span class="sc">+</span></span>
+<span id="cb39-49"><a href="#cb39-49" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Longitudine"</span>, <span class="at">y =</span> <span class="st">"Latitudine"</span>, <span class="at">color =</span> <span class="st">"Zona"</span>) <span class="sc">+</span></span>
+<span id="cb39-50"><a href="#cb39-50" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_bw</span>()</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Con i dati filtrati della lezione, <code>Prochlorococcus MIT9313</code> ha una media di circa <strong>25,5%</strong> in ANE e <strong>13,1%</strong> in ANW; <em>Marinobacter</em> ha una media di circa <strong>2,40%</strong> in ANW e <strong>0,02%</strong> in ANE. Le medie descrivono questi campioni: non sono un test statistico né una misura assoluta della biomassa.</p>
 </details>
 </div>

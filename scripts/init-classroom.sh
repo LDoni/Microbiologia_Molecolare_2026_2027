@@ -28,7 +28,7 @@ fail() {
 source tools/classroom-replay/activate.sh || exit 2
 
 if command -v man >/dev/null; then
-  for tool in fastqc multiqc ampwrap spades.py quast.py mlst snp-finder phylo-finder phage-annotate defense-scan; do
+  for tool in fastqc multiqc ampwrap spades.py quast.py gtdbtk mlst snp-finder phylo-finder phage-annotate defense-scan; do
     man -w "$tool" >/dev/null 2>&1 || fail "Manuale man assente per $tool."
   done
 else
@@ -50,7 +50,7 @@ else
 
   if [[ "$(type -P Rscript)" == "$CONDA_PREFIX"/bin/* ]]; then
     Rscript --vanilla - <<'RSCRIPT' || fail 'Install the required R packages from env/practical-classes.yml.'
-packages <- c("phyloseq", "vegan", "ggplot2", "dplyr", "readr", "maps", "ggrepel",
+packages <- c("phyloseq", "vegan", "ggplot2", "pheatmap", "dplyr", "readr", "maps", "ggrepel",
               "ggside", "metagenomeSeq", "plyr", "reshape2")
 available <- vapply(packages, requireNamespace, logical(1), quietly = TRUE)
 if (!all(available)) {
@@ -72,7 +72,7 @@ else
 fi
 
 replay_bin="$project_root/tools/classroom-replay/student-bin"
-for tool in ampwrap spades.py quast.py mlst snp-finder phylo-finder phage-annotate defense-scan; do
+for tool in ampwrap spades.py quast.py gtdbtk mlst snp-finder phylo-finder phage-annotate defense-scan; do
   if [[ "$(type -P "$tool")" != "$replay_bin/$tool" ]]; then
     fail "Expected the classroom replay for $tool under $replay_bin."
     continue
@@ -103,7 +103,7 @@ fi
 for path in Microbiologia_Molecolare.Rproj scripts/start-rstudio.sh \
   materials/lab01/scheda_lavoro.md materials/lab02/lezione02.R \
   materials/lab02/funzioni_sea4blue.R materials/lab02/verifica_lab02.R \
-  materials/lab03/registro_campioni.csv materials/lab03/analisi_guidata.R \
+  materials/lab03/registro_campioni.csv materials/lab03/analisi_guidata.R materials/lab03/vf_didattica.csv \
   materials/lab03/caso_ristorante/genome_manifest.json \
   materials/lab03/caso_ristorante/genomes/P01.fasta.gz \
   materials/lab03/caso_ristorante/genomes/P02.fasta.gz \
@@ -116,6 +116,8 @@ for path in Microbiologia_Molecolare.Rproj scripts/start-rstudio.sh \
   materials/lab03/caso_ristorante/genomes/C02.fasta.gz \
   materials/lab03/caso_ristorante/genomes/C03.fasta.gz \
   tools/classroom-replay/src/classroom_replay/case_panel.py \
+  downloads/lab03/case_quast_classroom.csv downloads/lab03/case_taxonomy.tsv \
+  tools/classroom-replay/student-bin/gtdbtk materials/lab03/matrice_snp.R \
   tools/classroom-replay/student-bin/mlst tools/classroom-replay/student-bin/snp-finder \
   tools/classroom-replay/student-bin/phylo-finder \
   materials/lab03/workflow/W01_R1.fastq materials/lab03/workflow/W01_R2.fastq \
@@ -142,7 +144,7 @@ for directory in results/lab01/fastqc results/lab01/multiqc results/lab02 \
 done
 
 for directory in results/lab01/ampwrap results/lab03/assembly results/lab03/workflow_quast \
-  results/lab03/quast results/lab03/mlst results/lab03/snp results/lab03/tree \
+  results/lab03/quast results/lab03/taxonomy results/lab03/mlst results/lab03/snp results/lab03/tree \
   results/lab04/annotazione_fagi results/lab04/annotazione_batteri; do
   if [[ -e "$directory" ]]; then
     printf '[NOTE] %s already exists. Choose a new output directory to repeat this replay.\n' "$directory"

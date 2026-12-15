@@ -33,7 +33,7 @@ Quattro lezioni pratiche per imparare a usare Linux e R, leggere dati microbiolo
 </section>
 <section class="course-card">
 <span class="card-number">LEZIONE 03</span>
-<h2>Un'indagine con i genomi</h2>
+<h2>Epidemiologia genomica: un'indagine microbiologica</h2>
 <p>Leggi il fascicolo di un ristorante, segui il percorso dalle reads ai contig e confronti isolati clinici, alimentari e ambientali.</p>
 <p><strong>Alla fine:</strong> sai interpretare metriche di assembly, distanze SNP e raggruppamenti filogenetici.</p>
 <p><a href="lab-03-interactive-investigation.qmd">Apri la lezione 3</a></p>

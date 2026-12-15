@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>LAB03 · Un’indagine con i genomi – Microbiologia Molecolare 2026/2027</title>
+<title>LAB03 · Epidemiologia genomica: un’indagine microbiologica – Microbiologia Molecolare 2026/2027</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -145,7 +145,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>
         <li>
     <a class="dropdown-item" href="./lab-03-interactive-investigation.html">
- <span class="dropdown-text">LAB 03 · Un’indagine con i genomi</span></a>
+ <span class="dropdown-text">LAB 03 · Epidemiologia genomica: un’indagine microbiologica</span></a>
   </li>
         <li>
     <a class="dropdown-item" href="./lab-04-virtual-experiment.html">
@@ -201,7 +201,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 
 
-<h1 id="lab03-unindagine-con-i-genomi">LAB03 · Un’indagine con i genomi</h1>
+<h1 id="lab03-epidemiologia-genomica-unindagine-microbiologica">LAB03 · Epidemiologia genomica: un’indagine microbiologica</h1>
 <p class="lesson-lead">
 Due persone si sono sentite male dopo aver mangiato nello stesso ristorante e si sono rivolte all’ospedale per disturbi gastrointestinali. I Carabinieri dei NAS hanno quindi ispezionato il ristorante e fatto prelevare campioni di alimenti e superfici. Il laboratorio ha isolato ceppi di <em>E. coli</em> sia dai campioni clinici sia da quelli del ristorante. Quali ceppi del ristorante sono più simili a quelli dei pazienti?
 </p>
@@ -235,22 +235,26 @@ Due persone si sono sentite male dopo aver mangiato nello stesso ristorante e si
 <td>Valuta l’assemblaggio contando i contig e misurandone lunghezze, N50 e percentuale di basi G e C.</td>
 </tr>
 <tr class="odd">
+<td><code>gtdbtk</code></td>
+<td>Riporta il genere e la specie assegnati a ciascun isolato nel pannello didattico.</td>
+</tr>
+<tr class="even">
 <td><code>mlst</code></td>
 <td>Confronta gli alleli di un gruppo di geni e assegna un tipo di sequenza (<em>sequence type</em>, ST).</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>snp-finder</code></td>
 <td>Confronta le posizioni del core genomico e produce la matrice delle distanze SNP tra gli isolati.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>phylo-finder</code></td>
 <td>Ricostruisce gli alberi filogenetici a partire dalla matrice core-SNP.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Matrice core-SNP</td>
 <td>Per ogni coppia di isolati indica in quante posizioni confrontabili del genoma comune le basi differiscono.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Albero filogenetico</td>
 <td>Rappresenta le relazioni di parentela stimate dai dati genomici. I punti in cui i rami si uniscono indicano antenati comuni stimati.</td>
 </tr>
@@ -524,7 +528,7 @@ Terminale Linux · cartella principale del corso
 <span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a><span class="ex">quast.py</span> <span class="at">-o</span> results/lab03/quast materials/lab03/caso_ristorante/genomes/<span class="pp">*</span>.fasta.gz</span>
 <span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> results/lab03/quast/case_quast_summary.csv</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Nel CSV, ogni riga corrisponde a un isolato e ogni colonna a una metrica. Il file si può aprire anche con un foglio elettronico. Per rivedere il comando, consulta <code>man quast.py</code>.</p>
-<p>Tutti e dieci gli assemblaggi del fascicolo sono formati da un solo contig. QUAST permette qui di confrontarne le dimensioni, ma queste metriche da sole non stabiliscono quale isolato sia più simile a quelli dei pazienti.</p>
+<p>Il report didattico simula diversi gradi di frammentazione. La colonna <code>simulated_lengths_bp</code> contiene le lunghezze dei contig in ordine decrescente, separate da punto e virgola. La somma resta uguale alla lunghezza originale. I file FASTA restano invariati.</p>
 <h3 id="confrontare-gli-n50-in-rstudio" class="anchored">Confrontare gli N50 in RStudio</h3>
 <p>Apri <code>Microbiologia_Molecolare.Rproj</code> dalla cartella del corso. Apri <code>materials/lab03/analisi_guidata.R</code> e salva una copia in <code>results/lab03/analisi_guidata.R</code>. Esegui le sezioni 1 e 2 con <strong>Ctrl+Invio</strong>.</p>
 <p><code>merge()</code> abbina le misure QUAST al registro tramite il codice dell’isolato. <code>table()</code> conta quanti assemblaggi hanno lo stesso numero di contig. Dividiamo l’N50 per un milione per passare dalle basi alle megabasi (Mb). Con <code>reorder()</code> ordiniamo gli isolati per N50.</p>
@@ -546,10 +550,10 @@ Terminale Linux · cartella principale del corso
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="figures/lab03/teaching/grafico_quast.png" class="img-fluid figure-img" width="720"></p>
-<figcaption>N50 dei dieci assemblaggi per provenienza. I punti allineati sulla stessa verticale indicano valori uguali.</figcaption>
+<figcaption>N50 dei dieci isolati nello scenario di frammentazione simulata. Il colore indica la provenienza.</figcaption>
 </figure>
 </div>
-<p>Quali isolati del ristorante hanno lo stesso N50 dei due pazienti? Annota i loro codici. Quando avrai la matrice delle distanze, verifica se anche le distanze dai pazienti coincidono.</p>
+<p>Confronta P01, P02, F01 ed E01. Hanno la stessa lunghezza totale. Quale assemblaggio è più frammentato? Quale isolato del ristorante ha lo stesso N50 di P01?</p>
 <p>Cerca P01 ed E03 nella tabella:</p>
 <table class="caption-top table">
 <thead>
@@ -570,31 +574,127 @@ Terminale Linux · cartella principale del corso
 <tr class="even">
 <td>E03</td>
 <td style="text-align: right;">5.523.849 bp</td>
-<td style="text-align: right;">1</td>
-<td style="text-align: right;">5.523.849 bp</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1.500.000 bp</td>
 </tr>
 </tbody>
 </table>
-<p>Calcola la differenza di lunghezza. Poi rispondi: un assemblaggio formato da un solo contig è necessariamente privo di errori? Due assemblaggi della stessa lunghezza hanno per forza la stessa sequenza?</p>
+<p>Calcola la differenza di lunghezza totale. Verifica l’N50 di E03 usando le quattro lunghezze del report. Poi rispondi: un assemblaggio formato da un solo contig è necessariamente privo di errori? Due assemblaggi della stessa lunghezza hanno per forza la stessa sequenza?</p>
 <details class="lesson-solution">
 <summary>Verifica la risposta</summary>
-<p>F01 ed E01 hanno lo stesso N50 di P01 e P02. La differenza fra P01 ed E03 è <strong>4.287 bp</strong>. Con un solo contig N50 coincide con la sua lunghezza. Queste metriche descrivono la continuità dell’assemblaggio, ma non dimostrano l’assenza di errori o l’identità delle sequenze. Due testi possono avere lo stesso numero di lettere e parole diverse; anche due sequenze della stessa lunghezza possono differire in molte posizioni.</p>
+<p>E01 ha cinque contig. F01 e P01 ne hanno uno ciascuno e condividono lo stesso N50. Per E03 il primo contig (2.000.000 bp) copre meno della metà del totale. Sommando il secondo si arriva a 3.500.000 bp e si supera la metà. L’N50 è quindi 1.500.000 bp. La differenza fra P01 ed E03 è <strong>4.287 bp</strong>. Con un solo contig N50 coincide con la sua lunghezza. Queste metriche descrivono la continuità dell’assemblaggio, ma non dimostrano l’assenza di errori o l’identità delle sequenze. Due testi possono avere lo stesso numero di lettere e parole diverse; anche due sequenze della stessa lunghezza possono differire in molte posizioni.</p>
 </details>
 </div>
 </details>
 <details class="mission-card">
-<summary>4. Tipizzare gli isolati con MLST</summary>
+<summary>4. Specie, profilo MLST e geni associati alla virulenza</summary>
 <div class="mission-body">
-<h3 id="che-cosa-classifica-mlst" class="anchored">Che cosa classifica MLST?</h3>
+<h3 id="a-quale-specie-appartengono-gli-isolati" class="anchored">A quale specie appartengono gli isolati?</h3>
+<p>Prima di confrontare i profili MLST, verifica la classificazione dei dieci isolati. Il comando d’aula <code>gtdbtk</code> riproduce il passaggio di classificazione di GTDB-Tk con le etichette del caso. La colonna <code>source</code> ne indica la provenienza. Non occorre scaricare un database.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="ex">gtdbtk</span> classify_wf <span class="at">--genome_dir</span> materials/lab03/caso_ristorante/genomes <span class="at">--out_dir</span> results/lab03/taxonomy</span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> results/lab03/taxonomy/case_taxonomy.tsv</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>--genome_dir</code> indica la cartella degli assemblaggi e <code>--out_dir</code> la destinazione del report. Il file TSV usa tabulazioni tra le colonne. In R puoi aprirlo con <code>read.delim()</code> e contare gli isolati per specie con <code>table()</code>.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>tassonomia <span class="ot">&lt;-</span> <span class="fu">read.delim</span>(<span class="st">"results/lab03/taxonomy/case_taxonomy.tsv"</span>)</span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(tassonomia<span class="sc">$</span>species)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Tutti e dieci gli isolati del caso hanno l’etichetta <em>Escherichia coli</em>. Possiamo distinguere i campioni dei pazienti da quelli del ristorante usando soltanto questa colonna?</p>
+<h3 id="come-si-assegna-il-tipo-di-sequenza-con-mlst" class="anchored">Come si assegna il tipo di sequenza con MLST?</h3>
 <p>MLST confronta gli alleli di un gruppo definito di geni. La combinazione degli alleli determina il <strong>tipo di sequenza</strong> (<em>sequence type</em>, ST). È utile per classificare gli isolati, ma descrive solo una parte del genoma.</p>
 <p>Esegui MLST separatamente da QUAST e leggi la tabella prodotta:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="ex">mlst</span> <span class="at">-i</span> materials/lab03/caso_ristorante/genomes <span class="at">-o</span> results/lab03/mlst</span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> results/lab03/mlst/case_mlst_summary.csv</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="ex">mlst</span> <span class="at">-i</span> materials/lab03/caso_ristorante/genomes <span class="at">-o</span> results/lab03/mlst</span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> results/lab03/mlst/case_mlst_summary.csv</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Torna allo script R e cerca eventuali tipi di sequenza non assegnati.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>mlst <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"results/lab03/mlst/case_mlst_summary.csv"</span>)</span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>mlst</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Nella colonna <code>sequence_type</code> nove isolati hanno ST11. Per C02 compare <code>-</code> e l’allele <code>recA(~2)</code>: in questo caso la tabella non assegna un tipo di sequenza esatto.</p>
 <p><strong>Confrontatevi:</strong> se tutti i candidati avessero lo stesso ST, basterebbe per individuare quello più simile ai pazienti? Quale confronto aggiuntivo sarebbe utile?</p>
 <details class="lesson-solution">
 <summary>Verifica la risposta</summary>
 <p>Lo stesso ST non implica che l’intero genoma sia identico. Il confronto delle differenze in un insieme molto più ampio di posizioni può distinguere isolati che MLST colloca nello stesso tipo. C02 va descritto come senza assegnazione esatta in questa tabella, non forzato a ST11.</p>
+</details>
+<h3 id="geni-associati-alla-virulenza" class="anchored">Geni associati alla virulenza</h3>
+<p>Il profilo MLST descrive un insieme di alleli. Ora cambiamo domanda. Quanti isolati riportano ciascun gene nella tabella? E due geni con la stessa frequenza compaiono sempre negli stessi isolati?</p>
+<p>VFDB è una banca dati dedicata ai fattori di virulenza. Per questa attività usiamo una <strong>tabella didattica</strong> fornita con il caso. I valori sono assegnati per l’esercizio e non derivano da una ricerca in VFDB sui dieci genomi. <strong>1</strong> indica un gene segnalato nella tabella, <strong>0</strong> un gene non rilevato. La tabella non misura l’espressione dei geni né la produzione di tossine.</p>
+<h4 id="calcolare-le-frequenze" class="anchored">Calcolare le frequenze</h4>
+<p>Apri la sezione 3B dello script. Nelle prime due colonne trovi il nome e la descrizione del gene. Le successive dieci colonne corrispondono agli isolati. Come nella lezione 2, puoi selezionare un gruppo di colonne indicando la prima e l’ultima posizione.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>dati_vf <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"materials/lab03/vf_didattica.csv"</span>)</span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>isolati_vf <span class="ot">&lt;-</span> dati_vf[, <span class="dv">3</span><span class="sc">:</span><span class="fu">ncol</span>(dati_vf)]</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>frequenze <span class="ot">&lt;-</span> <span class="fu">rowSums</span>(isolati_vf)</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>vf <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">gene =</span> dati_vf<span class="sc">$</span>gene,</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">description =</span> dati_vf<span class="sc">$</span>description,</span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">frequency_n =</span> frequenze,</span>
+<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">frequency_pct =</span> <span class="dv">100</span> <span class="sc">*</span> frequenze <span class="sc">/</span> <span class="fu">ncol</span>(isolati_vf),</span>
+<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>  isolati_vf</span>
+<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a><span class="fu">dir.create</span>(<span class="st">"results/lab03/virulence"</span>, <span class="at">recursive =</span> <span class="cn">TRUE</span>, <span class="at">showWarnings =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a><span class="fu">write.csv</span>(vf, <span class="st">"results/lab03/virulence/vf_results.csv"</span>, <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p><code>rowSums()</code> somma gli 1 di ogni riga. Dividendo per il numero di isolati e moltiplicando per 100 ottieni la percentuale. Per esempio, 6 segnalazioni su 10 corrispondono al 60%. Qui il denominatore è il numero di isolati. In SEA4BLUE era il totale delle reads di un campione.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>vf <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"results/lab03/virulence/vf_results.csv"</span>)</span>
+<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(vf)</span>
+<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(vf)</span>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a><span class="fu">colnames</span>(vf)</span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>vf[, <span class="fu">c</span>(<span class="st">"gene"</span>, <span class="st">"description"</span>, <span class="st">"frequency_pct"</span>)]</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Verifica che <code>dim(vf)</code> restituisca <strong>10 righe e 14 colonne</strong>. Puoi aprire la tabella completa anche nel pannello Environment facendo clic su <code>vf</code>.</p>
+<h4 id="dalla-tabella-alla-mappa-di-calore" class="anchored">Dalla tabella alla mappa di calore</h4>
+<p>Nel nuovo file le prime quattro colonne descrivono il gene e le sue frequenze. Seleziona dalla quinta in poi per conservare soltanto gli 0 e gli 1. Con <code>rownames()</code> assegni un nome alle righe. Con <code>t()</code> scambi righe e colonne per ottenere un isolato per riga e un gene per colonna.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>vf_matrix <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(vf[, <span class="dv">5</span><span class="sc">:</span><span class="fu">ncol</span>(vf)])</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a><span class="fu">rownames</span>(vf_matrix) <span class="ot">&lt;-</span> vf<span class="sc">$</span>gene</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>vf_matrix</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>vf_matrix <span class="ot">&lt;-</span> <span class="fu">t</span>(vf_matrix)</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>vf_matrix</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>La matrice è quadrata. Controlla le etichette prima e dopo <code>t()</code> per capire che cosa è cambiato. <code>pheatmap()</code> colora le celle in base al valore. Disattiviamo il raggruppamento automatico per conservare l’ordine della tabella.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(pheatmap)</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="fu">pheatmap</span>(</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>  vf_matrix,</span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">color =</span> <span class="fu">c</span>(<span class="st">"grey95"</span>, <span class="st">"steelblue"</span>),</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">breaks =</span> <span class="fu">c</span>(<span class="sc">-</span><span class="fl">0.5</span>, <span class="fl">0.5</span>, <span class="fl">1.5</span>),</span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">cluster_rows =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">cluster_cols =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">legend_breaks =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">1</span>),</span>
+<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">legend_labels =</span> <span class="fu">c</span>(<span class="st">"Non rilevato"</span>, <span class="st">"Rilevato"</span>),</span>
+<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">border_color =</span> <span class="st">"white"</span>,</span>
+<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">angle_col =</span> <span class="st">"45"</span>,</span>
+<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">fontsize =</span> <span class="dv">11</span>,</span>
+<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a>  <span class="at">main =</span> <span class="st">"Geni associati alla virulenza"</span></span>
+<span id="cb15-15"><a href="#cb15-15" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/lab03/teaching/vf_heatmap.png" class="img-fluid figure-img" width="760"></p>
+<figcaption>Ogni riga rappresenta un isolato. Segui una colonna dall’alto in basso per contare le segnalazioni dello stesso gene.</figcaption>
+</figure>
+</div>
+<h4 id="confrontare-le-frequenze-con-ggplot2" class="anchored">Confrontare le frequenze con ggplot2</h4>
+<p>Riprendi <code>geom_col()</code> dalla lezione 2. <code>reorder()</code> ordina i geni in base alla frequenza e <code>coord_flip()</code> dispone le barre in orizzontale.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>grafico_vf <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(vf, <span class="fu">aes</span>(<span class="at">x =</span> <span class="fu">reorder</span>(gene, frequency_pct),</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>                             <span class="at">y =</span> frequency_pct)) <span class="sc">+</span></span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_col</span>(<span class="at">fill =</span> <span class="st">"steelblue"</span>, <span class="at">width =</span> <span class="fl">0.72</span>) <span class="sc">+</span></span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_text</span>(<span class="fu">aes</span>(<span class="at">label =</span> <span class="fu">paste0</span>(frequency_pct, <span class="st">"%"</span>)), <span class="at">hjust =</span> <span class="sc">-</span><span class="fl">0.15</span>) <span class="sc">+</span></span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_continuous</span>(<span class="at">breaks =</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">100</span>, <span class="dv">20</span>), <span class="at">limits =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">112</span>),</span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>                     <span class="at">expand =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">0</span>)) <span class="sc">+</span></span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">coord_flip</span>() <span class="sc">+</span></span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Gene"</span>, <span class="at">y =</span> <span class="st">"Frequenza (%)"</span>,</span>
+<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>       <span class="at">title =</span> <span class="st">"Frequenza dei geni associati alla virulenza"</span>) <span class="sc">+</span></span>
+<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">13</span>) <span class="sc">+</span></span>
+<span id="cb16-13"><a href="#cb16-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">panel.grid.major.y =</span> <span class="fu">element_blank</span>(),</span>
+<span id="cb16-14"><a href="#cb16-14" aria-hidden="true" tabindex="-1"></a>        <span class="at">panel.grid.minor =</span> <span class="fu">element_blank</span>())</span>
+<span id="cb16-15"><a href="#cb16-15" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(grafico_vf)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="figures/lab03/teaching/vf_frequency.png" class="img-fluid figure-img" width="760"></p>
+<figcaption>Percentuale dei dieci isolati in cui ciascun gene è segnalato. Barre della stessa lunghezza possono corrispondere a colonne diverse nella mappa.</figcaption>
+</figure>
+</div>
+<p><strong>Prova tu.</strong> Trova le due barre al 60%. Nella mappa di calore, quali righe distinguono le due colonne? Perché il grafico delle frequenze da solo non permette di rispondere?</p>
+<details class="lesson-solution">
+<summary>
+Confronta le due colonne
+</summary>
+<p><code>stx1</code> e <code>iha</code> hanno entrambi sei segnalazioni. Le colonne differiscono nelle righe E01 e C03. Il grafico a barre conserva il totale, mentre la mappa mostra anche a quali isolati appartengono le singole segnalazioni.</p>
 </details>
 <h3 id="pausa" class="anchored">Pausa</h3>
 <p>Lascia aperti i rapporti e le cartelle. Al rientro, scambiatevi il turno alla tastiera e tornate a RStudio.</p>
@@ -604,37 +704,94 @@ Terminale Linux · cartella principale del corso
 <summary>5. Misurare le differenze tra gli isolati</summary>
 <div class="mission-body">
 <h3 id="che-cosa-misura-la-distanza-in-core-snp" class="anchored">Che cosa misura la distanza in core-SNP?</h3>
-<p>Un <strong>SNP</strong> è una differenza in una singola posizione di una sequenza allineata. Per confrontare isolati dobbiamo stabilire quali posizioni siano omologhe e abbastanza affidabili da poter essere confrontate.</p>
+<p>In un allineamento ogni colonna confronta la stessa posizione in più sequenze. Uno <strong>SNP</strong> è una variazione di una singola base. Leggi dall’alto verso il basso le colonne evidenziate di questo breve esempio, indipendente dal caso del ristorante.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Posizione</th>
+<th style="text-align: center;">1</th>
+<th style="text-align: center;">2</th>
+<th style="text-align: center;"><strong>3</strong></th>
+<th style="text-align: center;">4</th>
+<th style="text-align: center;">5</th>
+<th style="text-align: center;"><strong>6</strong></th>
+<th style="text-align: center;">7</th>
+<th style="text-align: center;">8</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">A</td>
+<td style="text-align: center;">A</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;"><mark>G</mark></td>
+<td style="text-align: center;">T</td>
+<td style="text-align: center;">A</td>
+<td style="text-align: center;"><mark>C</mark></td>
+<td style="text-align: center;">G</td>
+<td style="text-align: center;">A</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">B</td>
+<td style="text-align: center;">A</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;"><mark>T</mark></td>
+<td style="text-align: center;">T</td>
+<td style="text-align: center;">A</td>
+<td style="text-align: center;"><mark>C</mark></td>
+<td style="text-align: center;">G</td>
+<td style="text-align: center;">A</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">C</td>
+<td style="text-align: center;">A</td>
+<td style="text-align: center;">C</td>
+<td style="text-align: center;"><mark>T</mark></td>
+<td style="text-align: center;">T</td>
+<td style="text-align: center;">A</td>
+<td style="text-align: center;"><mark>G</mark></td>
+<td style="text-align: center;">G</td>
+<td style="text-align: center;">A</td>
+</tr>
+</tbody>
+</table>
+<p>A e B differiscono solo alla posizione 3. La loro distanza è 1. Conta ora le differenze tra A e C e poi tra B e C. Come cambierebbe il risultato se la posizione 6 fosse esclusa?</p>
+<details class="lesson-solution">
+<summary>
+Controlla i conteggi
+</summary>
+<p>A e C differiscono in due posizioni (3 e 6). B e C differiscono solo alla posizione 6. Se escludi la posizione 6, le distanze diventano 1 e 0. Uno zero riguarda soltanto le posizioni che hai confrontato.</p>
+</details>
 <p>Il comando <code>snp-finder</code> confronta il pannello e produce la matrice di distanze <strong>core-SNP</strong>. Il “core confrontato” è l’insieme di posizioni utilizzabili nei genomi inclusi, dopo i filtri dell’analisi. La distanza conta le differenze in quell’insieme. Se cambia l’insieme dei campioni, il riferimento o il filtraggio, può cambiare anche la distanza riportata.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="ex">snp-finder</span> <span class="dt">\</span></span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">-i</span> materials/lab03/caso_ristorante/genomes <span class="dt">\</span></span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">-o</span> results/lab03/snp</span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span> <span class="at">-n</span> 4 results/lab03/snp/case_snp_distances.csv</span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a><span class="ex">phylo-finder</span> <span class="dt">\</span></span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">-i</span> results/lab03/snp/case_snp_distances.csv <span class="dt">\</span></span>
-<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">-o</span> results/lab03/tree</span>
-<span id="cb9-8"><a href="#cb9-8" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> results/lab03/tree</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="ex">snp-finder</span> <span class="dt">\</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">-i</span> materials/lab03/caso_ristorante/genomes <span class="dt">\</span></span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">-o</span> results/lab03/snp</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span> <span class="at">-n</span> 4 results/lab03/snp/case_snp_distances.csv</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a><span class="ex">phylo-finder</span> <span class="dt">\</span></span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">-i</span> results/lab03/snp/case_snp_distances.csv <span class="dt">\</span></span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">-o</span> results/lab03/tree</span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> results/lab03/tree</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Il primo comando crea la matrice che analizzerai in R. Il secondo salva i due alberi in formato Newick, che confronterai nella missione 6. Consulta <code>man snp-finder</code> e <code>man phylo-finder</code> per rivedere la sintassi dei comandi. <strong>0 core-SNP significa zero differenze nelle posizioni confrontate</strong>; non certifica che due genomi completi siano identici in ogni base o nel repertorio di geni.</p>
 <h3 id="aprire-la-matrice-in-rstudio" class="anchored">Aprire la matrice in RStudio</h3>
-<p>Riprendi la copia dello script salvata durante il confronto degli N50. Leggi la tabella MLST nella sezione 3 e passa alla sezione 4 per aprire la matrice.</p>
+<p>Riprendi la copia dello script salvata durante il confronto degli N50. Passa alla sezione 4 per aprire la matrice.</p>
 <p class="work-location">
 Script R in RStudio · progetto principale del corso
 </p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="fu">getwd</span>()</span>
-<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>dist <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"results/lab03/snp/case_snp_distances.csv"</span>,</span>
-<span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>                 <span class="at">row.names =</span> <span class="dv">1</span>, <span class="at">check.names =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb10-4"><a href="#cb10-4" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(dist)</span>
-<span id="cb10-5"><a href="#cb10-5" aria-hidden="true" tabindex="-1"></a><span class="fu">rownames</span>(dist)</span>
-<span id="cb10-6"><a href="#cb10-6" aria-hidden="true" tabindex="-1"></a><span class="fu">colnames</span>(dist)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">getwd</span>()</span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a>distanze_snp <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"results/lab03/snp/case_snp_distances.csv"</span>,</span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a>                 <span class="at">row.names =</span> <span class="dv">1</span>, <span class="at">check.names =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(distanze_snp)</span>
+<span id="cb18-5"><a href="#cb18-5" aria-hidden="true" tabindex="-1"></a><span class="fu">rownames</span>(distanze_snp)</span>
+<span id="cb18-6"><a href="#cb18-6" aria-hidden="true" tabindex="-1"></a><span class="fu">colnames</span>(distanze_snp)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p><code>row.names = 1</code> usa la prima colonna del file come nome delle righe; così puoi cercare un isolato per il suo ID. <code>check.names = FALSE</code> mantiene i nomi delle colonne.</p>
-<p>Il risultato di <code>dim(dist)</code> è <code>10 10</code>: dieci righe e dieci colonne. Ogni cella confronta l’isolato della riga con quello della colonna.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>dist[<span class="st">"P01"</span>, <span class="st">"F01"</span>]</span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>dist[<span class="st">"F01"</span>, <span class="st">"P01"</span>]</span>
-<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a>dist[<span class="st">"P01"</span>, <span class="st">"P01"</span>]</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Il risultato di <code>dim(distanze_snp)</code> è <code>10 10</code>: dieci righe e dieci colonne. Ogni cella confronta l’isolato della riga con quello della colonna.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>distanze_snp[<span class="st">"P01"</span>, <span class="st">"F01"</span>]</span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>distanze_snp[<span class="st">"F01"</span>, <span class="st">"P01"</span>]</span>
+<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>distanze_snp[<span class="st">"P01"</span>, <span class="st">"P01"</span>]</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Prima di eseguire le ultime due righe, prevedi i risultati. La matrice è simmetrica; sulla diagonale un isolato è confrontato con sé stesso.</p>
 <h3 id="leggere-i-confronti" class="anchored">Leggere i confronti</h3>
 <p>Prima di guardare la figura, stampa tutta la riga di P01:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>dist[<span class="st">"P01"</span>, ]</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>distanze_snp[<span class="st">"P01"</span>, ]</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Lo spazio vuoto dopo la virgola mantiene tutte le colonne. Escludi P01 stesso e indica i due isolati con la distanza più piccola. Scrivi gli ID prima di passare al dettaglio: adesso sei tu a scegliere che cosa confrontare.</p>
 <figure class="figure">
 <img src="figures/lab03/teaching/distanze_snp_it.svg" alt="Matrice delle distanze SNP dei dieci isolati e dettaglio di P01, P02, F01 ed E01. P01 dista 2 da P02 e F01; P02 e F01 distano 0." class="figure-img">
@@ -642,97 +799,101 @@ Script R in RStudio · progetto principale del corso
 La figura deriva dalla matrice CSV del fascicolo. I due pannelli hanno scale cromatiche diverse, per rendere leggibili anche le differenze piccole. Leggi i numeri e la rispettiva legenda.
 </figcaption>
 </figure>
-<p>Il CSV contiene i valori della matrice. Il codice seguente disegna la matrice completa e un dettaglio con una scala di colore separata. Il numero scritto in ogni casella permette di leggere la distanza esatta; la barra laterale mostra la scala dei colori. Il file SVG viene salvato in <code>results/lab03/plots/</code>.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">dir.create</span>(<span class="st">"results/lab03/plots"</span>, <span class="at">recursive =</span> <span class="cn">TRUE</span>, <span class="at">showWarnings =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>plot_matrice <span class="ot">&lt;-</span> <span class="cf">function</span>(matrice, titolo, massimo) {</span>
-<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>  colori <span class="ot">&lt;-</span> <span class="fu">colorRampPalette</span>(<span class="fu">c</span>(<span class="st">"#fff7bc"</span>, <span class="st">"#fec44f"</span>, <span class="st">"#d95f0e"</span>, <span class="st">"#8c2d04"</span>))(<span class="dv">100</span>)</span>
-<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>  nr <span class="ot">&lt;-</span> <span class="fu">nrow</span>(matrice)</span>
-<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>  nc <span class="ot">&lt;-</span> <span class="fu">ncol</span>(matrice)</span>
-<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">image</span>(<span class="fu">seq_len</span>(nc), <span class="fu">seq_len</span>(nr), <span class="fu">t</span>(matrice[nr<span class="sc">:</span><span class="dv">1</span>, , <span class="at">drop =</span> <span class="cn">FALSE</span>]),</span>
-<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>        <span class="at">col =</span> colori, <span class="at">zlim =</span> <span class="fu">c</span>(<span class="dv">0</span>, massimo), <span class="at">axes =</span> <span class="cn">FALSE</span>,</span>
-<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>        <span class="at">xlim =</span> <span class="fu">c</span>(<span class="fl">0.5</span>, nc <span class="sc">+</span> <span class="fl">1.7</span>), <span class="at">ylim =</span> <span class="fu">c</span>(<span class="fl">0.5</span>, nr <span class="sc">+</span> <span class="fl">0.5</span>), <span class="at">asp =</span> <span class="dv">1</span>,</span>
-<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>        <span class="at">xlab =</span> <span class="st">""</span>, <span class="at">ylab =</span> <span class="st">""</span>, <span class="at">main =</span> titolo)</span>
-<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">axis</span>(<span class="dv">1</span>, <span class="at">at =</span> <span class="fu">seq_len</span>(nc), <span class="at">labels =</span> <span class="fu">colnames</span>(matrice), <span class="at">las =</span> <span class="dv">2</span>, <span class="at">cex.axis =</span> <span class="fl">0.55</span>)</span>
-<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">axis</span>(<span class="dv">2</span>, <span class="at">at =</span> <span class="fu">seq_len</span>(nr), <span class="at">labels =</span> <span class="fu">rev</span>(<span class="fu">rownames</span>(matrice)), <span class="at">las =</span> <span class="dv">1</span>, <span class="at">cex.axis =</span> <span class="fl">0.55</span>)</span>
-<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (i <span class="cf">in</span> <span class="fu">seq_len</span>(nr)) {</span>
-<span id="cb13-16"><a href="#cb13-16" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> (j <span class="cf">in</span> <span class="fu">seq_len</span>(nc)) {</span>
-<span id="cb13-17"><a href="#cb13-17" aria-hidden="true" tabindex="-1"></a>      indice <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">+</span> <span class="fu">round</span>(matrice[i, j] <span class="sc">/</span> massimo <span class="sc">*</span> (<span class="fu">length</span>(colori) <span class="sc">-</span> <span class="dv">1</span>))</span>
-<span id="cb13-18"><a href="#cb13-18" aria-hidden="true" tabindex="-1"></a>      <span class="fu">text</span>(j, nr <span class="sc">-</span> i <span class="sc">+</span> <span class="dv">1</span>, <span class="at">labels =</span> matrice[i, j],</span>
-<span id="cb13-19"><a href="#cb13-19" aria-hidden="true" tabindex="-1"></a>           <span class="at">cex =</span> <span class="cf">if</span> (nr <span class="sc">&gt;</span> <span class="dv">6</span>) <span class="fl">0.48</span> <span class="cf">else</span> <span class="fl">0.72</span>,</span>
-<span id="cb13-20"><a href="#cb13-20" aria-hidden="true" tabindex="-1"></a>           <span class="at">col =</span> <span class="cf">if</span> (indice <span class="sc">&gt;</span> <span class="dv">60</span>) <span class="st">"white"</span> <span class="cf">else</span> <span class="st">"black"</span>)</span>
-<span id="cb13-21"><a href="#cb13-21" aria-hidden="true" tabindex="-1"></a>    }</span>
-<span id="cb13-22"><a href="#cb13-22" aria-hidden="true" tabindex="-1"></a>  }</span>
-<span id="cb13-23"><a href="#cb13-23" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-24"><a href="#cb13-24" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (k <span class="cf">in</span> <span class="fu">seq_along</span>(colori)) {</span>
-<span id="cb13-25"><a href="#cb13-25" aria-hidden="true" tabindex="-1"></a>    y0 <span class="ot">&lt;-</span> <span class="fl">0.5</span> <span class="sc">+</span> (k <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> nr <span class="sc">/</span> <span class="fu">length</span>(colori)</span>
-<span id="cb13-26"><a href="#cb13-26" aria-hidden="true" tabindex="-1"></a>    y1 <span class="ot">&lt;-</span> <span class="fl">0.5</span> <span class="sc">+</span> k <span class="sc">*</span> nr <span class="sc">/</span> <span class="fu">length</span>(colori)</span>
-<span id="cb13-27"><a href="#cb13-27" aria-hidden="true" tabindex="-1"></a>    <span class="fu">rect</span>(nc <span class="sc">+</span> <span class="fl">0.65</span>, y0, nc <span class="sc">+</span> <span class="fl">0.9</span>, y1, <span class="at">col =</span> colori[k], <span class="at">border =</span> <span class="cn">NA</span>)</span>
-<span id="cb13-28"><a href="#cb13-28" aria-hidden="true" tabindex="-1"></a>  }</span>
-<span id="cb13-29"><a href="#cb13-29" aria-hidden="true" tabindex="-1"></a>  tacche <span class="ot">&lt;-</span> <span class="fu">sort</span>(<span class="fu">unique</span>(<span class="fu">c</span>(<span class="dv">0</span>, <span class="fu">pretty</span>(<span class="fu">c</span>(<span class="dv">0</span>, massimo), <span class="at">n =</span> <span class="dv">4</span>), massimo)))</span>
-<span id="cb13-30"><a href="#cb13-30" aria-hidden="true" tabindex="-1"></a>  tacche <span class="ot">&lt;-</span> tacche[tacche <span class="sc">&gt;=</span> <span class="dv">0</span> <span class="sc">&amp;</span> tacche <span class="sc">&lt;=</span> massimo]</span>
-<span id="cb13-31"><a href="#cb13-31" aria-hidden="true" tabindex="-1"></a>  <span class="fu">text</span>(nc <span class="sc">+</span> <span class="fl">1.0</span>, <span class="fl">0.5</span> <span class="sc">+</span> tacche <span class="sc">/</span> massimo <span class="sc">*</span> nr, <span class="at">labels =</span> tacche,</span>
-<span id="cb13-32"><a href="#cb13-32" aria-hidden="true" tabindex="-1"></a>       <span class="at">adj =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.5</span>), <span class="at">cex =</span> <span class="fl">0.55</span>)</span>
-<span id="cb13-33"><a href="#cb13-33" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb13-34"><a href="#cb13-34" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb13-35"><a href="#cb13-35" aria-hidden="true" tabindex="-1"></a>campioni_dettaglio <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"P01"</span>, <span class="st">"P02"</span>, <span class="st">"F01"</span>, <span class="st">"E01"</span>)</span>
-<span id="cb13-36"><a href="#cb13-36" aria-hidden="true" tabindex="-1"></a>matrice_dettaglio <span class="ot">&lt;-</span> dist[campioni_dettaglio, campioni_dettaglio]</span>
-<span id="cb13-37"><a href="#cb13-37" aria-hidden="true" tabindex="-1"></a><span class="fu">svg</span>(<span class="st">"results/lab03/plots/distanze_snp.svg"</span>, <span class="at">width =</span> <span class="dv">11</span>, <span class="at">height =</span> <span class="fl">5.5</span>)</span>
-<span id="cb13-38"><a href="#cb13-38" aria-hidden="true" tabindex="-1"></a>par_precedente <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">no.readonly =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb13-39"><a href="#cb13-39" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>), <span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">8</span>, <span class="dv">7</span>, <span class="dv">3</span>, <span class="dv">1</span>))</span>
-<span id="cb13-40"><a href="#cb13-40" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_matrice</span>(dist, <span class="st">"Tutti gli isolati"</span>, <span class="fu">max</span>(dist))</span>
-<span id="cb13-41"><a href="#cb13-41" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_matrice</span>(matrice_dettaglio, <span class="st">"Dettaglio: pazienti, F01, E01"</span>, <span class="fu">max</span>(matrice_dettaglio))</span>
-<span id="cb13-42"><a href="#cb13-42" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(par_precedente)</span>
-<span id="cb13-43"><a href="#cb13-43" aria-hidden="true" tabindex="-1"></a><span class="fu">dev.off</span>()</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Il codice R della lezione produce anche il grafico seguente. Le barre più alte indicano più differenze nel core confrontato; i valori piccoli possono sembrare quasi uguali, quindi usa la matrice per leggere i numeri esatti.</p>
+<p>Per riprodurre la figura, esegui questa riga. <code>source()</code> legge il codice grafico già pronto e salva <code>results/lab03/plots/distanze_snp.svg</code>. Per l’esercizio ti servono le righe e le colonne della matrice.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"materials/lab03/matrice_snp.R"</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<details class="lesson-hint">
+<summary>
+Codice R della figura a due pannelli
+</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="fu">dir.create</span>(<span class="st">"results/lab03/plots"</span>, <span class="at">recursive =</span> <span class="cn">TRUE</span>, <span class="at">showWarnings =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>plot_matrice <span class="ot">&lt;-</span> <span class="cf">function</span>(matrice, titolo, massimo) {</span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>  colori <span class="ot">&lt;-</span> <span class="fu">colorRampPalette</span>(<span class="fu">c</span>(<span class="st">"#fff7bc"</span>, <span class="st">"#fec44f"</span>, <span class="st">"#d95f0e"</span>, <span class="st">"#8c2d04"</span>))(<span class="dv">100</span>)</span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>  nr <span class="ot">&lt;-</span> <span class="fu">nrow</span>(matrice)</span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a>  nc <span class="ot">&lt;-</span> <span class="fu">ncol</span>(matrice)</span>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">image</span>(<span class="fu">seq_len</span>(nc), <span class="fu">seq_len</span>(nr), <span class="fu">t</span>(matrice[nr<span class="sc">:</span><span class="dv">1</span>, , <span class="at">drop =</span> <span class="cn">FALSE</span>]),</span>
+<span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a>        <span class="at">col =</span> colori, <span class="at">zlim =</span> <span class="fu">c</span>(<span class="dv">0</span>, massimo), <span class="at">axes =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb22-10"><a href="#cb22-10" aria-hidden="true" tabindex="-1"></a>        <span class="at">xlim =</span> <span class="fu">c</span>(<span class="fl">0.5</span>, nc <span class="sc">+</span> <span class="fl">1.7</span>), <span class="at">ylim =</span> <span class="fu">c</span>(<span class="fl">0.5</span>, nr <span class="sc">+</span> <span class="fl">0.5</span>), <span class="at">asp =</span> <span class="dv">1</span>,</span>
+<span id="cb22-11"><a href="#cb22-11" aria-hidden="true" tabindex="-1"></a>        <span class="at">xlab =</span> <span class="st">""</span>, <span class="at">ylab =</span> <span class="st">""</span>, <span class="at">main =</span> titolo)</span>
+<span id="cb22-12"><a href="#cb22-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">axis</span>(<span class="dv">1</span>, <span class="at">at =</span> <span class="fu">seq_len</span>(nc), <span class="at">labels =</span> <span class="fu">colnames</span>(matrice), <span class="at">las =</span> <span class="dv">2</span>, <span class="at">cex.axis =</span> <span class="fl">0.55</span>)</span>
+<span id="cb22-13"><a href="#cb22-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">axis</span>(<span class="dv">2</span>, <span class="at">at =</span> <span class="fu">seq_len</span>(nr), <span class="at">labels =</span> <span class="fu">rev</span>(<span class="fu">rownames</span>(matrice)), <span class="at">las =</span> <span class="dv">1</span>, <span class="at">cex.axis =</span> <span class="fl">0.55</span>)</span>
+<span id="cb22-14"><a href="#cb22-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-15"><a href="#cb22-15" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (i <span class="cf">in</span> <span class="fu">seq_len</span>(nr)) {</span>
+<span id="cb22-16"><a href="#cb22-16" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> (j <span class="cf">in</span> <span class="fu">seq_len</span>(nc)) {</span>
+<span id="cb22-17"><a href="#cb22-17" aria-hidden="true" tabindex="-1"></a>      indice <span class="ot">&lt;-</span> <span class="dv">1</span> <span class="sc">+</span> <span class="fu">round</span>(matrice[i, j] <span class="sc">/</span> massimo <span class="sc">*</span> (<span class="fu">length</span>(colori) <span class="sc">-</span> <span class="dv">1</span>))</span>
+<span id="cb22-18"><a href="#cb22-18" aria-hidden="true" tabindex="-1"></a>      <span class="fu">text</span>(j, nr <span class="sc">-</span> i <span class="sc">+</span> <span class="dv">1</span>, <span class="at">labels =</span> matrice[i, j],</span>
+<span id="cb22-19"><a href="#cb22-19" aria-hidden="true" tabindex="-1"></a>           <span class="at">cex =</span> <span class="cf">if</span> (nr <span class="sc">&gt;</span> <span class="dv">6</span>) <span class="fl">0.48</span> <span class="cf">else</span> <span class="fl">0.72</span>,</span>
+<span id="cb22-20"><a href="#cb22-20" aria-hidden="true" tabindex="-1"></a>           <span class="at">col =</span> <span class="cf">if</span> (indice <span class="sc">&gt;</span> <span class="dv">60</span>) <span class="st">"white"</span> <span class="cf">else</span> <span class="st">"black"</span>)</span>
+<span id="cb22-21"><a href="#cb22-21" aria-hidden="true" tabindex="-1"></a>    }</span>
+<span id="cb22-22"><a href="#cb22-22" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb22-23"><a href="#cb22-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-24"><a href="#cb22-24" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (k <span class="cf">in</span> <span class="fu">seq_along</span>(colori)) {</span>
+<span id="cb22-25"><a href="#cb22-25" aria-hidden="true" tabindex="-1"></a>    y0 <span class="ot">&lt;-</span> <span class="fl">0.5</span> <span class="sc">+</span> (k <span class="sc">-</span> <span class="dv">1</span>) <span class="sc">*</span> nr <span class="sc">/</span> <span class="fu">length</span>(colori)</span>
+<span id="cb22-26"><a href="#cb22-26" aria-hidden="true" tabindex="-1"></a>    y1 <span class="ot">&lt;-</span> <span class="fl">0.5</span> <span class="sc">+</span> k <span class="sc">*</span> nr <span class="sc">/</span> <span class="fu">length</span>(colori)</span>
+<span id="cb22-27"><a href="#cb22-27" aria-hidden="true" tabindex="-1"></a>    <span class="fu">rect</span>(nc <span class="sc">+</span> <span class="fl">0.65</span>, y0, nc <span class="sc">+</span> <span class="fl">0.9</span>, y1, <span class="at">col =</span> colori[k], <span class="at">border =</span> <span class="cn">NA</span>)</span>
+<span id="cb22-28"><a href="#cb22-28" aria-hidden="true" tabindex="-1"></a>  }</span>
+<span id="cb22-29"><a href="#cb22-29" aria-hidden="true" tabindex="-1"></a>  tacche <span class="ot">&lt;-</span> <span class="fu">sort</span>(<span class="fu">unique</span>(<span class="fu">c</span>(<span class="dv">0</span>, <span class="fu">pretty</span>(<span class="fu">c</span>(<span class="dv">0</span>, massimo), <span class="at">n =</span> <span class="dv">4</span>), massimo)))</span>
+<span id="cb22-30"><a href="#cb22-30" aria-hidden="true" tabindex="-1"></a>  tacche <span class="ot">&lt;-</span> tacche[tacche <span class="sc">&gt;=</span> <span class="dv">0</span> <span class="sc">&amp;</span> tacche <span class="sc">&lt;=</span> massimo]</span>
+<span id="cb22-31"><a href="#cb22-31" aria-hidden="true" tabindex="-1"></a>  <span class="fu">text</span>(nc <span class="sc">+</span> <span class="fl">1.0</span>, <span class="fl">0.5</span> <span class="sc">+</span> tacche <span class="sc">/</span> massimo <span class="sc">*</span> nr, <span class="at">labels =</span> tacche,</span>
+<span id="cb22-32"><a href="#cb22-32" aria-hidden="true" tabindex="-1"></a>       <span class="at">adj =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">0.5</span>), <span class="at">cex =</span> <span class="fl">0.55</span>)</span>
+<span id="cb22-33"><a href="#cb22-33" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb22-34"><a href="#cb22-34" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-35"><a href="#cb22-35" aria-hidden="true" tabindex="-1"></a>campioni_dettaglio <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"P01"</span>, <span class="st">"P02"</span>, <span class="st">"F01"</span>, <span class="st">"E01"</span>)</span>
+<span id="cb22-36"><a href="#cb22-36" aria-hidden="true" tabindex="-1"></a>matrice_dettaglio <span class="ot">&lt;-</span> distanze_snp[campioni_dettaglio, campioni_dettaglio]</span>
+<span id="cb22-37"><a href="#cb22-37" aria-hidden="true" tabindex="-1"></a><span class="fu">svg</span>(<span class="st">"results/lab03/plots/distanze_snp.svg"</span>, <span class="at">width =</span> <span class="dv">11</span>, <span class="at">height =</span> <span class="fl">5.5</span>)</span>
+<span id="cb22-38"><a href="#cb22-38" aria-hidden="true" tabindex="-1"></a>par_precedente <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">no.readonly =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb22-39"><a href="#cb22-39" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>), <span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">8</span>, <span class="dv">7</span>, <span class="dv">3</span>, <span class="dv">1</span>))</span>
+<span id="cb22-40"><a href="#cb22-40" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_matrice</span>(distanze_snp, <span class="st">"Tutti gli isolati"</span>, <span class="fu">max</span>(distanze_snp))</span>
+<span id="cb22-41"><a href="#cb22-41" aria-hidden="true" tabindex="-1"></a><span class="fu">plot_matrice</span>(matrice_dettaglio, <span class="st">"Dettaglio: pazienti, F01, E01"</span>, <span class="fu">max</span>(matrice_dettaglio))</span>
+<span id="cb22-42"><a href="#cb22-42" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(par_precedente)</span>
+<span id="cb22-43"><a href="#cb22-43" aria-hidden="true" tabindex="-1"></a><span class="fu">dev.off</span>()</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<h3 id="una-tabella-con-le-distanze-dai-due-pazienti" class="anchored">Una tabella con le distanze dai due pazienti</h3>
+<p>Riprendi i vettori e i data frame della lezione 2. Crea un vettore con i cinque codici del ristorante. Usalo per selezionare le stesse colonne prima nella riga di P01, poi in quella di P02. <code>as.numeric()</code> raccoglie i valori selezionati in un vettore numerico.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a>campioni <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"F01"</span>, <span class="st">"E01"</span>, <span class="st">"E02"</span>, <span class="st">"E03"</span>, <span class="st">"F02"</span>)</span>
+<span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a>confronto <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">campione =</span> campioni,</span>
+<span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">SNP_P01 =</span> <span class="fu">as.numeric</span>(distanze_snp[<span class="st">"P01"</span>, campioni]),</span>
+<span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">SNP_P02 =</span> <span class="fu">as.numeric</span>(distanze_snp[<span class="st">"P02"</span>, campioni])</span>
+<span id="cb23-6"><a href="#cb23-6" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb23-7"><a href="#cb23-7" aria-hidden="true" tabindex="-1"></a>confronto</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>Prova tu.</strong> Prima di disegnare le barre, individua il valore più basso della colonna <code>SNP_P01</code>. Quale campione ti aspetti di trovare sotto la barra più corta?</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a><span class="fu">barplot</span>(</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>  confronto<span class="sc">$</span>SNP_P01,</span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">names.arg =</span> confronto<span class="sc">$</span>campione,</span>
+<span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">ylab =</span> <span class="st">"Differenze core-SNP"</span>,</span>
+<span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">col =</span> <span class="st">"#087e8b"</span>,</span>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">main =</span> <span class="st">"Distanze da P01"</span></span>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<img src="figures/lab03/case/distanze_p01.svg" alt="Grafico a barre prodotto in R: distanze core-SNP di P01 da P02, F01, E01, E02, F02 ed E03; i valori sono rispettivamente 2, 2, 15, 50, 234 e 170." class="figure-img">
-<figcaption>
-Grafico R delle distanze da P01, ricavato dalla matrice del fascicolo. F02 ed E03 hanno le barre più alte; P02 e F01 hanno entrambe distanza 2. Il grafico facilita il confronto visivo, mentre la matrice conserva i valori esatti.
-</figcaption>
+<p><img src="figures/lab03/case/distanze_p01.svg" class="img-fluid figure-img" width="650"></p>
+<figcaption>Distanze da P01 per i cinque isolati del ristorante.</figcaption>
 </figure>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">dir.create</span>(<span class="st">"results/lab03/plots"</span>, <span class="at">recursive =</span> <span class="cn">TRUE</span>, <span class="at">showWarnings =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>confronto <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"P02"</span>, <span class="st">"F01"</span>, <span class="st">"E01"</span>, <span class="st">"E02"</span>, <span class="st">"F02"</span>, <span class="st">"E03"</span>)</span>
-<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>valori <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(dist[<span class="st">"P01"</span>, confronto])</span>
-<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="fu">svg</span>(<span class="st">"results/lab03/plots/distanze_p01.svg"</span>, <span class="at">width =</span> <span class="dv">8</span>, <span class="at">height =</span> <span class="fl">5.5</span>)</span>
-<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a><span class="fu">barplot</span>(valori, <span class="at">names.arg =</span> confronto, <span class="at">col =</span> <span class="st">"#087e8b"</span>,</span>
-<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>        <span class="at">ylab =</span> <span class="st">"Differenze nel core confrontato (SNP)"</span>,</span>
-<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>        <span class="at">main =</span> <span class="st">"Distanze da P01"</span>, <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">260</span>))</span>
-<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a><span class="fu">dev.off</span>()</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
-<h3 id="confrontare-i-due-isolati-con-i-campioni-del-ristorante" class="anchored">Confrontare i due isolati con i campioni del ristorante</h3>
-<p>Il grafico mostra una riga per ciascun campione raccolto al ristorante. Il punto blu indica la distanza da P01, quello arancione la distanza da P02; il segmento grigio li collega. Più i punti sono a sinistra, minore è la distanza. Gli isolati di confronto C01–C03 restano nella matrice, ma non sono inclusi qui per rendere leggibili le distanze dei campioni del caso.</p>
+</div>
+<p>Sostituisci <code>SNP_P01</code> con <code>SNP_P02</code> e cambia il titolo. Quale barra ha altezza zero?</p>
+<h3 id="distanze-genomiche-dagli-isolati-clinici" class="anchored">Distanze genomiche dagli isolati clinici</h3>
+<p>Ora metti i due profili nello stesso grafico. <code>rbind()</code> dispone i due vettori su due righe. Con <code>beside = TRUE</code> le barre sono affiancate e con <code>horiz = TRUE</code> si sviluppano in orizzontale. <code>text()</code> aggiunge i valori esatti, compreso lo zero.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>valori <span class="ot">&lt;-</span> <span class="fu">rbind</span>(<span class="at">P01 =</span> confronto<span class="sc">$</span>SNP_P01, <span class="at">P02 =</span> confronto<span class="sc">$</span>SNP_P02)</span>
+<span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>posizioni <span class="ot">&lt;-</span> <span class="fu">barplot</span>(</span>
+<span id="cb25-3"><a href="#cb25-3" aria-hidden="true" tabindex="-1"></a>  valori, <span class="at">beside =</span> <span class="cn">TRUE</span>, <span class="at">horiz =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb25-4"><a href="#cb25-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">names.arg =</span> confronto<span class="sc">$</span>campione, <span class="at">las =</span> <span class="dv">1</span>,</span>
+<span id="cb25-5"><a href="#cb25-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">col =</span> <span class="fu">c</span>(<span class="st">"#0072b2"</span>, <span class="st">"#d55e00"</span>),</span>
+<span id="cb25-6"><a href="#cb25-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">xlab =</span> <span class="st">"Differenze core-SNP"</span>, <span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">270</span>),</span>
+<span id="cb25-7"><a href="#cb25-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">legend.text =</span> <span class="cn">TRUE</span>, <span class="at">args.legend =</span> <span class="fu">list</span>(<span class="at">x =</span> <span class="st">"bottomright"</span>, <span class="at">bty =</span> <span class="st">"n"</span>)</span>
+<span id="cb25-8"><a href="#cb25-8" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb25-9"><a href="#cb25-9" aria-hidden="true" tabindex="-1"></a><span class="fu">text</span>(valori, posizioni, <span class="at">labels =</span> valori, <span class="at">pos =</span> <span class="dv">4</span>, <span class="at">cex =</span> <span class="fl">0.85</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<img src="figures/lab03/case/distanze_pazienti.svg" alt="Grafico a punti delle distanze core-SNP di P01 e P02 dai cinque campioni del ristorante. F01 è a 2 e 0 SNP, E01 a 15 e 17, E02 a 50 e 52, E03 a 170 e 172, F02 a 234 e 236." class="figure-img">
-<figcaption>
-Il confronto appaiato rende visibile quanto ogni campione sia distante da entrambi gli isolati ospedalieri. F01 è il più vicino; la figura riassume le distanze della matrice, ma non stabilisce da sola l’origine dell’evento.
-</figcaption>
+<p><img src="figures/lab03/case/distanze_pazienti.svg" class="img-fluid figure-img" width="800"></p>
+<figcaption>Campioni alimentari e ambientali del ristorante. Ogni barra indica il numero di differenze core-SNP nella matrice originale rispetto a P01 o P02.</figcaption>
 </figure>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>campioni_ristorante <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"F01"</span>, <span class="st">"E01"</span>, <span class="st">"E02"</span>, <span class="st">"E03"</span>, <span class="st">"F02"</span>)</span>
-<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>y <span class="ot">&lt;-</span> <span class="fu">seq_along</span>(campioni_ristorante)</span>
-<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a><span class="fu">dir.create</span>(<span class="st">"results/lab03/plots"</span>, <span class="at">recursive =</span> <span class="cn">TRUE</span>, <span class="at">showWarnings =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="fu">svg</span>(<span class="st">"results/lab03/plots/distanze_pazienti.svg"</span>, <span class="at">width =</span> <span class="dv">9</span>, <span class="at">height =</span> <span class="fl">5.2</span>)</span>
-<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>dist_p01 <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(dist[<span class="st">"P01"</span>, campioni_ristorante])</span>
-<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>dist_p02 <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(dist[<span class="st">"P02"</span>, campioni_ristorante])</span>
-<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(<span class="cn">NA</span>, <span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">250</span>), <span class="at">ylim =</span> <span class="fu">c</span>(<span class="fl">0.5</span>, <span class="fu">length</span>(campioni_ristorante) <span class="sc">+</span> <span class="fl">0.5</span>),</span>
-<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>     <span class="at">xaxt =</span> <span class="st">"n"</span>, <span class="at">yaxt =</span> <span class="st">"n"</span>, <span class="at">xlab =</span> <span class="st">"Differenze nel core confrontato (SNP)"</span>,</span>
-<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>     <span class="at">ylab =</span> <span class="st">"Campione del ristorante"</span>,</span>
-<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a>     <span class="at">main =</span> <span class="st">"Distanze dai due isolati ospedalieri"</span>)</span>
-<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a><span class="fu">axis</span>(<span class="dv">1</span>, <span class="at">at =</span> <span class="fu">seq</span>(<span class="dv">0</span>, <span class="dv">250</span>, <span class="at">by =</span> <span class="dv">50</span>))</span>
-<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a><span class="fu">axis</span>(<span class="dv">2</span>, <span class="at">at =</span> y, <span class="at">labels =</span> campioni_ristorante, <span class="at">las =</span> <span class="dv">1</span>)</span>
-<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> (i <span class="cf">in</span> <span class="fu">seq_along</span>(campioni_ristorante)) {</span>
-<span id="cb15-15"><a href="#cb15-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">segments</span>(dist_p01[i], y[i], dist_p02[i], y[i], <span class="at">col =</span> <span class="st">"#b8c0c8"</span>, <span class="at">lwd =</span> <span class="dv">2</span>)</span>
-<span id="cb15-16"><a href="#cb15-16" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb15-17"><a href="#cb15-17" aria-hidden="true" tabindex="-1"></a><span class="fu">points</span>(dist_p01, y <span class="sc">+</span> <span class="fl">0.10</span>, <span class="at">pch =</span> <span class="dv">16</span>, <span class="at">cex =</span> <span class="fl">1.2</span>, <span class="at">col =</span> <span class="st">"#0072b2"</span>)</span>
-<span id="cb15-18"><a href="#cb15-18" aria-hidden="true" tabindex="-1"></a><span class="fu">points</span>(dist_p02, y <span class="sc">-</span> <span class="fl">0.10</span>, <span class="at">pch =</span> <span class="dv">17</span>, <span class="at">cex =</span> <span class="fl">1.2</span>, <span class="at">col =</span> <span class="st">"#d55e00"</span>)</span>
-<span id="cb15-19"><a href="#cb15-19" aria-hidden="true" tabindex="-1"></a><span class="fu">legend</span>(<span class="st">"bottomright"</span>, <span class="at">legend =</span> <span class="fu">c</span>(<span class="st">"P01"</span>, <span class="st">"P02"</span>), <span class="at">pch =</span> <span class="fu">c</span>(<span class="dv">16</span>, <span class="dv">17</span>),</span>
-<span id="cb15-20"><a href="#cb15-20" aria-hidden="true" tabindex="-1"></a>       <span class="at">col =</span> <span class="fu">c</span>(<span class="st">"#0072b2"</span>, <span class="st">"#d55e00"</span>), <span class="at">bty =</span> <span class="st">"n"</span>, <span class="at">title =</span> <span class="st">"Paziente"</span>)</span>
-<span id="cb15-21"><a href="#cb15-21" aria-hidden="true" tabindex="-1"></a><span class="fu">dev.off</span>()</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+</div>
+<p>Per F01 leggi 2 rispetto a P01 e 0 rispetto a P02. Confronta ora E01 e F01. Il numero di contig ti avrebbe permesso di ricavare queste distanze?</p>
 <p>Controlla i valori nella matrice ingrandita. Per leggere insieme i due pazienti, F01 ed E01, crea questo vettore e usalo per righe e colonne:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>gruppo <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"P01"</span>, <span class="st">"P02"</span>, <span class="st">"F01"</span>, <span class="st">"E01"</span>)</span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>dist[gruppo, gruppo]</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>gruppo <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"P01"</span>, <span class="st">"P02"</span>, <span class="st">"F01"</span>, <span class="st">"E01"</span>)</span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>distanze_snp[gruppo, gruppo]</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Compila la tabella della scheda di lavoro, poi modifica i nomi tra virgolette per cercare le distanze di E02 e F02 da P01. Non serve imparare un’altra funzione: stai riusando la stessa selezione.</p>
 <table class="caption-top table">
 <colgroup>
@@ -770,7 +931,7 @@ Il confronto appaiato rende visibile quanto ogni campione sia distante da entram
 </table>
 <details class="lesson-hint">
 <summary>Un indizio</summary>
-<p>In <code>dist[“P01”, “F01”]</code>, il primo ID sceglie la riga, il secondo la colonna. Per cercare E02 cambia soltanto il secondo ID. Non usare il valore sulla diagonale.</p>
+<p>In <code>distanze_snp[“P01”, “F01”]</code>, il primo ID sceglie la riga, il secondo la colonna. Per cercare E02 cambia soltanto il secondo ID. Non usare il valore sulla diagonale.</p>
 </details>
 <details class="lesson-solution">
 <summary>Verifica i valori</summary>
@@ -803,18 +964,18 @@ Gli alberi sono rappresentazioni dei file Newick forniti nel fascicolo. La lungh
 </figcaption>
 </figure>
 <p>Gli alberi visualizzati qui sotto si ricreano dai due file Newick prodotti da <code>phylo-finder</code>. Il pacchetto R <code>ape</code> legge i file e disegna le due topologie. Il codice non usa le lunghezze dei rami, come nella figura.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>albero_originale <span class="ot">&lt;-</span> ape<span class="sc">::</span><span class="fu">read.tree</span>(<span class="st">"results/lab03/tree/case_tree_original.nwk"</span>)</span>
-<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>albero_filtrato <span class="ot">&lt;-</span> ape<span class="sc">::</span><span class="fu">read.tree</span>(<span class="st">"results/lab03/tree/case_tree_filtered.nwk"</span>)</span>
-<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="fu">dir.create</span>(<span class="st">"results/lab03/plots"</span>, <span class="at">recursive =</span> <span class="cn">TRUE</span>, <span class="at">showWarnings =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a><span class="fu">svg</span>(<span class="st">"results/lab03/plots/alberi_confronto.svg"</span>, <span class="at">width =</span> <span class="dv">11</span>, <span class="at">height =</span> <span class="fl">5.5</span>)</span>
-<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>par_precedente <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">no.readonly =</span> <span class="cn">TRUE</span>)</span>
-<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>), <span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">1</span>, <span class="dv">3</span>, <span class="dv">1</span>))</span>
-<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(albero_originale, <span class="at">use.edge.length =</span> <span class="cn">FALSE</span>, <span class="at">show.node.label =</span> <span class="cn">TRUE</span>,</span>
-<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>     <span class="at">cex =</span> <span class="fl">0.62</span>, <span class="at">main =</span> <span class="st">"Prima del filtro"</span>)</span>
-<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(albero_filtrato, <span class="at">use.edge.length =</span> <span class="cn">FALSE</span>, <span class="at">show.node.label =</span> <span class="cn">FALSE</span>,</span>
-<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a>     <span class="at">cex =</span> <span class="fl">0.62</span>, <span class="at">main =</span> <span class="st">"Dopo il filtro"</span>)</span>
-<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(par_precedente)</span>
-<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a><span class="fu">dev.off</span>()</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>albero_originale <span class="ot">&lt;-</span> ape<span class="sc">::</span><span class="fu">read.tree</span>(<span class="st">"results/lab03/tree/case_tree_original.nwk"</span>)</span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a>albero_filtrato <span class="ot">&lt;-</span> ape<span class="sc">::</span><span class="fu">read.tree</span>(<span class="st">"results/lab03/tree/case_tree_filtered.nwk"</span>)</span>
+<span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a><span class="fu">dir.create</span>(<span class="st">"results/lab03/plots"</span>, <span class="at">recursive =</span> <span class="cn">TRUE</span>, <span class="at">showWarnings =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb27-4"><a href="#cb27-4" aria-hidden="true" tabindex="-1"></a><span class="fu">svg</span>(<span class="st">"results/lab03/plots/alberi_confronto.svg"</span>, <span class="at">width =</span> <span class="dv">11</span>, <span class="at">height =</span> <span class="fl">5.5</span>)</span>
+<span id="cb27-5"><a href="#cb27-5" aria-hidden="true" tabindex="-1"></a>par_precedente <span class="ot">&lt;-</span> <span class="fu">par</span>(<span class="at">no.readonly =</span> <span class="cn">TRUE</span>)</span>
+<span id="cb27-6"><a href="#cb27-6" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>), <span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">2</span>, <span class="dv">1</span>, <span class="dv">3</span>, <span class="dv">1</span>))</span>
+<span id="cb27-7"><a href="#cb27-7" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(albero_originale, <span class="at">use.edge.length =</span> <span class="cn">FALSE</span>, <span class="at">show.node.label =</span> <span class="cn">TRUE</span>,</span>
+<span id="cb27-8"><a href="#cb27-8" aria-hidden="true" tabindex="-1"></a>     <span class="at">cex =</span> <span class="fl">0.62</span>, <span class="at">main =</span> <span class="st">"Prima del filtro"</span>)</span>
+<span id="cb27-9"><a href="#cb27-9" aria-hidden="true" tabindex="-1"></a><span class="fu">plot</span>(albero_filtrato, <span class="at">use.edge.length =</span> <span class="cn">FALSE</span>, <span class="at">show.node.label =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb27-10"><a href="#cb27-10" aria-hidden="true" tabindex="-1"></a>     <span class="at">cex =</span> <span class="fl">0.62</span>, <span class="at">main =</span> <span class="st">"Dopo il filtro"</span>)</span>
+<span id="cb27-11"><a href="#cb27-11" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(par_precedente)</span>
+<span id="cb27-12"><a href="#cb27-12" aria-hidden="true" tabindex="-1"></a><span class="fu">dev.off</span>()</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <h3 id="perché-ci-sono-due-alberi" class="anchored">Perché ci sono due alberi?</h3>
 <p>Una regione di DNA può essere acquisita tramite <strong>ricombinazione</strong>, portando molte differenze insieme. Un’analisi che vuole ricostruire la storia di discendenza può identificare regioni candidate e confrontare il risultato dopo averle escluse.</p>
 <p>Nel fascicolo trovi un albero originale e uno ottenuto dopo questo filtraggio. Il confronto serve a vedere quali raggruppamenti restano e quali relazioni sono sensibili alle scelte analitiche. Non basta chiamare il secondo albero “corretto” per considerare ogni sua relazione certa.</p>
@@ -869,7 +1030,7 @@ Gli alberi sono rappresentazioni dei file Newick forniti nel fascicolo. La lungh
 <p>F01 è il candidato alimentare più compatibile con gli isolati clinici nel pannello: dista 2 core-SNP da P01 e 0 da P02. Il gruppo resta riconoscibile nei due alberi e l’ingrediente è stato consumato da entrambi i pazienti. Questi elementi sostengono l’ipotesi di un collegamento comune, ma non dimostrano da soli fonte e direzione della contaminazione. Una fonte non campionata potrebbe avere contaminato sia l’ingrediente sia altri punti dell’ambiente. Inoltre, i prelievi sono successivi al pasto. Servono informazioni sui consumi e sui sintomi degli altri clienti, sulla provenienza del lotto e sui tempi di lavorazione per valutare meglio le spiegazioni alternative.</p>
 </details>
 <h3 id="chiudere-il-laboratorio" class="anchored">Chiudere il laboratorio</h3>
-<p>Mostra alla persona accanto il file prodotto da un programma e una cella della matrice. Se hai consultato l’albero, indica anche un gruppo. Per ciascuno, spiega che cosa rappresenta. Chiudi salvando il testo e lo script, senza salvare un ambiente R contenente oggetti non documentati.</p>
+<p>Mostra alla persona accanto il file prodotto da un programma e una cella della matrice. Indica anche un gruppo riconoscibile nei due alberi. Per ciascuno, spiega che cosa rappresenta. Chiudi salvando il testo e lo script, senza salvare un ambiente R contenente oggetti non documentati.</p>
 </div>
 </details>
 </div>

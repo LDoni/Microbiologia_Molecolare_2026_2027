@@ -8,6 +8,7 @@ from .case_panel import run as run_case_panel
 from .validation import ValidationError
 
 COMMANDS = {
+ "gtdbtk": ("LAB03 classroom replay of taxonomic labels for the fixed panel.", None, "--out_dir", None),
  "iqtree2": ("Maximum-likelihood phylogenetic inference from a sequence alignment.", "-s", "--prefix", "-m"),
  "run_gubbins.py": ("Identify recombinant regions and infer a phylogeny.", "-f", "--prefix", None),
  "abricate": ("Screen a genome assembly against a sequence database.", None, "--outdir", "--db"),
@@ -18,12 +19,12 @@ COMMANDS = {
  "phylo-finder": ("Phylogenetic analysis from a core-SNP distance matrix.", None, "-o", None),
 }
 
-VERSIONS = {"iqtree2": "2.2.2", "run_gubbins.py": "3.3.5", "abricate": "1.0.1",
+VERSIONS = {"gtdbtk": "classroom-1.0", "iqtree2": "2.2.2", "run_gubbins.py": "3.3.5", "abricate": "1.0.1",
             "spades.py": "3.15.5", "quast.py": "5.2.0", "mlst": "2.23.0",
             "snp-finder": "1.4.2", "phylo-finder": "1.2.0"}
 
 EPILOGS = {
-    "quast.py": "For a panel, pass all assemblies after -o. The report is written as case_quast_summary.csv.",
+    "quast.py": "For a panel, report simulated fragmentation for the lesson. The report is written as case_quast_summary.csv.",
     "mlst": "Writes case_mlst_summary.csv with sample ID, sequence type and allele calls.",
     "snp-finder": "Writes the square case_snp_distances.csv matrix; rows and columns use the genome IDs.",
     "phylo-finder": "Writes case_tree_original.nwk and case_tree_filtered.nwk from the supplied core-SNP matrix.",
@@ -52,6 +53,11 @@ def parser(name: str) -> argparse.ArgumentParser:
     elif name == "quast.py":
         p.add_argument("-o", "--output-dir", required=True, help="directory for the report files")
         p.add_argument("contigs", nargs="+", metavar="ASSEMBLY", help="one assembly or a panel of assemblies")
+    elif name == "gtdbtk":
+        sub = p.add_subparsers(dest="workflow", required=True)
+        classify = sub.add_parser("classify_wf", help="Read the classroom panel and write case_taxonomy.tsv")
+        classify.add_argument("--genome_dir", dest="input_dir", required=True, help="LAB03 genome directory")
+        classify.add_argument("--out_dir", dest="output_dir", required=True, help="New results directory")
     elif name == "mlst":
         p.add_argument("-i", "--input-dir", required=True, help="directory containing genome FASTA files")
         p.add_argument("-o", "--output-dir", required=True, help="directory for the typing table")
@@ -81,8 +87,8 @@ def main(argv: list[str] | None = None, command: str | None = None) -> int:
                 lab03_quast(ns.contigs[0], ns.output_dir, duration)
             else:
                 run_case_panel("quast", [Path(p) for p in ns.contigs], Path(ns.output_dir), duration)
-        elif command == "mlst":
-            run_case_panel("mlst", [Path(ns.input_dir)], Path(ns.output_dir), duration)
+        elif command in ("mlst", "gtdbtk"):
+            run_case_panel(command, [Path(ns.input_dir)], Path(ns.output_dir), duration)
         elif command == "snp-finder":
             run_case_panel("snp-finder", [Path(ns.input_dir)], Path(ns.output_dir), duration)
         elif command == "phylo-finder":

@@ -26,25 +26,59 @@ Che cosa produce DADA2?
 - tabella ASV;
 - sequenze rappresentative.
 
-Che cosa serve a `phyloseq`?
-
-- tabella ASV;
-- sequenze rappresentative;
-- tabella tassonomica;
-- metadata.
-
 ## Analisi in R
 
-Questa pagina è volutamente statica: il codice serve da guida, ma i grafici sono già pronti e mostrati nel flusso della lezione.
+### Dalle tabelle di AmpWrap a phyloseq
 
-Il dataset è in `materials/Sea4Blue/`. Apri RStudio dalla cartella del corso.
+Nella prima lezione hai cercato lo stesso codice ASV nella tabella dei conteggi e in quella tassonomica. Qui `phyloseq` tiene insieme le tabelle usando due chiavi. Il codice **ASV** collega conteggi e tassonomia. Il codice **campione** collega conteggi e informazioni sul prelievo.
+
+Salva lo script del crash course e riavvia R con **Session → Restart R**. Controlla con `getwd()` di essere nella cartella del corso. `readRDS()` legge un oggetto R già salvato sul disco. Lo chiamiamo `ps`.
 
 ```r
-# Puliamo la sessione
-rm(list = ls())
-
-# Carichiamo i pacchetti necessari
 library(phyloseq)
+ps <- readRDS("materials/Sea4Blue/phyloseq.rds")
+ps
+nsamples(ps)
+ntaxa(ps)
+```
+
+Trovi **17 campioni**, compresi i due controlli, e **1.312 ASV**. Qui `ntaxa()` conta le varianti di sequenza. Più varianti possono appartenere allo stesso genere.
+
+```r
+head(sample_data(ps))
+head(tax_table(ps))
+taxa_are_rows(ps)
+head(otu_table(ps)[, 1:6])
+```
+
+| Funzione | Che cosa cerchi |
+|---|---|
+| `sample_data(ps)` | Una riga per campione con le informazioni del prelievo, come zona e longitudine. |
+| `tax_table(ps)` | Una riga per ASV con la classificazione tassonomica, compresa la colonna `Genus`. |
+| `otu_table(ps)` | Il numero di reads per ogni combinazione di campione e ASV. Il nome della funzione è lo stesso anche quando si lavora con ASV. |
+
+`taxa_are_rows(ps)` restituisce `FALSE`. I campioni sono sulle righe e le ASV sulle colonne. Con `head(otu_table(ps))` vedresti le prime sei righe con tutte le 1.312 colonne. Per leggere la tabella nella Console abbiamo limitato anche le colonne alle prime sei con `[, 1:6]`.
+
+**Prova tu.** Cerca la casella all’incrocio tra `sa1` e `ASV1`. Quale numero contiene? Come puoi risalire al genere e alla zona di campionamento?
+
+<details class="lesson-solution">
+<summary>Segui i due identificativi</summary>
+
+```r
+otu_table(ps)["sa1", "ASV1"]
+tax_table(ps)["ASV1", "Genus"]
+sample_data(ps)["sa1", "Zone"]
+```
+
+In `sa1` (zona ANW) il conteggio di `ASV1` è **0**. La tabella tassonomica assegna a questa variante l’etichetta `Prochlorococcus MIT9313`. Lo zero riguarda solo questa ASV in questo campione. Altre ASV dello stesso genere potrebbero avere conteggi positivi. Per ricavare il totale del genere dovrai sommare i conteggi di tutte le ASV che gli sono assegnate.
+
+</details>
+
+### Preparare i grafici e le analisi
+
+Ricarica `ggplot2` dopo il riavvio e aggiungi i pacchetti per le tabelle, la cartografia e le analisi della comunità. `source()` esegue un file R locale che contiene le funzioni di supporto della lezione. `zone_colors` assegna lo stesso colore a ogni zona in tutti i grafici.
+
+```r
 library(ggplot2)
 library(dplyr)
 library(maps)
@@ -52,48 +86,9 @@ library(ggrepel)
 library(ggside)
 library(metagenomeSeq)
 library(vegan)
-
-# Carichiamo le funzioni di supporto del dataset
 source("materials/Sea4Blue/biostatistics_helpers.R")
 zone_colors <- c(ANW = "#4280fc", ANC = "#ffb452", ANE = "#f7170a")
-
-# Carichiamo l'oggetto phyloseq già pronto
-ps <- readRDS("materials/Sea4Blue/phyloseq.rds")
-
-# Controlliamo che tutto sia a posto
-ps
-sample_data(ps)
-head(t(otu_table(ps)))
 ```
-
-::: {.callout-tip}
-Verifica con `getwd()` di essere nella radice del clone prima di usare i percorsi qui sopra.
-:::
-
-### Controllo rapido dell'oggetto `phyloseq`
-
-Se volete capire subito cosa state caricando, guardate queste tre parti dell'oggetto:
-
-```r
-# Metadata dei campioni
-sample_data(ps)
-
-# Tabella dei taxa
-head(tax_table(ps))
-
-# Tabella di abbondanza
-head(t(otu_table(ps)))
-```
-
-### Mini-esercizio guidato
-
-Prima di andare avanti, fate questi tre controlli e rispondete a voce:
-
-1. Quanti campioni vedete in `sample_data(ps)`?
-2. Che cosa vi dice `tax_table(ps)` sulla tassonomia disponibile?
-3. La tabella `otu_table(ps)` ha taxa sulle righe o sui campioni?
-
-Se un risultato vi sorprende, fermatevi e verificate il contenuto dell'oggetto invece di andare avanti subito.
 
 ## Mappa del transetto
 
@@ -276,9 +271,40 @@ La richness cambia in modo coerente con la posizione lungo il transetto?
 sample_data(phyloseq_obj_css)$Richness <- p1$data$value
 ```
 
-## Beta diversity
+## Diversità beta e PCoA
 
-Qui ci fermiamo alla PCoA su Bray-Curtis. La lezione originale mostrava anche il controllo sulle dispersioni, ma in questa versione didattica lo togliamo per mantenere il flusso più lineare.
+### Quanto sono diverse due comunità?
+
+La diversità alfa descrive un campione alla volta. La **diversità beta** riguarda le differenze tra comunità. Nell’esempio seguente ogni colore identifica un taxon e ogni barra rappresenta il 100% delle reads di un campione. Tutti e tre i campioni contengono gli stessi tre taxa. Quali due hanno le proporzioni più simili?
+
+![Composizione di tre comunità di esempio. Da sinistra a destra, le quote dei tre taxa sono 50%, 30%, 20% in A, 45%, 35%, 20% in B e 5%, 5%, 90% in C.](figures/lab02/bray-curtis.svg){width="560" fig-align="center"}
+
+La **dissimilarità di Bray-Curtis** vale 0 per profili identici e 1 quando i due campioni non condividono alcun taxon. Per calcolarla, somma le differenze in valore assoluto tra i conteggi dei taxa corrispondenti e dividi per la somma dei due totali. Qui usiamo percentuali, quindi il denominatore è 200.
+
+- Tra A e B le differenze sono 5, 5 e 0 punti percentuali. Ottieni 10/200 = **0,05**.
+- Tra A e C le differenze sono 45, 25 e 70 punti percentuali. Ottieni 140/200 = **0,70**.
+
+**Prova tu.** Calcola la distanza tra B e C. Quale campione ti aspetti di vedere separato dagli altri due nella PCoA?
+
+<details class="lesson-solution">
+<summary>Verifica il calcolo in R</summary>
+
+```r
+A <- c(50, 30, 20)
+B <- c(45, 35, 20)
+C <- c(5, 5, 90)
+sum(abs(B - C)) / (sum(B) + sum(C))
+```
+
+`abs()` trasforma le differenze in valori assoluti. Ottieni (40 + 30 + 70) / 200 = **0,70**. C è distante sia da A sia da B, mentre A e B sono vicini.
+
+</details>
+
+### Dalle distanze alla PCoA del transetto
+
+Per SEA4BLUE confrontiamo ogni coppia di campioni usando la tabella normalizzata della lezione. L’**analisi delle coordinate principali (PCoA)** rappresenta queste distanze con punti. Ogni punto corrisponde a un campione. Cerca prima i punti vicini e poi guarda se hanno lo stesso colore, cioè se provengono dalla stessa zona.
+
+I primi due assi mostrano solo una parte della variazione. La vicinanza sul grafico è un’approssimazione della somiglianza tra comunità. Gli assi non sono coordinate geografiche.
 
 ```r
 # Calcoliamo l'ordinamento Bray-Curtis
@@ -301,7 +327,7 @@ Guardando alpha e beta diversity insieme, quali campioni vi sembrano più divers
 
 ## Composizione della comunità
 
-Ogni barra rappresenta un campione. Confronta la quota occupata dai diversi generi tra i campioni della stessa zona e poi tra zone diverse.
+Nel primo grafico del crash course ogni genere aveva una barra. Qui ogni barra rappresenta un campione e i segmenti colorati mostrano le quote dei generi. Confronta la quota occupata dai diversi generi tra i campioni della stessa zona e poi tra zone diverse.
 
 ```r
 # Usiamo una funzione helper per preparare la composizione

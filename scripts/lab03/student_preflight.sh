@@ -10,7 +10,9 @@ for path in \
   materials/lab03/workflow/contigs.fasta \
   materials/lab03/workflow/report.tsv \
   materials/lab03/registro_campioni.csv \
-  materials/lab03/analisi_guidata.R \
+  materials/lab03/analisi_guidata.R materials/lab03/vf_didattica.csv \
+  downloads/lab03/case_quast_classroom.csv downloads/lab03/case_taxonomy.tsv \
+  tools/classroom-replay/student-bin/gtdbtk materials/lab03/matrice_snp.R \
   downloads/lab03/case_quast_summary.csv \
   tools/classroom-replay/activate.sh \
   downloads/lab03/case_samples.csv \

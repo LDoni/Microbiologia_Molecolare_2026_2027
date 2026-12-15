@@ -22,7 +22,9 @@ header-includes: |
 
 ## Introduzione all'analisi di metabarcoding
 
-Dopo il preprocessing dei dati di metabarcoding possiamo utilizzare le ASV per studiare la composizione e la diversità delle comunità microbiche.
+In due campioni di acqua marina troviamo gli stessi tre generi batterici. Nel primo, quasi tutte le reads appartengono a un solo genere. Nel secondo sono distribuite in parti uguali. Quanto si assomigliano le due comunità?
+
+Nella prima lezione hai visto come AmpWrap produce una tabella di conteggi e una tabella tassonomica. Per confrontare le comunità lungo il transetto atlantico collegheremo queste informazioni al luogo e alla data di ogni prelievo.
 
 | Dati | Contenuto |
 |---|---|
@@ -144,73 +146,116 @@ help("round")
 
 Entrambi i comandi aprono la documentazione nel pannello Help. Le sezioni *Usage*, *Arguments* ed *Examples* mostrano rispettivamente la sintassi, gli argomenti e alcuni esempi.
 
-### 1E. Vettori
+### 1E. Vettori e abbondanze relative
 
-Un **vettore** contiene una sequenza di valori. La funzione `c()` combina i valori in un vettore. In un vettore atomico i valori hanno lo stesso tipo.
-
-```r
-reads_demo <- c(120, 90, 150)
-reads_demo
-reads_demo[2]
-sum(reads_demo)
-mean(reads_demo)
-length(reads_demo)
-```
-
-| Codice | Funzione |
-|---|---|
-| `reads_demo[2]` | Seleziona il secondo elemento (in R gli indici iniziano da 1) |
-| `sum()` | Somma dei valori |
-| `mean()` | Media dei valori |
-| `length()` | Numero di elementi |
-
-I valori testuali sono racchiusi tra virgolette, per esempio `c("A", "B", "C")`.
-
-**Esercizio.** Calcola la percentuale di ciascun valore rispetto alla somma del vettore. Modifica poi il secondo valore da `90` a `180` e calcola la nuova media.
-
-```{=html}
-<details class="lesson-solution"><summary>Soluzione</summary>
-```
+Immagina un campione di acqua marina in cui tutte le reads siano assegnate a tre generi. Usiamo conteggi di esempio. Finora `reads` conteneva un solo numero. Ora lo sostituiamo con un **vettore**, una sequenza ordinata di valori che costruiamo con `c()`.
 
 ```r
-100 * reads_demo / sum(reads_demo)
-reads_demo[2] <- 180
-mean(reads_demo)
+taxa <- c("Alteromonas", "Marinobacter", "Prochlorococcus")
+reads <- c(120, 90, 150)
+taxa[2]
+reads[2]
 ```
 
-Le percentuali iniziali sono circa 33,33%, 25% e 41,67%. La nuova media è 150.
+Nel primo vettore i nomi sono testi tra virgolette, nel secondo i conteggi sono numeri. R inizia a contare da 1. La seconda posizione associa *Marinobacter* a 90 reads. Se cambi l’ordine dei nomi, devi riordinare anche i conteggi.
 
-```{=html}
+```r
+sum(reads)
+mean(reads)
+length(reads)
+```
+
+| Funzione | Domanda | Risultato |
+|---|---|---|
+| `sum(reads)` | Quante reads abbiamo in tutto? | 360 |
+| `mean(reads)` | Quante reads ci sono in media per genere? | 120 |
+| `length(reads)` | Quanti elementi contiene il vettore? | 3, uno per genere |
+
+**Quale quota delle reads appartiene a *Marinobacter*?** Dividi 90 per 360 e moltiplica per 100. In R puoi eseguire il calcolo sui tre conteggi insieme. R divide ogni elemento per lo stesso totale.
+
+```r
+percentuali <- 100 * reads / sum(reads)
+percentuali
+sum(percentuali)
+```
+
+Ottieni circa 33,33%, 25% e 41,67%. La somma è 100%. Qui l’**abbondanza relativa** descrive la quota di reads assegnate a un genere nel campione. Per stimare il numero di cellule servirebbero altre informazioni.
+
+**Prova tu.** Immagina di ottenere il doppio delle reads per ciascun genere. Prevedi che cosa succede alle percentuali, poi verifica su una copia dei conteggi.
+
+<details class="lesson-solution">
+<summary>Controlla il calcolo</summary>
+
+```r
+doppie <- 2 * reads
+sum(doppie)
+100 * doppie / sum(doppie)
+```
+
+Le reads totali diventano 720. Per *Marinobacter* il rapporto passa da 90/360 a 180/720. La quota resta il 25%.
+
 </details>
-```
 
-### 1F. Data frame
+### 1F. Dal data frame al primo grafico
 
-Un **data frame** è una tabella con righe e colonne. Ogni colonna contiene valori dello stesso tipo; colonne diverse possono contenere numeri, testo o altri tipi di dato.
+Un **data frame** raccoglie più vettori in una tabella. Ogni riga descrive un genere. La prima colonna contiene testo, le altre due contengono numeri.
 
 ```r
-reads_demo <- c(120, 90, 150)
-mini <- data.frame(
-  campione = c("A", "B", "C"),
-  reads = reads_demo
+comunita <- data.frame(
+  taxon = taxa,
+  reads = reads,
+  percentuale = percentuali
 )
-mini
-mini$reads
-mini[2, "reads"]
+comunita
 ```
 
-`$` seleziona una colonna per nome. La sintassi `[righe, colonne]` permette di selezionare righe e colonne. `mini[2, "reads"]` restituisce il valore della seconda riga nella colonna `reads`.
+Con `$` selezioni una colonna per nome. Tra parentesi quadre indichi prima la riga, poi la colonna. Prima di eseguire il secondo comando, prevedi il valore per *Marinobacter*.
 
 ```r
-mini$reads > 100
-mini[mini$reads > 100, ]
+comunita$reads
+comunita[2, "percentuale"]
+comunita$reads > 100
+comunita[comunita$reads > 100, ]
 ```
 
-Il primo comando confronta ogni valore con `100` e restituisce `TRUE` (vero) o `FALSE` (falso). Il secondo seleziona le righe per cui la condizione è vera. Lasciando vuoto lo spazio dopo la virgola, selezioniamo tutte le colonne.
+Il confronto con 100 restituisce `TRUE`, `FALSE`, `TRUE`. L’ultima riga conserva *Alteromonas* e *Prochlorococcus*. Lo spazio vuoto dopo la virgola indica che vuoi tutte le colonne.
 
-L'operatore `==` confronta due valori; `<-` assegna un valore.
+```r
+barplot(
+  comunita$percentuale,
+  names.arg = comunita$taxon,
+  ylab = "Abbondanza relativa (%)"
+)
+```
 
-### 1G. Importazione e selezione dei dati
+Guarda il pannello **Plots**. L’altezza di ogni barra rappresenta una percentuale. `names.arg` scrive i nomi dei generi sotto le barre e `ylab` indica l’unità sull’asse verticale. A quale genere corrisponde la barra più alta?
+
+### 1G. I pacchetti di R e il primo grafico con ggplot2
+
+Un **pacchetto** raccoglie funzioni e documentazione per uno scopo specifico. Quando avvii R, alcuni pacchetti sono già caricati. Per questo puoi usare subito `barplot()`. La funzione `ggplot()` appartiene invece al pacchetto `ggplot2`.
+
+- **Installare** un pacchetto significa salvarlo sul computer per poterlo riutilizzare. I pacchetti del corso sono già installati nell’ambiente Conda.
+- **Caricare** un pacchetto con `library()` rende disponibili le sue funzioni nella sessione corrente. Dopo aver riavviato R, esegui di nuovo `library()` per i pacchetti che ti servono.
+
+Ricrea il grafico usando la stessa tabella. Seleziona insieme le due righe che iniziano con `ggplot` e `geom_col` e premi **Ctrl+Invio** dopo aver caricato il pacchetto.
+
+```r
+library(ggplot2)
+
+ggplot(comunita, aes(x = taxon, y = percentuale)) +
+  geom_col()
+```
+
+| Elemento | Che cosa fa |
+|---|---|
+| `ggplot()` | Inizializza il grafico usando la tabella `comunita`. |
+| `aes()` | Associa `taxon` all’asse X e `percentuale` all’asse Y. |
+| `geom_col()` | Disegna barre alte quanto i valori della colonna scelta. |
+| `+` | Aggiunge un elemento al grafico. |
+
+**Prova tu.** Sostituisci `y = percentuale` con `y = reads`. La barra di *Prochlorococcus* passa da circa 41,67 a 150. Perché resta la più alta?
+
+### 1H. Importazione e selezione dei dati
 
 Importiamo una tabella del dataset SEA4BLUE che contiene i metadati e il numero di sequenze di ciascun campione dopo il preprocessing.
 
@@ -260,7 +305,7 @@ table(ambientali$Zone)
 </details>
 ```
 
-### 1H. Valori mancanti
+### 1I. Valori mancanti
 
 In R `NA` indica un valore mancante, non uno zero. I due controlli non hanno una zona geografica assegnata.
 
@@ -271,9 +316,9 @@ sum(is.na(campioni$Zone))
 
 `is.na()` identifica i valori mancanti; `sum()` conta i due valori `TRUE`.
 
-### 1I. Grafici a barre
+### 1J. Confrontare la profondità di sequenziamento
 
-La funzione `barplot()` crea un grafico a barre. Rappresentiamo i conteggi dei primi tre campioni.
+Prima ogni barra rappresentava un genere nello stesso campione. Ora ogni barra rappresenta un campione diverso e la sua altezza indica il totale delle reads.
 
 ```r
 primi_tre <- campioni[1:3, ]
@@ -301,10 +346,11 @@ Il campione sa6 ha il conteggio più alto (53.093).
 </details>
 ```
 
-### 1J. Errori comuni in R
+### 1K. Errori comuni in R
 
 | Messaggio o situazione | Controllo |
 |---|---|
+| `could not find function "ggplot"` | Esegui `library(ggplot2)` nella sessione corrente. |
 | `object '...' not found` | Verifica di aver creato l'oggetto e scritto correttamente il nome |
 | `cannot open file` | Controlla la cartella di lavoro (`getwd()`) e il percorso del file |
 | Nella Console compare `+` | Manca una parte del comando, per esempio una parentesi o una virgoletta. Premi Esc e riesegui il comando completo |

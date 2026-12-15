@@ -26,34 +26,53 @@ round(3.14159, digits = 2)
 ?round
 help("round")
 
-# 1E. Vettori ----
+# 1E. Vettori e abbondanze relative ----
 
-reads_demo <- c(120, 90, 150)
-reads_demo
-reads_demo[2]
-sum(reads_demo)
-mean(reads_demo)
-length(reads_demo)
+taxa <- c("Alteromonas", "Marinobacter", "Prochlorococcus")
+reads <- c(120, 90, 150)
+taxa[2]
+reads[2]
 
-100 * reads_demo / sum(reads_demo)
-reads_demo[2] <- 180
-mean(reads_demo)
+sum(reads)
+mean(reads)
+length(reads)
 
-# 1F. Data frame ----
+percentuali <- 100 * reads / sum(reads)
+percentuali
+sum(percentuali)
 
-reads_demo <- c(120, 90, 150)
-mini <- data.frame(
-  campione = c("A", "B", "C"),
-  reads = reads_demo
+doppie <- 2 * reads
+sum(doppie)
+100 * doppie / sum(doppie)
+
+# 1F. Dal data frame al primo grafico ----
+
+comunita <- data.frame(
+  taxon = taxa,
+  reads = reads,
+  percentuale = percentuali
 )
-mini
-mini$reads
-mini[2, "reads"]
+comunita
 
-mini$reads > 100
-mini[mini$reads > 100, ]
+comunita$reads
+comunita[2, "percentuale"]
+comunita$reads > 100
+comunita[comunita$reads > 100, ]
 
-# 1G. Importazione e selezione dei dati ----
+barplot(
+  comunita$percentuale,
+  names.arg = comunita$taxon,
+  ylab = "Abbondanza relativa (%)"
+)
+
+# 1G. I pacchetti di R e il primo grafico con ggplot2 ----
+
+library(ggplot2)
+
+ggplot(comunita, aes(x = taxon, y = percentuale)) +
+  geom_col()
+
+# 1H. Importazione e selezione dei dati ----
 
 file.exists("data-curation/lab02/sequencing_depth.csv")
 campioni <- read.csv("data-curation/lab02/sequencing_depth.csv")
@@ -70,12 +89,12 @@ ambientali <- campioni[campioni$sample_type == "Environmental", ]
 nrow(ambientali)
 table(ambientali$Zone)
 
-# 1H. Valori mancanti ----
+# 1I. Valori mancanti ----
 
 is.na(campioni$Zone)
 sum(is.na(campioni$Zone))
 
-# 1I. Grafici a barre ----
+# 1J. Confrontare la profondità di sequenziamento ----
 
 primi_tre <- campioni[1:3, ]
 barplot(primi_tre$reads, names.arg = primi_tre$sample_id,
@@ -85,12 +104,27 @@ altri_tre <- campioni[4:6, ]
 barplot(altri_tre$reads, names.arg = altri_tre$sample_id,
         ylab = "Reads", col = "darkcyan")
 
-# Analisi in R ----
+# Dalle tabelle di AmpWrap a phyloseq ----
 
 # Salva il lavoro e riavvia R da Session > Restart R prima di SEA4BLUE.
 
-# Carichiamo i pacchetti necessari
 library(phyloseq)
+ps <- readRDS("materials/Sea4Blue/phyloseq.rds")
+ps
+nsamples(ps)
+ntaxa(ps)
+
+head(sample_data(ps))
+head(tax_table(ps))
+taxa_are_rows(ps)
+head(otu_table(ps)[, 1:6])
+
+otu_table(ps)["sa1", "ASV1"]
+tax_table(ps)["ASV1", "Genus"]
+sample_data(ps)["sa1", "Zone"]
+
+# Preparare i grafici e le analisi ----
+
 library(ggplot2)
 library(dplyr)
 library(maps)
@@ -98,29 +132,8 @@ library(ggrepel)
 library(ggside)
 library(metagenomeSeq)
 library(vegan)
-
-# Carichiamo le funzioni di supporto del dataset
 source("materials/Sea4Blue/biostatistics_helpers.R")
 zone_colors <- c(ANW = "#4280fc", ANC = "#ffb452", ANE = "#f7170a")
-
-# Carichiamo l'oggetto phyloseq già pronto
-ps <- readRDS("materials/Sea4Blue/phyloseq.rds")
-
-# Controlliamo che tutto sia a posto
-ps
-sample_data(ps)
-head(t(otu_table(ps)))
-
-# Controllo rapido dell'oggetto `phyloseq` ----
-
-# Metadata dei campioni
-sample_data(ps)
-
-# Tabella dei taxa
-head(tax_table(ps))
-
-# Tabella di abbondanza
-head(t(otu_table(ps)))
 
 # Mappa del transetto ----
 
@@ -271,7 +284,14 @@ ggplot(p1$data, aes(Longitude, value)) +
 # Salviamo la richness nei metadata: ci servirà dopo
 sample_data(phyloseq_obj_css)$Richness <- p1$data$value
 
-# Beta diversity ----
+# Quanto sono diverse due comunità? ----
+
+A <- c(50, 30, 20)
+B <- c(45, 35, 20)
+C <- c(5, 5, 90)
+sum(abs(B - C)) / (sum(B) + sum(C))
+
+# Dalle distanze alla PCoA del transetto ----
 
 # Calcoliamo l'ordinamento Bray-Curtis
 otu.ord <- ordinate(phyloseq_obj_css, "PCoA", distance = "bray")

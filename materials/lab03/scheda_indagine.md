@@ -11,7 +11,9 @@
 - File da dare a QUAST:
 - Lunghezze dei tre contig dell'esempio:
 - Lunghezza totale, N50 e L50:
+- N50 di E03 nello scenario di frammentazione simulata:
 - Una proprietà che N50 non misura:
+- Numero di specie riportate e numero di isolati con ST assegnato:
 
 ## Confronto genomico
 

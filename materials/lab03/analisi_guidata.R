@@ -28,110 +28,125 @@ print(grafico_quast)
 qc
 qc$total_length_bp[qc$sample_id == "P01"] - qc$total_length_bp[qc$sample_id == "E03"]
 
-# 3. Confrontare una tipizzazione a pochi loci con il confronto genomico.
+# 3. Prima il report tassonomico, poi la tipizzazione MLST.
+tassonomia <- read.delim("results/lab03/taxonomy/case_taxonomy.tsv")
+table(tassonomia$species)
+# Esegui MLST nel terminale prima di proseguire.
 mlst <- read.csv("results/lab03/mlst/case_mlst_summary.csv")
 mlst
 
+# 3B. Tabella didattica fornita per il caso. Nessuna ricerca VFDB sui genomi.
+
+# Calcolare e salvare le frequenze ----
+dati_vf <- read.csv("materials/lab03/vf_didattica.csv")
+isolati_vf <- dati_vf[, 3:ncol(dati_vf)]
+frequenze <- rowSums(isolati_vf)
+
+vf <- data.frame(
+  gene = dati_vf$gene,
+  description = dati_vf$description,
+  frequency_n = frequenze,
+  frequency_pct = 100 * frequenze / ncol(isolati_vf),
+  isolati_vf
+)
+
+dir.create("results/lab03/virulence", recursive = TRUE, showWarnings = FALSE)
+write.csv(vf, "results/lab03/virulence/vf_results.csv", row.names = FALSE)
+
+# Leggere il CSV ----
+vf <- read.csv("results/lab03/virulence/vf_results.csv")
+head(vf)
+dim(vf)
+colnames(vf)
+vf[, c("gene", "description", "frequency_pct")]
+
+# Trasporre la matrice ----
+vf_matrix <- as.matrix(vf[, 5:ncol(vf)])
+rownames(vf_matrix) <- vf$gene
+vf_matrix
+vf_matrix <- t(vf_matrix)
+vf_matrix
+
+# Mappa di calore ----
+library(pheatmap)
+
+pheatmap(
+  vf_matrix,
+  color = c("grey95", "steelblue"),
+  breaks = c(-0.5, 0.5, 1.5),
+  cluster_rows = FALSE,
+  cluster_cols = FALSE,
+  legend_breaks = c(0, 1),
+  legend_labels = c("Non rilevato", "Rilevato"),
+  border_color = "white",
+  angle_col = "45",
+  fontsize = 11,
+  main = "Geni associati alla virulenza"
+)
+
+# Frequenze per gene ----
+library(ggplot2)
+
+grafico_vf <- ggplot(vf, aes(x = reorder(gene, frequency_pct),
+                             y = frequency_pct)) +
+  geom_col(fill = "steelblue", width = 0.72) +
+  geom_text(aes(label = paste0(frequency_pct, "%")), hjust = -0.15) +
+  scale_y_continuous(breaks = seq(0, 100, 20), limits = c(0, 112),
+                     expand = c(0, 0)) +
+  coord_flip() +
+  labs(x = "Gene", y = "Frequenza (%)",
+       title = "Frequenza dei geni associati alla virulenza") +
+  theme_minimal(base_size = 13) +
+  theme(panel.grid.major.y = element_blank(),
+        panel.grid.minor = element_blank())
+print(grafico_vf)
+
 # 4. La prima colonna del CSV diventa il nome delle righe.
-dist <- read.csv("results/lab03/snp/case_snp_distances.csv", row.names = 1, check.names = FALSE)
-dim(dist)
-rownames(dist)
-colnames(dist)
-dist["P01", "F01"]
-dist["F01", "P01"]
-dist["P01", "P01"]
+distanze_snp <- read.csv("results/lab03/snp/case_snp_distances.csv", row.names = 1, check.names = FALSE)
+dim(distanze_snp)
+rownames(distanze_snp)
+colnames(distanze_snp)
+distanze_snp["P01", "F01"]
+distanze_snp["F01", "P01"]
+distanze_snp["P01", "P01"]
 
-# 5. Confrontare gli isolati più vicini senza cambiare la matrice originale.
+# 5. Osservare la riga di P01 e riprodurre la figura a due pannelli.
+distanze_snp["P01", ]
+source("materials/lab03/matrice_snp.R")
+
+# 6. Una riga per ciascun campione del ristorante.
+campioni <- c("F01", "E01", "E02", "E03", "F02")
+confronto <- data.frame(
+  campione = campioni,
+  SNP_P01 = as.numeric(distanze_snp["P01", campioni]),
+  SNP_P02 = as.numeric(distanze_snp["P02", campioni])
+)
+confronto
+
+# 7. Confronta prima P01, poi prova a sostituire SNP_P01 con SNP_P02.
+barplot(
+  confronto$SNP_P01,
+  names.arg = confronto$campione,
+  ylab = "Differenze core-SNP",
+  col = "#087e8b",
+  main = "Distanze da P01"
+)
+
+# 8. Distanze dai due pazienti.
+valori <- rbind(P01 = confronto$SNP_P01, P02 = confronto$SNP_P02)
+posizioni <- barplot(
+  valori, beside = TRUE, horiz = TRUE,
+  names.arg = confronto$campione, las = 1,
+  col = c("#0072b2", "#d55e00"),
+  xlab = "Differenze core-SNP", xlim = c(0, 270),
+  legend.text = TRUE, args.legend = list(x = "bottomright", bty = "n")
+)
+text(valori, posizioni, labels = valori, pos = 4, cex = 0.85)
+
+# 9. Controllare i numeri nella matrice e salvare il riepilogo.
 gruppo <- c("P01", "P02", "F01", "E01")
-dist[gruppo, gruppo]
-
-# DA FARE: leggi la distanza di E02 e F02 da P01 modificando le etichette.
-# Scrivi prima la previsione, poi esegui le due righe.
-
-# 6. Disegnare la matrice completa e un dettaglio con due scale cromatiche.
-dir.create("results/lab03/plots", recursive = TRUE, showWarnings = FALSE)
-plot_matrice <- function(matrice, titolo, massimo) {
-  colori <- colorRampPalette(c("#fff7bc", "#fec44f", "#d95f0e", "#8c2d04"))(100)
-  nr <- nrow(matrice)
-  nc <- ncol(matrice)
-
-  image(seq_len(nc), seq_len(nr), t(matrice[nr:1, , drop = FALSE]),
-        col = colori, zlim = c(0, massimo), axes = FALSE,
-        xlim = c(0.5, nc + 1.7), ylim = c(0.5, nr + 0.5), asp = 1,
-        xlab = "", ylab = "", main = titolo)
-  axis(1, at = seq_len(nc), labels = colnames(matrice), las = 2, cex.axis = 0.55)
-  axis(2, at = seq_len(nr), labels = rev(rownames(matrice)), las = 1, cex.axis = 0.55)
-
-  for (i in seq_len(nr)) {
-    for (j in seq_len(nc)) {
-      indice <- 1 + round(matrice[i, j] / massimo * (length(colori) - 1))
-      text(j, nr - i + 1, labels = matrice[i, j],
-           cex = if (nr > 6) 0.48 else 0.72,
-           col = if (indice > 60) "white" else "black")
-    }
-  }
-
-  for (k in seq_along(colori)) {
-    y0 <- 0.5 + (k - 1) * nr / length(colori)
-    y1 <- 0.5 + k * nr / length(colori)
-    rect(nc + 0.65, y0, nc + 0.9, y1, col = colori[k], border = NA)
-  }
-  tacche <- sort(unique(c(0, pretty(c(0, massimo), n = 4), massimo)))
-  tacche <- tacche[tacche >= 0 & tacche <= massimo]
-  text(nc + 1.0, 0.5 + tacche / massimo * nr, labels = tacche,
-       adj = c(0, 0.5), cex = 0.55)
-}
-
-campioni_dettaglio <- c("P01", "P02", "F01", "E01")
-matrice_dettaglio <- dist[campioni_dettaglio, campioni_dettaglio]
-svg("results/lab03/plots/distanze_snp.svg", width = 11, height = 5.5)
-par_precedente <- par(no.readonly = TRUE)
-par(mfrow = c(1, 2), mar = c(8, 7, 3, 1))
-plot_matrice(dist, "Tutti gli isolati", max(dist))
-plot_matrice(matrice_dettaglio, "Dettaglio: pazienti, F01, E01", max(matrice_dettaglio))
-par(par_precedente)
-dev.off()
-
-# 7. Grafico delle distanze dal solo campione P01.
-# P01 non è automaticamente l'antenato né il primo paziente infettato.
-dir.create("results/lab03/plots", recursive = TRUE, showWarnings = FALSE)
-confronto <- c("P02", "F01", "E01", "E02", "F02", "E03")
-valori <- as.numeric(dist["P01", confronto])
-svg("results/lab03/plots/distanze_p01.svg", width = 8, height = 5.5)
-barplot(valori, names.arg = confronto, col = "#087e8b",
-        ylab = "Differenze nel core confrontato (SNP)",
-        main = "Distanze da P01", ylim = c(0, 260))
-dev.off()
-
-# 8. Confrontare le distanze dei due isolati ospedalieri dai campioni del ristorante.
-# La matrice contiene anche gli isolati di confronto; qui mostriamo i cinque
-# campioni raccolti al ristorante per leggere meglio le distanze più piccole.
-campioni_ristorante <- c("F01", "E01", "E02", "E03", "F02")
-y <- seq_along(campioni_ristorante)
-dist_p01 <- as.numeric(dist["P01", campioni_ristorante])
-dist_p02 <- as.numeric(dist["P02", campioni_ristorante])
-dir.create("results/lab03/plots", recursive = TRUE, showWarnings = FALSE)
-svg("results/lab03/plots/distanze_pazienti.svg", width = 9, height = 5.2)
-
-plot(NA, xlim = c(0, 250), ylim = c(0.5, length(campioni_ristorante) + 0.5),
-     xaxt = "n", yaxt = "n", xlab = "Differenze nel core confrontato (SNP)",
-     ylab = "Campione del ristorante",
-     main = "Distanze dai due isolati ospedalieri")
-axis(1, at = seq(0, 250, by = 50))
-axis(2, at = y, labels = campioni_ristorante, las = 1)
-for (i in seq_along(campioni_ristorante)) {
-  segments(dist_p01[i], y[i], dist_p02[i], y[i], col = "#b8c0c8", lwd = 2)
-}
-points(dist_p01, y + 0.10, pch = 16, cex = 1.2, col = "#0072b2")
-points(dist_p02, y - 0.10, pch = 17, cex = 1.2, col = "#d55e00")
-legend("bottomright", legend = c("P01", "P02"), pch = c(16, 17),
-       col = c("#0072b2", "#d55e00"), bty = "n", title = "Paziente")
-dev.off()
-
-# 9. Salvare il riepilogo letto, senza sovrascrivere i dati originali.
-dir.create("results/lab03", recursive = TRUE, showWarnings = FALSE)
-riepilogo <- data.frame(campione = confronto, distanza_da_P01 = valori)
-write.csv(riepilogo, "results/lab03/distanze_da_P01.csv", row.names = FALSE)
+distanze_snp[gruppo, gruppo]
+write.csv(confronto, "results/lab03/distanze_pazienti.csv", row.names = FALSE)
 
 # 10. Disegnare le topologie dai file Newick prodotti da phylo-finder.
 albero_originale <- ape::read.tree("results/lab03/tree/case_tree_original.nwk")

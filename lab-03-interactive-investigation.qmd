@@ -1,12 +1,12 @@
 ---
-pagetitle: "LAB03 · Un'indagine con i genomi"
+pagetitle: "LAB03 · Epidemiologia genomica: un'indagine microbiologica"
 toc: false
 page-layout: full
 section-divs: false
 title-block-style: none
 ---
 
-# LAB03 · Un'indagine con i genomi
+# LAB03 · Epidemiologia genomica: un'indagine microbiologica
 
 <p class="lesson-lead">Due persone si sono sentite male dopo aver mangiato nello stesso ristorante e si sono rivolte all’ospedale per disturbi gastrointestinali. I Carabinieri dei NAS hanno quindi ispezionato il ristorante e fatto prelevare campioni di alimenti e superfici. Il laboratorio ha isolato ceppi di <em>E. coli</em> sia dai campioni clinici sia da quelli del ristorante. Quali ceppi del ristorante sono più simili a quelli dei pazienti?</p>
 
@@ -18,6 +18,7 @@ title-block-style: none
 | `multiqc` | Riunisce i rapporti di FastQC in un’unica pagina per confrontare i campioni. |
 | `spades.py` | Assembla le reads in sequenze più lunghe, chiamate *contig*. |
 | `quast.py` | Valuta l’assemblaggio contando i contig e misurandone lunghezze, N50 e percentuale di basi G e C. |
+| `gtdbtk` | Riporta il genere e la specie assegnati a ciascun isolato nel pannello didattico. |
 | `mlst` | Confronta gli alleli di un gruppo di geni e assegna un tipo di sequenza (*sequence type*, ST). |
 | `snp-finder` | Confronta le posizioni del core genomico e produce la matrice delle distanze SNP tra gli isolati. |
 | `phylo-finder` | Ricostruisce gli alberi filogenetici a partire dalla matrice core-SNP. |
@@ -288,7 +289,7 @@ cat results/lab03/quast/case_quast_summary.csv
 
 Nel CSV, ogni riga corrisponde a un isolato e ogni colonna a una metrica. Il file si può aprire anche con un foglio elettronico. Per rivedere il comando, consulta `man quast.py`.
 
-Tutti e dieci gli assemblaggi del fascicolo sono formati da un solo contig. QUAST permette qui di confrontarne le dimensioni, ma queste metriche da sole non stabiliscono quale isolato sia più simile a quelli dei pazienti.
+Il report didattico simula diversi gradi di frammentazione. La colonna `simulated_lengths_bp` contiene le lunghezze dei contig in ordine decrescente, separate da punto e virgola. La somma resta uguale alla lunghezza originale. I file FASTA restano invariati.
 
 ### Confrontare gli N50 in RStudio
 
@@ -314,18 +315,18 @@ grafico_quast <- ggplot(quadro, aes(x = N50_bp / 1000000,
 print(grafico_quast)
 ~~~
 
-![N50 dei dieci assemblaggi per provenienza. I punti allineati sulla stessa verticale indicano valori uguali.](figures/lab03/teaching/grafico_quast.png){width="720" fig-align="center"}
+![N50 dei dieci isolati nello scenario di frammentazione simulata. Il colore indica la provenienza.](figures/lab03/teaching/grafico_quast.png){width="720" fig-align="center"}
 
-Quali isolati del ristorante hanno lo stesso N50 dei due pazienti? Annota i loro codici. Quando avrai la matrice delle distanze, verifica se anche le distanze dai pazienti coincidono.
+Confronta P01, P02, F01 ed E01. Hanno la stessa lunghezza totale. Quale assemblaggio è più frammentato? Quale isolato del ristorante ha lo stesso N50 di P01?
 
 Cerca P01 ed E03 nella tabella:
 
 | Isolato | Lunghezza totale | Numero di contig | N50 |
 |---|---:|---:|---:|
 | P01 | 5.528.136 bp | 1 | 5.528.136 bp |
-| E03 | 5.523.849 bp | 1 | 5.523.849 bp |
+| E03 | 5.523.849 bp | 4 | 1.500.000 bp |
 
-Calcola la differenza di lunghezza. Poi rispondi: un assemblaggio formato da un solo contig è necessariamente privo di errori? Due assemblaggi della stessa lunghezza hanno per forza la stessa sequenza?
+Calcola la differenza di lunghezza totale. Verifica l’N50 di E03 usando le quattro lunghezze del report. Poi rispondi: un assemblaggio formato da un solo contig è necessariamente privo di errori? Due assemblaggi della stessa lunghezza hanno per forza la stessa sequenza?
 
 
 ```{=html}
@@ -338,7 +339,7 @@ Calcola la differenza di lunghezza. Poi rispondi: un assemblaggio formato da un 
 ```
 
 
-F01 ed E01 hanno lo stesso N50 di P01 e P02. La differenza fra P01 ed E03 è **4.287 bp**. Con un solo contig N50 coincide con la sua lunghezza. Queste metriche descrivono la continuità dell’assemblaggio, ma non dimostrano l'assenza di errori o l'identità delle sequenze. Due testi possono avere lo stesso numero di lettere e parole diverse; anche due sequenze della stessa lunghezza possono differire in molte posizioni.
+E01 ha cinque contig. F01 e P01 ne hanno uno ciascuno e condividono lo stesso N50. Per E03 il primo contig (2.000.000 bp) copre meno della metà del totale. Sommando il secondo si arriva a 3.500.000 bp e si supera la metà. L’N50 è quindi 1.500.000 bp. La differenza fra P01 ed E03 è **4.287 bp**. Con un solo contig N50 coincide con la sua lunghezza. Queste metriche descrivono la continuità dell’assemblaggio, ma non dimostrano l'assenza di errori o l'identità delle sequenze. Due testi possono avere lo stesso numero di lettere e parole diverse; anche due sequenze della stessa lunghezza possono differire in molte posizioni.
 
 
 ```{=html}
@@ -359,14 +360,32 @@ F01 ed E01 hanno lo stesso N50 di P01 e P02. La differenza fra P01 ed E03 è **4
 ```
 
 ```{=html}
-<summary>4. Tipizzare gli isolati con MLST</summary>
+<summary>4. Specie, profilo MLST e geni associati alla virulenza</summary>
 ```
 
 ```{=html}
 <div class="mission-body">
 ```
 
-### Che cosa classifica MLST?
+### A quale specie appartengono gli isolati?
+
+Prima di confrontare i profili MLST, verifica la classificazione dei dieci isolati. Il comando d’aula `gtdbtk` riproduce il passaggio di classificazione di GTDB-Tk con le etichette del caso. La colonna `source` ne indica la provenienza. Non occorre scaricare un database.
+
+~~~bash
+gtdbtk classify_wf --genome_dir materials/lab03/caso_ristorante/genomes --out_dir results/lab03/taxonomy
+cat results/lab03/taxonomy/case_taxonomy.tsv
+~~~
+
+`--genome_dir` indica la cartella degli assemblaggi e `--out_dir` la destinazione del report. Il file TSV usa tabulazioni tra le colonne. In R puoi aprirlo con `read.delim()` e contare gli isolati per specie con `table()`.
+
+~~~r
+tassonomia <- read.delim("results/lab03/taxonomy/case_taxonomy.tsv")
+table(tassonomia$species)
+~~~
+
+Tutti e dieci gli isolati del caso hanno l’etichetta *Escherichia coli*. Possiamo distinguere i campioni dei pazienti da quelli del ristorante usando soltanto questa colonna?
+
+### Come si assegna il tipo di sequenza con MLST?
 MLST confronta gli alleli di un gruppo definito di geni. La combinazione degli alleli determina il **tipo di sequenza** (*sequence type*, ST). È utile per classificare gli isolati, ma descrive solo una parte del genoma.
 
 Esegui MLST separatamente da QUAST e leggi la tabella prodotta:
@@ -374,6 +393,13 @@ Esegui MLST separatamente da QUAST e leggi la tabella prodotta:
 ~~~bash
 mlst -i materials/lab03/caso_ristorante/genomes -o results/lab03/mlst
 cat results/lab03/mlst/case_mlst_summary.csv
+~~~
+
+Torna allo script R e cerca eventuali tipi di sequenza non assegnati.
+
+~~~r
+mlst <- read.csv("results/lab03/mlst/case_mlst_summary.csv")
+mlst
 ~~~
 
 Nella colonna `sequence_type` nove isolati hanno ST11. Per C02 compare `-` e l’allele `recA(~2)`: in questo caso la tabella non assegna un tipo di sequenza esatto.
@@ -397,6 +423,112 @@ Lo stesso ST non implica che l'intero genoma sia identico. Il confronto delle di
 </details>
 ```
 
+
+### Geni associati alla virulenza
+
+Il profilo MLST descrive un insieme di alleli. Ora cambiamo domanda. Quanti isolati riportano ciascun gene nella tabella? E due geni con la stessa frequenza compaiono sempre negli stessi isolati?
+
+VFDB è una banca dati dedicata ai fattori di virulenza. Per questa attività usiamo una **tabella didattica** fornita con il caso. I valori sono assegnati per l’esercizio e non derivano da una ricerca in VFDB sui dieci genomi. **1** indica un gene segnalato nella tabella, **0** un gene non rilevato. La tabella non misura l’espressione dei geni né la produzione di tossine.
+
+#### Calcolare le frequenze
+
+Apri la sezione 3B dello script. Nelle prime due colonne trovi il nome e la descrizione del gene. Le successive dieci colonne corrispondono agli isolati. Come nella lezione 2, puoi selezionare un gruppo di colonne indicando la prima e l’ultima posizione.
+
+~~~r
+dati_vf <- read.csv("materials/lab03/vf_didattica.csv")
+isolati_vf <- dati_vf[, 3:ncol(dati_vf)]
+frequenze <- rowSums(isolati_vf)
+
+vf <- data.frame(
+  gene = dati_vf$gene,
+  description = dati_vf$description,
+  frequency_n = frequenze,
+  frequency_pct = 100 * frequenze / ncol(isolati_vf),
+  isolati_vf
+)
+
+dir.create("results/lab03/virulence", recursive = TRUE, showWarnings = FALSE)
+write.csv(vf, "results/lab03/virulence/vf_results.csv", row.names = FALSE)
+~~~
+
+`rowSums()` somma gli 1 di ogni riga. Dividendo per il numero di isolati e moltiplicando per 100 ottieni la percentuale. Per esempio, 6 segnalazioni su 10 corrispondono al 60%. Qui il denominatore è il numero di isolati. In SEA4BLUE era il totale delle reads di un campione.
+
+~~~r
+vf <- read.csv("results/lab03/virulence/vf_results.csv")
+head(vf)
+dim(vf)
+colnames(vf)
+vf[, c("gene", "description", "frequency_pct")]
+~~~
+
+Verifica che `dim(vf)` restituisca **10 righe e 14 colonne**. Puoi aprire la tabella completa anche nel pannello Environment facendo clic su `vf`.
+
+#### Dalla tabella alla mappa di calore
+
+Nel nuovo file le prime quattro colonne descrivono il gene e le sue frequenze. Seleziona dalla quinta in poi per conservare soltanto gli 0 e gli 1. Con `rownames()` assegni un nome alle righe. Con `t()` scambi righe e colonne per ottenere un isolato per riga e un gene per colonna.
+
+~~~r
+vf_matrix <- as.matrix(vf[, 5:ncol(vf)])
+rownames(vf_matrix) <- vf$gene
+vf_matrix
+vf_matrix <- t(vf_matrix)
+vf_matrix
+~~~
+
+La matrice è quadrata. Controlla le etichette prima e dopo `t()` per capire che cosa è cambiato. `pheatmap()` colora le celle in base al valore. Disattiviamo il raggruppamento automatico per conservare l’ordine della tabella.
+
+~~~r
+library(pheatmap)
+
+pheatmap(
+  vf_matrix,
+  color = c("grey95", "steelblue"),
+  breaks = c(-0.5, 0.5, 1.5),
+  cluster_rows = FALSE,
+  cluster_cols = FALSE,
+  legend_breaks = c(0, 1),
+  legend_labels = c("Non rilevato", "Rilevato"),
+  border_color = "white",
+  angle_col = "45",
+  fontsize = 11,
+  main = "Geni associati alla virulenza"
+)
+~~~
+
+![Ogni riga rappresenta un isolato. Segui una colonna dall’alto in basso per contare le segnalazioni dello stesso gene.](figures/lab03/teaching/vf_heatmap.png){width="760" fig-align="center"}
+
+#### Confrontare le frequenze con ggplot2
+
+Riprendi `geom_col()` dalla lezione 2. `reorder()` ordina i geni in base alla frequenza e `coord_flip()` dispone le barre in orizzontale.
+
+~~~r
+library(ggplot2)
+
+grafico_vf <- ggplot(vf, aes(x = reorder(gene, frequency_pct),
+                             y = frequency_pct)) +
+  geom_col(fill = "steelblue", width = 0.72) +
+  geom_text(aes(label = paste0(frequency_pct, "%")), hjust = -0.15) +
+  scale_y_continuous(breaks = seq(0, 100, 20), limits = c(0, 112),
+                     expand = c(0, 0)) +
+  coord_flip() +
+  labs(x = "Gene", y = "Frequenza (%)",
+       title = "Frequenza dei geni associati alla virulenza") +
+  theme_minimal(base_size = 13) +
+  theme(panel.grid.major.y = element_blank(),
+        panel.grid.minor = element_blank())
+print(grafico_vf)
+~~~
+
+![Percentuale dei dieci isolati in cui ciascun gene è segnalato. Barre della stessa lunghezza possono corrispondere a colonne diverse nella mappa.](figures/lab03/teaching/vf_frequency.png){width="760" fig-align="center"}
+
+**Prova tu.** Trova le due barre al 60%. Nella mappa di calore, quali righe distinguono le due colonne? Perché il grafico delle frequenze da solo non permette di rispondere?
+
+<details class="lesson-solution">
+<summary>Confronta le due colonne</summary>
+
+`stx1` e `iha` hanno entrambi sei segnalazioni. Le colonne differiscono nelle righe E01 e C03. Il grafico a barre conserva il totale, mentre la mappa mostra anche a quali isolati appartengono le singole segnalazioni.
+
+</details>
 
 ### Pausa
 Lascia aperti i rapporti e le cartelle. Al rientro, scambiatevi il turno alla tastiera e tornate a RStudio.
@@ -429,7 +561,22 @@ Lascia aperti i rapporti e le cartelle. Al rientro, scambiatevi il turno alla ta
 
 
 ### Che cosa misura la distanza in core-SNP?
-Un **SNP** è una differenza in una singola posizione di una sequenza allineata. Per confrontare isolati dobbiamo stabilire quali posizioni siano omologhe e abbastanza affidabili da poter essere confrontate.
+In un allineamento ogni colonna confronta la stessa posizione in più sequenze. Uno **SNP** è una variazione di una singola base. Leggi dall’alto verso il basso le colonne evidenziate di questo breve esempio, indipendente dal caso del ristorante.
+
+| Posizione | 1 | 2 | **3** | 4 | 5 | **6** | 7 | 8 |
+|:---|:-:|:-:|:-:|:-:|:-:|:-:|:-:|:-:|
+| A | A | C | <mark>G</mark> | T | A | <mark>C</mark> | G | A |
+| B | A | C | <mark>T</mark> | T | A | <mark>C</mark> | G | A |
+| C | A | C | <mark>T</mark> | T | A | <mark>G</mark> | G | A |
+
+A e B differiscono solo alla posizione 3. La loro distanza è 1. Conta ora le differenze tra A e C e poi tra B e C. Come cambierebbe il risultato se la posizione 6 fosse esclusa?
+
+<details class="lesson-solution">
+<summary>Controlla i conteggi</summary>
+
+A e C differiscono in due posizioni (3 e 6). B e C differiscono solo alla posizione 6. Se escludi la posizione 6, le distanze diventano 1 e 0. Uno zero riguarda soltanto le posizioni che hai confrontato.
+
+</details>
 
 Il comando `snp-finder` confronta il pannello e produce la matrice di distanze **core-SNP**. Il “core confrontato” è l'insieme di posizioni utilizzabili nei genomi inclusi, dopo i filtri dell'analisi. La distanza conta le differenze in quell'insieme. Se cambia l'insieme dei campioni, il riferimento o il filtraggio, può cambiare anche la distanza riportata.
 
@@ -447,27 +594,27 @@ ls results/lab03/tree
 Il primo comando crea la matrice che analizzerai in R. Il secondo salva i due alberi in formato Newick, che confronterai nella missione 6. Consulta <code>man snp-finder</code> e <code>man phylo-finder</code> per rivedere la sintassi dei comandi. **0 core-SNP significa zero differenze nelle posizioni confrontate**; non certifica che due genomi completi siano identici in ogni base o nel repertorio di geni.
 
 ### Aprire la matrice in RStudio
-Riprendi la copia dello script salvata durante il confronto degli N50. Leggi la tabella MLST nella sezione 3 e passa alla sezione 4 per aprire la matrice.
+Riprendi la copia dello script salvata durante il confronto degli N50. Passa alla sezione 4 per aprire la matrice.
 
 <p class="work-location">Script R in RStudio · progetto principale del corso</p>
 
 ~~~r
 getwd()
-dist <- read.csv("results/lab03/snp/case_snp_distances.csv",
+distanze_snp <- read.csv("results/lab03/snp/case_snp_distances.csv",
                  row.names = 1, check.names = FALSE)
-dim(dist)
-rownames(dist)
-colnames(dist)
+dim(distanze_snp)
+rownames(distanze_snp)
+colnames(distanze_snp)
 ~~~
 
 <code>row.names = 1</code> usa la prima colonna del file come nome delle righe; così puoi cercare un isolato per il suo ID. <code>check.names = FALSE</code> mantiene i nomi delle colonne.
 
-Il risultato di <code>dim(dist)</code> è <code>10 10</code>: dieci righe e dieci colonne. Ogni cella confronta l'isolato della riga con quello della colonna.
+Il risultato di <code>dim(distanze_snp)</code> è <code>10 10</code>: dieci righe e dieci colonne. Ogni cella confronta l'isolato della riga con quello della colonna.
 
 ~~~r
-dist["P01", "F01"]
-dist["F01", "P01"]
-dist["P01", "P01"]
+distanze_snp["P01", "F01"]
+distanze_snp["F01", "P01"]
+distanze_snp["P01", "P01"]
 ~~~
 
 Prima di eseguire le ultime due righe, prevedi i risultati. La matrice è simmetrica; sulla diagonale un isolato è confrontato con sé stesso.
@@ -476,7 +623,7 @@ Prima di eseguire le ultime due righe, prevedi i risultati. La matrice è simmet
 Prima di guardare la figura, stampa tutta la riga di P01:
 
 ~~~r
-dist["P01", ]
+distanze_snp["P01", ]
 ~~~
 
 Lo spazio vuoto dopo la virgola mantiene tutte le colonne. Escludi P01 stesso e indica i due isolati con la distanza più piccola. Scrivi gli ID prima di passare al dettaglio: adesso sei tu a scegliere che cosa confrontare.
@@ -486,7 +633,14 @@ Lo spazio vuoto dopo la virgola mantiene tutte le colonne. Escludi P01 stesso e 
 <figcaption>La figura deriva dalla matrice CSV del fascicolo. I due pannelli hanno scale cromatiche diverse, per rendere leggibili anche le differenze piccole. Leggi i numeri e la rispettiva legenda.</figcaption>
 </figure>
 
-Il CSV contiene i valori della matrice. Il codice seguente disegna la matrice completa e un dettaglio con una scala di colore separata. Il numero scritto in ogni casella permette di leggere la distanza esatta; la barra laterale mostra la scala dei colori. Il file SVG viene salvato in `results/lab03/plots/`.
+Per riprodurre la figura, esegui questa riga. `source()` legge il codice grafico già pronto e salva `results/lab03/plots/distanze_snp.svg`. Per l’esercizio ti servono le righe e le colonne della matrice.
+
+~~~r
+source("materials/lab03/matrice_snp.R")
+~~~
+
+<details class="lesson-hint">
+<summary>Codice R della figura a due pannelli</summary>
 
 ~~~r
 dir.create("results/lab03/plots", recursive = TRUE, showWarnings = FALSE)
@@ -524,73 +678,73 @@ plot_matrice <- function(matrice, titolo, massimo) {
 }
 
 campioni_dettaglio <- c("P01", "P02", "F01", "E01")
-matrice_dettaglio <- dist[campioni_dettaglio, campioni_dettaglio]
+matrice_dettaglio <- distanze_snp[campioni_dettaglio, campioni_dettaglio]
 svg("results/lab03/plots/distanze_snp.svg", width = 11, height = 5.5)
 par_precedente <- par(no.readonly = TRUE)
 par(mfrow = c(1, 2), mar = c(8, 7, 3, 1))
-plot_matrice(dist, "Tutti gli isolati", max(dist))
+plot_matrice(distanze_snp, "Tutti gli isolati", max(distanze_snp))
 plot_matrice(matrice_dettaglio, "Dettaglio: pazienti, F01, E01", max(matrice_dettaglio))
 par(par_precedente)
 dev.off()
 ~~~
 
+</details>
 
-Il codice R della lezione produce anche il grafico seguente. Le barre più alte indicano più differenze nel core confrontato; i valori piccoli possono sembrare quasi uguali, quindi usa la matrice per leggere i numeri esatti.
+### Una tabella con le distanze dai due pazienti
 
-<figure>
-<img src="figures/lab03/case/distanze_p01.svg" alt="Grafico a barre prodotto in R: distanze core-SNP di P01 da P02, F01, E01, E02, F02 ed E03; i valori sono rispettivamente 2, 2, 15, 50, 234 e 170.">
-<figcaption>Grafico R delle distanze da P01, ricavato dalla matrice del fascicolo. F02 ed E03 hanno le barre più alte; P02 e F01 hanno entrambe distanza 2. Il grafico facilita il confronto visivo, mentre la matrice conserva i valori esatti.</figcaption>
-</figure>
+Riprendi i vettori e i data frame della lezione 2. Crea un vettore con i cinque codici del ristorante. Usalo per selezionare le stesse colonne prima nella riga di P01, poi in quella di P02. `as.numeric()` raccoglie i valori selezionati in un vettore numerico.
 
 ~~~r
-dir.create("results/lab03/plots", recursive = TRUE, showWarnings = FALSE)
-confronto <- c("P02", "F01", "E01", "E02", "F02", "E03")
-valori <- as.numeric(dist["P01", confronto])
-svg("results/lab03/plots/distanze_p01.svg", width = 8, height = 5.5)
-barplot(valori, names.arg = confronto, col = "#087e8b",
-        ylab = "Differenze nel core confrontato (SNP)",
-        main = "Distanze da P01", ylim = c(0, 260))
-dev.off()
+campioni <- c("F01", "E01", "E02", "E03", "F02")
+confronto <- data.frame(
+  campione = campioni,
+  SNP_P01 = as.numeric(distanze_snp["P01", campioni]),
+  SNP_P02 = as.numeric(distanze_snp["P02", campioni])
+)
+confronto
 ~~~
 
-
-### Confrontare i due isolati con i campioni del ristorante
-Il grafico mostra una riga per ciascun campione raccolto al ristorante. Il punto blu indica la distanza da P01, quello arancione la distanza da P02; il segmento grigio li collega. Più i punti sono a sinistra, minore è la distanza. Gli isolati di confronto C01–C03 restano nella matrice, ma non sono inclusi qui per rendere leggibili le distanze dei campioni del caso.
-
-<figure>
-<img src="figures/lab03/case/distanze_pazienti.svg" alt="Grafico a punti delle distanze core-SNP di P01 e P02 dai cinque campioni del ristorante. F01 è a 2 e 0 SNP, E01 a 15 e 17, E02 a 50 e 52, E03 a 170 e 172, F02 a 234 e 236.">
-<figcaption>Il confronto appaiato rende visibile quanto ogni campione sia distante da entrambi gli isolati ospedalieri. F01 è il più vicino; la figura riassume le distanze della matrice, ma non stabilisce da sola l’origine dell’evento.</figcaption>
-</figure>
+**Prova tu.** Prima di disegnare le barre, individua il valore più basso della colonna `SNP_P01`. Quale campione ti aspetti di trovare sotto la barra più corta?
 
 ~~~r
-campioni_ristorante <- c("F01", "E01", "E02", "E03", "F02")
-y <- seq_along(campioni_ristorante)
-dir.create("results/lab03/plots", recursive = TRUE, showWarnings = FALSE)
-svg("results/lab03/plots/distanze_pazienti.svg", width = 9, height = 5.2)
-dist_p01 <- as.numeric(dist["P01", campioni_ristorante])
-dist_p02 <- as.numeric(dist["P02", campioni_ristorante])
-
-plot(NA, xlim = c(0, 250), ylim = c(0.5, length(campioni_ristorante) + 0.5),
-     xaxt = "n", yaxt = "n", xlab = "Differenze nel core confrontato (SNP)",
-     ylab = "Campione del ristorante",
-     main = "Distanze dai due isolati ospedalieri")
-axis(1, at = seq(0, 250, by = 50))
-axis(2, at = y, labels = campioni_ristorante, las = 1)
-for (i in seq_along(campioni_ristorante)) {
-  segments(dist_p01[i], y[i], dist_p02[i], y[i], col = "#b8c0c8", lwd = 2)
-}
-points(dist_p01, y + 0.10, pch = 16, cex = 1.2, col = "#0072b2")
-points(dist_p02, y - 0.10, pch = 17, cex = 1.2, col = "#d55e00")
-legend("bottomright", legend = c("P01", "P02"), pch = c(16, 17),
-       col = c("#0072b2", "#d55e00"), bty = "n", title = "Paziente")
-dev.off()
+barplot(
+  confronto$SNP_P01,
+  names.arg = confronto$campione,
+  ylab = "Differenze core-SNP",
+  col = "#087e8b",
+  main = "Distanze da P01"
+)
 ~~~
+
+![Distanze da P01 per i cinque isolati del ristorante.](figures/lab03/case/distanze_p01.svg){width="650" fig-align="center"}
+
+Sostituisci `SNP_P01` con `SNP_P02` e cambia il titolo. Quale barra ha altezza zero?
+
+### Distanze genomiche dagli isolati clinici
+
+Ora metti i due profili nello stesso grafico. `rbind()` dispone i due vettori su due righe. Con `beside = TRUE` le barre sono affiancate e con `horiz = TRUE` si sviluppano in orizzontale. `text()` aggiunge i valori esatti, compreso lo zero.
+
+~~~r
+valori <- rbind(P01 = confronto$SNP_P01, P02 = confronto$SNP_P02)
+posizioni <- barplot(
+  valori, beside = TRUE, horiz = TRUE,
+  names.arg = confronto$campione, las = 1,
+  col = c("#0072b2", "#d55e00"),
+  xlab = "Differenze core-SNP", xlim = c(0, 270),
+  legend.text = TRUE, args.legend = list(x = "bottomright", bty = "n")
+)
+text(valori, posizioni, labels = valori, pos = 4, cex = 0.85)
+~~~
+
+![Campioni alimentari e ambientali del ristorante. Ogni barra indica il numero di differenze core-SNP nella matrice originale rispetto a P01 o P02.](figures/lab03/case/distanze_pazienti.svg){width="800" fig-align="center"}
+
+Per F01 leggi 2 rispetto a P01 e 0 rispetto a P02. Confronta ora E01 e F01. Il numero di contig ti avrebbe permesso di ricavare queste distanze?
 
 Controlla i valori nella matrice ingrandita. Per leggere insieme i due pazienti, F01 ed E01, crea questo vettore e usalo per righe e colonne:
 
 ~~~r
 gruppo <- c("P01", "P02", "F01", "E01")
-dist[gruppo, gruppo]
+distanze_snp[gruppo, gruppo]
 ~~~
 
 Compila la tabella della scheda di lavoro, poi modifica i nomi tra virgolette per cercare le distanze di E02 e F02 da P01. Non serve imparare un'altra funzione: stai riusando la stessa selezione.
@@ -614,7 +768,7 @@ Compila la tabella della scheda di lavoro, poi modifica i nomi tra virgolette pe
 ```
 
 
-In <code>dist["P01", "F01"]</code>, il primo ID sceglie la riga, il secondo la colonna. Per cercare E02 cambia soltanto il secondo ID. Non usare il valore sulla diagonale.
+In <code>distanze_snp["P01", "F01"]</code>, il primo ID sceglie la riga, il secondo la colonna. Per cercare E02 cambia soltanto il secondo ID. Non usare il valore sulla diagonale.
 
 
 ```{=html}
@@ -830,7 +984,7 @@ F01 è il candidato alimentare più compatibile con gli isolati clinici nel pann
 
 
 ### Chiudere il laboratorio
-Mostra alla persona accanto il file prodotto da un programma e una cella della matrice. Se hai consultato l'albero, indica anche un gruppo. Per ciascuno, spiega che cosa rappresenta. Chiudi salvando il testo e lo script, senza salvare un ambiente R contenente oggetti non documentati.
+Mostra alla persona accanto il file prodotto da un programma e una cella della matrice. Indica anche un gruppo riconoscibile nei due alberi. Per ciascuno, spiega che cosa rappresenta. Chiudi salvando il testo e lo script, senza salvare un ambiente R contenente oggetti non documentati.
 
 
 ```{=html}

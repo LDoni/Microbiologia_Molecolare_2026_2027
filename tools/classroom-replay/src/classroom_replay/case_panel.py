@@ -13,6 +13,7 @@ from .validation import ValidationError
 CASE = Path("materials/lab03/caso_ristorante")
 REPORTS = Path("downloads/lab03")
 STAGES = {
+    "gtdbtk": ("case_taxonomy.tsv", "taxonomy"),
     "quast": ("case_quast_summary.csv", "quast"),
     "mlst": ("case_mlst_summary.csv", "mlst"),
     "snp-finder": ("case_snp_distances.csv", "core_snp"),
@@ -100,7 +101,9 @@ def run(stage: str, inputs: list[Path], output: Path, duration: float) -> None:
     destination.mkdir(exist_ok=True)
     try:
         for name in outputs:
-            source = root / REPORTS / name
+            # Keep the original single-contig measurements available for audit.
+            template = "case_quast_classroom.csv" if stage == "quast" else name
+            source = root / REPORTS / template
             shutil.copy2(source, destination / name)
     except Exception:
         shutil.rmtree(destination, ignore_errors=True)

@@ -37,7 +37,7 @@ website:
             href: lab-01-fastq-asv.qmd
           - text: "LAB 02 · R e SEA4BLUE"
             href: lab-02-atlantic-microbiome.qmd
-          - text: "LAB 03 · Un'indagine con i genomi"
+          - text: "LAB 03 · Epidemiologia genomica: un'indagine microbiologica"
             href: lab-03-interactive-investigation.qmd
           - text: "LAB 04 · Fagi e CRISPR"
             href: lab-04-virtual-experiment.qmd

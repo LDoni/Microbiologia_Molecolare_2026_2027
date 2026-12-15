@@ -1,0 +1,11 @@
+gene,description,P01,P02,F01,F02,E01,E02,E03,C01,C02,C03
+stx1,Shiga toxin 1,1,1,1,0,1,1,0,1,0,0
+stx2,Shiga toxin 2,0,0,0,1,0,0,0,0,0,1
+eae,Intimina,1,1,1,0,1,1,1,1,0,1
+ehxA,Enteroemolisina,1,1,1,0,1,0,0,1,0,0
+fimH,Adesina fimbriale,1,1,1,1,1,1,1,1,1,1
+csgA,Componente delle fibre curli,1,1,1,1,1,1,1,1,1,1
+fimA,Subunità fimbriale,1,1,1,1,1,1,1,1,1,1
+flu,Antigene 43,0,0,0,1,0,0,1,0,1,0
+bcsA,Cellulosa sintasi,1,1,1,1,1,1,1,1,1,1
+iha,Proteina associata all'adesione,1,1,1,0,0,1,0,1,0,1
