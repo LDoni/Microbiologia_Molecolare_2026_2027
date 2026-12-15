@@ -23,7 +23,7 @@ div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
   width: 0.8em;
-  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */
   vertical-align: middle;
 }
 </style>
@@ -99,50 +99,50 @@ ul.task-list li input[type="checkbox"] {
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-lezioni-pratiche" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Lezioni pratiche</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-lezioni-pratiche">    
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-lezioni-pratiche">
         <li>
     <a class="dropdown-item" href="./lab-01-fastq-asv.html">
  <span class="dropdown-text">LAB 01 · Linux e AmpWrap</span></a>
-  </li>  
+  </li>
         <li>
     <a class="dropdown-item" href="./lab-02-atlantic-microbiome.html">
  <span class="dropdown-text">LAB 02 · R e SEA4BLUE</span></a>
-  </li>  
+  </li>
         <li>
     <a class="dropdown-item" href="./lab-03-interactive-investigation.html">
  <span class="dropdown-text">LAB 03 · Epidemiologia genomica: un’indagine microbiologica</span></a>
-  </li>  
+  </li>
         <li>
     <a class="dropdown-item" href="./lab-04-virtual-experiment.html">
- <span class="dropdown-text">LAB 04 · Fagi e CRISPR</span></a>
-  </li>  
+ <span class="dropdown-text">LAB 04 · Alla ricerca di un batteriofago</span></a>
+  </li>
     </ul>
   </li>
   <li class="nav-item">
-    <a class="nav-link" href="./programma.html"> 
+    <a class="nav-link" href="./programma.html">
 <span class="menu-text">Programma e avvio</span></a>
-  </li>  
+  </li>
   <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-schede-rapide" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Schede rapide</span>
     </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-schede-rapide">    
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-schede-rapide">
         <li>
     <a class="dropdown-item" href="./bash.html">
  <span class="dropdown-text">Linux</span></a>
-  </li>  
+  </li>
         <li>
     <a class="dropdown-item" href="./intro-r.html">
  <span class="dropdown-text">R e RStudio</span></a>
-  </li>  
+  </li>
         <li>
     <a class="dropdown-item" href="./ampwrap.html">
  <span class="dropdown-text">AmpWrap e file di output</span></a>
-  </li>  
+  </li>
         <li>
     <a class="dropdown-item" href="./biostatistica.html">
  <span class="dropdown-text">Interpretare le analisi in R</span></a>
-  </li>  
+  </li>
     </ul>
   </li>
 </ul>
@@ -156,10 +156,10 @@ ul.task-list li input[type="checkbox"] {
 <!-- content -->
 <div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-full page-navbar">
 <!-- sidebar -->
-  
+
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    
+
 <!-- main -->
 <main class="content column-page" id="quarto-document-content" tabindex="-1"><header id="title-block-header" class="quarto-title-block"></header>
 
@@ -228,10 +228,10 @@ Leggi il fascicolo di un ristorante, segui il percorso dalle reads ai contig e c
 <section class="course-card">
 <span class="card-number">LEZIONE 04</span>
 <h2 class="anchored">
-Un fago per questo batterio?
+Alla ricerca di un batteriofago
 </h2>
 <p>
-Osservi le placche, lanci l’annotazione dei fagi dal terminale e leggi il referto. Poi confronti altri isolati e cerchi i sistemi di difesa nei loro genomi.
+Esamini in R lo screening di 3.000 fagi e prepari una richiesta di verifica per il laboratorio. Confronti poi le immagini delle piastre con le annotazioni genomiche.
 </p>
 <p>
 <strong>Alla fine:</strong> sai usare immagini, tabelle e referti per motivare una scelta e capire quali domande restano aperte.
@@ -264,7 +264,7 @@ document.documentElement.lang = 'it';
     anchorJS.add('.anchored');
     const isCodeAnnotation = (el) => {
       for (const clz of el.classList) {
-        if (clz.startsWith('code-annotation-')) {                     
+        if (clz.startsWith('code-annotation-')) {
           return true;
         }
       }
@@ -284,11 +284,11 @@ document.documentElement.lang = 'it';
         button.setAttribute("data-bs-toggle", "tooltip");
         button.setAttribute("data-bs-placement", "left");
         button.setAttribute("data-bs-title", "Copiato!");
-        tooltip = new bootstrap.Tooltip(button, 
-          { trigger: "manual", 
+        tooltip = new bootstrap.Tooltip(button,
+          { trigger: "manual",
             customClass: "code-copy-button-tooltip",
             offset: [0, -8]});
-        tooltip.show();    
+        tooltip.show();
       }
       setTimeout(function() {
         if (tooltip) {
@@ -428,7 +428,7 @@ document.documentElement.lang = 'it';
       if (onUntriggerFn) {
         config.onUntrigger = onUntriggerFn;
       }
-      window.tippy(el, config); 
+      window.tippy(el, config);
     }
     const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
     for (var i=0; i<noterefs.length; i++) {
@@ -503,7 +503,7 @@ document.documentElement.lang = 'it';
       tippyHover(xref, undefined, function(instance) {
         instance.disable();
         let url = xref.getAttribute('href');
-        let hash = undefined; 
+        let hash = undefined;
         if (url.startsWith('#')) {
           hash = url;
         } else {
@@ -531,7 +531,7 @@ document.documentElement.lang = 'it';
               if (note !== null) {
                 const html = processXRef(id, note);
                 instance.setContent(html);
-              } 
+              }
             }).finally(() => {
               instance.enable();
               instance.show();
@@ -555,7 +555,7 @@ document.documentElement.lang = 'it';
               }
               const html = processXRef(null, note);
               instance.setContent(html);
-            } 
+            }
           }).finally(() => {
             instance.enable();
             instance.show();
@@ -734,7 +734,7 @@ document.documentElement.lang = 'it';
   <div class="nav-footer">
     <div class="nav-footer-left">
 <p>Microbiologia Molecolare · 2026/2027</p>
-</div>   
+</div>
     <div class="nav-footer-center">
       &nbsp;
     <div class="toc-actions"><ul><li><a href="https://github.com/LDoni/Microbiologia_Molecolare_2026_2027/blob/main/index.qmd" class="toc-action"><i class="bi bi-github"></i>Mostra il codice</a></li><li><a href="https://github.com/LDoni/Microbiologia_Molecolare_2026_2027/issues/new" class="toc-action"><i class="bi empty"></i>Segnala un problema</a></li></ul></div></div>
@@ -743,9 +743,9 @@ document.documentElement.lang = 'it';
     <li class="nav-item compact">
     <a class="nav-link" href="https://github.com/LDoni/Microbiologia_Molecolare_2026_2027">
       <i class="bi bi-github" role="img">
-</i> 
+</i>
     </a>
-  </li>  
+  </li>
 </ul>
     </div>
   </div>

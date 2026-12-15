@@ -3,6 +3,7 @@
 # Esegui una riga per volta con Ctrl+Invio, quando la lezione la richiede.
 # Per disegnare gli alberi è usato il pacchetto ape, incluso nell'ambiente aula.
 
+# Mantieni le cartelle di output della guida. Importa ogni report dopo aver eseguito il relativo comando.
 # 1. Controllare la cartella e leggere il registro.
 getwd()
 campioni <- read.csv("materials/lab03/registro_campioni.csv")
@@ -35,25 +36,11 @@ table(tassonomia$species)
 mlst <- read.csv("results/lab03/mlst/case_mlst_summary.csv")
 mlst
 
-# 3B. Tabella didattica fornita per il caso. Nessuna ricerca VFDB sui genomi.
-
-# Calcolare e salvare le frequenze ----
-dati_vf <- read.csv("materials/lab03/vf_didattica.csv")
-isolati_vf <- dati_vf[, 3:ncol(dati_vf)]
-frequenze <- rowSums(isolati_vf)
-
-vf <- data.frame(
-  gene = dati_vf$gene,
-  description = dati_vf$description,
-  frequency_n = frequenze,
-  frequency_pct = 100 * frequenze / ncol(isolati_vf),
-  isolati_vf
-)
-
-dir.create("results/lab03/virulence", recursive = TRUE, showWarnings = FALSE)
-write.csv(vf, "results/lab03/virulence/vf_results.csv", row.names = FALSE)
-
-# Leggere il CSV ----
+# 3B. Importare il riepilogo didattico prodotto nel terminale ----
+# Terminale: VF-Annotator -i materials/lab03 -o results/lab03/virulence
+if (!file.exists("results/lab03/virulence/vf_results.csv")) {
+  stop("Esegui prima VF-Annotator nel terminale come indicato nella sezione 3B.")
+}
 vf <- read.csv("results/lab03/virulence/vf_results.csv")
 head(vf)
 dim(vf)

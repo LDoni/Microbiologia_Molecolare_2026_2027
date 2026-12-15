@@ -88,6 +88,13 @@ class AnnotationInterfaces(unittest.TestCase):
                 self.assertIs(metadata["analysis_executed"], False)
                 self.assertEqual(metadata["sample_ids"], ids)
                 self.assertEqual(metadata["tool"], tool)
+                extra = out / "phage_functional_summary.csv"
+                if tool == "phage-annotate":
+                    self.assertEqual(extra.read_bytes(), (ROOT / "materials/lab04/caso" / extra.name).read_bytes())
+                    self.assertIn(extra.name, metadata["output_sha256"])
+                    self.assertFalse(metadata["independent_example"]["derived_from_inputs"])
+                else:
+                    self.assertFalse(extra.exists())
                 for filename, checksum in metadata["output_sha256"].items():
                     self.assertEqual(sha(out / filename), checksum)
                 annotation = rows(out / "annotation.tsv", "\t")
@@ -199,7 +206,7 @@ class AnnotationInterfaces(unittest.TestCase):
 
     def test_missing_output_parent_and_invalid_duration_leave_no_files(self):
         self.invoke("phage-annotate", self.sample("PA"), self.temp / "missing parent/out", success=False)
-        for duration in ("nan", "inf", "-1", "61", "not-a-number"):
+        for duration in ("nan", "inf", "-1", "241", "not-a-number"):
             with self.subTest(duration=duration):
                 self.invoke("phage-annotate", self.sample("PA"), self.temp / "out", duration=duration, success=False)
 

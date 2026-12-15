@@ -182,7 +182,7 @@ def main() -> None:
         "analysis_executed": False,
         "source_tables": [
             {"path": relative(path), "sha256": sha(path)}
-            for path in (phage_source, bacterial_source)
+            for path in (phage_source, bacterial_source, CASE / "phage_functional_summary.csv")
         ],
         "samples": samples,
     }

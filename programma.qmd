@@ -12,7 +12,7 @@ Il percorso pratico comprende **quattro incontri**, all'interno del corso di 24 
 | [1. Linux e AmpWrap](lab-01-fastq-asv.qmd) | Terminale Linux, FastQC, MultiQC, interfaccia AmpWrap d'aula | Come passiamo dalle reads a conteggi e tassonomia? | Scheda QC, percentuali e confronto di ASV |
 | [2. R e SEA4BLUE](lab-02-atlantic-microbiome.qmd) | RStudio e dati SEA4BLUE | Le comunità cambiano lungo il transetto? | Script, grafici e interpretazione dei test |
 | [3. Epidemiologia genomica: un'indagine microbiologica](lab-03-interactive-investigation.qmd) | Terminale, report di assembly, R e figure | Quali isolati sono più compatibili con il gruppo clinico? | Tabella di confronti e rapporto motivato |
-| [4. Un fago per questo batterio?](lab-04-virtual-experiment.qmd) | Immagini, terminale Linux, annotazione e RStudio | Il candidato scelto dà lo stesso esito su tutti gli isolati? | Referti, grafici e scheda del caso |
+| [4. Alla ricerca di un batteriofago](lab-04-virtual-experiment.qmd) | Screening in R, piastre e annotazioni genomiche | Il candidato scelto dà lo stesso esito su tutti gli isolati? | Elenco dei candidati, referti, grafici e scheda del caso |
 
 ## Prima della lezione
 

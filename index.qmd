@@ -40,8 +40,8 @@ Quattro lezioni pratiche per imparare a usare Linux e R, leggere dati microbiolo
 </section>
 <section class="course-card">
 <span class="card-number">LEZIONE 04</span>
-<h2>Un fago per questo batterio?</h2>
-<p>Osservi le placche, lanci l'annotazione dei fagi dal terminale e leggi il referto. Poi confronti altri isolati e cerchi i sistemi di difesa nei loro genomi.</p>
+<h2>Alla ricerca di un batteriofago</h2>
+<p>Esamini in R lo screening di 3.000 fagi e prepari una richiesta di verifica per il laboratorio. Confronti poi le immagini delle piastre con le annotazioni genomiche.</p>
 <p><strong>Alla fine:</strong> sai usare immagini, tabelle e referti per motivare una scelta e capire quali domande restano aperte.</p>
 <p><a href="lab-04-virtual-experiment.qmd">Apri la lezione 4</a></p>
 </section>

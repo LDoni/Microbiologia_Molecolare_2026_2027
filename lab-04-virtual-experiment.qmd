@@ -1,18 +1,22 @@
 ---
-pagetitle: "Un fago per questo batterio?"
+pagetitle: "Alla ricerca di un batteriofago"
 toc: false
 page-layout: full
 section-divs: false
 title-block-style: none
 ---
 
-# Un fago per questo batterio?
+# Alla ricerca di un batteriofago
 
 <p class="lesson-kicker">Lezione 4 · Placche, genomi e difese batteriche</p>
 
-Il laboratorio ha ricevuto un isolato batterico, **B01**, e tre preparati fagici: **PA, PB e PC**. Il vostro gruppo deve individuare un candidato da approfondire. Arrivano prima le immagini delle piastre, poi le sequenze da annotare e infine i risultati su altri isolati della stessa specie. Ogni nuova informazione può cambiare la scelta.
+Il nostro laboratorio dispone di una collezione di **3.000 batteriofagi**. Verificare singolarmente tutti i fagi richiederebbe molto tempo e risorse. Il laboratorio ha quindi effettuato uno screening preliminare e ne ha registrato gli esiti in un database.
 
-**La domanda:** un fago che forma placche su B01 funzionerà anche sugli altri isolati? E che cosa possiamo capire leggendo i loro genomi?
+Il tuo compito è analizzare in R la tabella estratta dal database e individuare i candidati da sottoporre a verifica sperimentale. Preparerai un file con i loro identificativi da trasmettere al laboratorio di microbiologia. Il laboratorio ti restituirà le immagini delle piastre.
+
+L’indagine proseguirà con l’annotazione dei genomi fagici, il confronto delle interazioni con diversi isolati batterici e lo studio dei sistemi di difesa antivirale.
+
+L’esercitazione simula un progetto di ricerca. Alla fine dovrai motivare una conclusione biologica distinguendo i risultati dello screening, le osservazioni sulle piastre e le informazioni dei referti genomici.
 
 ## Prima di cominciare: che cosa cerchiamo
 
@@ -20,16 +24,17 @@ Un **batteriofago**, o fago, è un virus che infetta cellule batteriche. Nel cic
 
 Alcuni fagi possono anche mantenere il proprio genoma nella cellula, per esempio integrandolo nel cromosoma. Sono detti **temperati**; questa relazione si chiama **lisogenia**. Una placca chiara non basta per escluderla. Per questo, dopo le immagini, lanceremo un programma di **annotazione genomica** e leggeremo il suo referto. L'annotazione associa alle sequenze possibili funzioni; il FASTA contiene invece le sequenze stesse.
 
-Per la valutazione iniziale del nostro caso cerchiamo un fago che produca placche su B01 e per il quale il referto non segnali un modulo di lisogenia. Questa è una prima selezione: la valutazione di una terapia richiederebbe altre verifiche.
+Nella fase di verifica sulle piastre cerchiamo un fago che produca placche su B01 e per il quale il referto non segnali un modulo di lisogenia. Questa è una prima selezione: la valutazione di una terapia richiederebbe altre verifiche.
 
-Anche i batteri hanno difese. I **Defense Systems** comprendono, fra gli altri, sistemi di **restrizione-modificazione**, che distinguono e possono tagliare DNA estraneo, e **CRISPR-Cas**, che riconosce bersagli attraverso una memoria di sequenze. Leggeremo quali sistemi sono segnalati nei genomi e confronteremo questa informazione con il risultato del test su ciascun isolato.
+Anche i batteri hanno difese. I **sistemi di difesa antivirale** comprendono, fra gli altri, sistemi di **restrizione-modificazione**, che distinguono e possono tagliare DNA estraneo, e **CRISPR-Cas**, che riconosce bersagli attraverso una memoria di sequenze. Leggeremo quali sistemi sono segnalati nei genomi e confronteremo questa informazione con il risultato del test su ciascun isolato.
 
 | Strumento o materiale | A che cosa serve |
 |---|---|
+| `phage_screening.csv` | Contiene un identificativo, la collezione di provenienza e l’esito preliminare per ciascun fago. |
 | Immagini delle piastre | Permettono di confrontare le zone di lisi su B01 con il controllo senza fago. |
 | `phage-annotate` | Legge i FASTA dei fagi e restituisce il referto con le funzioni assegnate alle sequenze. |
 | `defense-scan` | Legge i FASTA dei batteri e restituisce la tabella dei sistemi di difesa segnalati per ciascun isolato. |
-| R e RStudio | R legge i referti e la tabella degli esiti e disegna il grafico delle risposte. RStudio permette di scrivere ed eseguire il codice e visualizzare il grafico. |
+| R e RStudio | In R confronterai le frequenze delle categorie funzionali, gli esiti delle piastre e le annotazioni genomiche. RStudio permette di scrivere ed eseguire il codice e visualizzare il grafico. |
 
 ::: {.callout-note title="Postazione di lavoro"}
 Tieni aperti questa pagina, il **terminale Linux** e **RStudio**. Dal terminale aperto nella cartella principale del corso esegui:
@@ -48,15 +53,16 @@ Per leggere il manuale di un programma usa <code>man nome-programma</code>. Prem
 
 In RStudio usa il progetto `Microbiologia_Molecolare.Rproj`. Se RStudio è chiuso, avvialo dal terminale con `bash scripts/start-rstudio.sh`. Apri `materials/lab04/lab04_guidato.R` e usa **File → Save As** per salvarne una copia come `results/lab04/lab04_appunti.R`. Apri anche `materials/lab04/scheda_caso.md` e salva una copia in `results/lab04/`: raccoglierà le decisioni del fascicolo.
 
-I blocchi **Bash** vanno nel terminale Linux; i blocchi **R** nello script di RStudio, eseguiti con **Ctrl+Invio**. Il sito contiene istruzioni, figure e domande.
+I blocchi **Bash** vanno nel terminale Linux; i blocchi **R** nello script di RStudio, eseguiti con **Ctrl+Invio**. **Mantieni i nomi delle cartelle di output indicati nei comandi.** Lo screening e i dati delle piastre sono già in `materials/lab04/`. I programmi scrivono invece i report nelle cartelle indicate da `-o`. Prima esegui il programma nel terminale, poi apri il CSV in R usando lo stesso percorso. Per esempio, `phage-annotate` crea `results/lab04/annotazione_fagi/` e R legge `referto_genomi.csv` da quella cartella.
 :::
 
 <nav class="chapter-nav" aria-label="Attività della lezione">
-<a href="#lab04-placche">1. Le piastre</a>
-<a href="#lab04-genoma">2. Il genoma</a>
-<a href="#lab04-ospiti">3. Gli altri isolati</a>
-<a href="#lab04-difese">4. Le difese</a>
-<a href="#lab04-decisione">5. La decisione</a>
+<a href="#lab04-screening">1. Screening</a>
+<a href="#lab04-placche">2. Le piastre</a>
+<a href="#lab04-genoma">3. Il genoma</a>
+<a href="#lab04-ospiti">4. Gli altri isolati</a>
+<a href="#lab04-difese">5. Le difese</a>
+<a href="#lab04-decisione">6. Discussione</a>
 </nav>
 
 
@@ -67,12 +73,96 @@ I blocchi **Bash** vanno nel terminale Linux; i blocchi **R** nello script di RS
 
 
 ```{=html}
-<details class="mission-card" open id="lab04-placche">
+<details class="mission-card" open id="lab04-screening">
+<summary>1. Individuare i candidati in R</summary>
+<div class="mission-body">
+```
+
+**Blocco 01 · Caricamento dei pacchetti**
+
+Lo script segue la pagina in sette blocchi. Esegui le righe con **Ctrl+Invio**. Carica `ggplot2` una sola volta e controlla che la cartella di lavoro sia quella del corso.
+
+```r
+library(ggplot2)
+getwd()
+```
+
+**Blocco 02A · Importazione dei dati dello screening**
+
+### Importare i risultati
+
+Il file contiene dati sintetici con esiti già assegnati. `phage_id` identifica il fago, `collection` indica la provenienza e `screening_result` riporta l’esito preliminare.
+
+```r
+screening <- read.csv("materials/lab04/phage_screening.csv")
+head(screening)
+dim(screening)
+str(screening)
+```
+
+`head()` mostra soltanto le prime sei righe. Con `dim()` verifica di avere **3.000 righe e 3 colonne**. `str()` mostra il tipo dei dati. Perché osservare soltanto le prime righe potrebbe portarti a una conclusione sbagliata?
+
+### Esplorare la collezione
+
+```r
+table(screening$collection)
+table(screening$screening_result)
+prop.table(table(screening$screening_result)) * 100
+```
+
+`table()` conta le occorrenze di ciascun valore. `prop.table()` divide ciascun conteggio per il totale. Prima di leggere il risultato, prova a ricavare il numero di positivi a partire dalla percentuale.
+
+| Esito | Numero di fagi | Percentuale |
+|---|---:|---:|
+| Negative | 2.997 | 99,9% |
+| Positive | 3 | 0,1% |
+
+### Individuare i candidati
+
+Con `subset()` conserva le righe per cui la condizione è vera. Il doppio segno `==` confronta il valore di ogni riga con il testo tra virgolette. Rispetta la maiuscola di `Positive`.
+
+```r
+candidati <- subset(screening, screening_result == "Positive")
+candidati
+```
+
+<details class="lesson-solution">
+<summary>Verifica i tre identificativi</summary>
+
+| phage_id | collection | screening_result |
+|---|---|---|
+| PH0572 | Marine | Positive |
+| PH1843 | Sediment | Positive |
+| PH2761 | Freshwater | Positive |
+
+</details>
+
+### Preparare la richiesta per il laboratorio
+
+`write.csv()` salva la selezione sul disco. `row.names = FALSE` evita di aggiungere una colonna con i numeri di riga della tabella iniziale.
+
+```r
+write.csv(
+  candidati,
+  "results/lab04/candidati.csv",
+  row.names = FALSE
+)
+```
+
+Nel pannello **Files** apri `results/lab04/candidati.csv` e verifica che contenga i tre identificativi e le intestazioni corrette. Nella simulazione il salvataggio rappresenta la consegna della richiesta. Apri la seconda missione per ricevere le immagini, senza inviare il file all’esterno.
+
+```{=html}
+</div>
+</details>
+```
+
+```{=html}
+<details class="mission-card" id="lab04-placche">
 ```
 
 
 ```{=html}
-<summary>1. Arrivano le immagini delle piastre</summary>
+<summary>2. Analisi delle osservazioni sperimentali</summary>
 ```
 
 
@@ -81,16 +171,26 @@ I blocchi **Bash** vanno nel terminale Linux; i blocchi **R** nello script di RS
 ```
 
 
+### Dalla collezione alle piastre
+
+Il laboratorio ha ricevuto la richiesta e ha assegnato un codice breve a ciascun candidato. Confronta la prima colonna con `candidati.csv`. Riporta nella scheda i codici che userai per leggere le immagini e i referti.
+
+| Identificativo della collezione | Codice del laboratorio |
+|---|---|
+| PH0572 | PA |
+| PH1843 | PB |
+| PH2761 | PC |
+
 ### Che cosa vediamo su B01?
 
-Le tre piastre contengono lo stesso isolato batterico. Cambia il preparato fagico. Il controllo senza fago mostra come appare il tappeto batterico senza placche. I controlli dei tre preparati sui rispettivi ospiti di riferimento sono positivi: il laboratorio conferma che tutti e tre i preparati erano attivi.
+Tutte e quattro le piastre contengono lo stesso isolato batterico, **B01**. Tre mostrano i risultati per PA, PB e PC. La quarta è il controllo senza fago. I controlli dei tre preparati sui rispettivi ospiti di riferimento sono positivi: il laboratorio conferma che tutti e tre i preparati erano attivi.
 
 <figure>
 <a href="figures/lab04/caso_placche_B01.svg"><img src="figures/lab04/caso_placche_B01.svg" alt="Pannello schematico di quattro piastre con B01: 12 placche per PA, 9 per PB, nessuna per PC e nessuna nel controllo senza fago."></a>
 <figcaption>Pannello di osservazione del fascicolo. I cerchi chiari rappresentano le placche; il fondo colorato rappresenta il tappeto batterico.</figcaption>
 </figure>
 
-Ingrandisci la figura. Nella scheda segna quali preparati mostrano placche e quali no. Per adesso conserva **tutti** i candidati con un esito positivo su B01.
+Ingrandisci la figura. Quale dei tre candidati positivi allo screening non mostra placche su B01? Annota anche il suo identificativo originale. Nella scheda segna quali preparati mostrano placche e quali no. Per adesso conserva **tutti** i candidati con un esito positivo su B01.
 
 
 ```{=html}
@@ -105,17 +205,19 @@ Ingrandisci la figura. Nella scheda segna quali preparati mostrano placche e qua
 ```
 
 
-### Ritrovare l'osservazione nel file
+### Dai conteggi sulla piastra alla tabella
 
-Nello script R esegui una riga alla volta con **Ctrl+Invio**:
+**Blocco 02B · Importazione dei dati delle piastre**
+
+Importa entrambe le tabelle delle piastre. `placche` contiene il numero di placche su B01. `esiti` riporta se sono state osservate placche per ciascuna coppia fago-isolato. Userai questa seconda tabella nel blocco 05.
 
 ```r
-getwd()
 placche <- read.csv("materials/lab04/caso/placche_B01.csv")
+esiti <- read.csv("materials/lab04/caso/risposte_ospiti.csv", row.names = 1)
 placche
 ```
 
-La tabella deve avere tre righe, una per preparato. Ritrova il valore osservato per PB. Qui il numero serve a controllare la lettura della figura: non lo useremo per calcolare una dose o per stabilire quale preparato sia più efficace.
+La tabella deve avere tre righe, una per preparato. Il controllo senza fago è mostrato soltanto nella figura. Ritrova il valore osservato per PB. Qui il numero serve a controllare la lettura della figura: non lo useremo per calcolare una dose o per stabilire quale preparato sia più efficace.
 
 
 ```{=html}
@@ -163,7 +265,7 @@ PA presenta 12 placche, PB 9 e PC nessuna. PA e PB restano fra i candidati inizi
 
 
 ```{=html}
-<summary>2. Sono arrivate le sequenze: annotiamo i fagi</summary>
+<summary>3. Annotazione dei genomi fagici</summary>
 ```
 
 
@@ -204,6 +306,7 @@ Leggi l'avanzamento nel terminale. Quando ricompare il prompt, trova i file prod
 ls results/lab04/annotazione_fagi
 head -n 6 results/lab04/annotazione_fagi/annotation.tsv
 cat results/lab04/annotazione_fagi/report.txt
+cat results/lab04/annotazione_fagi/phage_functional_summary.csv
 ```
 
 `annotation.tsv` contiene le annotazioni in colonne separate da tabulazioni; `report.txt` è un riepilogo leggibile. `referto_genomi.csv` raccoglie i risultati da importare in R. Il file FASTA di ingresso resta nella sua cartella: il programma scrive l'uscita in quella indicata con `-o`.
@@ -224,7 +327,7 @@ Se compare `command not found`, verifica di essere nella cartella del corso e ri
 ```
 
 
-### Una mappa per leggere le annotazioni
+### Organizzazione funzionale del genoma fagico
 
 Nella mappa, i blocchi raggruppano funzioni come costruzione delle particelle, replicazione del DNA e lisi della cellula. Cerca il blocco che compare soltanto in uno dei tre fagi e confrontalo con il referto appena aperto.
 
@@ -233,7 +336,9 @@ Nella mappa, i blocchi raggruppano funzioni come costruzione delle particelle, r
 <figcaption>Mappe funzionali semplificate. I blocchi non rappresentano singoli geni in scala e non indicano coordinate nucleotidiche.</figcaption>
 </figure>
 
-**RStudio, script della lezione.** Importa il CSV dalla cartella che hai appena prodotto:
+**Blocco 03 · Annotazione funzionale dei genomi fagici**
+
+Torna in RStudio e importa il CSV prodotto da `phage-annotate`.
 
 ```r
 genomi <- read.csv("results/lab04/annotazione_fagi/referto_genomi.csv")
@@ -259,6 +364,65 @@ La prima scelta viene ora aggiornata con due informazioni: il risultato su B01 e
 
 Torna alle piastre e confronta PA con PB. Entrambi mostrano placche. L'informazione che li distingue per questa decisione è arrivata dal genoma. Nel fascicolo segna **PB: candidato da approfondire**.
 
+### Quante CDS appartengono a ciascuna categoria?
+
+**Blocco 04 · Composizione funzionale dei genomi**
+
+Una **CDS** è una regione di DNA che codifica una proteina. Il file `phage_functional_summary.csv` contiene tre profili illustrativi indipendenti dalle piastre. **X, Y e Z non corrispondono a PA, PB e PC.** Usiamo questi profili per capire come confrontare genomi con numeri diversi di CDS.
+
+**1. Conta le CDS.** Ogni riga rappresenta una categoria funzionale e ogni colonna un fago. `row.names = 1` usa la prima colonna come etichetta delle righe. `check.names = FALSE` mantiene gli spazi nei nomi dei fagi.
+
+```r
+funzioni <- read.csv(
+  "results/lab04/annotazione_fagi/phage_functional_summary.csv",
+  row.names = 1, check.names = FALSE
+)
+funzioni
+colSums(funzioni)
+```
+
+`colSums()` somma i conteggi di ciascuna colonna. Dovresti ottenere **90 CDS per X, 90 per Y e 70 per Z**. Tutti e tre hanno 3 CDS nella categoria «Lisi». Occupano la stessa percentuale in ogni profilo?
+
+**2. Calcola le percentuali.** Con `as.matrix()` trasformi la tabella in una matrice numerica. In `prop.table()`, `margin = 2` indica che ciascun valore va diviso per il totale della propria colonna. Moltiplica per 100 per ottenere le percentuali.
+
+```r
+percentuali <- prop.table(as.matrix(funzioni), margin = 2) * 100
+round(percentuali, 1)
+colSums(percentuali)
+```
+
+Verifica che ogni colonna sommi a 100. `round()` mostra una sola cifra decimale e lascia invariata la matrice che userai per il grafico.
+
+**3. Confronta i profili.** In LAB02 ogni barra rappresentava un singolo valore. Qui `barplot()` riceve una matrice e impila i valori di ciascuna colonna in una barra. Ogni colore rappresenta una categoria. Apri **Zoom** nel pannello **Plots** per leggere la legenda.
+
+```r
+barplot(
+  percentuali,
+  col = rainbow(nrow(percentuali), s = 0.6, v = 0.85),
+  border = "white",
+  legend.text = rownames(percentuali),
+  args.legend = list(x = "topright", cex = 0.75, bty = "n"),
+  xlim = c(0, 7.5), ylim = c(0, 100),
+  ylab = "CDS (%)",
+  main = "Composizione funzionale dei genomi fagici"
+)
+```
+
+![Ogni barra rappresenta il 100% delle CDS di un profilo illustrativo. L’altezza di ciascun segmento indica la quota assegnata alla categoria.](figures/lab04/composizione_funzionale.png){width="800" fig-align="center"}
+
+**Prova tu.** Confronta le CDS di funzione sconosciuta nei fagi X e Z. Quale ne ha di più in valore assoluto? In quale rappresentano una quota maggiore? Usa la tabella per verificare la differenza che vedi nel grafico.
+
+<details class="lesson-solution">
+<summary>Controlla i calcoli</summary>
+
+Per la lisi, 3 CDS su 90 rappresentano il **3,3%** in X e Y. In Z, 3 su 70 rappresentano il **4,3%**.
+
+X ha più CDS di funzione sconosciuta di Z (30 contro 24). In percentuale l’ordine si inverte. X arriva al **33,3%** e Z al **34,3%**. La differenza dipende dal totale delle CDS usato come denominatore.
+
+</details>
+
+
+
 
 ```{=html}
 </div>
@@ -277,7 +441,7 @@ Torna alle piastre e confronta PA con PB. Entrambi mostrano placche. L'informazi
 
 
 ```{=html}
-<summary>3. Lo stesso fago, altri isolati</summary>
+<summary>4. Variabilità delle interazioni fago-ospite</summary>
 ```
 
 
@@ -286,7 +450,9 @@ Torna alle piastre e confronta PA con PB. Entrambi mostrano placche. L'informazi
 ```
 
 
-### Il laboratorio invia un secondo pannello
+### Le osservazioni sui quattro isolati
+
+**Blocco 05 · Analisi degli esiti delle piastre**
 
 Sono disponibili altri tre isolati della stessa specie: B02, B03 e B04. Osserva il risultato di PB su ciascuno, mantenendo B01 come confronto.
 
@@ -295,17 +461,16 @@ Sono disponibili altri tre isolati della stessa specie: B02, B03 e B04. Osserva 
 <figcaption>Lo stesso preparato fagico su quattro isolati. Per ogni coppia registreremo se sono state osservate placche.</figcaption>
 </figure>
 
-Nella scheda scrivi **1** quando vedi placche e **0** quando non ne vedi. Lo zero descrive l'esito del test riportato. Poi controlla i risultati nel file:
+Nella scheda scrivi **1** quando vedi placche e **0** quando non ne vedi. Lo zero descrive l'esito del test riportato. Poi richiama la tabella `esiti` importata nel blocco 02 e controlla le sue dimensioni.
 
 ```r
-esiti <- read.csv("materials/lab04/caso/risposte_ospiti.csv", row.names = 1)
 esiti
 dim(esiti)
 ```
 
 `row.names = 1` usa la prima colonna del CSV come nome delle righe. Le altre colonne contengono gli esiti dei tre fagi. `dim(esiti)` restituisce **4 righe e 3 colonne**. Abbiamo una tabella con un isolato per riga e un fago per colonna.
 
-### Una cella, una domanda
+### Esplorazione della matrice dei risultati
 
 ```r
 esiti["B01", "PB"]
@@ -336,20 +501,36 @@ Il primo risultato è 1. Nella seconda riga abbiamo lasciato vuoto lo spazio del
 ```
 
 
-### Un grafico da conservare
+### Visualizzazione degli esiti sperimentali
+
+Come nella matrice della lezione 3, ogni cella contiene un risultato. Qui le righe sono isolati e le colonne sono fagi. Per prima cosa conta su quanti isolati sono state osservate placche per ciascun fago.
 
 ```r
-barplot(esiti$PB, names.arg = rownames(esiti),
-        ylim = c(0, 1), yaxp = c(0, 1, 1),
-        col = "steelblue", ylab = "Placche osservate: 1 = sì, 0 = no",
-        main = "PB sui quattro isolati")
-sum(esiti$PB)
+colSums(esiti)
 ```
 
-`barplot()` disegna una barra per ogni isolato. `rownames(esiti)` fornisce i nomi sull'asse orizzontale. `ylim` imposta i limiti dell'asse verticale; `yaxp` lascia le due etichette 0 e 1. `sum()` conta qui gli esiti positivi, perché i valori sono soltanto 0 e 1.
+Il totale è **2 su 4** per ciascun fago. I totali coincidono, ma si tratta degli stessi isolati? Confronta le colonne PB e PC nella mappa di calore.
 
-Trova il grafico in **Plots**, apri **Zoom** e verifica i nomi sotto le barre. Salvalo da **Export → Save as Image** in `results/lab04/risposta_PB.png`. Cambia il titolo in una tua copia del codice e rieseguila: il grafico si aggiorna, mentre il file già salvato resta quello precedente finché non lo esporti di nuovo.
+`stack(esiti)` dispone le colonne una sotto l’altra. `ind` identifica il fago e `values` contiene l’esito. Con `rep()` ripeti i quattro nomi degli isolati per ciascun fago. `geom_tile()` disegna le caselle e `geom_text()` scrive il valore in ciascuna casella.
 
+```r
+placche_lunghe <- stack(esiti)
+placche_lunghe$Isolato <- rep(rownames(esiti), times = ncol(esiti))
+
+mappa_esiti <- ggplot(placche_lunghe, aes(x = ind, y = Isolato)) +
+  geom_tile(aes(fill = factor(values)), color = "white", linewidth = 1) +
+  geom_text(aes(label = values), size = 5) +
+  scale_fill_manual(values = c("0" = "#edf2f7", "1" = "#63c6bb"),
+                    labels = c("0 · Non osservate", "1 · Osservate")) +
+  scale_y_discrete(limits = rev(rownames(esiti))) +
+  labs(x = "Fago", y = "Isolato", fill = "Placche") +
+  theme_minimal(base_size = 14)
+print(mappa_esiti)
+```
+
+![Presenza (1) o assenza (0) di placche per le dodici combinazioni del fascicolo.](figures/lab04/mappa_esiti.png){width="680" fig-align="center"}
+
+In **Plots → Export → Save as Image**, salva la mappa in `results/lab04/mappa_esiti.png`. Quale riga mostra placche con PC e nessuna con PB? Trova poi due righe con lo stesso totale ma con esiti diversi.
 
 ```{=html}
 <div class="formative-question" data-quiz>
@@ -363,75 +544,10 @@ Trova il grafico in **Plots**, apri **Zoom** e verifica i nomi sotto le barre. S
 ```
 
 
-### Cambia il fago e confronta il risultato
-
-Duplica il blocco `barplot(...)` nel tuo script. Sostituisci `$PB` con `$PC` e aggiorna il titolo. Esegui il nuovo blocco e salva il grafico come `results/lab04/risposta_PC.png`. Hai riutilizzato la stessa analisi su un'altra colonna.
-
-PB e PC hanno lo stesso numero di esiti positivi. **Su quale isolato PC dà un risultato positivo mentre PB non forma placche?** Ritrovalo nella tabella: ci servirà quando il laboratorio aprirà il prossimo fascicolo.
-
-
-```{=html}
-<details class="lesson-solution"><summary>Confronta i due profili</summary>
-```
-
-
-PB è positivo su B01 e B04; PC su B03 e B04. Entrambi hanno due esiti positivi, ma non sono intercambiabili per B01 o per B03. Puoi controllare la riga che li distingue con `esiti["B03", ]`.
-
-
-```{=html}
-</details>
-```
-
-### Quanti isolati mostrano placche per ciascun fago?
-
-Ogni colonna contiene quattro valori, uno per isolato. Con `colSums()` sommi gli 1 in ciascuna colonna. `geom_col()` usa il totale come altezza della barra. Prima di eseguire il codice, prova a prevedere le tre altezze.
-
-```r
-library(ggplot2)
-esiti <- read.csv("materials/lab04/caso/risposte_ospiti.csv", row.names = 1)
-totali <- data.frame(Fago = names(esiti), Positivi = colSums(esiti))
-totali
-
-grafico_totali <- ggplot(totali, aes(x = Fago, y = Positivi)) +
-  geom_col(width = 0.55, fill = "#176B80") +
-  geom_text(aes(label = Positivi), vjust = -0.5, size = 5) +
-  scale_y_continuous(breaks = 0:nrow(esiti), limits = c(0, nrow(esiti)),
-                     expand = expansion(mult = c(0, 0.1))) +
-  labs(y = "Isolati con placche", x = "Fago") +
-  theme_minimal(base_size = 14)
-print(grafico_totali)
-```
-
-![Numero di isolati con placche sui quattro osservati. Le tre barre raggiungono lo stesso valore.](figures/lab04/grafico_totali.png){width="680" fig-align="center"}
-
-Puoi ricostruire da queste barre quali isolati hanno dato un esito positivo? Controlla la tua risposta nella mappa di calore.
-
-### Confrontare i tre fagi in una mappa di calore
-
-Quali isolati hanno lo stesso numero di esiti positivi, ma con fagi diversi? Prima fai una previsione con la tabella. Poi controllala nel grafico.
-
-`stack(esiti)` dispone le tre colonne una sotto l’altra. In `ind` trovi il nome del fago, in `values` l’esito. Con `rep()` ripeti i quattro nomi degli isolati per ciascun fago. Ogni casella rappresenta una combinazione isolato–fago.
-
-```r
-library(ggplot2)
-placche_lunghe <- stack(esiti)
-placche_lunghe$Isolato <- rep(rownames(esiti), times = ncol(esiti))
-
-mappa_esiti <- ggplot(placche_lunghe, aes(x = ind, y = Isolato)) +
-  geom_tile(aes(fill = factor(values)), color = "white", linewidth = 1) +
-  geom_text(aes(label = values), size = 5) +
-  scale_fill_manual(values = c("0" = "#edf2f7", "1" = "#63c6bb"),
-                    labels = c("Assenti", "Presenti")) +
-  scale_y_discrete(limits = rev(rownames(esiti))) +
-  labs(x = "Fago", y = "Isolato", fill = "Placche") +
-  theme_minimal(base_size = 14)
-print(mappa_esiti)
-```
-
-![Presenza (1) o assenza (0) di placche per le dodici combinazioni del fascicolo.](figures/lab04/mappa_esiti.png){width="680" fig-align="center"}
-
 <details class="lesson-solution">
 <summary>Confronta le righe</summary>
+
+B03 ha valore 1 nella colonna PC e 0 nella colonna PB.
 
 B01 e B04 hanno entrambi due esiti positivi. Condividono PB, ma solo B01 è positivo con PA e solo B04 con PC. Anche B02 e B03 hanno lo stesso totale, uno ciascuno, con fagi diversi.
 
@@ -457,7 +573,7 @@ B01 e B04 hanno entrambi due esiti positivi. Condividono PB, ma solo B01 è posi
 
 
 ```{=html}
-<summary>4. Perché i risultati cambiano? Cerchiamo le difese nei batteri</summary>
+<summary>5. Sistemi di difesa antivirale</summary>
 ```
 
 
@@ -466,7 +582,7 @@ B01 e B04 hanno entrambi due esiti positivi. Condividono PB, ma solo B01 è posi
 ```
 
 
-### Che cosa potrebbe fermare il fago
+### Sistemi di difesa antivirale batterici
 
 Un fago deve prima interagire con la superficie batterica e poi completare l'infezione. Le differenze possono quindi riguardare il riconoscimento della cellula oppure quello che succede al suo interno. La presenza di una difesa è una delle informazioni da confrontare con gli esiti.
 
@@ -499,7 +615,9 @@ cat results/lab04/annotazione_batteri/report.txt
 
 `annotation.tsv` riporta le funzioni del referto; `defense_systems.tsv` elenca soltanto i sistemi di difesa segnalati. `difese_ospiti.csv` riassume tutti e quattro gli isolati, compreso quello senza sistemi segnalati fra i due considerati. Ritrova B02 e B04 nell'elenco e annota nella scheda dove hai scritto questi file.
 
-**RStudio, script della lezione.** Ora importa il riepilogo appena prodotto:
+**Blocco 06 · Analisi dei sistemi di difesa**
+
+Importa in RStudio il riepilogo prodotto da `defense-scan`.
 
 ```r
 difese <- read.csv("results/lab04/annotazione_batteri/difese_ospiti.csv", row.names = 1)
@@ -508,7 +626,7 @@ difese
 
 Nel referto **1 significa sistema rilevato**, **0 significa sistema non rilevato**. Sono etichette del referto genomico; nella tabella precedente 1 e 0 descrivevano invece le placche. Controlla sempre che cosa rappresenta una colonna.
 
-### Il confronto che cambia l'interpretazione
+### Interpretazione integrata dei risultati
 
 Leggi le due righe:
 
@@ -519,61 +637,56 @@ esiti["B02", "PB"]
 esiti["B04", "PB"]
 ```
 
-### Confrontare il referto con le placche osservate
+#### Due fonti, due significati
 
-Accosta i due risultati per isolato. Con `difese[rownames(esiti), "CRISPR_Cas"]` cerchi nel referto ciascun isolato per nome. La posizione del punto indica se hai osservato placche con PB. Il simbolo indica se il referto segnala CRISPR-Cas.
+Nella mappa delle piastre hai letto un **fenotipo osservato**. Nel referto leggi un’**annotazione genomica**. Uno stesso numero ha significati diversi nei due pannelli.
 
-```r
-confronto <- data.frame(
-  Isolato = rownames(esiti),
-  PB = esiti$PB,
-  CRISPR = difese[rownames(esiti), "CRISPR_Cas"]
-)
-confronto
+| Valore | Piastre · osservazione | Genoma · annotazione |
+|---|---|---|
+| 0 | Nessuna placca osservata | Sistema non segnalato nel referto |
+| 1 | Placche osservate | Sistema segnalato nel referto |
 
-grafico_difese <- ggplot(confronto, aes(x = Isolato, y = PB)) +
-  geom_point(aes(shape = factor(CRISPR)), size = 5, color = "#155476") +
-  scale_shape_manual(values = c("0" = 1, "1" = 16),
-                     labels = c("Non rilevato", "Rilevato")) +
-  scale_y_continuous(breaks = c(0, 1), labels = c("Assenti", "Presenti"),
-                     limits = c(-0.2, 1.2)) +
-  labs(y = "Placche con PB", shape = "CRISPR-Cas") +
-  theme_minimal(base_size = 14)
-print(grafico_difese)
-```
+Un’annotazione da sola non dimostra che il sistema sia attivo né che spieghi l’esito osservato. R-M indica il sistema di restrizione-modificazione.
 
-![Confronto tra placche con PB e segnalazione di CRISPR-Cas. Cerca i due punti pieni e confrontane l’altezza.](figures/lab04/grafico_difese.png){width="680" fig-align="center"}
-
-### Leggere insieme gli esiti e i referti
-
-Riordina le righe per codice dell’isolato e affianca le colonne con `cbind()`. Come nella prima mappa, `stack()` crea una riga per casella. `facet_grid()` separa i due tipi di informazione. R-M indica il sistema di restrizione-modificazione.
+Allinea le righe per nome prima di affiancare le due tabelle con `cbind()`. Riprendi `stack()` dalla mappa precedente. La nuova colonna `Fonte` distingue le tre colonne delle piastre dalle due del referto.
 
 ```r
-library(ggplot2)
-esiti <- read.csv("materials/lab04/caso/risposte_ospiti.csv", row.names = 1)
-difese <- read.csv("results/lab04/annotazione_batteri/difese_ospiti.csv",
-                   row.names = 1)
 difese <- difese[rownames(esiti), ]
 pannello <- cbind(esiti, difese)
 names(pannello) <- c("PA", "PB", "PC", "CRISPR-Cas", "R-M")
 dati <- stack(pannello)
 dati$Isolato <- rep(rownames(pannello), times = ncol(pannello))
-dati$Fonte <- ifelse(dati$ind %in% names(esiti), "1. Placche", "2. Annotazioni")
+dati$Fonte <- ifelse(dati$ind %in% names(esiti), "Piastre", "Referto")
+dati$Chiave <- paste(dati$Fonte, dati$values)
+head(dati)
+```
+
+`paste()` unisce la fonte al valore. In questo modo `Piastre 1` e `Referto 1` ricevono colori e voci di legenda distinti. `facet_grid()` separa i due pannelli mantenendo gli isolati sulla stessa riga.
+
+```r
+colori <- c("Piastre 0" = "#E5F4F1", "Piastre 1" = "#63C6BB",
+            "Referto 0" = "#FFF2DB", "Referto 1" = "#F5AE52")
 
 grafico_referti <- ggplot(dati, aes(x = ind, y = Isolato)) +
-  geom_tile(aes(fill = factor(values)), color = "white", linewidth = 1) +
+  geom_tile(aes(fill = Chiave), color = "white", linewidth = 1) +
   geom_text(aes(label = values), size = 5) +
   facet_grid(~Fonte, scales = "free_x", space = "free_x") +
-  scale_fill_manual(values = c("0" = "#EDF2F7", "1" = "#63C6BB"), guide = "none") +
+  scale_fill_manual(
+    values = colori, breaks = names(colori),
+    labels = c("0 · Placche non osservate", "1 · Placche osservate",
+               "0 · Sistema non segnalato", "1 · Sistema segnalato")
+  ) +
   scale_y_discrete(limits = rev(rownames(pannello))) +
-  labs(x = NULL, y = "Isolato") +
-  theme_minimal(base_size = 14)
+  labs(x = NULL, y = "Isolato", fill = NULL) +
+  guides(fill = guide_legend(ncol = 2)) +
+  theme_minimal(base_size = 13) +
+  theme(legend.position = "bottom")
 print(grafico_referti)
 ```
 
-![A sinistra 1 indica placche osservate, a destra indica un sistema segnalato nel referto. Lo zero indica rispettivamente placche assenti o sistema non rilevato.](figures/lab04/grafico_referti.png){width="720" fig-align="center"}
+![A sinistra le osservazioni sulle piastre, a destra le annotazioni genomiche. Segui le righe B02 e B04 da un pannello all’altro.](figures/lab04/grafico_referti.png){width="800" fig-align="center"}
 
-Cerca due righe uguali a destra e confrontale a sinistra. Quale informazione perderesti se avessi soltanto il referto?
+Apri **Zoom** per leggere la legenda. Salva il pannello in `results/lab04/grafico_referti.png` con **Export → Save as Image**.
 
 Completa nella scheda le colonne delle difese e confrontale con gli esiti. B02 e B04 hanno entrambi CRISPR-Cas nel referto. Il risultato con PB è lo stesso?
 
@@ -629,7 +742,7 @@ B02 e B04 hanno lo stesso profilo nelle due colonne mostrate, ma un esito divers
 
 
 ```{=html}
-<summary>5. Un secondo incarico: adesso il campione è B03</summary>
+<summary>6. Discussione e conclusioni</summary>
 ```
 
 
@@ -638,7 +751,9 @@ B02 e B04 hanno lo stesso profilo nelle due colonne mostrate, ma un esito divers
 ```
 
 
-Il laboratorio chiede di valutare un candidato anche per **B03**. Questa volta hai già tutto il fascicolo: esiti dei test e referti genomici. Usa la stessa logica seguita per B01 e completa la nuova riga della scheda.
+**Blocco 07 · Discussione dei risultati**
+
+Confronta le osservazioni e le annotazioni per **B03**. Questa volta hai già tutto il fascicolo: esiti dei test e referti genomici. Usa la stessa logica seguita per B01 e completa la nuova riga della scheda.
 
 ```r
 esiti["B03", ]
@@ -658,7 +773,11 @@ genomi
 ```
 
 
-Ora passa a **B04**: leggi la riga con `esiti["B04", ]` e controlla i due referti corrispondenti.
+Passa a **B04**. Leggi la riga corrispondente e confrontala con i referti dei fagi.
+
+```r
+esiti["B04", ]
+```
 
 
 ```{=html}
@@ -675,11 +794,11 @@ Ora passa a **B04**: leggi la riga con `esiti["B04", ]` e controlla i due refert
 
 
 ```{=html}
-<details class="lesson-solution"><summary>La decisione del gruppo</summary>
+<details class="lesson-solution"><summary>Confronta le conclusioni</summary>
 ```
 
 
-**PB** è il candidato da approfondire per B01, **PC** per B03. Per **B04** rimangono entrambi: non serve inventare un vincitore quando i dati non li distinguono. Le decisioni combinano un esito sul batterio interessato e il referto del fago.
+**PB** è il candidato da approfondire per B01, **PC** per B03. Per **B04** entrambi soddisfano i criteri del caso. I dati disponibili non consentono di preferire uno dei due. Le decisioni combinano un esito sul batterio interessato e il referto del fago.
 
 
 ```{=html}
@@ -689,7 +808,7 @@ Ora passa a **B04**: leggi la riga con `esiti["B04", ]` e controlla i due refert
 
 Compare infine un nuovo campione, **B05**, della stessa specie. I test non sono ancora disponibili: nel suo fascicolo la scelta rimane in attesa del risultato sulla coppia fago-isolato.
 
-Salva lo script con **Ctrl+S** e controlla che `results/lab04/` contenga i due grafici e la tua scheda. Ritrova nel tuo script le righe che hanno importato una tabella, letto una cella e prodotto un grafico.
+Salva lo script con **Ctrl+S** e controlla che `results/lab04/` contenga la scheda, `mappa_esiti.png` e `grafico_referti.png`. Ritrova nel tuo script le righe che hanno importato una tabella, letto una cella e prodotto un grafico.
 
 
 ```{=html}

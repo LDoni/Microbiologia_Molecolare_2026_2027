@@ -20,11 +20,14 @@ title-block-style: none
 | `quast.py` | Valuta l’assemblaggio contando i contig e misurandone lunghezze, N50 e percentuale di basi G e C. |
 | `gtdbtk` | Riporta il genere e la specie assegnati a ciascun isolato nel pannello didattico. |
 | `mlst` | Confronta gli alleli di un gruppo di geni e assegna un tipo di sequenza (*sequence type*, ST). |
+| `VF-Annotator` | Calcola le frequenze dalla tabella didattica e prepara il CSV per R. |
 | `snp-finder` | Confronta le posizioni del core genomico e produce la matrice delle distanze SNP tra gli isolati. |
 | `phylo-finder` | Ricostruisce gli alberi filogenetici a partire dalla matrice core-SNP. |
 | Matrice core-SNP | Per ogni coppia di isolati indica in quante posizioni confrontabili del genoma comune le basi differiscono. |
 | Albero filogenetico | Rappresenta le relazioni di parentela stimate dai dati genomici. I punti in cui i rami si uniscono indicano antenati comuni stimati. |
 
+
+**Dove trovo i file da aprire in R?** Mantieni le cartelle di output indicate nei comandi. I programmi creano i report sotto `results/lab03/` quando li esegui. Per esempio, QUAST scrive `case_quast_summary.csv` nella cartella indicata da `-o results/lab03/quast`. Lo script R cerca il CSV proprio lì. Se il file manca, controlla che il programma abbia finito e che il percorso coincida. Il registro dei campioni è già disponibile in `materials/lab03/`.
 
 Riprendiamo <code>pwd</code>, <code>ls</code>, <code>head</code> e i percorsi della lezione 1; in R useremo <code>read.csv()</code>, righe, colonne e piccoli vettori della lezione 2. Sono disponibili le [schede Linux](bash.qmd) e [R](intro-r.qmd) se non ricordi una sintassi.
 
@@ -430,28 +433,21 @@ Il profilo MLST descrive un insieme di alleli. Ora cambiamo domanda. Quanti isol
 
 VFDB è una banca dati dedicata ai fattori di virulenza. Per questa attività usiamo una **tabella didattica** fornita con il caso. I valori sono assegnati per l’esercizio e non derivano da una ricerca in VFDB sui dieci genomi. **1** indica un gene segnalato nella tabella, **0** un gene non rilevato. La tabella non misura l’espressione dei geni né la produzione di tossine.
 
-#### Calcolare le frequenze
+#### Generare il report nel terminale
 
-Apri la sezione 3B dello script. Nelle prime due colonne trovi il nome e la descrizione del gene. Le successive dieci colonne corrispondono agli isolati. Come nella lezione 2, puoi selezionare un gruppo di colonne indicando la prima e l’ultima posizione.
+Dalla cartella principale del corso, consulta l’aiuto e avvia `VF-Annotator`. Con `-i` indichi la cartella che contiene `vf_didattica.csv`. Con `-o` scegli dove salvare il riepilogo. Il programma legge soltanto la tabella del caso. Lascia aperto il terminale fino alla ricomparsa del prompt.
 
-~~~r
-dati_vf <- read.csv("materials/lab03/vf_didattica.csv")
-isolati_vf <- dati_vf[, 3:ncol(dati_vf)]
-frequenze <- rowSums(isolati_vf)
-
-vf <- data.frame(
-  gene = dati_vf$gene,
-  description = dati_vf$description,
-  frequency_n = frequenze,
-  frequency_pct = 100 * frequenze / ncol(isolati_vf),
-  isolati_vf
-)
-
-dir.create("results/lab03/virulence", recursive = TRUE, showWarnings = FALSE)
-write.csv(vf, "results/lab03/virulence/vf_results.csv", row.names = FALSE)
+~~~bash
+VF-Annotator --help
+VF-Annotator -i materials/lab03 -o results/lab03/virulence
+head -n 3 results/lab03/virulence/vf_results.csv
 ~~~
 
-`rowSums()` somma gli 1 di ogni riga. Dividendo per il numero di isolati e moltiplicando per 100 ottieni la percentuale. Per esempio, 6 segnalazioni su 10 corrispondono al 60%. Qui il denominatore è il numero di isolati. In SEA4BLUE era il totale delle reads di un campione.
+La prima riga contiene i nomi delle colonne. Per ogni gene il programma conta gli 1 e divide il conteggio per il numero di isolati. Per esempio, sei segnalazioni su dieci corrispondono al 60%. In SEA4BLUE il denominatore era invece il totale delle reads di un campione.
+
+#### Aprire il report in RStudio
+
+Torna alla sezione 3B dello script. Importa il CSV prodotto nel terminale.
 
 ~~~r
 vf <- read.csv("results/lab03/virulence/vf_results.csv")
@@ -1005,5 +1001,5 @@ Mostra alla persona accanto il file prodotto da un programma e una cella della m
 
 <nav class="lesson-nav" aria-label="Lezioni">
 <a href="lab-02-atlantic-microbiome.qmd">Lezione 2 · R e SEA4BLUE</a>
-<a class="next-class" href="lab-04-virtual-experiment.qmd">Lezione 4 · Fagi e CRISPR</a>
+<a class="next-class" href="lab-04-virtual-experiment.qmd">Lezione 4 · Alla ricerca di un batteriofago</a>
 </nav>

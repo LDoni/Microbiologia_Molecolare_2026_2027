@@ -149,7 +149,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </li>
         <li>
     <a class="dropdown-item" href="./lab-04-virtual-experiment.html">
- <span class="dropdown-text">LAB 04 · Fagi e CRISPR</span></a>
+ <span class="dropdown-text">LAB 04 · Alla ricerca di un batteriofago</span></a>
   </li>
     </ul>
   </li>
@@ -243,23 +243,28 @@ Due persone si sono sentite male dopo aver mangiato nello stesso ristorante e si
 <td>Confronta gli alleli di un gruppo di geni e assegna un tipo di sequenza (<em>sequence type</em>, ST).</td>
 </tr>
 <tr class="odd">
+<td><code>VF-Annotator</code></td>
+<td>Calcola le frequenze dalla tabella didattica e prepara il CSV per R.</td>
+</tr>
+<tr class="even">
 <td><code>snp-finder</code></td>
 <td>Confronta le posizioni del core genomico e produce la matrice delle distanze SNP tra gli isolati.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>phylo-finder</code></td>
 <td>Ricostruisce gli alberi filogenetici a partire dalla matrice core-SNP.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td>Matrice core-SNP</td>
 <td>Per ogni coppia di isolati indica in quante posizioni confrontabili del genoma comune le basi differiscono.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td>Albero filogenetico</td>
 <td>Rappresenta le relazioni di parentela stimate dai dati genomici. I punti in cui i rami si uniscono indicano antenati comuni stimati.</td>
 </tr>
 </tbody>
 </table>
+<p><strong>Dove trovo i file da aprire in R?</strong> Mantieni le cartelle di output indicate nei comandi. I programmi creano i report sotto <code>results/lab03/</code> quando li esegui. Per esempio, QUAST scrive <code>case_quast_summary.csv</code> nella cartella indicata da <code>-o results/lab03/quast</code>. Lo script R cerca il CSV proprio lì. Se il file manca, controlla che il programma abbia finito e che il percorso coincida. Il registro dei campioni è già disponibile in <code>materials/lab03/</code>.</p>
 <p>Riprendiamo <code>pwd</code>, <code>ls</code>, <code>head</code> e i percorsi della lezione 1; in R useremo <code>read.csv()</code>, righe, colonne e piccoli vettori della lezione 2. Sono disponibili le <a href="./bash.html">schede Linux</a> e <a href="./intro-r.html">R</a> se non ricordi una sintassi.</p>
 <p>Apri <code>materials/lab03/scheda_indagine.md</code> in un editor di testo e salva una copia in <code>results/lab03/</code>, oppure usa un quaderno. Dopo la pausa, scambiatevi il turno alla tastiera.</p>
 <div data-investigation="03">
@@ -614,23 +619,14 @@ Terminale Linux · cartella principale del corso
 <h3 id="geni-associati-alla-virulenza" class="anchored">Geni associati alla virulenza</h3>
 <p>Il profilo MLST descrive un insieme di alleli. Ora cambiamo domanda. Quanti isolati riportano ciascun gene nella tabella? E due geni con la stessa frequenza compaiono sempre negli stessi isolati?</p>
 <p>VFDB è una banca dati dedicata ai fattori di virulenza. Per questa attività usiamo una <strong>tabella didattica</strong> fornita con il caso. I valori sono assegnati per l’esercizio e non derivano da una ricerca in VFDB sui dieci genomi. <strong>1</strong> indica un gene segnalato nella tabella, <strong>0</strong> un gene non rilevato. La tabella non misura l’espressione dei geni né la produzione di tossine.</p>
-<h4 id="calcolare-le-frequenze" class="anchored">Calcolare le frequenze</h4>
-<p>Apri la sezione 3B dello script. Nelle prime due colonne trovi il nome e la descrizione del gene. Le successive dieci colonne corrispondono agli isolati. Come nella lezione 2, puoi selezionare un gruppo di colonne indicando la prima e l’ultima posizione.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>dati_vf <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"materials/lab03/vf_didattica.csv"</span>)</span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>isolati_vf <span class="ot">&lt;-</span> dati_vf[, <span class="dv">3</span><span class="sc">:</span><span class="fu">ncol</span>(dati_vf)]</span>
-<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>frequenze <span class="ot">&lt;-</span> <span class="fu">rowSums</span>(isolati_vf)</span>
-<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>vf <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
-<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">gene =</span> dati_vf<span class="sc">$</span>gene,</span>
-<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">description =</span> dati_vf<span class="sc">$</span>description,</span>
-<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">frequency_n =</span> frequenze,</span>
-<span id="cb12-9"><a href="#cb12-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">frequency_pct =</span> <span class="dv">100</span> <span class="sc">*</span> frequenze <span class="sc">/</span> <span class="fu">ncol</span>(isolati_vf),</span>
-<span id="cb12-10"><a href="#cb12-10" aria-hidden="true" tabindex="-1"></a>  isolati_vf</span>
-<span id="cb12-11"><a href="#cb12-11" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a><span class="fu">dir.create</span>(<span class="st">"results/lab03/virulence"</span>, <span class="at">recursive =</span> <span class="cn">TRUE</span>, <span class="at">showWarnings =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a><span class="fu">write.csv</span>(vf, <span class="st">"results/lab03/virulence/vf_results.csv"</span>, <span class="at">row.names =</span> <span class="cn">FALSE</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
-<p><code>rowSums()</code> somma gli 1 di ogni riga. Dividendo per il numero di isolati e moltiplicando per 100 ottieni la percentuale. Per esempio, 6 segnalazioni su 10 corrispondono al 60%. Qui il denominatore è il numero di isolati. In SEA4BLUE era il totale delle reads di un campione.</p>
+<h4 id="generare-il-report-nel-terminale" class="anchored">Generare il report nel terminale</h4>
+<p>Dalla cartella principale del corso, consulta l’aiuto e avvia <code>VF-Annotator</code>. Con <code>-i</code> indichi la cartella che contiene <code>vf_didattica.csv</code>. Con <code>-o</code> scegli dove salvare il riepilogo. Il programma legge soltanto la tabella del caso. Lascia aperto il terminale fino alla ricomparsa del prompt.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="ex">VF-Annotator</span> <span class="at">--help</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="ex">VF-Annotator</span> <span class="at">-i</span> materials/lab03 <span class="at">-o</span> results/lab03/virulence</span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span> <span class="at">-n</span> 3 results/lab03/virulence/vf_results.csv</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>La prima riga contiene i nomi delle colonne. Per ogni gene il programma conta gli 1 e divide il conteggio per il numero di isolati. Per esempio, sei segnalazioni su dieci corrispondono al 60%. In SEA4BLUE il denominatore era invece il totale delle reads di un campione.</p>
+<h4 id="aprire-il-report-in-rstudio" class="anchored">Aprire il report in RStudio</h4>
+<p>Torna alla sezione 3B dello script. Importa il CSV prodotto nel terminale.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>vf <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"results/lab03/virulence/vf_results.csv"</span>)</span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(vf)</span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(vf)</span>
@@ -1035,7 +1031,7 @@ Gli alberi sono rappresentazioni dei file Newick forniti nel fascicolo. La lungh
 </details>
 </div>
 <nav class="lesson-nav" aria-label="Lezioni">
-<a href="./lab-02-atlantic-microbiome.html">Lezione 2 · R e SEA4BLUE</a> <a class="next-class" href="./lab-04-virtual-experiment.html">Lezione 4 · Fagi e CRISPR</a>
+<a href="./lab-02-atlantic-microbiome.html">Lezione 2 · R e SEA4BLUE</a> <a class="next-class" href="./lab-04-virtual-experiment.html">Lezione 4 · Alla ricerca di un batteriofago</a>
 </nav>
 
 

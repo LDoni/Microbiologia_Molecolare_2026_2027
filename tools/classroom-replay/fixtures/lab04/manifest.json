@@ -11,6 +11,10 @@
     {
       "path": "materials/lab04/caso/difese_ospiti.csv",
       "sha256": "483e2debf2ee10b5e4e209e5d7866596c7a62c333b035ddb100b9fea4ed18664"
+    },
+    {
+      "path": "materials/lab04/caso/phage_functional_summary.csv",
+      "sha256": "dfc287db6002b4687d4161dd71508888267d67ac8e8be936c42dbb7ca273459d"
     }
   ],
   "samples": [

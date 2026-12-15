@@ -2,7 +2,21 @@
 
 Salva una copia di questa scheda in `results/lab04/`.
 
-## Arrivano le immagini
+## Screening della collezione
+
+Fagi esaminati: ____ Positivi: ____ Percentuale: ____
+
+File della richiesta: __________
+
+| Identificativo originale | Codice del laboratorio | Placche osservate su B01? |
+|---|---|---|
+| | PA | |
+| | PB | |
+| | PC | |
+
+Che cosa cambia tra screening preliminare e osservazione su B01? __________
+
+## Analisi delle osservazioni sperimentali
 
 | Preparato su B01 | Placche che vedo | Lo tengo fra i candidati iniziali? |
 |---|---:|---|
@@ -10,7 +24,7 @@ Salva una copia di questa scheda in `results/lab04/`.
 | PB | | |
 | PC | | |
 
-## Annotiamo i fagi
+## Annotazione dei genomi fagici
 
 Cartella dei FASTA indicata con `-i`: __________
 
@@ -22,13 +36,13 @@ Il candidato che porto avanti è: __________
 
 L'informazione del referto che ha cambiato la scelta: __________
 
-## Arrivano i risultati sugli altri isolati
+## Variabilità delle interazioni fago-ospite
 
 Isolati su cui PB mostra placche: __________
 
 Isolato su cui PC mostra placche e PB no: __________
 
-## Cerchiamo le difese nei batteri
+## Sistemi di difesa antivirale
 
 Comando del corso usato per i batteri: __________
 
@@ -45,13 +59,18 @@ File che elenca soltanto i sistemi segnalati: __________
 | B03 | | | |
 | B04 | | | |
 
+Che cosa indica 1 nelle piastre? E nel referto? __________
+
 Il confronto fra B02 e B04 mostra: __________
 
-## Chiusura del fascicolo
+## Discussione e conclusioni
 
 - Candidato da approfondire per B01: __________
 - Candidato da approfondire per B03: __________
 - Candidati che restano per B04: __________
 - Che cosa aspetto per il nuovo isolato B05: __________
 
-File dei due grafici salvati: __________
+Grafici salvati in `results/lab04/`
+
+- [ ] `mappa_esiti.png`
+- [ ] `grafico_referti.png`

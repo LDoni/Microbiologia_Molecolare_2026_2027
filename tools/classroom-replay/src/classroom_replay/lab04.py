@@ -28,7 +28,7 @@ VERSION = "1.0"
 COMMANDS = {
     "phage-annotate": {
         "kind": "phage",
-        "description": "Annotazione funzionale dei fagi del fascicolo LAB04.",
+        "description": "Annotazione funzionale dei fagi del fascicolo LAB04. Include phage_functional_summary.csv con tre profili illustrativi indipendenti (X, Y, Z).",
         "files": ("annotation.tsv", "referto_genomi.csv", "report.txt"),
         "stages": ("Verifica dei file FASTA", "Annotazione delle funzioni fagiche",
                    "Riepilogo dei moduli del genoma", "Scrittura dei referti"),
@@ -249,6 +249,10 @@ def run(command: str, input_path: Path, output_path: Path, duration: float) -> P
     selected = _select_inputs(manifest, input_path, config["kind"])
     destination = _destination(root, output_path, input_path)
     prepared = _prepared_reports(root, selected, config["files"])
+    if command == "phage-annotate":
+        # Independent teaching example, never mapped to PA, PB or PC.
+        summary = "phage_functional_summary.csv"
+        prepared[summary] = (root / "materials/lab04/caso" / summary).read_bytes()
     stage = Path(tempfile.mkdtemp(prefix=f".{destination.name}.lab04-", dir=destination.parent))
     try:
         with (stage / "run.log").open("w", encoding="utf-8") as log:
@@ -257,7 +261,7 @@ def run(command: str, input_path: Path, output_path: Path, duration: float) -> P
                 show(list(config["stages"]), duration)
                 for name, data in prepared.items():
                     (stage / name).write_bytes(data)
-                print("Referti pronti: " + ", ".join(config["files"]), flush=True)
+                print("Referti pronti: " + ", ".join(prepared), flush=True)
         metadata = {
             "mode": "classroom-prepared-results",
             "analysis_executed": False,
@@ -268,10 +272,14 @@ def run(command: str, input_path: Path, output_path: Path, duration: float) -> P
             "sample_ids": [sample["sample_id"] for sample, _ in selected],
             "inputs": [{"sample_id": sample["sample_id"], "path": str(file),
                         "sha256": sample["input_sha256"]} for sample, file in selected],
-            "output_sha256": {name: digest(stage / name) for name in (*config["files"], "run.log")},
+            "output_sha256": {name: digest(stage / name) for name in (*prepared, "run.log")},
             "requested_duration_seconds": duration,
             "note": "Referti prestabiliti del caso didattico, associati agli input tramite checksum; nessuna analisi biologica eseguita.",
         }
+        if command == "phage-annotate":
+            metadata["independent_example"] = {
+                "file": summary, "profiles": ["X", "Y", "Z"], "derived_from_inputs": False
+            }
         (stage / "provenance.json").write_text(json.dumps(metadata, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         _publish(stage, destination)
     finally:

@@ -1,0 +1,48 @@
+#!/usr/bin/env python3
+"""Generate the LAB03 classroom summary from the supplied teaching table."""
+import argparse
+import csv
+import hashlib
+import os
+from pathlib import Path
+import sys
+
+base = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(base / "src"))
+from classroom_replay.progress import show_snakemake
+
+parser = argparse.ArgumentParser(
+    prog="VF-Annotator",
+    description="Riepiloga la tabella didattica di LAB03. Non analizza sequenze.",
+    epilog="Esempio: VF-Annotator -i materials/lab03 -o results/lab03/virulence",
+)
+parser.add_argument("--version", action="version", version="VF-Annotator 1.0 (LAB03)")
+parser.add_argument("-i", "--input-dir", required=True, type=Path, help="cartella del corso con vf_didattica.csv")
+parser.add_argument("-o", "--output-dir", required=True, type=Path, help="cartella in cui scrivere vf_results.csv")
+args = parser.parse_args()
+try:
+    source = args.input_dir / "vf_didattica.csv"
+    if source.resolve() != (base.parents[1] / "materials/lab03/vf_didattica.csv").resolve():
+        parser.error("Usa -i materials/lab03 dalla cartella principale del corso.")
+    raw = source.read_bytes()
+    if hashlib.sha256(raw).hexdigest() != "29862d0355c3636fa98ef01b86ce383a197060b40b34bfc45eaaf7e725cd4e24":
+        parser.error("La tabella non corrisponde al materiale di LAB03.")
+    reader = csv.reader(raw.decode("utf-8").splitlines())
+    header = next(reader)
+    rows = []
+    for gene, description, *values in reader:
+        n = values.count("1")
+        rows.append([gene, description, n, round(100 * n / len(values)), *values])
+    target = args.output_dir / "vf_results.csv"
+    if target.exists():
+        parser.error(f"{target} esiste già. Usa un'altra cartella di destinazione.")
+    args.output_dir.mkdir(parents=True, exist_ok=True)
+    show_snakemake(["tabella_didattica", "frequenze", "riepilogo_csv"],
+                   float(os.environ.get("CLASSROOM_REPLAY_DURATION", "210")), "VF-Annotator")
+    with target.open("x", encoding="utf-8", newline="") as stream:
+        writer = csv.writer(stream, lineterminator="\n")
+        writer.writerow(header[:2] + ["frequency_n", "frequency_pct"] + header[2:])
+        writer.writerows(rows)
+    print(f"Tabella didattica: {target} ({len(rows)} righe, {len(header)+2} colonne)")
+except (OSError, ValueError) as error:
+    parser.error(str(error))

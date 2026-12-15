@@ -39,7 +39,7 @@ website:
             href: lab-02-atlantic-microbiome.qmd
           - text: "LAB 03 · Epidemiologia genomica: un'indagine microbiologica"
             href: lab-03-interactive-investigation.qmd
-          - text: "LAB 04 · Fagi e CRISPR"
+          - text: "LAB 04 · Alla ricerca di un batteriofago"
             href: lab-04-virtual-experiment.qmd
       - text: "Programma e avvio"
         href: programma.qmd

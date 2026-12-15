@@ -1,6 +1,6 @@
-# LAB04: un fago per questo batterio?
+# LAB04: Alla ricerca di un batteriofago
 
-Il percorso italiano usa un unico fascicolo: osservazione delle placche su B01,
+Lo screening sintetico di 3.000 fagi produce la richiesta locale `results/lab04/candidati.csv`. Il percorso prosegue con il fascicolo del laboratorio: osservazione delle placche su B01,
 annotazione dei file dei fagi dal terminale, confronto di PB su quattro isolati
 e annotazione dei file batterici per leggere i sistemi di difesa. PA, PB, PC
 e B01-B05 sono identificativi didattici.
@@ -8,10 +8,11 @@ e B01-B05 sono identificativi didattici.
 ## File di lavoro
 
 - `lab04_guidato.R`: traccia da aprire nel progetto principale e salvare come
-  `results/lab04/lab04_appunti.R`; solo R base.
+  `results/lab04/lab04_appunti.R`. I sette blocchi usano R base e ggplot2.
 - `scheda_caso.md`: brevi campi per raccogliere osservazioni e decisioni.
 - `genomes/phages/`: file FASTA di PA, PB e PC, da passare a `phage-annotate`.
 - `genomes/bacteria/`: file FASTA di B01-B04, da passare a `defense-scan`.
+- `phage_screening.csv`: dati sintetici con tre esiti positivi prestabiliti (PH0572, PH1843, PH2761).
 - `caso/placche_B01.csv`: tabella collegata alla prima figura.
 - `caso/risposte_ospiti.csv`: quattro isolati per tre fagi, con esiti 1/0.
 - `caso/registro.csv`: elenco del fascicolo; B05 è in attesa di test.
@@ -64,11 +65,9 @@ quantitativo per confrontare la produttività sui quattro isolati.
 `Rscript materials/lab04/verifica_lab04.R` genera entrambi gli output con i
 comandi del corso in una cartella temporanea, con l'attesa disabilitata. Poi
 esegue la traccia R su quelle tabelle e verifica importazioni, candidati,
-esiti, difese e grafico. Controlla anche che un referto assente produca un
+esiti, difese e grafici. Controlla anche che un referto assente produca un
 errore comprensibile. Non legge né modifica i risultati degli studenti.
-Va eseguito nell'ambiente d'aula. Il test è predisposto, ma non è stato
-eseguito qui perché R non era disponibile; serve anche una prova di RStudio
-sulla postazione d'aula.
+Va eseguito nell'ambiente d'aula. Il test automatico non verifica l’interfaccia di RStudio.
 
 ## Materiale precedente
 

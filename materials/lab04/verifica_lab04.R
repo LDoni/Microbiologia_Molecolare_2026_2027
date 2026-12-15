@@ -66,6 +66,7 @@ verifica_lab04 <- function() {
 
   # Il referto mancante deve fermare la traccia: nessun ripiego sui file sorgente.
   ambiente_mancante <- new.env(parent = globalenv())
+  ambiente_mancante$lab04_output <- temporanea
   ambiente_mancante$lab04_output_phages <- file.path(temporanea, "non_prodotto")
   ambiente_mancante$lab04_output_bacteria <- output_batteri
   errore <- tryCatch(source(traccia, local = ambiente_mancante, echo = FALSE),
@@ -76,6 +77,7 @@ verifica_lab04 <- function() {
   # Questi percorsi sostituiscono i default della traccia solo nel test.
   # La traccia legge realmente gli output prodotti dai due launcher.
   ambiente <- new.env(parent = globalenv())
+  ambiente$lab04_output <- temporanea
   ambiente$lab04_output_phages <- output_fagi
   ambiente$lab04_output_bacteria <- output_batteri
   grafico <- file.path(temporanea, "grafico.pdf")
@@ -84,7 +86,20 @@ verifica_lab04 <- function() {
   tryCatch(source(traccia, local = ambiente, echo = FALSE),
            finally = dev.off(dispositivo))
   stopifnot(file.info(grafico)$size > 0)
+  esportati <- read.csv(file.path(temporanea, "candidati.csv"))
+  stopifnot(identical(dim(ambiente$screening), c(3000L, 3L)),
+            !anyDuplicated(ambiente$screening$phage_id),
+            identical(as.integer(table(ambiente$screening$screening_result)), c(2997L, 3L)),
+            identical(names(esportati), c("phage_id", "collection", "screening_result")),
+            identical(esportati$phage_id, c("PH0572", "PH1843", "PH2761")),
+            identical(esportati$collection, c("Marine", "Sediment", "Freshwater")),
+            all(esportati$screening_result == "Positive"))
   stopifnot(identical(ambiente$genomi, genomi_attesi))
+  stopifnot(identical(dim(ambiente$funzioni), c(7L, 3L)),
+            identical(names(ambiente$funzioni), c("Fago X", "Fago Y", "Fago Z")),
+            all(colSums(ambiente$funzioni) == c(90, 90, 70)),
+            all(abs(colSums(ambiente$percentuali) - 100) < 1e-8),
+            all(round(ambiente$percentuali["Funzione sconosciuta", ], 1) == c(33.3, 37.8, 34.3)))
   stopifnot(identical(ambiente$difese, difese_attese))
   cat("OK: comandi d'aula, output, importazioni R, candidati, esiti, difese e grafico.\n")
   cat("Il controllo non sostituisce una prova dell'interfaccia RStudio.\n")
