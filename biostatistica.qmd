@@ -83,7 +83,7 @@ Il raggruppamento dei punti permette di formulare ipotesi. La zona coincide con 
 
 **Rarefazione.** Una curva di rarefazione mostra come cresce il numero di ASV rilevate campionando un numero crescente di reads dalla libreria. La sua forma aiuta a discutere la copertura; un plateau non dimostra che tutte le sequenze biologicamente presenti siano state osservate. La rarefazione non fa parte dei comandi obbligatori della lezione.
 
-**RDA.** Un'analisi vincolata richiede una domanda, variabili esplicative appropriate e trasformazioni coerenti con il dato. La ricchezza calcolata dalla stessa matrice delle comunità non è una misura ambientale indipendente: usarla come predittore richiede una motivazione diversa dal testare un effetto esterno. La RDA di approfondimento in LAB02 usa la trasformazione di Hellinger e descrive associazioni con longitudine e ricchezza. La posizione lungo una sola rotta può variare insieme alla data di raccolta.
+**RDA.** Un'analisi vincolata richiede una domanda, variabili esplicative appropriate e trasformazioni coerenti con il dato. La ricchezza calcolata dalla stessa matrice delle comunità non è una misura ambientale indipendente: usarla come predittore richiede una motivazione diversa dal testare un effetto esterno. La RDA di approfondimento in LAB02 usa direttamente i profili log-CSS di `ps_css` e descrive associazioni con longitudine e ricchezza. La posizione lungo una sola rotta può variare insieme alla data di raccolta.
 
 ## Provenienza e documentazione
 

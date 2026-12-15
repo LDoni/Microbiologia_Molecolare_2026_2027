@@ -267,13 +267,13 @@ Con i dati filtrati della lezione, `Prochlorococcus MIT9313` ha una media di cir
 <details class="lesson-hint">
 <summary>Approfondimento · Interpretare la RDA</summary>
 
-Quale parte della variazione nella composizione della comunità è associata alla longitudine e al numero di ASV osservate (*richness*)? La RDA rappresenta la componente associata a queste due variabili. Usiamo la radice quadrata delle proporzioni (trasformazione di Hellinger). La ricchezza deriva dagli stessi dati e non è una misura ambientale indipendente. Il confronto è descrittivo. Segui la direzione di ciascuna freccia per individuare i campioni associati a valori più alti della variabile.
+Quale parte della variazione nella composizione della comunità è associata alla longitudine e al numero di ASV osservate (*richness*)? La RDA rappresenta la componente associata a queste due variabili. Usiamo direttamente i profili log-CSS di `ps_css`, gli stessi utilizzati per calcolare le distanze della PCoA. La ricchezza deriva dagli stessi dati e non è una misura ambientale indipendente. Il confronto è descrittivo. Segui la direzione di ciascuna freccia per individuare i campioni associati a valori più alti della variabile.
 
 ```r
 # @lab02 rda
 ```
 
-![RDA esplorativa delle proporzioni trasformate secondo Hellinger.](figures/biostatistica/09_rda.png){fig-alt="Stazioni nella RDA con frecce per longitudine e ricchezza" fig-align="center" width="90%"}
+![RDA esplorativa dei profili log-CSS in relazione a longitudine e ricchezza.](figures/biostatistica/09_rda.png){fig-alt="Stazioni nella RDA con frecce per longitudine e ricchezza" fig-align="center" width="90%"}
 
 
 </details>

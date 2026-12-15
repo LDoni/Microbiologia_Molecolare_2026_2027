@@ -383,23 +383,24 @@ mostra_grafico(p_biomappa, "12_biogeografia_mappa.png", 11, 6)
 # 14. RDA (Redundancy Analysis) ----
 # Analizziamo la relazione tra composizione delle comunità, longitudine e richness.
 # L'analisi è esplorativa: richness e composizione derivano dagli stessi dati.
-# Trasformazione di Hellinger
-ps_rda <- transform_sample_counts(ps_clean, function(x) sqrt(x / sum(x)))
-hellinger <- matrice_campioni(ps_rda)
-md_rda <- samdf[rownames(hellinger), , drop = FALSE]
-md_rda$Richness <- alpha$Observed[match(rownames(hellinger), alpha$Sample)]
+# Riutilizziamo i profili log-CSS della PCoA senza ulteriori trasformazioni.
+mat_rda <- matrice_campioni(ps_css)
+md_rda <- samdf[rownames(mat_rda), , drop = FALSE]
+md_rda$Richness <- alpha$Observed[match(rownames(mat_rda), alpha$Sample)]
 
-rda_sea4blue <- vegan::rda(hellinger ~ Longitude + Richness, data = md_rda)
+rda_sea4blue <- vegan::rda(mat_rda ~ Longitude + Richness, data = md_rda)
 print(rda_sea4blue)
 # Rappresentiamo campioni e variabili esplicative con la stessa scala.
 arrowmat <- vegan::scores(rda_sea4blue, display = "bp", scaling = 2)
 arrowdf <- data.frame(labels = rownames(arrowmat), arrowmat)
 arrowhead <- grid::arrow(length = grid::unit(0.05, "npc"))
 
-p_rda <- plot_ordination(ps_rda, rda_sea4blue, color = "Zone") +
+p_rda <- plot_ordination(ps_css, rda_sea4blue, color = "Zone") +
   theme_bw() +
   geom_text_repel(aes(label = SampleName, color = Zone),
-                  max.overlaps = Inf, show.legend = FALSE, seed = 42) +
+                  max.overlaps = Inf, show.legend = FALSE, seed = 42,
+                  point.size = 4, point.padding = 0.6, box.padding = 0.5,
+                  min.segment.length = 0, force = 3, max.time = 3) +
   geom_point(size = 4) +
   scale_color_manual(values = zone_colors) +
   geom_segment(data = arrowdf, inherit.aes = FALSE,
