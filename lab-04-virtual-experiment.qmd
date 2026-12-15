@@ -319,7 +319,7 @@ Nelle parentesi quadre l'ordine è **`[riga, colonna]`**. La prima riga legge l'
 
 
 ```{=html}
-<details class="lesson-solution"><summary>Controlla le due letture</summary>
+<details class="lesson-solution"><summary>Controlla i due risultati</summary>
 ```
 
 
@@ -381,6 +381,38 @@ PB è positivo su B01 e B04; PC su B03 e B04. Entrambi hanno due esiti positivi,
 ```{=html}
 </details>
 ```
+
+### Confrontare i tre fagi in una mappa di calore
+
+Quali isolati hanno lo stesso numero di esiti positivi, ma con fagi diversi? Prima fai una previsione con la tabella. Poi controllala nel grafico.
+
+`stack(esiti)` dispone le tre colonne una sotto l’altra. In `ind` trovi il nome del fago, in `values` l’esito. Con `rep()` ripeti i quattro nomi degli isolati per ciascun fago. Ogni casella rappresenta una combinazione isolato–fago.
+
+```r
+library(ggplot2)
+placche_lunghe <- stack(esiti)
+placche_lunghe$Isolato <- rep(rownames(esiti), times = ncol(esiti))
+
+mappa_esiti <- ggplot(placche_lunghe, aes(x = ind, y = Isolato)) +
+  geom_tile(aes(fill = factor(values)), color = "white", linewidth = 1) +
+  geom_text(aes(label = values), size = 5) +
+  scale_fill_manual(values = c("0" = "#edf2f7", "1" = "#63c6bb"),
+                    labels = c("Assenti", "Presenti")) +
+  scale_y_discrete(limits = rev(rownames(esiti))) +
+  labs(x = "Fago", y = "Isolato", fill = "Placche") +
+  theme_minimal(base_size = 14)
+print(mappa_esiti)
+```
+
+![Presenza (1) o assenza (0) di placche per le dodici combinazioni del fascicolo.](figures/lab04/mappa_esiti.png){width="680" fig-align="center"}
+
+<details class="lesson-solution">
+<summary>Confronta le righe</summary>
+
+B01 e B04 hanno entrambi due esiti positivi. Condividono PB, ma solo B01 è positivo con PA e solo B04 con PC. Anche B02 e B03 hanno lo stesso totale, uno ciascuno, con fagi diversi.
+
+</details>
+
 
 
 
@@ -462,6 +494,31 @@ difese["B04", ]
 esiti["B02", "PB"]
 esiti["B04", "PB"]
 ```
+
+### Confrontare il referto con le placche osservate
+
+Accosta i due risultati per isolato. Con `difese[rownames(esiti), "CRISPR_Cas"]` cerchi nel referto ciascun isolato per nome. La posizione del punto indica se hai osservato placche con PB. Il simbolo indica se il referto segnala CRISPR-Cas.
+
+```r
+confronto <- data.frame(
+  Isolato = rownames(esiti),
+  PB = esiti$PB,
+  CRISPR = difese[rownames(esiti), "CRISPR_Cas"]
+)
+confronto
+
+grafico_difese <- ggplot(confronto, aes(x = Isolato, y = PB)) +
+  geom_point(aes(shape = factor(CRISPR)), size = 5, color = "#155476") +
+  scale_shape_manual(values = c("0" = 1, "1" = 16),
+                     labels = c("Non rilevato", "Rilevato")) +
+  scale_y_continuous(breaks = c(0, 1), labels = c("Assenti", "Presenti"),
+                     limits = c(-0.2, 1.2)) +
+  labs(y = "Placche con PB", shape = "CRISPR-Cas") +
+  theme_minimal(base_size = 14)
+print(grafico_difese)
+```
+
+![Confronto tra placche con PB e segnalazione di CRISPR-Cas. Cerca i due punti pieni e confrontane l’altezza.](figures/lab04/grafico_difese.png){width="680" fig-align="center"}
 
 Completa nella scheda le colonne delle difese e confrontale con gli esiti. B02 e B04 hanno entrambi CRISPR-Cas nel referto. Il risultato con PB è lo stesso?
 

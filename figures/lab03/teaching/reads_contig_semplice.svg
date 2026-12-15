@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 580" role="img" aria-labelledby="title desc">
 <title id="title">Dalle reads a un contig</title>
-<desc id="desc">Tre letture di otto basi si sovrappongono per quattro basi e ricostruiscono una sequenza continua di sedici basi.</desc>
+<desc id="desc">Tre reads di otto basi si sovrappongono per quattro basi e ricostruiscono una sequenza continua di sedici basi.</desc>
 <rect width="980" height="580" rx="20" fill="#f5f9fb"/>
 <style>text{font-family:Arial,sans-serif;fill:#173248}.base{font-family:monospace;font-size:23px;text-anchor:middle}.label{font-size:23px;font-weight:bold}.note{font-size:17px}</style>
 <text x="32" y="43" class="label" font-size="23" font-family="Arial, sans-serif" font-weight="bold" text-anchor="start" fill="#173248">Dalle reads a un contig</text>

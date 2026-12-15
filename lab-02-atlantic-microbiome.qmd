@@ -8,6 +8,12 @@ toc-expand: 2
 page-layout: full
 section-divs: false
 title-block-style: none
+header-includes: |
+  <style>
+  @media (max-width: 600px) {
+    main :not(pre) > code { white-space: normal; overflow-wrap: anywhere; }
+  }
+  </style>
 ---
 
 # R e il microbioma atlantico

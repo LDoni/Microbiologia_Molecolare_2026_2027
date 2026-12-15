@@ -220,7 +220,7 @@ Due persone si sono sentite male dopo aver mangiato nello stesso ristorante e si
 <tbody>
 <tr class="odd">
 <td><code>fastqc</code></td>
-<td>Controlla ogni file FASTQ e mostra, fra le altre misure, come cambia la qualità delle basi lungo le letture.</td>
+<td>Controlla ogni file FASTQ e mostra, fra le altre misure, come cambia la qualità delle basi lungo le reads.</td>
 </tr>
 <tr class="even">
 <td><code>multiqc</code></td>
@@ -228,7 +228,7 @@ Due persone si sono sentite male dopo aver mangiato nello stesso ristorante e si
 </tr>
 <tr class="odd">
 <td><code>spades.py</code></td>
-<td>Assembla le letture in sequenze più lunghe, chiamate <em>contig</em>.</td>
+<td>Assembla le reads in sequenze più lunghe, chiamate <em>contig</em>.</td>
 </tr>
 <tr class="even">
 <td><code>quast.py</code></td>
@@ -326,13 +326,13 @@ Due persone si sono sentite male dopo aver mangiato nello stesso ristorante e si
 </div>
 </details>
 <details class="mission-card">
-<summary>2. Dalle letture ai contig</summary>
+<summary>2. Dalle reads ai contig</summary>
 <div class="mission-body">
 <h3 id="come-si-ricostruisce-un-genoma" class="anchored">Come si ricostruisce un genoma?</h3>
-<p>Nella lezione 1 abbiamo analizzato le letture di un marcatore amplificato. Qui seguiamo il sequenziamento del genoma di un isolato.</p>
-<p>Il sequenziatore produce frammenti di DNA chiamati <strong>letture</strong> (<em>reads</em>). Nel sequenziamento <strong>paired-end</strong>, R1 e R2 leggono le due estremità dello stesso frammento: sono due file dello stesso campione. Un assemblatore mette in relazione molte letture per ricostruire sequenze più lunghe, i <strong>contig</strong>. Per questa attività basta distinguere i file in ingresso dai risultati e capirne il significato.</p>
+<p>Nella lezione 1 abbiamo analizzato le reads di un marcatore amplificato. Qui seguiamo il sequenziamento del genoma di un isolato.</p>
+<p>Le <strong>reads</strong> sono le sequenze di basi che il sequenziatore ricava dai frammenti di DNA. Nel sequenziamento <strong>paired-end</strong> si ottengono due reads per frammento, una per ciascuna estremità. I file R1 e R2 contengono le due reads di ogni coppia nello stesso ordine. L’assemblatore usa le sovrapposizioni tra molte reads per ricostruire sequenze più lunghe, i <strong>contig</strong>.</p>
 <figure class="figure">
-<img src="figures/lab03/teaching/reads_contig_semplice.svg" alt="Tre letture di otto basi, con sovrapposizioni di quattro basi, ricostruiscono una regione continua di sedici basi." class="figure-img">
+<img src="figures/lab03/teaching/reads_contig_semplice.svg" alt="Tre reads di otto basi, con sovrapposizioni di quattro basi, ricostruiscono una regione continua di sedici basi." class="figure-img">
 <figcaption>
 Uno schema essenziale dell’assemblaggio. Le lettere sono un esempio illustrativo. Nei dati reali le ripetizioni, la copertura e gli errori possono impedire di collegare tutte le regioni in un solo contig.
 </figcaption>
@@ -353,7 +353,7 @@ Uno schema essenziale dell’assemblaggio. Le lettere sono un esempio illustrati
 <tbody>
 <tr class="odd">
 <td>FASTQ</td>
-<td>Sequenze delle letture e qualità di ogni base</td>
+<td>Reads e qualità di ogni base</td>
 <td>Un record di quattro righe</td>
 </tr>
 <tr class="even">
@@ -368,7 +368,7 @@ Uno schema essenziale dell’assemblaggio. Le lettere sono un esempio illustrati
 </tr>
 </tbody>
 </table>
-<p>Le letture W01 seguono il flusso dal controllo di qualità all’assemblaggio. Nelle missioni successive useremo il pannello genomico completo per confrontare i campioni del caso.</p>
+<p>Useremo le reads di W01 per il controllo di qualità e l’assemblaggio. Nelle missioni successive useremo il pannello genomico completo per confrontare i campioni del caso.</p>
 <h3 id="preparare-il-terminale-e-controllare-i-file" class="anchored">Preparare il terminale e controllare i file</h3>
 <p class="work-location">
 Terminale Linux · cartella principale del corso
@@ -386,18 +386,18 @@ Terminale Linux · cartella principale del corso
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span> <span class="at">-n</span> 4 materials/lab03/workflow/W01_R1.fastq</span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span> <span class="at">-n</span> 4 materials/lab03/workflow/W01_R2.fastq</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p>I nomi condividono la stessa parte identificativa e terminano con <code>/1</code> e <code>/2</code>. Qui i file non sono compressi: <code>head</code> può leggerli direttamente.</p>
-<h3 id="controllare-la-qualità-delle-letture" class="anchored">Controllare la qualità delle letture</h3>
+<h3 id="controllare-la-qualità-delle-reads" class="anchored">Controllare la qualità delle reads</h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">fastqc</span> <span class="at">--outdir</span> results/lab03/fastqc materials/lab03/workflow/W01_R1.fastq materials/lab03/workflow/W01_R2.fastq</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="ex">multiqc</span> results/lab03/fastqc <span class="at">-o</span> results/lab03/multiqc</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p>FastQC crea un rapporto per ogni file; MultiQC li riunisce. Apri <code>results/lab03/multiqc/multiqc_report.html</code> nel browser dal gestore file. Guarda <strong>Basic Statistics</strong> e <strong>Per base sequence quality</strong> nei rapporti FastQC se vuoi il dettaglio.</p>
 <p>Annota:</p>
 <ul>
-<li>quante letture contiene ciascun file;</li>
+<li>quante reads contiene ciascun file;</li>
 <li>quanti campioni rappresenta questa coppia;</li>
-<li>la lunghezza delle letture;</li>
+<li>la lunghezza delle reads;</li>
 <li>se la qualità varia lungo la sequenza.</li>
 </ul>
-<p>Nel rapporto FastQC di W01 risultano <strong>180 letture per file</strong> e una lunghezza di <strong>100 basi</strong>. Usa questi valori per trovare le sezioni <em>Basic Statistics</em> e <em>Per base sequence quality</em>.</p>
+<p>Nel rapporto FastQC di W01 risultano <strong>180 reads per file</strong> e una lunghezza di <strong>100 basi</strong>. Usa questi valori per trovare le sezioni <em>Basic Statistics</em> e <em>Per base sequence quality</em>.</p>
 <h3 id="avviare-spades-e-leggere-i-contig-prodotti" class="anchored">Avviare SPAdes e leggere i contig prodotti</h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="ex">spades.py</span> <span class="at">--help</span></span>
 <span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a><span class="ex">spades.py</span> <span class="at">-1</span> materials/lab03/workflow/W01_R1.fastq <span class="at">-2</span> materials/lab03/workflow/W01_R2.fastq <span class="at">-o</span> results/lab03/assembly</span>
@@ -436,13 +436,13 @@ Terminale Linux · cartella principale del corso
 <p>Individua il primo carattere dell’intestazione. Il file contiene ancora le righe con i valori di qualità? In che cosa differisce dal FASTQ?</p>
 <details class="lesson-solution">
 <summary>Verifica la risposta</summary>
-<p>L’intestazione FASTA inizia con <code>&gt;</code>. La sequenza può continuare su più righe: cinque righe stampate da <code>head</code> non corrispondono necessariamente a cinque contig. Il FASTA non contiene la stringa di qualità di ogni read. Nel FASTQ quattro righe descrivono una lettura, nel FASTA un’intestazione introduce una sequenza.</p>
+<p>L’intestazione FASTA inizia con <code>&gt;</code>. La sequenza può continuare su più righe: cinque righe stampate da <code>head</code> non corrispondono necessariamente a cinque contig. Il FASTA non contiene la stringa di qualità di ogni read. Nel FASTQ quattro righe descrivono una read, nel FASTA un’intestazione introduce una sequenza.</p>
 <p>Se <code>results/lab03/assembly</code> esiste già, scegli <code>results/lab03/assembly_prova2</code> e usa lo stesso percorso nel comando QUAST. L’interfaccia protegge le cartelle già esistenti.</p>
 </details>
 <div class="quiz-card" data-quiz="">
 <fieldset>
-<legend>FastQC riporta 180 letture in R1 e 180 in R2. Quale descrizione è corretta?</legend>
-<label><input type="radio" name="l3-pairs" data-correct="true" data-feedback-it="Corretto. I due file contengono le letture appaiate dello stesso campione: 180 coppie, 360 letture complessive."> Un campione, 180 coppie, 360 letture complessive.</label>
+<legend>FastQC riporta 180 reads in R1 e 180 in R2. Quale descrizione è corretta?</legend>
+<label><input type="radio" name="l3-pairs" data-correct="true" data-feedback-it="Corretto. I due file contengono le reads appaiate dello stesso campione: 180 coppie, 360 reads complessive."> Un campione, 180 coppie, 360 reads complessive.</label>
 <label><input type="radio" name="l3-pairs" data-feedback-it="R1 e R2 indicano le due estremità lette, non due campioni indipendenti."> Due campioni, ciascuno con 180 coppie.</label>
 <label><input type="radio" name="l3-pairs" data-feedback-it="Una coppia richiede una read R1 e la corrispondente R2: non sommare i mate per contare le coppie."> Un campione, 360 coppie.</label>
 </fieldset>
@@ -558,7 +558,7 @@ Terminale Linux · cartella principale del corso
 </div>
 </details>
 <details class="mission-card">
-<summary>4. Tipizzare gli isolati con MLST (facoltativo)</summary>
+<summary>4. Tipizzare gli isolati con MLST</summary>
 <div class="mission-body">
 <h3 id="che-cosa-classifica-mlst" class="anchored">Che cosa classifica MLST?</h3>
 <p>MLST confronta gli alleli di un gruppo definito di geni. La combinazione degli alleli determina il <strong>tipo di sequenza</strong> (<em>sequence type</em>, ST). È utile per classificare gli isolati, ma descrive solo una parte del genoma.</p>
@@ -578,7 +578,7 @@ Terminale Linux · cartella principale del corso
 <details class="mission-card">
 <summary>5. Misurare le differenze tra gli isolati</summary>
 <div class="mission-body">
-<h3 id="che-cosa-conta-uno-snp" class="anchored">Che cosa conta uno SNP?</h3>
+<h3 id="che-cosa-misura-la-distanza-in-core-snp" class="anchored">Che cosa misura la distanza in core-SNP?</h3>
 <p>Un <strong>SNP</strong> è una differenza in una singola posizione di una sequenza allineata. Per confrontare isolati dobbiamo stabilire quali posizioni siano omologhe e abbastanza affidabili da poter essere confrontate.</p>
 <p>Il comando <code>snp-finder</code> confronta il pannello e produce la matrice di distanze <strong>core-SNP</strong>. Il “core confrontato” è l’insieme di posizioni utilizzabili nei genomi inclusi, dopo i filtri dell’analisi. La distanza conta le differenze in quell’insieme. Se cambia l’insieme dei campioni, il riferimento o il filtraggio, può cambiare anche la distanza riportata.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb8"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="ex">snp-finder</span> <span class="dt">\</span></span>
@@ -589,7 +589,7 @@ Terminale Linux · cartella principale del corso
 <span id="cb8-6"><a href="#cb8-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">-i</span> results/lab03/snp/case_snp_distances.csv <span class="dt">\</span></span>
 <span id="cb8-7"><a href="#cb8-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">-o</span> results/lab03/tree</span>
 <span id="cb8-8"><a href="#cb8-8" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> results/lab03/tree</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Il primo comando crea la matrice che analizzerai in R. Il secondo salva i due alberi in formato Newick, che vedrai nella missione 5. Consulta <code>man snp-finder</code> e <code>man phylo-finder</code> per rivedere la sintassi dei comandi. <strong>0 core-SNP significa zero differenze nelle posizioni confrontate</strong>; non certifica che due genomi completi siano identici in ogni base o nel repertorio di geni.</p>
+<p>Il primo comando crea la matrice che analizzerai in R. Il secondo salva i due alberi in formato Newick, che confronterai nella missione 6. Consulta <code>man snp-finder</code> e <code>man phylo-finder</code> per rivedere la sintassi dei comandi. <strong>0 core-SNP significa zero differenze nelle posizioni confrontate</strong>; non certifica che due genomi completi siano identici in ogni base o nel repertorio di geni.</p>
 <h3 id="aprire-la-matrice-in-rstudio" class="anchored">Aprire la matrice in RStudio</h3>
 <p>Apri <code>Microbiologia_Molecolare.Rproj</code> dalla cartella principale. Poi apri lo script <code>materials/lab03/analisi_guidata.R</code> e usa File → Save As per salvarne una copia in <code>results/lab03/analisi_guidata.R</code>. Come nella lezione 2, usa <strong>Ctrl+Invio</strong> per eseguire una riga per volta. In questa missione puoi iniziare dalla sezione 4 dello script.</p>
 <p class="work-location">
@@ -705,7 +705,7 @@ Il confronto appaiato rende visibile quanto ogni campione sia distante da entram
 <span id="cb14-19"><a href="#cb14-19" aria-hidden="true" tabindex="-1"></a><span class="fu">legend</span>(<span class="st">"bottomright"</span>, <span class="at">legend =</span> <span class="fu">c</span>(<span class="st">"P01"</span>, <span class="st">"P02"</span>), <span class="at">pch =</span> <span class="fu">c</span>(<span class="dv">16</span>, <span class="dv">17</span>),</span>
 <span id="cb14-20"><a href="#cb14-20" aria-hidden="true" tabindex="-1"></a>       <span class="at">col =</span> <span class="fu">c</span>(<span class="st">"#0072b2"</span>, <span class="st">"#d55e00"</span>), <span class="at">bty =</span> <span class="st">"n"</span>, <span class="at">title =</span> <span class="st">"Paziente"</span>)</span>
 <span id="cb14-21"><a href="#cb14-21" aria-hidden="true" tabindex="-1"></a><span class="fu">dev.off</span>()</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Confronta la tua lettura con il dettaglio della matrice. Per leggere insieme i due pazienti, F01 ed E01, crea questo vettore e usalo per righe e colonne:</p>
+<p>Controlla i valori nella matrice ingrandita. Per leggere insieme i due pazienti, F01 ed E01, crea questo vettore e usalo per righe e colonne:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>gruppo <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"P01"</span>, <span class="st">"P02"</span>, <span class="st">"F01"</span>, <span class="st">"E01"</span>)</span>
 <span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>dist[gruppo, gruppo]</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Compila la tabella della scheda di lavoro, poi modifica i nomi tra virgolette per cercare le distanze di E02 e F02 da P01. Non serve imparare un’altra funzione: stai riusando la stessa selezione.</p>
@@ -766,7 +766,7 @@ Il confronto appaiato rende visibile quanto ogni campione sia distante da entram
 </div>
 </details>
 <details class="mission-card">
-<summary>6. Per approfondire: che cosa aggiunge un albero? (facoltativo)</summary>
+<summary>6. Confrontare i due alberi filogenetici</summary>
 <div class="mission-body">
 <h3 id="leggere-rami-gruppi-e-supporti" class="anchored">Leggere rami, gruppi e supporti</h3>
 <p>La matrice riporta confronti a coppie. L’albero filogenetico riassume le relazioni evolutive ricostruite tra le sequenze. Le estremità sono gli isolati; i nodi collegano gruppi. L’ordine verticale dei nomi non è una scala di “pericolosità” o un ordine cronologico.</p>

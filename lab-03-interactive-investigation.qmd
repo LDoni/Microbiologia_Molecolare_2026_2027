@@ -14,9 +14,9 @@ title-block-style: none
 
 | Strumento o risultato | A che cosa serve |
 |---|---|
-| `fastqc` | Controlla ogni file FASTQ e mostra, fra le altre misure, come cambia la qualità delle basi lungo le letture. |
+| `fastqc` | Controlla ogni file FASTQ e mostra, fra le altre misure, come cambia la qualità delle basi lungo le reads. |
 | `multiqc` | Riunisce i rapporti di FastQC in un’unica pagina per confrontare i campioni. |
-| `spades.py` | Assembla le letture in sequenze più lunghe, chiamate *contig*. |
+| `spades.py` | Assembla le reads in sequenze più lunghe, chiamate *contig*. |
 | `quast.py` | Valuta l’assemblaggio contando i contig e misurandone lunghezze, N50 e percentuale di basi G e C. |
 | `mlst` | Confronta gli alleli di un gruppo di geni e assegna un tipo di sequenza (*sequence type*, ST). |
 | `snp-finder` | Confronta le posizioni del core genomico e produce la matrice delle distanze SNP tra gli isolati. |
@@ -89,7 +89,7 @@ Il registro completo è in <code>materials/lab03/registro_campioni.csv</code>.
 
 
 ```{=html}
-<summary>2. Dalle letture ai contig</summary>
+<summary>2. Dalle reads ai contig</summary>
 ```
 
 
@@ -99,22 +99,22 @@ Il registro completo è in <code>materials/lab03/registro_campioni.csv</code>.
 
 
 ### Come si ricostruisce un genoma?
-Nella lezione 1 abbiamo analizzato le letture di un marcatore amplificato. Qui seguiamo il sequenziamento del genoma di un isolato.
+Nella lezione 1 abbiamo analizzato le reads di un marcatore amplificato. Qui seguiamo il sequenziamento del genoma di un isolato.
 
-Il sequenziatore produce frammenti di DNA chiamati **letture** (*reads*). Nel sequenziamento **paired-end**, R1 e R2 leggono le due estremità dello stesso frammento: sono due file dello stesso campione. Un assemblatore mette in relazione molte letture per ricostruire sequenze più lunghe, i **contig**. Per questa attività basta distinguere i file in ingresso dai risultati e capirne il significato.
+Le **reads** sono le sequenze di basi che il sequenziatore ricava dai frammenti di DNA. Nel sequenziamento **paired-end** si ottengono due reads per frammento, una per ciascuna estremità. I file R1 e R2 contengono le due reads di ogni coppia nello stesso ordine. L’assemblatore usa le sovrapposizioni tra molte reads per ricostruire sequenze più lunghe, i **contig**.
 
 <figure>
-<img src="figures/lab03/teaching/reads_contig_semplice.svg" alt="Tre letture di otto basi, con sovrapposizioni di quattro basi, ricostruiscono una regione continua di sedici basi.">
+<img src="figures/lab03/teaching/reads_contig_semplice.svg" alt="Tre reads di otto basi, con sovrapposizioni di quattro basi, ricostruiscono una regione continua di sedici basi.">
 <figcaption>Uno schema essenziale dell'assemblaggio. Le lettere sono un esempio illustrativo. Nei dati reali le ripetizioni, la copertura e gli errori possono impedire di collegare tutte le regioni in un solo contig.</figcaption>
 </figure>
 
 | File | Che cosa contiene | Che cosa cercherai |
 |---|---|---|
-| FASTQ | Sequenze delle letture e qualità di ogni base | Un record di quattro righe |
+| FASTQ | Reads e qualità di ogni base | Un record di quattro righe |
 | FASTA | Sequenze, per esempio i contig ricostruiti | Un'intestazione che inizia con <code>&gt;</code>, seguita dalla sequenza |
 | Rapporto HTML o TSV | Statistiche dei file analizzati | Conteggi, lunghezze e indicatori di qualità |
 
-Le letture W01 seguono il flusso dal controllo di qualità all’assemblaggio. Nelle missioni successive useremo il pannello genomico completo per confrontare i campioni del caso.
+Useremo le reads di W01 per il controllo di qualità e l’assemblaggio. Nelle missioni successive useremo il pannello genomico completo per confrontare i campioni del caso.
 
 ### Preparare il terminale e controllare i file
 <p class="work-location">Terminale Linux · cartella principale del corso</p>
@@ -143,7 +143,7 @@ head -n 4 materials/lab03/workflow/W01_R2.fastq
 
 I nomi condividono la stessa parte identificativa e terminano con <code>/1</code> e <code>/2</code>. Qui i file non sono compressi: <code>head</code> può leggerli direttamente.
 
-### Controllare la qualità delle letture
+### Controllare la qualità delle reads
 ~~~bash
 fastqc --outdir results/lab03/fastqc materials/lab03/workflow/W01_R1.fastq materials/lab03/workflow/W01_R2.fastq
 multiqc results/lab03/fastqc -o results/lab03/multiqc
@@ -153,12 +153,12 @@ FastQC crea un rapporto per ogni file; MultiQC li riunisce. Apri <code>results/l
 
 Annota:
 
-- quante letture contiene ciascun file;
+- quante reads contiene ciascun file;
 - quanti campioni rappresenta questa coppia;
-- la lunghezza delle letture;
+- la lunghezza delle reads;
 - se la qualità varia lungo la sequenza.
 
-Nel rapporto FastQC di W01 risultano **180 letture per file** e una lunghezza di **100 basi**. Usa questi valori per trovare le sezioni *Basic Statistics* e *Per base sequence quality*.
+Nel rapporto FastQC di W01 risultano **180 reads per file** e una lunghezza di **100 basi**. Usa questi valori per trovare le sezioni *Basic Statistics* e *Per base sequence quality*.
 
 ### Avviare SPAdes e leggere i contig prodotti
 ~~~bash
@@ -188,7 +188,7 @@ Individua il primo carattere dell’intestazione. Il file contiene ancora le rig
 ```
 
 
-L'intestazione FASTA inizia con <code>&gt;</code>. La sequenza può continuare su più righe: cinque righe stampate da <code>head</code> non corrispondono necessariamente a cinque contig. Il FASTA non contiene la stringa di qualità di ogni read. Nel FASTQ quattro righe descrivono una lettura, nel FASTA un'intestazione introduce una sequenza.
+L'intestazione FASTA inizia con <code>&gt;</code>. La sequenza può continuare su più righe: cinque righe stampate da <code>head</code> non corrispondono necessariamente a cinque contig. Il FASTA non contiene la stringa di qualità di ogni read. Nel FASTQ quattro righe descrivono una read, nel FASTA un'intestazione introduce una sequenza.
 
 Se <code>results/lab03/assembly</code> esiste già, scegli <code>results/lab03/assembly_prova2</code> e usa lo stesso percorso nel comando QUAST. L'interfaccia protegge le cartelle già esistenti.
 
@@ -202,8 +202,8 @@ Se <code>results/lab03/assembly</code> esiste già, scegli <code>results/lab03/a
 ```{=html}
 <div class="quiz-card" data-quiz>
 <fieldset>
-<legend>FastQC riporta 180 letture in R1 e 180 in R2. Quale descrizione è corretta?</legend>
-<label><input type="radio" name="l3-pairs" data-correct="true" data-feedback-it="Corretto. I due file contengono le letture appaiate dello stesso campione: 180 coppie, 360 letture complessive."> Un campione, 180 coppie, 360 letture complessive.</label>
+<legend>FastQC riporta 180 reads in R1 e 180 in R2. Quale descrizione è corretta?</legend>
+<label><input type="radio" name="l3-pairs" data-correct="true" data-feedback-it="Corretto. I due file contengono le reads appaiate dello stesso campione: 180 coppie, 360 reads complessive."> Un campione, 180 coppie, 360 reads complessive.</label>
 <label><input type="radio" name="l3-pairs" data-feedback-it="R1 e R2 indicano le due estremità lette, non due campioni indipendenti."> Due campioni, ciascuno con 180 coppie.</label>
 <label><input type="radio" name="l3-pairs" data-feedback-it="Una coppia richiede una read R1 e la corrispondente R2: non sommare i mate per contare le coppie."> Un campione, 360 coppie.</label>
 </fieldset>
@@ -331,7 +331,7 @@ La differenza è **4.287 bp**. Con un solo contig N50 coincide con la sua lunghe
 ```
 
 ```{=html}
-<summary>4. Tipizzare gli isolati con MLST (facoltativo)</summary>
+<summary>4. Tipizzare gli isolati con MLST</summary>
 ```
 
 ```{=html}
@@ -400,7 +400,7 @@ Lascia aperti i rapporti e le cartelle. Al rientro, scambiatevi il turno alla ta
 ```
 
 
-### Che cosa conta uno SNP?
+### Che cosa misura la distanza in core-SNP?
 Un **SNP** è una differenza in una singola posizione di una sequenza allineata. Per confrontare isolati dobbiamo stabilire quali posizioni siano omologhe e abbastanza affidabili da poter essere confrontate.
 
 Il comando `snp-finder` confronta il pannello e produce la matrice di distanze **core-SNP**. Il “core confrontato” è l'insieme di posizioni utilizzabili nei genomi inclusi, dopo i filtri dell'analisi. La distanza conta le differenze in quell'insieme. Se cambia l'insieme dei campioni, il riferimento o il filtraggio, può cambiare anche la distanza riportata.
@@ -416,7 +416,7 @@ phylo-finder \
 ls results/lab03/tree
 ~~~
 
-Il primo comando crea la matrice che analizzerai in R. Il secondo salva i due alberi in formato Newick, che vedrai nella missione 5. Consulta <code>man snp-finder</code> e <code>man phylo-finder</code> per rivedere la sintassi dei comandi. **0 core-SNP significa zero differenze nelle posizioni confrontate**; non certifica che due genomi completi siano identici in ogni base o nel repertorio di geni.
+Il primo comando crea la matrice che analizzerai in R. Il secondo salva i due alberi in formato Newick, che confronterai nella missione 6. Consulta <code>man snp-finder</code> e <code>man phylo-finder</code> per rivedere la sintassi dei comandi. **0 core-SNP significa zero differenze nelle posizioni confrontate**; non certifica che due genomi completi siano identici in ogni base o nel repertorio di geni.
 
 ### Aprire la matrice in RStudio
 Apri <code>Microbiologia_Molecolare.Rproj</code> dalla cartella principale. Poi apri lo script <code>materials/lab03/analisi_guidata.R</code> e usa File → Save As per salvarne una copia in <code>results/lab03/analisi_guidata.R</code>. Come nella lezione 2, usa **Ctrl+Invio** per eseguire una riga per volta. In questa missione puoi iniziare dalla sezione 4 dello script.
@@ -558,7 +558,7 @@ legend("bottomright", legend = c("P01", "P02"), pch = c(16, 17),
 dev.off()
 ~~~
 
-Confronta la tua lettura con il dettaglio della matrice. Per leggere insieme i due pazienti, F01 ed E01, crea questo vettore e usalo per righe e colonne:
+Controlla i valori nella matrice ingrandita. Per leggere insieme i due pazienti, F01 ed E01, crea questo vettore e usalo per righe e colonne:
 
 ~~~r
 gruppo <- c("P01", "P02", "F01", "E01")
@@ -650,7 +650,7 @@ Riscrivete la frase conservando il risultato misurato e togliendo il passaggio c
 
 
 ```{=html}
-<summary>6. Per approfondire: che cosa aggiunge un albero? (facoltativo)</summary>
+<summary>6. Confrontare i due alberi filogenetici</summary>
 ```
 
 

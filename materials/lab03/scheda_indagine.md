@@ -24,9 +24,9 @@
 | P01 / E02 | | |
 | P01 / F02 | | |
 
-Facoltativo: un raggruppamento mantenuto nei due alberi:
+Un raggruppamento mantenuto nei due alberi:
 
-Facoltativo: una proprietà non confrontabile direttamente tra i due alberi:
+Una proprietà non confrontabile direttamente tra i due alberi:
 
 ## Dopo le informazioni sui pasti
 

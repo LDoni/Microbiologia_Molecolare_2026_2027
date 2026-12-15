@@ -63,6 +63,20 @@ sum(esiti$PB)
 # Aggiorna il titolo e salva results/lab04/risposta_PC.png.
 # Quale isolato ha un esito positivo con PC e negativo con PB?
 
+library(ggplot2)
+placche_lunghe <- stack(esiti)
+placche_lunghe$Isolato <- rep(rownames(esiti), times = ncol(esiti))
+
+mappa_esiti <- ggplot(placche_lunghe, aes(x = ind, y = Isolato)) +
+  geom_tile(aes(fill = factor(values)), color = "white", linewidth = 1) +
+  geom_text(aes(label = values), size = 5) +
+  scale_fill_manual(values = c("0" = "#edf2f7", "1" = "#63c6bb"),
+                    labels = c("Assenti", "Presenti")) +
+  scale_y_discrete(limits = rev(rownames(esiti))) +
+  labs(x = "Fago", y = "Isolato", fill = "Placche") +
+  theme_minimal(base_size = 14)
+print(mappa_esiti)
+
 # 4. IL REFERTO DEI SISTEMI DI DIFESA
 # Nel terminale Linux:
 # defense-scan -i materials/lab04/genomes/bacteria -o results/lab04/annotazione_batteri
@@ -81,6 +95,23 @@ difese["B02", ]
 difese["B04", ]
 esiti["B02", "PB"]
 esiti["B04", "PB"]
+
+confronto <- data.frame(
+  Isolato = rownames(esiti),
+  PB = esiti$PB,
+  CRISPR = difese[rownames(esiti), "CRISPR_Cas"]
+)
+confronto
+
+grafico_difese <- ggplot(confronto, aes(x = Isolato, y = PB)) +
+  geom_point(aes(shape = factor(CRISPR)), size = 5, color = "#155476") +
+  scale_shape_manual(values = c("0" = 1, "1" = 16),
+                     labels = c("Non rilevato", "Rilevato")) +
+  scale_y_continuous(breaks = c(0, 1), labels = c("Assenti", "Presenti"),
+                     limits = c(-0.2, 1.2)) +
+  labs(y = "Placche con PB", shape = "CRISPR-Cas") +
+  theme_minimal(base_size = 14)
+print(grafico_difese)
 # Completa la scheda del caso e confronta B02 con B04.
 
 # 5. CHIUSURA DEL FASCICOLO
