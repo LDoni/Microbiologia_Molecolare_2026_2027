@@ -277,15 +277,17 @@ Lezione 4 · Placche, genomi e difese batteriche
 <div class="mission-body">
 <p><strong>Blocco 01 · Caricamento dei pacchetti</strong></p>
 <p>Lo script segue la pagina in sette blocchi. Esegui le righe con <strong>Ctrl+Invio</strong>. Carica <code>ggplot2</code> una sola volta e controlla che la cartella di lavoro sia quella del corso.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">getwd</span>()</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 01 - Caricamento dei pacchetti ----</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="fu">getwd</span>()</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p><strong>Blocco 02A · Importazione dei dati dello screening</strong></p>
 <h3 id="importare-i-risultati" class="anchored">Importare i risultati</h3>
 <p>Ogni riga rappresenta un fago. <code>phage_id</code> lo identifica, <code>collection</code> ne indica la provenienza e <code>screening_result</code> riporta l’esito preliminare su B01. Conta i fagi per provenienza e per esito.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>screening <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"materials/lab04/phage_screening.csv"</span>)</span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(screening)</span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(screening)</span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(screening)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 02A - Importazione dei dati dello screening ----</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>screening <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"materials/lab04/phage_screening.csv"</span>)</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(screening)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(screening)</span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="fu">str</span>(screening)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p><code>head()</code> mostra soltanto le prime sei righe. Con <code>dim()</code> verifica di avere <strong>3.000 righe e 3 colonne</strong>. <code>str()</code> mostra il tipo dei dati. Perché osservare soltanto le prime righe potrebbe portarti a una conclusione sbagliata?</p>
 <h3 id="esplorare-la-collezione" class="anchored">Esplorare la collezione</h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(screening<span class="sc">$</span>collection)</span>
@@ -355,11 +357,15 @@ Verifica gli identificativi
 </details>
 <h3 id="preparare-la-richiesta-per-il-laboratorio" class="anchored">Preparare la richiesta per il laboratorio</h3>
 <p><code>write.csv()</code> salva la selezione sul disco. <code>row.names = FALSE</code> evita di aggiungere una colonna con i numeri di riga della tabella iniziale.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="fu">write.csv</span>(</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  candidati,</span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>  <span class="st">"results/lab04/candidati.csv"</span>,</span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">row.names =</span> <span class="cn">FALSE</span></span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">exists</span>(<span class="st">"lab04_output"</span>, <span class="at">inherits =</span> <span class="cn">FALSE</span>)) {</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  lab04_output <span class="ot">&lt;-</span> <span class="st">"results/lab04"</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="fu">dir.create</span>(lab04_output, <span class="at">recursive =</span> <span class="cn">TRUE</span>, <span class="at">showWarnings =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a><span class="fu">write.csv</span>(</span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>  candidati,</span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">file.path</span>(lab04_output, <span class="st">"candidati.csv"</span>),</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">row.names =</span> <span class="cn">FALSE</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Nel pannello <strong>Files</strong> apri <code>results/lab04/candidati.csv</code> e verifica che contenga i tre identificativi e le intestazioni corrette. Nella simulazione il salvataggio rappresenta la consegna della richiesta. Apri la seconda missione per ricevere le immagini, senza inviare il file all’esterno.</p>
 </div>
 </details>
@@ -410,9 +416,10 @@ Pannello di osservazione del fascicolo. I cerchi chiari rappresentano le placche
 <h3 id="dai-conteggi-sulla-piastra-alla-tabella" class="anchored">Dai conteggi sulla piastra alla tabella</h3>
 <p><strong>Blocco 02B · Importazione dei dati delle piastre</strong></p>
 <p>Importa entrambe le tabelle delle piastre. <code>placche</code> contiene il numero di placche su B01. <code>esiti</code> riporta se sono state osservate placche per ciascuna coppia fago-isolato. Userai questa seconda tabella nel blocco 05.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>placche <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"materials/lab04/caso/placche_B01.csv"</span>)</span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>esiti <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"materials/lab04/caso/risposte_ospiti.csv"</span>, <span class="at">row.names =</span> <span class="dv">1</span>)</span>
-<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>placche</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 02B - Importazione dei dati delle piastre ----</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>placche <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"materials/lab04/caso/placche_B01.csv"</span>)</span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>esiti <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"materials/lab04/caso/risposte_ospiti.csv"</span>, <span class="at">row.names =</span> <span class="dv">1</span>)</span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>placche</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p>La tabella deve avere tre righe, una per preparato. Il controllo senza fago è mostrato soltanto nella figura. Ritrova il valore osservato per PB. Qui il numero serve a controllare la lettura della figura: non lo useremo per calcolare una dose o per stabilire quale preparato sia più efficace.</p>
 <details class="lesson-hint"><summary>R non trova il file?</summary>
 <p><code>getwd()</code> deve indicare la cartella principale del corso. Controlla di aver aperto il progetto <code>Microbiologia_Molecolare.Rproj</code>. Il percorso tra virgolette parte da quella cartella. Per richiamare la tabella basta scrivere <code>placche</code>: non serve importarla di nuovo.</p>
@@ -480,8 +487,19 @@ Mappe funzionali semplificate. I blocchi non rappresentano singoli geni in scala
 </figure>
 <p><strong>Blocco 03 · Annotazione funzionale dei genomi fagici</strong></p>
 <p>Torna in RStudio e importa il CSV prodotto da <code>phage-annotate</code>. <code>fago</code> identifica il candidato, <code>referto_completo</code> indica la completezza del referto, <code>modulo_lisogenia</code> segnala la rilevazione del modulo e <code>annotazione_principale</code> riassume le funzioni previste. Un modulo non segnalato non è necessariamente assente. Il referto non dimostra il ciclo biologico.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a>genomi <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"results/lab04/annotazione_fagi/referto_genomi.csv"</span>)</span>
-<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a>genomi</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 03 - Annotazione funzionale dei genomi fagici ----</span></span>
+<span id="cb11-2"><a href="#cb11-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Prima esegui phage-annotate nel terminale.</span></span>
+<span id="cb11-3"><a href="#cb11-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">exists</span>(<span class="st">"lab04_output_phages"</span>, <span class="at">inherits =</span> <span class="cn">FALSE</span>)) {</span>
+<span id="cb11-4"><a href="#cb11-4" aria-hidden="true" tabindex="-1"></a>  lab04_output_phages <span class="ot">&lt;-</span> <span class="st">"results/lab04/annotazione_fagi"</span></span>
+<span id="cb11-5"><a href="#cb11-5" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">file.exists</span>(<span class="fu">file.path</span>(lab04_output_phages, <span class="st">"referto_genomi.csv"</span>))) {</span>
+<span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stop</span>(<span class="fu">paste0</span>(<span class="st">"Manca il referto dei fagi in "</span>, lab04_output_phages,</span>
+<span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>              <span class="st">". Esegui prima nel terminale Linux:</span><span class="sc">\n</span><span class="st">"</span>,</span>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>              <span class="st">"phage-annotate -i materials/lab04/genomes/phages -o "</span>,</span>
+<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>              <span class="fu">shQuote</span>(lab04_output_phages)), <span class="at">call. =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb11-12"><a href="#cb11-12" aria-hidden="true" tabindex="-1"></a>genomi <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="fu">file.path</span>(lab04_output_phages, <span class="st">"referto_genomi.csv"</span>))</span>
+<span id="cb11-13"><a href="#cb11-13" aria-hidden="true" tabindex="-1"></a>genomi</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p><code>modulo_lisogenia</code> riporta l’esito della ricerca di un insieme di funzioni legate a integrazione e mantenimento del fago. <strong>Rilevato</strong> e <strong>non rilevato</strong> descrivono il referto. La seconda voce non certifica, da sola, che un fago sia adatto a una terapia.</p>
 <p>La prima scelta viene ora aggiornata con due informazioni: il risultato su B01 e il referto. Compila le due righe della scheda relative al genoma.</p>
 <div class="formative-question" data-quiz="">
@@ -497,29 +515,38 @@ Mappe funzionali semplificate. I blocchi non rappresentano singoli geni in scala
 <p><strong>Blocco 04 · Composizione funzionale dei genomi</strong></p>
 <p>Una <strong>CDS</strong> è una regione di DNA che codifica una proteina. Il file <code>phage_functional_summary.csv</code> contiene tre profili illustrativi indipendenti dalle piastre. <strong>X, Y e Z non corrispondono a PA, PB e PC.</strong> Usiamo questi profili per capire come confrontare genomi con numeri diversi di CDS. Calcola la quota di ciascuna categoria sul totale delle CDS del singolo genoma, comprese quelle a cui non è stato possibile attribuire una funzione.</p>
 <p><strong>1. Conta le CDS.</strong> Ogni riga rappresenta una categoria funzionale e ogni colonna un fago. <code>row.names = 1</code> usa la prima colonna come etichetta delle righe. <code>check.names = FALSE</code> mantiene gli spazi nei nomi dei fagi.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a>funzioni <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(</span>
-<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a>  <span class="st">"results/lab04/annotazione_fagi/phage_functional_summary.csv"</span>,</span>
-<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">row.names =</span> <span class="dv">1</span>, <span class="at">check.names =</span> <span class="cn">FALSE</span></span>
-<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>funzioni</span>
-<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a><span class="fu">colSums</span>(funzioni)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 04 - Composizione funzionale dei genomi ----</span></span>
+<span id="cb12-2"><a href="#cb12-2" aria-hidden="true" tabindex="-1"></a><span class="co"># I profili X, Y e Z sono indipendenti dai dati delle piastre.</span></span>
+<span id="cb12-3"><a href="#cb12-3" aria-hidden="true" tabindex="-1"></a>funzioni <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(</span>
+<span id="cb12-4"><a href="#cb12-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">file.path</span>(lab04_output_phages, <span class="st">"phage_functional_summary.csv"</span>),</span>
+<span id="cb12-5"><a href="#cb12-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">row.names =</span> <span class="dv">1</span>, <span class="at">check.names =</span> <span class="cn">FALSE</span></span>
+<span id="cb12-6"><a href="#cb12-6" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb12-7"><a href="#cb12-7" aria-hidden="true" tabindex="-1"></a>funzioni</span>
+<span id="cb12-8"><a href="#cb12-8" aria-hidden="true" tabindex="-1"></a><span class="fu">colSums</span>(funzioni)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p><code>colSums()</code> somma i conteggi di ciascuna colonna. Dovresti ottenere <strong>90 CDS per X, 90 per Y e 70 per Z</strong>. Tutti e tre hanno 3 CDS nella categoria «Lisi». Occupano la stessa percentuale in ogni profilo?</p>
 <p><strong>2. Calcola le percentuali.</strong> Con <code>as.matrix()</code> trasformi la tabella in una matrice numerica. In <code>prop.table()</code>, <code>margin = 2</code> indica che ciascun valore va diviso per il totale della propria colonna. Moltiplica per 100 per ottenere le percentuali.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>percentuali <span class="ot">&lt;-</span> <span class="fu">prop.table</span>(<span class="fu">as.matrix</span>(funzioni), <span class="at">margin =</span> <span class="dv">2</span>) <span class="sc">*</span> <span class="dv">100</span></span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="fu">round</span>(percentuali, <span class="dv">1</span>)</span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a><span class="fu">colSums</span>(percentuali)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Verifica che ogni colonna sommi a 100. <code>round()</code> mostra una sola cifra decimale e lascia invariata la matrice che userai per il grafico.</p>
-<p><strong>3. Confronta i profili.</strong> In LAB02 ogni barra rappresentava un singolo valore. Qui <code>barplot()</code> riceve una matrice e impila i valori di ciascuna colonna in una barra. Ogni colore rappresenta una categoria. Apri <strong>Zoom</strong> nel pannello <strong>Plots</strong> per leggere la legenda.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="fu">barplot</span>(</span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>  percentuali,</span>
-<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">col =</span> <span class="fu">rainbow</span>(<span class="fu">nrow</span>(percentuali), <span class="at">s =</span> <span class="fl">0.6</span>, <span class="at">v =</span> <span class="fl">0.85</span>),</span>
-<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">border =</span> <span class="st">"white"</span>,</span>
-<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">legend.text =</span> <span class="fu">rownames</span>(percentuali),</span>
-<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">args.legend =</span> <span class="fu">list</span>(<span class="at">x =</span> <span class="st">"topright"</span>, <span class="at">cex =</span> <span class="fl">0.75</span>, <span class="at">bty =</span> <span class="st">"n"</span>),</span>
-<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">7.5</span>), <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">100</span>),</span>
-<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">ylab =</span> <span class="st">"CDS (%)"</span>,</span>
-<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">main =</span> <span class="st">"Composizione funzionale dei genomi fagici"</span></span>
-<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p><strong>3. Confronta i profili.</strong> Il grafico viene salvato in <code>results/lab04/composizione_funzionale.png</code>. In LAB02 ogni barra rappresentava un singolo valore. Qui <code>barplot()</code> riceve una matrice e impila i valori di ciascuna colonna in una barra. Ogni colore rappresenta una categoria. Apri <strong>Zoom</strong> nel pannello <strong>Plots</strong> per leggere la legenda.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>disegna_composizione <span class="ot">&lt;-</span> <span class="cf">function</span>() {</span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">barplot</span>(</span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>    percentuali,</span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">col =</span> <span class="fu">rainbow</span>(<span class="fu">nrow</span>(percentuali), <span class="at">s =</span> <span class="fl">0.6</span>, <span class="at">v =</span> <span class="fl">0.85</span>),</span>
+<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">border =</span> <span class="st">"white"</span>,</span>
+<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">legend.text =</span> <span class="fu">rownames</span>(percentuali),</span>
+<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>    <span class="at">args.legend =</span> <span class="fu">list</span>(<span class="at">x =</span> <span class="st">"topright"</span>, <span class="at">cex =</span> <span class="fl">0.75</span>, <span class="at">bty =</span> <span class="st">"n"</span>),</span>
+<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>    <span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="fl">7.5</span>), <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">100</span>),</span>
+<span id="cb14-9"><a href="#cb14-9" aria-hidden="true" tabindex="-1"></a>    <span class="at">ylab =</span> <span class="st">"CDS (%)"</span>,</span>
+<span id="cb14-10"><a href="#cb14-10" aria-hidden="true" tabindex="-1"></a>    <span class="at">main =</span> <span class="st">"Composizione funzionale dei genomi fagici"</span></span>
+<span id="cb14-11"><a href="#cb14-11" aria-hidden="true" tabindex="-1"></a>  )</span>
+<span id="cb14-12"><a href="#cb14-12" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb14-13"><a href="#cb14-13" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="fu">interactive</span>()) <span class="fu">disegna_composizione</span>()</span>
+<span id="cb14-14"><a href="#cb14-14" aria-hidden="true" tabindex="-1"></a><span class="fu">png</span>(<span class="fu">file.path</span>(lab04_output, <span class="st">"composizione_funzionale.png"</span>),</span>
+<span id="cb14-15"><a href="#cb14-15" aria-hidden="true" tabindex="-1"></a>    <span class="at">width =</span> <span class="dv">10</span>, <span class="at">height =</span> <span class="dv">6</span>, <span class="at">units =</span> <span class="st">"in"</span>, <span class="at">res =</span> <span class="dv">150</span>)</span>
+<span id="cb14-16"><a href="#cb14-16" aria-hidden="true" tabindex="-1"></a><span class="fu">disegna_composizione</span>()</span>
+<span id="cb14-17"><a href="#cb14-17" aria-hidden="true" tabindex="-1"></a><span class="fu">dev.off</span>()</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="figures/lab04/composizione_funzionale.png" class="img-fluid figure-img" alt="Composizione percentuale delle CDS dei profili X, Y e Z" width="800"></p>
@@ -549,8 +576,10 @@ Lo stesso preparato fagico su quattro isolati. Per ogni coppia registreremo se s
 </figcaption>
 </figure>
 <p>Nella scheda scrivi <strong>1</strong> quando vedi placche e <strong>0</strong> quando non ne vedi. Lo zero descrive l’esito del test riportato. Poi richiama la tabella <code>esiti</code> importata nel blocco 02 e controlla le sue dimensioni.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>esiti</span>
-<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(esiti)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 05 - Analisi degli esiti delle piastre ----</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="co"># 1 = placche osservate, 0 = nessuna placca osservata.</span></span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>esiti</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(esiti)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p><code>row.names = 1</code> usa la prima colonna del CSV come nome delle righe. Le altre colonne contengono gli esiti dei tre fagi. <code>dim(esiti)</code> restituisce <strong>4 righe e 3 colonne</strong>. Abbiamo una tabella con un isolato per riga e un fago per colonna.</p>
 <h3 id="esplorazione-della-matrice-dei-risultati" class="anchored">Esplorazione della matrice dei risultati</h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>esiti[<span class="st">"B01"</span>, <span class="st">"PB"</span>]</span>
@@ -579,14 +608,17 @@ Lo stesso preparato fagico su quattro isolati. Per ogni coppia registreremo se s
 <span id="cb19-9"><a href="#cb19-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_y_discrete</span>(<span class="at">limits =</span> <span class="fu">rev</span>(<span class="fu">rownames</span>(esiti))) <span class="sc">+</span></span>
 <span id="cb19-10"><a href="#cb19-10" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Fago"</span>, <span class="at">y =</span> <span class="st">"Isolato"</span>, <span class="at">fill =</span> <span class="st">"Placche"</span>) <span class="sc">+</span></span>
 <span id="cb19-11"><a href="#cb19-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">14</span>)</span>
-<span id="cb19-12"><a href="#cb19-12" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(mappa_esiti)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb19-12"><a href="#cb19-12" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">interactive</span>() <span class="sc">&amp;&amp;</span> <span class="fu">dev.cur</span>() <span class="sc">==</span> <span class="dv">1</span>) <span class="fu">pdf</span>(<span class="cn">NULL</span>)</span>
+<span id="cb19-13"><a href="#cb19-13" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(mappa_esiti)</span>
+<span id="cb19-14"><a href="#cb19-14" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="fu">file.path</span>(lab04_output, <span class="st">"mappa_esiti.png"</span>), <span class="at">plot =</span> mappa_esiti,</span>
+<span id="cb19-15"><a href="#cb19-15" aria-hidden="true" tabindex="-1"></a>       <span class="at">width =</span> <span class="dv">7</span>, <span class="at">height =</span> <span class="dv">5</span>, <span class="at">dpi =</span> <span class="dv">150</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="figures/lab04/mappa_esiti.png" class="img-fluid figure-img" alt="Placche osservate e non osservate per quattro isolati e tre fagi" width="680"></p>
 <figcaption>Placche osservate (1) o non osservate (0) per le dodici combinazioni del fascicolo.</figcaption>
 </figure>
 </div>
-<p>In <strong>Plots → Export → Save as Image</strong>, salva la mappa in <code>results/lab04/mappa_esiti.png</code>. Quale riga mostra placche con PC e nessuna con PB? Trova poi due righe con lo stesso totale ma con esiti diversi.</p>
+<p>Lo script salva la mappa in <code>results/lab04/mappa_esiti.png</code>. Quale riga mostra placche con PC e nessuna con PB? Trova poi due righe con lo stesso totale ma con esiti diversi.</p>
 <div class="formative-question" data-quiz="">
 <fieldset><legend>Quale risultato inserisci nel fascicolo?</legend>
 <label><input type="radio" name="lab04-ospiti-esito" data-correct="true" data-feedback-it="Le righe B01 e B04 valgono 1; B02 e B03 valgono 0. Il risultato riguarda i quattro isolati testati."> PB forma placche su B01 e B04</label><br>
@@ -630,8 +662,20 @@ Due livelli da distinguere: compatibilità con la superficie e difese nella cell
 <p><code>annotation.tsv</code> riporta le funzioni del referto; <code>defense_systems.tsv</code> elenca soltanto i sistemi di difesa segnalati. <code>difese_ospiti.csv</code> riassume tutti e quattro gli isolati, compreso quello senza sistemi segnalati fra i due considerati. Ritrova B02 e B04 nell’elenco e annota nella scheda dove hai scritto questi file.</p>
 <p><strong>Blocco 06 · Analisi dei sistemi di difesa</strong></p>
 <p>Importa in RStudio il riepilogo prodotto da <code>defense-scan</code>.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>difese <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"results/lab04/annotazione_batteri/difese_ospiti.csv"</span>, <span class="at">row.names =</span> <span class="dv">1</span>)</span>
-<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>difese</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 06 - Analisi dei sistemi di difesa ----</span></span>
+<span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Prima esegui defense-scan nel terminale. Qui 1 indica un sistema segnalato.</span></span>
+<span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">exists</span>(<span class="st">"lab04_output_bacteria"</span>, <span class="at">inherits =</span> <span class="cn">FALSE</span>)) {</span>
+<span id="cb22-4"><a href="#cb22-4" aria-hidden="true" tabindex="-1"></a>  lab04_output_bacteria <span class="ot">&lt;-</span> <span class="st">"results/lab04/annotazione_batteri"</span></span>
+<span id="cb22-5"><a href="#cb22-5" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb22-6"><a href="#cb22-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb22-7"><a href="#cb22-7" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">file.exists</span>(<span class="fu">file.path</span>(lab04_output_bacteria, <span class="st">"difese_ospiti.csv"</span>))) {</span>
+<span id="cb22-8"><a href="#cb22-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">stop</span>(<span class="fu">paste0</span>(<span class="st">"Manca il referto dei batteri in "</span>, lab04_output_bacteria,</span>
+<span id="cb22-9"><a href="#cb22-9" aria-hidden="true" tabindex="-1"></a>              <span class="st">". Esegui prima nel terminale Linux:</span><span class="sc">\n</span><span class="st">"</span>,</span>
+<span id="cb22-10"><a href="#cb22-10" aria-hidden="true" tabindex="-1"></a>              <span class="st">"defense-scan -i materials/lab04/genomes/bacteria -o "</span>,</span>
+<span id="cb22-11"><a href="#cb22-11" aria-hidden="true" tabindex="-1"></a>              <span class="fu">shQuote</span>(lab04_output_bacteria)), <span class="at">call. =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb22-12"><a href="#cb22-12" aria-hidden="true" tabindex="-1"></a>}</span>
+<span id="cb22-13"><a href="#cb22-13" aria-hidden="true" tabindex="-1"></a>difese <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="fu">file.path</span>(lab04_output_bacteria, <span class="st">"difese_ospiti.csv"</span>), <span class="at">row.names =</span> <span class="dv">1</span>)</span>
+<span id="cb22-14"><a href="#cb22-14" aria-hidden="true" tabindex="-1"></a>difese</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Nel referto <strong>1 significa sistema rilevato</strong>, <strong>0 significa sistema non rilevato</strong>. Sono etichette del referto genomico; nella tabella precedente 1 e 0 descrivevano invece le placche. Controlla sempre che cosa rappresenta una colonna.</p>
 <h3 id="interpretazione-integrata-dei-risultati" class="anchored">Interpretazione integrata dei risultati</h3>
 <p>Leggi le due righe:</p>
@@ -690,14 +734,16 @@ Due livelli da distinguere: compatibilità con la superficie e difese nella cell
 <span id="cb25-15"><a href="#cb25-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">guides</span>(<span class="at">fill =</span> <span class="fu">guide_legend</span>(<span class="at">ncol =</span> <span class="dv">2</span>)) <span class="sc">+</span></span>
 <span id="cb25-16"><a href="#cb25-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>(<span class="at">base_size =</span> <span class="dv">13</span>) <span class="sc">+</span></span>
 <span id="cb25-17"><a href="#cb25-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme</span>(<span class="at">legend.position =</span> <span class="st">"bottom"</span>)</span>
-<span id="cb25-18"><a href="#cb25-18" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(grafico_referti)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb25-18"><a href="#cb25-18" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(grafico_referti)</span>
+<span id="cb25-19"><a href="#cb25-19" aria-hidden="true" tabindex="-1"></a><span class="fu">ggsave</span>(<span class="fu">file.path</span>(lab04_output, <span class="st">"grafico_referti.png"</span>), <span class="at">plot =</span> grafico_referti,</span>
+<span id="cb25-20"><a href="#cb25-20" aria-hidden="true" tabindex="-1"></a>       <span class="at">width =</span> <span class="dv">10</span>, <span class="at">height =</span> <span class="dv">5</span>, <span class="at">dpi =</span> <span class="dv">150</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="figures/lab04/grafico_referti.png" class="img-fluid figure-img" alt="Esiti delle piastre e annotazioni delle difese allineati per isolato" width="800"></p>
 <figcaption>A sinistra le osservazioni sulle piastre, a destra le annotazioni genomiche. Segui le righe B02 e B04 da un pannello all’altro.</figcaption>
 </figure>
 </div>
-<p>Apri <strong>Zoom</strong> per leggere la legenda. Salva il pannello in <code>results/lab04/grafico_referti.png</code> con <strong>Export → Save as Image</strong>.</p>
+<p>Apri <strong>Zoom</strong> per leggere la legenda. Lo script salva il pannello in <code>results/lab04/grafico_referti.png</code>.</p>
 <p>Completa la scheda delle difese. Confronta B02 e B04 nelle due colonne delle annotazioni e poi nella colonna PB delle piastre. Che cosa cambia?</p>
 <div class="formative-question" data-quiz="">
 <fieldset><legend>B02 e B04 hanno entrambi CRISPR-Cas. Come interpreti il loro confronto?</legend>
@@ -760,8 +806,9 @@ Due livelli da distinguere: compatibilità con la superficie e difese nella cell
 <p><strong>Blocco 07 · Discussione dei risultati</strong></p>
 <p>Riprendi screening, osservazioni delle piastre, annotazioni dei fagi e difese batteriche. Distingui le osservazioni dalle predizioni. Indica una concordanza e un risultato che i dati non permettono di spiegare. I criteri del fascicolo non dimostrano idoneità terapeutica.</p>
 <p>Confronta le osservazioni e le annotazioni per <strong>B03</strong>. Questa volta hai già tutto il fascicolo: esiti dei test e referti genomici. Usa la stessa logica seguita per B01 e completa la nuova riga della scheda.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a>esiti[<span class="st">"B03"</span>, ]</span>
-<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>genomi</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb26"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb26-1"><a href="#cb26-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 07 - Discussione dei risultati ----</span></span>
+<span id="cb26-2"><a href="#cb26-2" aria-hidden="true" tabindex="-1"></a>esiti[<span class="st">"B03"</span>, ]</span>
+<span id="cb26-3"><a href="#cb26-3" aria-hidden="true" tabindex="-1"></a>genomi</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="formative-question" data-quiz="">
 <fieldset><legend>Quale candidato approfondisci per B03?</legend>
 <label><input type="radio" name="lab04-secondo-incarico" data-correct="false" data-feedback-it="PB era il candidato per B01, ma l'esito della coppia PB-B03 è zero. La scelta va riferita all'isolato."> PB, mantenendo la scelta fatta per B01</label><br>
@@ -771,7 +818,8 @@ Due livelli da distinguere: compatibilità con la superficie e difese nella cell
 <button type="button" data-check-answer="">Verifica</button><p role="status" aria-live="polite" data-quiz-feedback=""></p>
 </div>
 <p>Passa a <strong>B04</strong>. Leggi la riga corrispondente e confrontala con i referti dei fagi.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>esiti[<span class="st">"B04"</span>, ]</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb27"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb27-1"><a href="#cb27-1" aria-hidden="true" tabindex="-1"></a>esiti[<span class="st">"B04"</span>, ]</span>
+<span id="cb27-2"><a href="#cb27-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Distingui le osservazioni dalle annotazioni. Quale dato manca per B05?</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="formative-question" data-quiz="">
 <fieldset><legend>Per B04 i dati disponibili permettono di scegliere un solo candidato?</legend>
 <label><input type="radio" name="lab04-b04" data-correct="false" data-feedback-it="PC mostra anch'esso un esito positivo su B04 e soddisfa lo stesso criterio del referto."> Sì, soltanto PB</label><br>
@@ -784,7 +832,7 @@ Due livelli da distinguere: compatibilità con la superficie e difese nella cell
 <p><strong>PB</strong> è il candidato da approfondire per B01, <strong>PC</strong> per B03. Per <strong>B04</strong> entrambi soddisfano i criteri del caso. I dati disponibili non consentono di preferire uno dei due. Le decisioni combinano un esito sul batterio interessato e il referto del fago.</p>
 </details>
 <p>Per <strong>B05</strong> mancano osservazioni. La sola appartenenza alla stessa specie non permette di concludere quale sarebbe l’esito.</p>
-<p>Salva lo script con <strong>Ctrl+S</strong> e controlla che <code>results/lab04/</code> contenga la scheda, <code>mappa_esiti.png</code> e <code>grafico_referti.png</code>. Ritrova nel tuo script le righe che hanno importato una tabella, letto una cella e prodotto un grafico.</p>
+<p>Salva lo script con <strong>Ctrl+S</strong> e controlla che <code>results/lab04/</code> contenga la scheda, <code>candidati.csv</code>, <code>composizione_funzionale.png</code>, <code>mappa_esiti.png</code> e <code>grafico_referti.png</code>. Ritrova nel tuo script le righe che hanno importato una tabella, letto una cella e prodotto un grafico.</p>
 </div>
 </details>
 </div>

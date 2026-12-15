@@ -1,5 +1,7 @@
 ---
 pagetitle: "LAB03 · Epidemiologia genomica: un'indagine microbiologica"
+filters:
+  - scripts/tutorial_lab03_lab04.lua
 toc: false
 page-layout: full
 section-divs: false
@@ -299,26 +301,16 @@ In `simulated_lengths_bp` trovi le lunghezze dei contig in ordine decrescente, s
 
 ### Confrontare gli N50 in RStudio
 
-Apri `Microbiologia_Molecolare.Rproj` dalla cartella del corso. Apri `materials/lab03/analisi_guidata.R` e salva una copia in `results/lab03/analisi_guidata.R`. Esegui le sezioni 1 e 2 con **Ctrl+Invio**.
+Apri `Microbiologia_Molecolare.Rproj` dalla cartella del corso. Apri `materials/lab03/analisi_guidata.R` e salva una copia in `results/lab03/analisi_guidata.R`. Esegui le sezioni 1 e 2 con **Ctrl+Invio**. Carica il registro una volta e mantieni aperta la sessione. I grafici vengono salvati in `results/lab03/plots/`.
+
+~~~r
+# @lab03 registro
+~~~
 
 `merge()` abbina le misure QUAST al registro tramite il codice dell’isolato. `table()` conta quanti assemblaggi hanno lo stesso numero di contig. Dividiamo l’N50 per un milione per passare dalle basi alle megabasi (Mb). Con `reorder()` ordiniamo gli isolati per N50.
 
 ~~~r
-library(ggplot2)
-qc <- read.csv("results/lab03/quast/case_quast_summary.csv")
-campioni <- read.csv("materials/lab03/registro_campioni.csv")
-quadro <- merge(qc, campioni, by = "sample_id")
-table(quadro$contigs)
-
-grafico_quast <- ggplot(quadro, aes(x = N50_bp / 1000000,
-                                   y = reorder(sample_id, N50_bp),
-                                   color = origine)) +
-  geom_point(size = 4) +
-  scale_color_manual(values = c(alimento = "#B64B09", ambiente = "#007D73",
-                                confronto = "#66548E", paziente = "#185599")) +
-  labs(x = "N50 (Mb)", y = "Isolato", color = "Provenienza") +
-  theme_minimal(base_size = 14)
-print(grafico_quast)
+# @lab03 quast
 ~~~
 
 ![N50 dei dieci isolati nel report del fascicolo. Il colore indica la provenienza.](figures/lab03/teaching/grafico_quast.png){fig-alt="N50 per isolato, in megabasi, raggruppato per provenienza" width="720" fig-align="center"}
@@ -344,6 +336,10 @@ Calcola la differenza di lunghezza totale. Come approfondimento puoi ricalcolare
 <summary>Verifica la risposta</summary>
 ```
 
+
+~~~r
+# @lab03 differenza
+~~~
 
 E01 ha cinque contig. F01 e P01 ne hanno uno ciascuno e condividono lo stesso N50. Per E03 il primo contig (2.000.000 bp) copre meno della metà del totale. Sommando il secondo si arriva a 3.500.000 bp e si supera la metà. L’N50 è quindi 1.500.000 bp. La differenza fra P01 ed E03 è **4.287 bp**. Con un solo contig N50 coincide con la sua lunghezza. Queste metriche descrivono la continuità dell’assemblaggio, ma non dimostrano l'assenza di errori o l'identità delle sequenze. Due testi possono avere lo stesso numero di lettere e parole diverse; anche due sequenze della stessa lunghezza possono differire in molte posizioni.
 
@@ -385,8 +381,7 @@ cat results/lab03/taxonomy/case_taxonomy.tsv
 `--genome_dir` indica la cartella degli assemblaggi e `--out_dir` la destinazione del report. Il file TSV usa tabulazioni tra le colonne. In R puoi aprirlo con `read.delim()` e contare gli isolati per specie con `table()`.
 
 ~~~r
-tassonomia <- read.delim("results/lab03/taxonomy/case_taxonomy.tsv")
-table(tassonomia$species)
+# @lab03 tassonomia
 ~~~
 
 Quante specie trovi? La stessa specie può comprendere isolati diversi. Il nome da solo non dimostra patogenicità o un legame epidemiologico.
@@ -404,8 +399,7 @@ cat results/lab03/mlst/case_mlst_summary.csv
 Torna allo script R e cerca eventuali tipi di sequenza non assegnati.
 
 ~~~r
-mlst <- read.csv("results/lab03/mlst/case_mlst_summary.csv")
-mlst
+# @lab03 mlst
 ~~~
 
 Tutti gli isolati hanno uno ST assegnato? Cerca un trattino in `sequence_type`.
@@ -453,11 +447,7 @@ La prima riga contiene i nomi delle colonne. Per ogni gene il programma conta gl
 Torna alla sezione 3B dello script. Importa il CSV prodotto nel terminale.
 
 ~~~r
-vf <- read.csv("results/lab03/virulence/vf_results.csv")
-head(vf)
-dim(vf)
-colnames(vf)
-vf[, c("gene", "description", "frequency_pct")]
+# @lab03 referto
 ~~~
 
 Verifica che `dim(vf)` restituisca **10 righe e 14 colonne**. Puoi aprire la tabella completa anche nel pannello Environment facendo clic su `vf`.
@@ -467,37 +457,13 @@ Verifica che `dim(vf)` restituisca **10 righe e 14 colonne**. Puoi aprire la tab
 Nel nuovo file le prime quattro colonne descrivono il gene e le sue frequenze. Seleziona dalla quinta in poi per conservare soltanto gli 0 e gli 1. Con `rownames()` assegni un nome alle righe. Con `t()` scambi righe e colonne per ottenere un isolato per riga e un gene per colonna.
 
 ~~~r
-stopifnot(identical(dim(vf), c(10L, 14L)),
-          identical(names(vf)[1:4], c("gene", "description", "frequency_n", "frequency_pct")),
-          setequal(names(vf)[5:14], campioni$sample_id))
-vf_matrix <- as.matrix(vf[, 5:14])
-rownames(vf_matrix) <- vf$gene
-vf_matrix
-vf_matrix <- t(vf_matrix)
-stopifnot(all(vf_matrix %in% 0:1),
-          all(colSums(vf_matrix) == vf$frequency_n),
-          all(100 * colMeans(vf_matrix) == vf$frequency_pct))
-vf_matrix
+# @lab03 matrice_vf
 ~~~
 
 La matrice è quadrata. Controlla le etichette prima e dopo `t()` per capire che cosa è cambiato. `pheatmap()` colora le celle in base al valore. Disattiviamo il raggruppamento automatico per conservare l’ordine della tabella.
 
 ~~~r
-library(pheatmap)
-
-pheatmap(
-  vf_matrix,
-  color = c("grey95", "steelblue"),
-  breaks = c(-0.5, 0.5, 1.5),
-  cluster_rows = FALSE,
-  cluster_cols = FALSE,
-  legend_breaks = c(0, 1),
-  legend_labels = c("Non rilevato", "Rilevato"),
-  border_color = "white",
-  angle_col = "45",
-  fontsize = 11,
-  main = "Geni associati alla virulenza"
-)
+# @lab03 heatmap
 ~~~
 
 ![Ogni riga rappresenta un isolato. Segui una colonna dall’alto in basso per contare le segnalazioni dello stesso gene.](figures/lab03/teaching/vf_heatmap.png){fig-alt="Matrice delle segnalazioni per dieci isolati e dieci geni" width="760" fig-align="center"}
@@ -507,21 +473,7 @@ pheatmap(
 Riprendi `geom_col()` dalla lezione 2. `reorder()` ordina i geni in base alla frequenza e `coord_flip()` dispone le barre in orizzontale.
 
 ~~~r
-library(ggplot2)
-
-grafico_vf <- ggplot(vf, aes(x = reorder(gene, frequency_pct),
-                             y = frequency_pct)) +
-  geom_col(fill = "steelblue", width = 0.72) +
-  geom_text(aes(label = paste0(frequency_pct, "%")), hjust = -0.15) +
-  scale_y_continuous(breaks = seq(0, 100, 20), limits = c(0, 112),
-                     expand = c(0, 0)) +
-  coord_flip() +
-  labs(x = "Gene", y = "Frequenza (%)",
-       title = "Frequenza dei geni associati alla virulenza") +
-  theme_minimal(base_size = 13) +
-  theme(panel.grid.major.y = element_blank(),
-        panel.grid.minor = element_blank())
-print(grafico_vf)
+# @lab03 frequenze
 ~~~
 
 ![Percentuale dei dieci isolati in cui ciascun gene è segnalato. Barre della stessa lunghezza possono corrispondere a colonne diverse nella mappa.](figures/lab03/teaching/vf_frequency.png){fig-alt="Frequenze percentuali dei geni nel pannello di dieci isolati" width="760" fig-align="center"}
@@ -606,12 +558,7 @@ Riprendi la copia dello script salvata durante il confronto degli N50. Passa all
 <p class="work-location">Script R in RStudio · progetto principale del corso</p>
 
 ~~~r
-getwd()
-distanze_snp <- read.csv("results/lab03/snp/case_snp_distances.csv",
-                 row.names = 1, check.names = FALSE)
-dim(distanze_snp)
-rownames(distanze_snp)
-colnames(distanze_snp)
+# @lab03 distanze
 ~~~
 
 <code>row.names = 1</code> usa la prima colonna del file come nome delle righe; così puoi cercare un isolato per il suo ID. <code>check.names = FALSE</code> mantiene i nomi delle colonne.
@@ -619,9 +566,7 @@ colnames(distanze_snp)
 Il risultato di <code>dim(distanze_snp)</code> è <code>10 10</code>: dieci righe e dieci colonne. Ogni cella confronta l'isolato della riga con quello della colonna.
 
 ~~~r
-distanze_snp["P01", "F01"]
-distanze_snp["F01", "P01"]
-distanze_snp["P01", "P01"]
+# @lab03 celle
 ~~~
 
 Prima di eseguire le ultime due righe, prevedi i risultati. La matrice è simmetrica; sulla diagonale un isolato è confrontato con sé stesso.
@@ -630,7 +575,7 @@ Prima di eseguire le ultime due righe, prevedi i risultati. La matrice è simmet
 Prima di guardare la figura, stampa tutta la riga di P01:
 
 ~~~r
-distanze_snp["P01", ]
+# @lab03 riga
 ~~~
 
 Lo spazio vuoto dopo la virgola mantiene tutte le colonne. Escludi P01 stesso e indica i due isolati con la distanza più piccola. Scrivi gli ID prima di passare al dettaglio: adesso sei tu a scegliere che cosa confrontare.
@@ -640,87 +585,29 @@ Lo spazio vuoto dopo la virgola mantiene tutte le colonne. Escludi P01 stesso e 
 <figcaption>La figura deriva dalla matrice CSV del fascicolo. I due pannelli hanno scale cromatiche diverse, per rendere leggibili anche le differenze piccole. Leggi i numeri e la rispettiva legenda.</figcaption>
 </figure>
 
-Per riprodurre la figura, esegui questa riga. `source()` legge il codice grafico già pronto e salva `results/lab03/plots/distanze_snp.svg`. Per l’esercizio ti servono le righe e le colonne della matrice.
-
-~~~r
-source("materials/lab03/matrice_snp.R")
-~~~
+Per riprodurre la figura, esegui il blocco `matrice_snp` della sezione 5. Trovi `distanze_snp.svg` e `distanze_snp.png` in `results/lab03/plots/`.
 
 <details class="lesson-hint">
 <summary>Codice R della figura a due pannelli</summary>
 
 ~~~r
-dir.create("results/lab03/plots", recursive = TRUE, showWarnings = FALSE)
-
-plot_matrice <- function(matrice, titolo, massimo) {
-  colori <- colorRampPalette(c("#fff7bc", "#fec44f", "#d95f0e", "#8c2d04"))(100)
-  nr <- nrow(matrice)
-  nc <- ncol(matrice)
-
-  image(seq_len(nc), seq_len(nr), t(matrice[nr:1, , drop = FALSE]),
-        col = colori, zlim = c(0, massimo), axes = FALSE,
-        xlim = c(0.5, nc + 1.7), ylim = c(0.5, nr + 0.5), asp = 1,
-        xlab = "", ylab = "", main = titolo)
-  axis(1, at = seq_len(nc), labels = colnames(matrice), las = 2, cex.axis = 0.55)
-  axis(2, at = seq_len(nr), labels = rev(rownames(matrice)), las = 1, cex.axis = 0.55)
-
-  for (i in seq_len(nr)) {
-    for (j in seq_len(nc)) {
-      indice <- 1 + round(matrice[i, j] / massimo * (length(colori) - 1))
-      text(j, nr - i + 1, labels = matrice[i, j],
-           cex = if (nr > 6) 0.48 else 0.72,
-           col = if (indice > 60) "white" else "black")
-    }
-  }
-
-  for (k in seq_along(colori)) {
-    y0 <- 0.5 + (k - 1) * nr / length(colori)
-    y1 <- 0.5 + k * nr / length(colori)
-    rect(nc + 0.65, y0, nc + 0.9, y1, col = colori[k], border = NA)
-  }
-  tacche <- sort(unique(c(0, pretty(c(0, massimo), n = 4), massimo)))
-  tacche <- tacche[tacche >= 0 & tacche <= massimo]
-  text(nc + 1.0, 0.5 + tacche / massimo * nr, labels = tacche,
-       adj = c(0, 0.5), cex = 0.55)
-}
-
-campioni_dettaglio <- c("P01", "P02", "F01", "E01")
-matrice_dettaglio <- distanze_snp[campioni_dettaglio, campioni_dettaglio]
-svg("results/lab03/plots/distanze_snp.svg", width = 11, height = 5.5)
-par_precedente <- par(no.readonly = TRUE)
-par(mfrow = c(1, 2), mar = c(8, 7, 3, 1))
-plot_matrice(distanze_snp, "Tutti gli isolati", max(distanze_snp))
-plot_matrice(matrice_dettaglio, "Dettaglio: pazienti, F01, E01", max(matrice_dettaglio))
-par(par_precedente)
-dev.off()
+# @lab03 matrice_snp
 ~~~
 
 </details>
 
 ### Una tabella con le distanze dai due pazienti
 
-Riprendi i vettori e i data frame della lezione 2. Crea un vettore con i cinque codici del ristorante. Usalo per selezionare le stesse colonne prima nella riga di P01, poi in quella di P02. `as.numeric()` raccoglie i valori selezionati in un vettore numerico.
+Riprendi i vettori e i data frame della lezione 2. Crea il vettore `ids_confronto` con i cinque codici del ristorante. Usalo per selezionare le stesse colonne prima nella riga di P01, poi in quella di P02. `as.numeric()` raccoglie i valori selezionati in un vettore numerico.
 
 ~~~r
-campioni <- c("F01", "E01", "E02", "E03", "F02")
-confronto <- data.frame(
-  campione = campioni,
-  SNP_P01 = as.numeric(distanze_snp["P01", campioni]),
-  SNP_P02 = as.numeric(distanze_snp["P02", campioni])
-)
-confronto
+# @lab03 confronto
 ~~~
 
 **Prova tu.** Prima di disegnare le barre, individua il valore più basso della colonna `SNP_P01`. Quale campione ti aspetti di trovare sotto la barra più corta?
 
 ~~~r
-barplot(
-  confronto$SNP_P01,
-  names.arg = confronto$campione,
-  ylab = "Differenze core-SNP",
-  col = "#087e8b",
-  main = "Distanze da P01"
-)
+# @lab03 p01
 ~~~
 
 ![Distanze da P01 per i cinque isolati del ristorante.](figures/lab03/case/distanze_p01.svg){fig-alt="Differenze core-SNP di cinque isolati rispetto a P01" width="650" fig-align="center"}
@@ -732,15 +619,7 @@ Sostituisci `SNP_P01` con `SNP_P02` e cambia il titolo. Quale barra ha altezza z
 Ora metti i due profili nello stesso grafico. `rbind()` dispone i due vettori su due righe. Con `beside = TRUE` le barre sono affiancate e con `horiz = TRUE` si sviluppano in orizzontale. `text()` aggiunge i valori esatti, compreso lo zero.
 
 ~~~r
-valori <- rbind(P01 = confronto$SNP_P01, P02 = confronto$SNP_P02)
-posizioni <- barplot(
-  valori, beside = TRUE, horiz = TRUE,
-  names.arg = confronto$campione, las = 1,
-  col = c("#0072b2", "#d55e00"),
-  xlab = "Differenze core-SNP", xlim = c(0, 270),
-  legend.text = TRUE, args.legend = list(x = "bottomright", bty = "n")
-)
-text(valori, posizioni, labels = valori, pos = 4, cex = 0.85)
+# @lab03 pazienti
 ~~~
 
 ![Campioni alimentari e ambientali del ristorante. Ogni barra indica il numero di differenze core-SNP nella matrice originale rispetto a P01 o P02.](figures/lab03/case/distanze_pazienti.svg){fig-alt="Barre appaiate delle distanze di ogni isolato da P01 e P02" width="800" fig-align="center"}
@@ -750,8 +629,7 @@ Confronta E01 e F01 rispetto a ciascun paziente. Il numero di contig ti avrebbe 
 Controlla i valori nella matrice ingrandita. Per leggere insieme i due pazienti, F01 ed E01, crea questo vettore e usalo per righe e colonne:
 
 ~~~r
-gruppo <- c("P01", "P02", "F01", "E01")
-distanze_snp[gruppo, gruppo]
+# @lab03 riepilogo
 ~~~
 
 Compila la tabella della scheda di lavoro, poi modifica i nomi tra virgolette per cercare le distanze di E02 e F02 da P01. Non serve imparare un'altra funzione: stai riusando la stessa selezione.
@@ -858,21 +736,10 @@ Alcuni nodi dell’albero originale riportano il **supporto bootstrap**: indica 
 <figcaption>Gli alberi sono rappresentazioni dei file Newick forniti nel fascicolo. La lunghezza grafica dei rami serve a rendere leggibile la figura e non misura distanze. I numeri di supporto sono mostrati solo per l'albero originale, che li contiene. <strong>REF</strong> è il riferimento analitico, non un undicesimo prelievo del ristorante.</figcaption>
 </figure>
 
-Gli alberi visualizzati qui sotto si ricreano dai due file Newick prodotti da `phylo-finder`. Il pacchetto R `ape` legge i file e disegna le due topologie. Il codice non usa le lunghezze dei rami, come nella figura.
+Gli alberi della figura si ridisegnano dai due file Newick forniti da `phylo-finder`. Il pacchetto R `ape` legge i file e disegna le due topologie. Il codice non usa le lunghezze dei rami, come nella figura.
 
 ~~~r
-albero_originale <- ape::read.tree("results/lab03/tree/case_tree_original.nwk")
-albero_filtrato <- ape::read.tree("results/lab03/tree/case_tree_filtered.nwk")
-dir.create("results/lab03/plots", recursive = TRUE, showWarnings = FALSE)
-svg("results/lab03/plots/alberi_confronto.svg", width = 11, height = 5.5)
-par_precedente <- par(no.readonly = TRUE)
-par(mfrow = c(1, 2), mar = c(2, 1, 3, 1))
-plot(albero_originale, use.edge.length = FALSE, show.node.label = TRUE,
-     cex = 0.62, main = "Prima del filtro")
-plot(albero_filtrato, use.edge.length = FALSE, show.node.label = FALSE,
-     cex = 0.62, main = "Dopo il filtro")
-par(par_precedente)
-dev.off()
+# @lab03 alberi
 ~~~
 
 

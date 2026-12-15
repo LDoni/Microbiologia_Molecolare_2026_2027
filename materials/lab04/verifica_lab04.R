@@ -86,6 +86,8 @@ verifica_lab04 <- function() {
   tryCatch(source(traccia, local = ambiente, echo = FALSE),
            finally = dev.off(dispositivo))
   stopifnot(file.info(grafico)$size > 0)
+  immagini <- file.path(temporanea, c("composizione_funzionale.png", "mappa_esiti.png", "grafico_referti.png"))
+  stopifnot(all(file.exists(immagini)), all(file.size(immagini) > 0))
   esportati <- read.csv(file.path(temporanea, "candidati.csv"))
   stopifnot(identical(dim(ambiente$screening), c(3000L, 3L)),
             !anyDuplicated(ambiente$screening$phage_id),

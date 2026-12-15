@@ -115,7 +115,7 @@ for path in Microbiologia_Molecolare.Rproj scripts/start-rstudio.sh \
   materials/lab03/caso_ristorante/genomes/C03.fasta.gz \
   tools/classroom-replay/src/classroom_replay/case_panel.py \
   downloads/lab03/case_quast_classroom.csv downloads/lab03/case_taxonomy.tsv \
-  tools/classroom-replay/student-bin/gtdbtk tools/classroom-replay/student-bin/VF-Annotator materials/lab03/matrice_snp.R \
+  tools/classroom-replay/student-bin/gtdbtk tools/classroom-replay/student-bin/VF-Annotator \
   tools/classroom-replay/student-bin/mlst tools/classroom-replay/student-bin/snp-finder \
   tools/classroom-replay/student-bin/phylo-finder \
   materials/lab03/workflow/W01_R1.fastq materials/lab03/workflow/W01_R2.fastq \

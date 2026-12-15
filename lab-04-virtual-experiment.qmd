@@ -1,5 +1,7 @@
 ---
 pagetitle: "Alla ricerca di un batteriofago"
+filters:
+  - scripts/tutorial_lab03_lab04.lua
 toc: false
 page-layout: full
 section-divs: false
@@ -83,8 +85,7 @@ I blocchi **Bash** vanno nel terminale Linux; i blocchi **R** nello script di RS
 Lo script segue la pagina in sette blocchi. Esegui le righe con **Ctrl+Invio**. Carica `ggplot2` una sola volta e controlla che la cartella di lavoro sia quella del corso.
 
 ```r
-library(ggplot2)
-getwd()
+# @lab04 avvio
 ```
 
 **Blocco 02A · Importazione dei dati dello screening**
@@ -94,10 +95,7 @@ getwd()
 Ogni riga rappresenta un fago. `phage_id` lo identifica, `collection` ne indica la provenienza e `screening_result` riporta l’esito preliminare su B01. Conta i fagi per provenienza e per esito.
 
 ```r
-screening <- read.csv("materials/lab04/phage_screening.csv")
-head(screening)
-dim(screening)
-str(screening)
+# @lab04 screening
 ```
 
 `head()` mostra soltanto le prime sei righe. Con `dim()` verifica di avere **3.000 righe e 3 colonne**. `str()` mostra il tipo dei dati. Perché osservare soltanto le prime righe potrebbe portarti a una conclusione sbagliata?
@@ -105,9 +103,7 @@ str(screening)
 ### Esplorare la collezione
 
 ```r
-table(screening$collection)
-table(screening$screening_result)
-prop.table(table(screening$screening_result)) * 100
+# @lab04 frequenze
 ```
 
 La percentuale è calcolata sui 3.000 fagi della collezione. Ricava il numero dei positivi dalla percentuale e confrontalo con il conteggio.
@@ -127,8 +123,7 @@ La percentuale è calcolata sui 3.000 fagi della collezione. Ricava il numero de
 Con `subset()` conserva le righe per cui la condizione è vera. Il doppio segno `==` confronta il valore di ogni riga con il testo tra virgolette. Rispetta la maiuscola di `Positive`.
 
 ```r
-candidati <- subset(screening, screening_result == "Positive")
-candidati
+# @lab04 candidati
 ```
 
 <details class="lesson-solution">
@@ -147,11 +142,7 @@ candidati
 `write.csv()` salva la selezione sul disco. `row.names = FALSE` evita di aggiungere una colonna con i numeri di riga della tabella iniziale.
 
 ```r
-write.csv(
-  candidati,
-  "results/lab04/candidati.csv",
-  row.names = FALSE
-)
+# @lab04 richiesta
 ```
 
 Nel pannello **Files** apri `results/lab04/candidati.csv` e verifica che contenga i tre identificativi e le intestazioni corrette. Nella simulazione il salvataggio rappresenta la consegna della richiesta. Apri la seconda missione per ricevere le immagini, senza inviare il file all’esterno.
@@ -217,9 +208,7 @@ Ingrandisci la figura. Quale dei tre candidati positivi allo screening non mostr
 Importa entrambe le tabelle delle piastre. `placche` contiene il numero di placche su B01. `esiti` riporta se sono state osservate placche per ciascuna coppia fago-isolato. Userai questa seconda tabella nel blocco 05.
 
 ```r
-placche <- read.csv("materials/lab04/caso/placche_B01.csv")
-esiti <- read.csv("materials/lab04/caso/risposte_ospiti.csv", row.names = 1)
-placche
+# @lab04 piastre
 ```
 
 La tabella deve avere tre righe, una per preparato. Il controllo senza fago è mostrato soltanto nella figura. Ritrova il valore osservato per PB. Qui il numero serve a controllare la lettura della figura: non lo useremo per calcolare una dose o per stabilire quale preparato sia più efficace.
@@ -346,8 +335,7 @@ Nella mappa, i blocchi raggruppano funzioni come costruzione delle particelle, r
 Torna in RStudio e importa il CSV prodotto da `phage-annotate`. `fago` identifica il candidato, `referto_completo` indica la completezza del referto, `modulo_lisogenia` segnala la rilevazione del modulo e `annotazione_principale` riassume le funzioni previste. Un modulo non segnalato non è necessariamente assente. Il referto non dimostra il ciclo biologico.
 
 ```r
-genomi <- read.csv("results/lab04/annotazione_fagi/referto_genomi.csv")
-genomi
+# @lab04 genomi
 ```
 
 `modulo_lisogenia` riporta l'esito della ricerca di un insieme di funzioni legate a integrazione e mantenimento del fago. **Rilevato** e **non rilevato** descrivono il referto. La seconda voce non certifica, da sola, che un fago sia adatto a una terapia.
@@ -378,12 +366,7 @@ Una **CDS** è una regione di DNA che codifica una proteina. Il file `phage_func
 **1. Conta le CDS.** Ogni riga rappresenta una categoria funzionale e ogni colonna un fago. `row.names = 1` usa la prima colonna come etichetta delle righe. `check.names = FALSE` mantiene gli spazi nei nomi dei fagi.
 
 ```r
-funzioni <- read.csv(
-  "results/lab04/annotazione_fagi/phage_functional_summary.csv",
-  row.names = 1, check.names = FALSE
-)
-funzioni
-colSums(funzioni)
+# @lab04 funzioni
 ```
 
 `colSums()` somma i conteggi di ciascuna colonna. Dovresti ottenere **90 CDS per X, 90 per Y e 70 per Z**. Tutti e tre hanno 3 CDS nella categoria «Lisi». Occupano la stessa percentuale in ogni profilo?
@@ -391,26 +374,15 @@ colSums(funzioni)
 **2. Calcola le percentuali.** Con `as.matrix()` trasformi la tabella in una matrice numerica. In `prop.table()`, `margin = 2` indica che ciascun valore va diviso per il totale della propria colonna. Moltiplica per 100 per ottenere le percentuali.
 
 ```r
-percentuali <- prop.table(as.matrix(funzioni), margin = 2) * 100
-round(percentuali, 1)
-colSums(percentuali)
+# @lab04 percentuali
 ```
 
 Verifica che ogni colonna sommi a 100. `round()` mostra una sola cifra decimale e lascia invariata la matrice che userai per il grafico.
 
-**3. Confronta i profili.** In LAB02 ogni barra rappresentava un singolo valore. Qui `barplot()` riceve una matrice e impila i valori di ciascuna colonna in una barra. Ogni colore rappresenta una categoria. Apri **Zoom** nel pannello **Plots** per leggere la legenda.
+**3. Confronta i profili.** Il grafico viene salvato in `results/lab04/composizione_funzionale.png`. In LAB02 ogni barra rappresentava un singolo valore. Qui `barplot()` riceve una matrice e impila i valori di ciascuna colonna in una barra. Ogni colore rappresenta una categoria. Apri **Zoom** nel pannello **Plots** per leggere la legenda.
 
 ```r
-barplot(
-  percentuali,
-  col = rainbow(nrow(percentuali), s = 0.6, v = 0.85),
-  border = "white",
-  legend.text = rownames(percentuali),
-  args.legend = list(x = "topright", cex = 0.75, bty = "n"),
-  xlim = c(0, 7.5), ylim = c(0, 100),
-  ylab = "CDS (%)",
-  main = "Composizione funzionale dei genomi fagici"
-)
+# @lab04 composizione
 ```
 
 ![Ogni barra rappresenta il 100% delle CDS di un profilo illustrativo. L’altezza di ciascun segmento indica la quota assegnata alla categoria.](figures/lab04/composizione_funzionale.png){fig-alt="Composizione percentuale delle CDS dei profili X, Y e Z" width="800" fig-align="center"}
@@ -469,8 +441,7 @@ Lo **spettro d’ospite** (*host range*) descrive l’insieme degli ospiti con c
 Nella scheda scrivi **1** quando vedi placche e **0** quando non ne vedi. Lo zero descrive l'esito del test riportato. Poi richiama la tabella `esiti` importata nel blocco 02 e controlla le sue dimensioni.
 
 ```r
-esiti
-dim(esiti)
+# @lab04 esiti
 ```
 
 `row.names = 1` usa la prima colonna del CSV come nome delle righe. Le altre colonne contengono gli esiti dei tre fagi. `dim(esiti)` restituisce **4 righe e 3 colonne**. Abbiamo una tabella con un isolato per riga e un fago per colonna.
@@ -478,9 +449,7 @@ dim(esiti)
 ### Esplorazione della matrice dei risultati
 
 ```r
-esiti["B01", "PB"]
-esiti["B02", "PB"]
-esiti$PB
+# @lab04 celle
 ```
 
 Nelle parentesi quadre l'ordine è **`[riga, colonna]`**. La prima riga legge l'esito di PB su B01; la seconda quello su B02. Con `$PB` prendiamo tutta la colonna di PB.
@@ -494,8 +463,7 @@ Nelle parentesi quadre l'ordine è **`[riga, colonna]`**. La prima riga legge l'
 
 
 ```r
-esiti["B04", "PB"]
-esiti["B03", ]
+# @lab04 soluzione
 ```
 
 Il primo risultato è 1. Nella seconda riga abbiamo lasciato vuoto lo spazio delle colonne: R mostra tutti i fagi per B03. L'esito positivo è quello di PC. PC non era un candidato per B01, ma dà un risultato diverso su questo isolato.
@@ -511,7 +479,7 @@ Il primo risultato è 1. Nella seconda riga abbiamo lasciato vuoto lo spazio del
 Come nella matrice della lezione 3, ogni cella contiene un risultato. Qui le righe sono isolati e le colonne sono fagi. Per prima cosa conta su quanti isolati sono state osservate placche per ciascun fago.
 
 ```r
-colSums(esiti)
+# @lab04 totali
 ```
 
 I totali per fago coincidono? Un totale uguale implica placche sugli stessi isolati?
@@ -519,23 +487,12 @@ I totali per fago coincidono? Un totale uguale implica placche sugli stessi isol
 `stack(esiti)` dispone le colonne una sotto l’altra. `ind` identifica il fago e `values` contiene l’esito. Con `rep()` ripeti i quattro nomi degli isolati per ciascun fago. `geom_tile()` disegna le caselle e `geom_text()` scrive il valore in ciascuna casella.
 
 ```r
-placche_lunghe <- stack(esiti)
-placche_lunghe$Isolato <- rep(rownames(esiti), times = ncol(esiti))
-
-mappa_esiti <- ggplot(placche_lunghe, aes(x = ind, y = Isolato)) +
-  geom_tile(aes(fill = factor(values)), color = "white", linewidth = 1) +
-  geom_text(aes(label = values), size = 5) +
-  scale_fill_manual(values = c("0" = "#edf2f7", "1" = "#63c6bb"),
-                    labels = c("0 · Non osservate", "1 · Osservate")) +
-  scale_y_discrete(limits = rev(rownames(esiti))) +
-  labs(x = "Fago", y = "Isolato", fill = "Placche") +
-  theme_minimal(base_size = 14)
-print(mappa_esiti)
+# @lab04 mappa
 ```
 
 ![Placche osservate (1) o non osservate (0) per le dodici combinazioni del fascicolo.](figures/lab04/mappa_esiti.png){fig-alt="Placche osservate e non osservate per quattro isolati e tre fagi" width="680" fig-align="center"}
 
-In **Plots → Export → Save as Image**, salva la mappa in `results/lab04/mappa_esiti.png`. Quale riga mostra placche con PC e nessuna con PB? Trova poi due righe con lo stesso totale ma con esiti diversi.
+Lo script salva la mappa in `results/lab04/mappa_esiti.png`. Quale riga mostra placche con PC e nessuna con PB? Trova poi due righe con lo stesso totale ma con esiti diversi.
 
 ```{=html}
 <div class="formative-question" data-quiz>
@@ -625,8 +582,7 @@ cat results/lab04/annotazione_batteri/report.txt
 Importa in RStudio il riepilogo prodotto da `defense-scan`.
 
 ```r
-difese <- read.csv("results/lab04/annotazione_batteri/difese_ospiti.csv", row.names = 1)
-difese
+# @lab04 difese
 ```
 
 Nel referto **1 significa sistema rilevato**, **0 significa sistema non rilevato**. Sono etichette del referto genomico; nella tabella precedente 1 e 0 descrivevano invece le placche. Controlla sempre che cosa rappresenta una colonna.
@@ -636,10 +592,7 @@ Nel referto **1 significa sistema rilevato**, **0 significa sistema non rilevato
 Leggi le due righe:
 
 ```r
-difese["B02", ]
-difese["B04", ]
-esiti["B02", "PB"]
-esiti["B04", "PB"]
+# @lab04 confronto
 ```
 
 #### Due fonti, due significati
@@ -656,42 +609,18 @@ Un’annotazione da sola non dimostra che il sistema sia attivo né che spieghi 
 Allinea le righe per nome prima di affiancare le due tabelle con `cbind()`. Riprendi `stack()` dalla mappa precedente. La nuova colonna `Fonte` distingue le tre colonne delle piastre dalle due del referto.
 
 ```r
-difese <- difese[rownames(esiti), ]
-pannello <- cbind(esiti, difese)
-names(pannello) <- c("PA", "PB", "PC", "CRISPR-Cas", "R-M")
-dati <- stack(pannello)
-dati$Isolato <- rep(rownames(pannello), times = ncol(pannello))
-dati$Fonte <- ifelse(dati$ind %in% names(esiti), "Piastre", "Referto")
-dati$Chiave <- paste(dati$Fonte, dati$values)
-head(dati)
+# @lab04 pannello
 ```
 
 `paste()` unisce la fonte al valore. In questo modo `Piastre 1` e `Referto 1` ricevono colori e voci di legenda distinti. `facet_grid()` separa i due pannelli mantenendo gli isolati sulla stessa riga.
 
 ```r
-colori <- c("Piastre 0" = "#E5F4F1", "Piastre 1" = "#63C6BB",
-            "Referto 0" = "#FFF2DB", "Referto 1" = "#F5AE52")
-
-grafico_referti <- ggplot(dati, aes(x = ind, y = Isolato)) +
-  geom_tile(aes(fill = Chiave), color = "white", linewidth = 1) +
-  geom_text(aes(label = values), size = 5) +
-  facet_grid(~Fonte, scales = "free_x", space = "free_x") +
-  scale_fill_manual(
-    values = colori, breaks = names(colori),
-    labels = c("0 · Placche non osservate", "1 · Placche osservate",
-               "0 · Sistema non segnalato", "1 · Sistema segnalato")
-  ) +
-  scale_y_discrete(limits = rev(rownames(pannello))) +
-  labs(x = NULL, y = "Isolato", fill = NULL) +
-  guides(fill = guide_legend(ncol = 2)) +
-  theme_minimal(base_size = 13) +
-  theme(legend.position = "bottom")
-print(grafico_referti)
+# @lab04 grafico
 ```
 
 ![A sinistra le osservazioni sulle piastre, a destra le annotazioni genomiche. Segui le righe B02 e B04 da un pannello all’altro.](figures/lab04/grafico_referti.png){fig-alt="Esiti delle piastre e annotazioni delle difese allineati per isolato" width="800" fig-align="center"}
 
-Apri **Zoom** per leggere la legenda. Salva il pannello in `results/lab04/grafico_referti.png` con **Export → Save as Image**.
+Apri **Zoom** per leggere la legenda. Lo script salva il pannello in `results/lab04/grafico_referti.png`.
 
 Completa la scheda delle difese. Confronta B02 e B04 nelle due colonne delle annotazioni e poi nella colonna PB delle piastre. Che cosa cambia?
 
@@ -763,8 +692,7 @@ Riprendi screening, osservazioni delle piastre, annotazioni dei fagi e difese ba
 Confronta le osservazioni e le annotazioni per **B03**. Questa volta hai già tutto il fascicolo: esiti dei test e referti genomici. Usa la stessa logica seguita per B01 e completa la nuova riga della scheda.
 
 ```r
-esiti["B03", ]
-genomi
+# @lab04 b03
 ```
 
 
@@ -783,7 +711,7 @@ genomi
 Passa a **B04**. Leggi la riga corrispondente e confrontala con i referti dei fagi.
 
 ```r
-esiti["B04", ]
+# @lab04 b04
 ```
 
 
@@ -815,7 +743,7 @@ esiti["B04", ]
 
 Per **B05** mancano osservazioni. La sola appartenenza alla stessa specie non permette di concludere quale sarebbe l’esito.
 
-Salva lo script con **Ctrl+S** e controlla che `results/lab04/` contenga la scheda, `mappa_esiti.png` e `grafico_referti.png`. Ritrova nel tuo script le righe che hanno importato una tabella, letto una cella e prodotto un grafico.
+Salva lo script con **Ctrl+S** e controlla che `results/lab04/` contenga la scheda, `candidati.csv`, `composizione_funzionale.png`, `mappa_esiti.png` e `grafico_referti.png`. Ritrova nel tuo script le righe che hanno importato una tabella, letto una cella e prodotto un grafico.
 
 
 ```{=html}
