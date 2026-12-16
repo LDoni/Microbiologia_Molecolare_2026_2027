@@ -75,9 +75,9 @@ def run(stage, folder, output, duration):
         for index, row in enumerate(rows, 1):
             sample = row[0]
             print(f"[{index}/{len(rows)}] {sample} R1 + R2 | {row[1]:,} reads", flush=True)
-            print("  Rimozione di adattatori e primer, rifilatura delle estremità…", flush=True)
+            print("  Trimming: rimozione degli adattatori e delle basi di bassa qualità dalle estremità delle reads…", flush=True)
             time.sleep(delay / 2)
-            print("  Filtro delle coppie e conteggio delle basi…", flush=True)
+            print("  Filtraggio delle coppie di reads e conteggio delle basi…", flush=True)
             time.sleep(delay / 2)
             for mate in ("R1", "R2"):
                 name = f"{sample}_{mate}.csv"

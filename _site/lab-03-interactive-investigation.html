@@ -221,7 +221,7 @@ Due persone si sono sentite male dopo aver mangiato nello stesso ristorante e si
 <tbody>
 <tr class="odd">
 <td><code>fastp</code></td>
-<td>Rifila le estremità delle reads, rimuove gli adattatori e filtra le coppie in base alla qualità. Il report riassume quante reads e quante basi restano per isolato.</td>
+<td>Rimuove gli adattatori e le basi di bassa qualità dalle estremità delle reads. Scarta le coppie che non soddisfano i criteri di qualità e riporta i risultati del filtraggio per ciascun isolato.</td>
 </tr>
 <tr class="even">
 <td><code>spades.py</code></td>
@@ -365,14 +365,14 @@ Terminale Linux · cartella principale del corso
 <button type="button" data-check-answer="">Verifica</button><p data-quiz-feedback="" role="status"></p>
 </div>
 <h3 id="quanto-cambia-il-numero-di-reads-e-di-basi-dopo-il-trimming" class="anchored">Quanto cambia il numero di reads e di basi dopo il trimming?</h3>
-<p>Il <strong>trimming</strong> accorcia le reads. Il filtraggio può invece escludere una coppia intera. Nel file di partenza, <code>pairs</code> indica quante coppie appartengono al gruppo, <code>length</code> la lunghezza iniziale di ogni read e <code>end_mask</code> quante basi vengono tagliate da ciascuna read conservata. La colonna <code>flag</code> distingue le coppie mantenute (<code>pass</code>) da quelle scartate (<code>discard</code>).</p>
+<p>Il <strong>trimming</strong> rimuove le sequenze degli adattatori e le basi di bassa qualità alle estremità delle reads. Il <strong>filtraggio</strong> può eliminare una coppia di reads intera. Nel file di partenza, <code>pairs</code> indica quante coppie appartengono al gruppo, <code>length</code> la lunghezza iniziale di ogni read e <code>end_mask</code> il numero di basi rimosse da ciascuna read mantenuta. La colonna <code>flag</code> distingue le coppie mantenute (<code>pass</code>) da quelle scartate (<code>discard</code>).</p>
 <p>Apri il pannello dei dieci campioni. Ogni riga descrive un gruppo di coppie di reads dello stesso isolato. Con <code>-i</code> indica il pannello di partenza e con <code>-o</code> la cartella di destinazione. Segui il conteggio a schermo. Al termine confronta il numero di reads e di basi prima e dopo il trimming.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb9"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span> <span class="at">-n</span> 4 materials/lab03/workflow/pannello.csv</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="ex">fastp</span> <span class="at">--help</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="ex">fastp</span> <span class="at">-i</span> materials/lab03/workflow/pannello.csv <span class="at">-o</span> results/lab03/trim</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> results/lab03/trim</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> results/lab03/trim/riepilogo.csv</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Per ogni isolato trovi due schede CSV, una per R1 e una per R2. Nel file <code>riepilogo.csv</code> leggi la riga di P01. Le colonne delle <strong>reads</strong> sommano R1 e R2. Le colonne in <strong>bp</strong> contano le basi. Il numero di basi rimosse comprende sia quelle delle reads scartate sia quelle tagliate dalle reads mantenute.</p>
+<p>Per ogni isolato trovi due schede CSV, una per R1 e una per R2. Nel file <code>riepilogo.csv</code> leggi la riga di P01. Il conteggio delle <strong>reads</strong> comprende sia R1 sia R2. Le colonne in <strong>bp</strong> riportano il numero di basi. In <code>bp_removed</code> rientrano tutte le basi delle reads scartate e quelle rimosse dalle estremità delle reads mantenute.</p>
 <ul>
 <li><strong>% reads</strong> = 100 × reads mantenute / reads iniziali.</li>
 <li><strong>% bp</strong> = 100 × basi mantenute / basi iniziali.</li>
@@ -382,7 +382,7 @@ Terminale Linux · cartella principale del corso
 <summary>
 Verifica i calcoli
 </summary>
-<p>P01 conserva 2.304.000 reads su 2.400.000 (96%) e 331.776.000 basi su 360.000.000 (92,16%). P02 mantiene il 96% delle reads e l’88,32% delle basi. Le reads mantenute possono aver perso lunghezze diverse. E03 conserva l’83,41% delle basi, la quota più bassa del pannello.</p>
+<p>P01 conserva 2.304.000 reads su 2.400.000 (96%) e 331.776.000 basi su 360.000.000 (92,16%). P02 mantiene il 96% delle reads e l’88,32% delle basi. A parità di percentuale di reads mantenute, il trimming ha rimosso in media più basi per read in P02 che in P01. E03 conserva l’83,41% delle basi, la quota più bassa del pannello.</p>
 </details>
 <h3 id="reads-e-basi-mantenute-dopo-il-trimming" class="anchored">Reads e basi mantenute dopo il trimming</h3>
 <p>Apri <code>Microbiologia_Molecolare.Rproj</code> dalla cartella del corso. Apri <code>materials/lab03/analisi_guidata.R</code> e salva una copia in <code>results/lab03/analisi_guidata.R</code>. Esegui la sezione 1 con <strong>Ctrl+Invio</strong>. Carica il registro una volta e mantieni aperta la sessione. Lo script carica automaticamente le funzioni di disegno da <code>grafici.R</code>. I grafici vengono salvati in <code>results/lab03/plots/</code>.</p>

@@ -8,7 +8,7 @@ from .case_panel import run as run_case_panel
 from .validation import ValidationError
 
 COMMANDS = {
- "fastp": ("Trimming per campione e bilancio di reads e basi in riepilogo.csv.", None, "-o", None),
+ "fastp": ("Trimming e filtraggio delle reads appaiate. Il file riepilogo.csv riporta i conteggi per isolato.", None, "-o", None),
  "gtdbtk": ("Taxonomic classification summary for the ten isolates.", None, "--out_dir", None),
  "iqtree2": ("Maximum-likelihood phylogenetic inference from a sequence alignment.", "-s", "--prefix", "-m"),
  "run_gubbins.py": ("Identify recombinant regions and infer a phylogeny.", "-f", "--prefix", None),

@@ -1,14 +1,15 @@
 .TH FASTP 1
 .SH NOME
-fastp \- trimming e riepilogo per campione
+fastp \- trimming e filtraggio delle reads appaiate
 .SH SINTASSI
 fastp -i materials/lab03/workflow/pannello.csv -o results/lab03/trim
 .SH OPZIONI
 .B -i
-Pannello di gruppi di reads appaiate.
+File CSV con i gruppi di reads appaiate per isolato.
 .PP
 .B -o
 Nuova cartella di destinazione.
 .SH RISULTATO
-Due schede CSV per isolato (R1 e R2) e riepilogo.csv con reads e basi
-iniziali, eliminate e mantenute e percentuali di ritenzione.
+Per ogni isolato il programma genera due schede CSV (R1 e R2).
+Il file riepilogo.csv riporta i conteggi iniziali e finali, il numero di reads
+scartate e di basi rimosse e le percentuali di reads e basi mantenute.
