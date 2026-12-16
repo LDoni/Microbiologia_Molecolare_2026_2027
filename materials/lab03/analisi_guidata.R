@@ -1,7 +1,7 @@
 # LAB03 - Confrontare le evidenze del caso
 # Apri Microbiologia_Molecolare.Rproj nella cartella principale del corso.
 # Esegui una riga per volta con Ctrl+Invio, quando la lezione la richiede.
-# Per disegnare gli alberi è usato il pacchetto ape, incluso nell'ambiente aula.
+# ape legge i file Newick. Tutte le figure usano ggplot2.
 
 # Mantieni le cartelle di output della guida. Importa ogni report dopo aver eseguito il relativo comando.
 # @lab03 registro
@@ -13,7 +13,6 @@ dim(campioni)
 
 # @lab03 mantenute
 library(ggplot2)
-source("materials/lab03/grafici.R", local = TRUE)
 dir.create("results/lab03/plots", recursive = TRUE, showWarnings = FALSE)
 trim <- read.csv("results/lab03/trim/riepilogo.csv")
 trim[, c("sample_id", "reads_retained_pct", "bp_retained_pct")]
@@ -25,7 +24,9 @@ grafico_trim <- ggplot(trim, aes(y = sample_id)) +
   scale_color_manual(values = c(Reads = "#185599", Basi = "#B64B09")) +
   labs(x = "Percentuale mantenuta (%)", y = "Isolato", color = NULL) +
   theme_minimal(base_size = 14)
-mostra_grafico(grafico_trim, "ritenzione.png")
+print(grafico_trim)
+ggsave("results/lab03/plots/ritenzione.png", plot = grafico_trim,
+       width = 8, height = 5, dpi = 150)
 
 # @lab03 quast
 # 2. QUAST · Confrontare gli N50 degli assemblaggi ----
@@ -42,7 +43,9 @@ grafico_quast <- ggplot(quadro, aes(x = N50_bp / 1000000,
                                 confronto = "#66548E", paziente = "#185599")) +
   labs(x = "N50 (Mb)", y = "Isolato", color = "Provenienza") +
   theme_minimal(base_size = 14)
-mostra_grafico(grafico_quast, "quast_n50.png")
+print(grafico_quast)
+ggsave("results/lab03/plots/quast_n50.png", plot = grafico_quast,
+       width = 8, height = 5, dpi = 150)
 
 # @lab03 contig
 grafico_contig <- ggplot(quadro, aes(x = contigs,
@@ -54,7 +57,9 @@ grafico_contig <- ggplot(quadro, aes(x = contigs,
                                confronto = "#66548E", paziente = "#185599")) +
   labs(x = "Numero di contig", y = "Isolato", fill = "Provenienza") +
   theme_minimal(base_size = 14)
-mostra_grafico(grafico_contig, "quast_contig.png")
+print(grafico_contig)
+ggsave("results/lab03/plots/quast_contig.png", plot = grafico_contig,
+       width = 8, height = 5, dpi = 150)
 
 # @lab03 differenza
 qc
@@ -68,6 +73,7 @@ table(tassonomia$species)
 # Esegui MLST nel terminale prima di proseguire.
 mlst <- read.csv("results/lab03/mlst/case_mlst_summary.csv")
 mlst
+table(mlst$sequence_type)
 
 # @lab03 profili
 profili <- merge(tassonomia, mlst, by = "sample_id")
@@ -77,11 +83,12 @@ grafico_profili <- ggplot(profili, aes(x = tipo, y = sample_id, color = species)
   geom_point(size = 4) +
   labs(x = "Tipo di sequenza", y = "Isolato", color = "Specie") +
   theme_minimal(base_size = 14)
-mostra_grafico(grafico_profili, "profili.png")
+print(grafico_profili)
+ggsave("results/lab03/plots/profili.png", plot = grafico_profili,
+       width = 8, height = 5, dpi = 150)
 
 # @lab03 referto
 # 3B. Importare il riepilogo didattico prodotto nel terminale ----
-# Terminale: VF-Annotator -i materials/lab03 -o results/lab03/virulence
 vf <- read.csv("results/lab03/virulence/vf_results.csv")
 head(vf)
 dim(vf)
@@ -97,41 +104,55 @@ vf_matrix <- t(vf_matrix)
 vf_matrix
 
 # @lab03 heatmap
-# Mappa di calore ----
-library(pheatmap)
+vf_lungo <- as.data.frame(as.table(vf_matrix))
+names(vf_lungo) <- c("Isolato", "Gene", "Esito")
+mappa_vf <- ggplot(vf_lungo, aes(x = Gene, y = Isolato)) +
+  geom_tile(aes(fill = factor(Esito)), colour = "white") +
+  scale_fill_manual(values = c("grey95", "steelblue"),
+                    labels = c("Non segnalato", "Segnalato")) +
+  scale_y_discrete(limits = rev(rownames(vf_matrix))) +
+  labs(fill = NULL) +
+  theme_minimal(base_size = 13)
+print(mappa_vf)
+ggsave("results/lab03/plots/vf_heatmap.png", plot = mappa_vf,
+       width = 8, height = 6, dpi = 150)
 
-mappa_vf <- pheatmap(
-  vf_matrix,
-  color = c("grey95", "steelblue"),
-  breaks = c(-0.5, 0.5, 1.5),
-  cluster_rows = FALSE,
-  cluster_cols = FALSE,
-  legend_breaks = c(0, 1),
-  legend_labels = c("Non rilevato", "Rilevato"),
-  border_color = "white",
-  angle_col = "45",
-  fontsize = 11,
-  main = "Geni associati alla virulenza"
-)
-ggsave("results/lab03/plots/vf_heatmap.png", plot = mappa_vf$gtable,
-       width = 8, height = 6, dpi = 150, bg = "white")
+# @lab03 riepilogo_genomi
+tipizzazione <- profili[, c("sample_id", "genus", "species", "sequence_type", "recA_allele", "tipo")]
+genomi <- merge(quadro, tipizzazione, by = "sample_id")
+genomi <- merge(genomi, trim, by = "sample_id")
+annotazioni <- data.frame(sample_id = rownames(vf_matrix), vf_matrix)
+genomi <- merge(genomi, annotazioni, by = "sample_id")
+genomi[, c("sample_id", "total_length_bp", "GC_percent", "contigs", "N50_bp", "tipo")]
 
-# @lab03 anello
+write.csv(genomi, "results/lab03/profili_genomici.csv", row.names = FALSE)
+
+# @lab03 profilo_circolare
 isolato <- "P01"
-profilo <- data.frame(gene = vf$gene, esito = vf[[isolato]])
-profilo
+geni <- sort(vf$gene)
+scheda <- genomi[genomi$sample_id == isolato, ]
+profilo <- data.frame(gene = vf$gene, esito = vf[[isolato]], n = vf$frequency_n)
 
-anello <- ggplot(profilo, aes(x = gene, y = 1, fill = factor(esito))) +
-  geom_col(width = 0.96, colour = "white") +
+circolare <- ggplot(profilo, aes(x = gene)) +
+  geom_col(aes(y = n + 4), fill = "#C66A21", colour = "white") +
+  geom_col(aes(y = 4, fill = factor(esito)), colour = "white") +
+  geom_text(aes(y = 2, label = esito), colour = "white") +
+  geom_text(aes(y = n + 5, label = n), colour = "#753813") +
+  scale_fill_manual(values = c("0" = "#657786", "1" = "#00776D"),
+                    labels = c("Non segnalato", "Segnalato")) +
+  scale_y_continuous(limits = c(-6, 16)) +
   coord_polar() +
-  ylim(-1.6, 1) +
-  scale_fill_manual(values = c("0" = "#dae3eb", "1" = "#126b69"),
-                    labels = c("0" = "Non segnalato", "1" = "Segnalato")) +
-  labs(title = paste("Profilo delle annotazioni di", isolato), fill = NULL) +
+  labs(title = paste(isolato, scheda$species, scheda$tipo),
+       subtitle = paste(scheda$total_length_bp, "bp  |  GC", scheda$GC_percent,
+                        "%  |  Contig", scheda$contigs, " |  N50", scheda$N50_bp, "bp"),
+       fill = isolato, caption = "Arancione: numero di isolati con segnalazione su 10") +
   theme_void(base_size = 14) +
-  theme(axis.text.x = element_text(colour = "#17344a"),
-        plot.title = element_text(hjust = 0.5))
-mostra_grafico(anello, "profilo_circolare.png")
+  theme(axis.text.x = element_text(face = "italic"), legend.position = "bottom")
+print(circolare)
+ggsave("results/lab03/plots/profilo_circolare.png", plot = circolare,
+       width = 8, height = 8, dpi = 200, bg = "white")
+ggsave("results/lab03/plots/profilo_circolare.svg", plot = circolare,
+       width = 8, height = 8, device = grDevices::svg, bg = "white")
 
 # @lab03 frequenze
 # Frequenze per gene ----
@@ -148,7 +169,9 @@ grafico_vf <- ggplot(vf, aes(x = reorder(gene, frequency_pct),
   theme_minimal(base_size = 13) +
   theme(panel.grid.major.y = element_blank(),
         panel.grid.minor = element_blank())
-mostra_grafico(grafico_vf, "vf_frequency.png")
+print(grafico_vf)
+ggsave("results/lab03/plots/vf_frequency.png", plot = grafico_vf,
+       width = 8, height = 5, dpi = 150)
 
 # @lab03 distanze
 # 4. La prima colonna del CSV diventa il nome delle righe ----
@@ -165,9 +188,34 @@ distanze_snp["P01", "P01"]
 # 5. Osservare la riga di P01 e riprodurre la figura a due pannelli ----
 distanze_snp["P01", ]
 # @lab03 matrice_snp
+library(ggplot2)
+matrice_snp <- as.matrix(distanze_snp)
+tutti <- as.data.frame(as.table(matrice_snp))
+names(tutti) <- c("Riga", "Colonna", "SNP")
+tutti$Gruppo <- "1. Tutti gli isolati"
+tutti$Colore <- tutti$SNP / max(tutti$SNP)
+
+# @lab03 dettaglio_snp
 campioni_dettaglio <- c("P01", "P02", "F01", "E01")
-matrice_dettaglio <- distanze_snp[campioni_dettaglio, campioni_dettaglio]
-mostra_matrice(distanze_snp, matrice_dettaglio)
+dettaglio <- subset(tutti, Riga %in% campioni_dettaglio & Colonna %in% campioni_dettaglio)
+dettaglio$Gruppo <- "2. Pazienti, F01 ed E01"
+dettaglio$Colore <- dettaglio$SNP / max(dettaglio$SNP)
+
+# @lab03 salva_snp
+celle <- rbind(tutti, dettaglio)
+celle$Riga <- factor(celle$Riga, levels = rev(rownames(matrice_snp)))
+figura_snp <- ggplot(celle, aes(x = Colonna, y = Riga)) +
+  geom_tile(aes(fill = Colore), colour = "white") +
+  geom_text(aes(label = SNP), size = 3) +
+  facet_wrap(~ Gruppo, scales = "free") +
+  scale_fill_gradient(low = "#fff7bc", high = "#e36a36", guide = "none") +
+  labs(x = NULL, y = NULL, caption = "Differenze core-SNP. Intensità relativa al massimo di ciascun pannello.") +
+  theme_minimal(base_size = 12)
+print(figura_snp)
+ggsave("results/lab03/plots/distanze_snp.png", plot = figura_snp,
+       width = 11, height = 5.5, dpi = 150)
+ggsave("results/lab03/plots/distanze_snp.svg", plot = figura_snp,
+       width = 11, height = 5.5, device = grDevices::svg)
 
 # @lab03 confronto
 # 6. Una riga per ciascun campione del ristorante ----
@@ -180,30 +228,33 @@ confronto <- data.frame(
 confronto
 
 # @lab03 p01
-# 7. Distanze da P01 ----
-barre("distanze_p01.png", 7, {
-  barplot(
-    confronto$SNP_P01,
-    names.arg = confronto$campione,
-    ylab = "Differenze core-SNP",
-    col = "#087e8b",
-    main = "Distanze da P01"
-  )
-})
+grafico_p01 <- ggplot(confronto, aes(x = campione, y = SNP_P01)) +
+  geom_col(fill = "#087e8b") +
+  geom_text(aes(label = SNP_P01), vjust = -0.3) +
+  labs(x = "Campione", y = "Differenze core-SNP rispetto a P01") +
+  theme_minimal(base_size = 14)
+print(grafico_p01)
+
+# @lab03 salva_p01
+ggsave("results/lab03/plots/distanze_p01.png", plot = grafico_p01,
+       width = 7, height = 5, dpi = 150)
 
 # @lab03 pazienti
-# 8. Distanze dai due pazienti ----
-valori <- rbind(P01 = confronto$SNP_P01, P02 = confronto$SNP_P02)
-barre("distanze_pazienti.png", 9, {
-  posizioni <- barplot(
-    valori, beside = TRUE, horiz = TRUE,
-    names.arg = confronto$campione, las = 1,
-    col = c("#0072b2", "#d55e00"),
-    xlab = "Differenze core-SNP", xlim = c(0, 270),
-    legend.text = TRUE, args.legend = list(x = "bottomright", bty = "n")
-  )
-  text(valori, posizioni, labels = valori, pos = 4, cex = 0.85)
-})
+pazienti <- stack(confronto[c("SNP_P01", "SNP_P02")])
+names(pazienti) <- c("SNP", "Paziente")
+pazienti$Campione <- rep(confronto$campione, 2)
+grafico_pazienti <- ggplot(pazienti, aes(x = SNP, y = Campione, fill = Paziente)) +
+  geom_col(position = "dodge", orientation = "y") +
+  geom_text(aes(label = SNP), position = position_dodge(0.9, orientation = "y"), hjust = -0.2) +
+  scale_x_continuous(expand = expansion(mult = c(0, 0.15))) +
+  scale_fill_manual(values = c("#0072b2", "#d55e00"), labels = c("P01", "P02")) +
+  labs(x = "Differenze core-SNP") +
+  theme_minimal(base_size = 14)
+print(grafico_pazienti)
+
+# @lab03 salva_pazienti
+ggsave("results/lab03/plots/distanze_pazienti.png", plot = grafico_pazienti,
+       width = 9, height = 5, dpi = 150)
 
 # @lab03 riepilogo
 # 9. Controllare i numeri nella matrice e salvare il riepilogo ----
@@ -215,4 +266,44 @@ write.csv(confronto, "results/lab03/distanze_pazienti.csv", row.names = FALSE)
 # 10. Disegnare le topologie dai file Newick forniti da phylo-finder ----
 albero_originale <- ape::read.tree("results/lab03/tree/case_tree_original.nwk")
 albero_filtrato <- ape::read.tree("results/lab03/tree/case_tree_filtered.nwk")
-mostra_alberi(albero_originale, albero_filtrato)
+albero_originale$tip.label
+albero_filtrato$tip.label
+
+# @lab03 rami
+# Le coordinate servono solo a disporre i rami sulla pagina.
+alberi <- list("1. Prima del filtro" = albero_originale,
+               "2. Dopo il filtro" = albero_filtrato)
+rami <- data.frame()
+for (nome in names(alberi)) {
+  albero <- alberi[[nome]]
+  padre <- albero$edge[, 1]
+  figlio <- albero$edge[, 2]
+  x <- -ape::node.depth(albero, method = 2)
+  y <- ape::node.height(albero)
+  etichette <- c(albero$tip.label, albero$node.label)
+  ramo <- data.frame(pannello = nome, x = x[padre], y = y[padre],
+                     fine_x = x[figlio], fine_y = y[figlio],
+                     etichetta = etichette[figlio],
+                     foglia = figlio <= length(albero$tip.label))
+  rami <- rbind(rami, ramo)
+}
+
+# @lab03 disegno_alberi
+isolati <- subset(rami, foglia)
+supporti <- subset(rami, !foglia & !is.na(etichetta) & etichetta != "")
+supporti$etichetta <- as.numeric(supporti$etichetta)
+grafico_alberi <- ggplot(rami) +
+  geom_segment(aes(x = x, y = y, xend = x, yend = fine_y)) +
+  geom_segment(aes(x = x, y = fine_y, xend = fine_x, yend = fine_y)) +
+  geom_text(data = isolati, aes(fine_x, fine_y, label = etichetta),
+            hjust = -0.2, colour = "#075d43", fontface = "bold") +
+  geom_label(data = supporti, aes(fine_x, fine_y, label = etichetta),
+             colour = "#174b92", fill = "white", size = 3.5) +
+  facet_wrap(~ pannello) +
+  xlim(NA, 0.4) +
+  theme_void(base_size = 14)
+print(grafico_alberi)
+ggsave("results/lab03/plots/alberi_confronto.png", plot = grafico_alberi,
+       width = 11, height = 6, dpi = 150, bg = "white")
+ggsave("results/lab03/plots/alberi_confronto.svg", plot = grafico_alberi,
+       width = 11, height = 6, device = grDevices::svg, bg = "white")

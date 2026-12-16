@@ -58,13 +58,17 @@ sum(is.na(campioni$Zone))
 # @lab02 prime
 # 1D. Confrontare i conteggi per campione ----
 primi_tre <- campioni[1:3, ]
-barplot(primi_tre$reads, names.arg = primi_tre$sample_id,
-        ylab = "Reads nella tabella ASV", col = "steelblue")
+grafico_primi_tre <- ggplot(primi_tre, aes(x = sample_id, y = reads)) +
+  geom_col(fill = "steelblue") +
+  labs(x = "Campione", y = "Reads nella tabella ASV")
+print(grafico_primi_tre)
 # @lab02 altre
 # Esercizio: ripeti il grafico per le righe 4:6.
 altri_tre <- campioni[4:6, ]
-barplot(altri_tre$reads, names.arg = altri_tre$sample_id,
-        ylab = "Reads nella tabella ASV", col = "darkcyan")
+grafico_altri_tre <- ggplot(altri_tre, aes(x = sample_id, y = reads)) +
+  geom_col(fill = "darkcyan") +
+  labs(x = "Campione", y = "Reads nella tabella ASV")
+print(grafico_altri_tre)
 
 # @lab02 oggetto
 # 2. SEA4BLUE: esplorazione dell'oggetto phyloseq ----
@@ -109,7 +113,9 @@ p_mappa <- ggplot() +
   labs(x = "Longitude", y = "Latitude", colour = "Zone",
        title = "SEA4BLUE transect") +
   theme_minimal()
-mostra_grafico(p_mappa, "02_transetto.png", 8, 5)
+print(p_mappa)
+ggsave(file.path(cartella_risultati, "02_transetto.png"), plot = p_mappa,
+       width = 8, height = 5, dpi = 150)
 # Domanda: le zone sono nettamente separate o distribuite lungo un gradiente?
 
 # @lab02 profondita
@@ -125,7 +131,9 @@ p_depth <- ggplot(depth_df, aes(reorder(SampleName, Reads), Reads, fill = Zone))
   geom_col(width = 0.8) + coord_flip() +
   scale_fill_manual(values = c(zone_colors, Controllo = "grey65")) +
   labs(x = NULL, y = "Reads", title = "Library size") + theme_bw()
-mostra_grafico(p_depth, "01_profondita.png", 8, 5)
+print(p_depth)
+ggsave(file.path(cartella_risultati, "01_profondita.png"), plot = p_depth,
+       width = 8, height = 5, dpi = 150)
 # Domanda: che cosa ci dicono i due controlli? Il conteggio da solo basta?
 
 # @lab02 filtri
@@ -169,7 +177,9 @@ p_rare <- ggplot(rarefazione, aes(Depth, Observed, group = Sample, colour = Zone
   scale_colour_manual(values = zone_colors) +
   labs(x = "Depth", y = "Expected observed ASVs",
        title = "Rarefaction Curves") + theme_bw()
-mostra_grafico(p_rare, "03_rarefazione.png", 10, 6)
+print(p_rare)
+ggsave(file.path(cartella_risultati, "03_rarefazione.png"), plot = p_rare,
+       width = 10, height = 6, dpi = 150)
 # Domanda: aumentando le reads, tutte le curve tendono a stabilizzarsi?
 
 # @lab02 normalizzazione
@@ -212,7 +222,9 @@ p_alpha <- ggplot(alpha, aes(Longitude, Observed)) +
   ggside::scale_ysidex_discrete() +
   geom_smooth(aes(colour = "Observed"), linewidth = 1.5) +
   labs(y = "Richness")
-mostra_grafico(p_alpha, "05_richness.png", 1600 / 150, 1000 / 150)
+print(p_alpha)
+ggsave(file.path(cartella_risultati, "05_richness.png"), plot = p_alpha,
+       width = 1600 / 150, height = 1000 / 150, dpi = 150)
 # Domanda: la ricchezza cambia lungo il transetto? Considera le curve precedenti.
 
 # @lab02 bray
@@ -233,7 +245,9 @@ p_pcoa <- plot_ordination(ps_css, otu.ord, color = "Zone", axes = c(1, 2)) +
   geom_text_repel(aes(label = SampleName), max.overlaps = Inf,
                   show.legend = FALSE, seed = 42) +
   labs(title = "Bray-Curtis (log-CSS)") + theme_bw()
-mostra_grafico(p_pcoa, "06_pcoa_bray.png", 10, 6)
+print(p_pcoa)
+ggsave(file.path(cartella_risultati, "06_pcoa_bray.png"), plot = p_pcoa,
+       width = 10, height = 6, dpi = 150)
 # Domanda: i campioni della stessa zona sono vicini? Il grafico da solo non è un test.
 
 # @lab02 generi
@@ -273,16 +287,20 @@ p_comp <- ggplot(data_glom, aes(Sample, Abundance, fill = Genus)) +
   theme_grey() +
   theme(axis.text.x = element_text(angle = 90, vjust = 0.5, hjust = 1)) +
   labs(x = NULL, y = "Relative abundance", title = "All genera")
-mostra_grafico(p_comp + scale_fill_manual(values = colori_generi) +
-                 theme(legend.position = "none"),
-               "08_composizione_tutti.png", 12, 6)
+p_tutti <- p_comp + scale_fill_manual(values = colori_generi) +
+  theme(legend.position = "none")
+print(p_tutti)
+ggsave(file.path(cartella_risultati, "08_composizione_tutti.png"), plot = p_tutti,
+       width = 12, height = 6, dpi = 150)
 # @lab02 top
 
 # Tutti i generi restano nelle barre; la legenda mostra solo i 20 principali.
 p_top <- p_comp +
   scale_fill_manual(values = colori_generi, breaks = topGenera) +
   labs(title = "Top genera")
-mostra_grafico(p_top, "08_composizione_top20.png", 12, 6)
+print(p_top)
+ggsave(file.path(cartella_risultati, "08_composizione_top20.png"), plot = p_top,
+       width = 12, height = 6, dpi = 150)
 write.csv(data_glom, file.path(cartella_risultati, "composizione_generi.csv"), row.names = FALSE)
 # Domanda: quali gruppi cambiano maggiormente lungo il transetto?
 
@@ -306,7 +324,9 @@ tab_marino$Abbondanza[1]
 p_marino <- ggplot(tab_marino, aes(Longitude, Abbondanza, colour = Zone)) +
   geom_point(size = 3) + scale_colour_manual(values = zone_colors) +
   labs(x = "Longitudine", y = "Abbondanza relativa (%)", colour = "Zona") + theme_bw()
-mostra_grafico(p_marino, "10_marino_longitudine.png")
+print(p_marino)
+ggsave(file.path(cartella_risultati, "10_marino_longitudine.png"), plot = p_marino,
+       width = 9, height = 6, dpi = 150)
 
 # @lab02 confronto
 # 13. Esercizio: Prochlorococcus e confronto dei due taxa ----
@@ -335,7 +355,9 @@ p_bio <- ggplot(biogeografia, aes(Longitude, Abbondanza, colour = Zone)) +
   geom_point(size = 3) + facet_wrap(~Taxon, scales = "free_y") +
   scale_colour_manual(values = zone_colors) +
   labs(x = "Longitudine", y = "Abbondanza relativa (%)", colour = "Zona") + theme_bw()
-mostra_grafico(p_bio, "11_biogeografia_longitudine.png")
+print(p_bio)
+ggsave(file.path(cartella_risultati, "11_biogeografia_longitudine.png"), plot = p_bio,
+       width = 9, height = 6, dpi = 150)
 
 # @lab02 biomappa
 p_biomappa <- ggplot() +
@@ -345,7 +367,9 @@ p_biomappa <- ggplot() +
   scale_colour_manual(values = zone_colors) +
   coord_quickmap(xlim = c(-85, -5), ylim = c(20, 45)) +
   labs(x = "Longitudine", y = "Latitudine", colour = "Zona") + theme_bw()
-mostra_grafico(p_biomappa, "12_biogeografia_mappa.png", 11, 6)
+print(p_biomappa)
+ggsave(file.path(cartella_risultati, "12_biogeografia_mappa.png"), plot = p_biomappa,
+       width = 11, height = 6, dpi = 150)
 
 # Descrivi le distribuzioni osservate, proponi un'ipotesi ecologica e un limite.
 # Le percentuali di reads non sono necessariamente percentuali di cellule.
@@ -379,7 +403,9 @@ p_rda <- plot_ordination(ps_css, rda_sea4blue, color = "Zone") +
                colour = "black", arrow = arrowhead, linewidth = 1) +
   geom_text(data = arrowdf, inherit.aes = FALSE,
             aes(x = 1.7 * RDA1, y = 1.7 * RDA2, label = labels), size = 4)
-mostra_grafico(p_rda, "09_rda.png", 10, 6)
+print(p_rda)
+ggsave(file.path(cartella_risultati, "09_rda.png"), plot = p_rda,
+       width = 10, height = 6, dpi = 150)
 
 # @lab02 fine
 # 15. Salvataggio dei risultati ----

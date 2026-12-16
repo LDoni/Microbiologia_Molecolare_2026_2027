@@ -407,3 +407,24 @@ main .code-copy-outer-scaffold:has(pre:is(.bash,.r)) :is(div,pre,code).sourceCod
   margin: 0;
   border: 0;
 }
+
+/* Intestazione visibile anche nei browser senza :has(). */
+main .code-destination {
+  margin: 1.15rem 0 0;
+  padding: .55rem .9rem;
+  color: white;
+  font: 700 1rem/1.35 system-ui, sans-serif;
+  border-radius: .45rem .45rem 0 0;
+  break-after: avoid;
+}
+main .terminal-title { background: #075d43; }
+main .rstudio-title { background: #174b92; }
+main div.code-destination + .code-copy-outer-scaffold {
+  margin-top: 0;
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+main div.code-destination + .code-copy-outer-scaffold::before { display: none; }
+@media print {
+  main .code-destination { color: black; border: 1px solid; }
+}

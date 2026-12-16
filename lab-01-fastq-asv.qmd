@@ -368,13 +368,7 @@ Il primo comando attiva l'ambiente Conda; `source` configura la shell corrente p
 
 ### 1G. Come trovare informazioni sui comandi
 
-Se non conosci un comando o non ricordi le sue opzioni, puoi consultare il manuale con `man` oppure usare l'opzione `--help`.
-
-```bash
-man ls
-```
-
-`man ls` apre il manuale di `ls`. Usa le frecce per scorrere il testo e premi <kbd>q</kbd> per uscire.
+Per consultare le opzioni di un programma, aggiungi `--help` dopo il suo nome. Prova con `ls`.
 
 ```bash
 ls --help

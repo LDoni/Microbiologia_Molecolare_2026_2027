@@ -131,10 +131,6 @@ source tools/classroom-replay/activate.sh
 ~~~
 
 ~~~bash
-man fastp
-~~~
-
-~~~bash
 mkdir -p results/lab03
 ~~~
 
@@ -142,7 +138,7 @@ mkdir -p results/lab03
 ls materials/lab03/workflow
 ~~~
 
-Per leggere il manuale di un programma usa <code>man nome-programma</code>. Premi <kbd>q</kbd> per tornare al terminale. Con <code>--help</code> puoi vedere rapidamente la sintassi.
+Per consultare le opzioni di un programma, scrivi il nome seguito da `--help`.
 
 <code>source</code> carica le impostazioni nell'attuale terminale. <code>mkdir -p</code> crea le cartelle se mancano. Non è necessario reinstallare i programmi.
 
@@ -213,7 +209,7 @@ P01 conserva 2.304.000 reads su 2.400.000 (96%) e 331.776.000 basi su 360.000.00
 
 ### Reads e basi mantenute dopo il trimming
 
-Apri `Microbiologia_Molecolare.Rproj` dalla cartella del corso. Apri `materials/lab03/analisi_guidata.R` e salva una copia in `results/lab03/analisi_guidata.R`. Esegui la sezione 1 con **Ctrl+Invio**. Carica il registro una volta e mantieni aperta la sessione. Lo script carica automaticamente le funzioni di disegno da `grafici.R`. I grafici vengono salvati in `results/lab03/plots/`.
+Apri `Microbiologia_Molecolare.Rproj` dalla cartella del corso. Apri `materials/lab03/analisi_guidata.R` e salva una copia in `results/lab03/analisi_guidata.R`. Esegui la sezione 1 con **Ctrl+Invio**. Carica il registro una volta e mantieni aperta la sessione. I grafici vengono salvati in `results/lab03/plots/`.
 
 ~~~r
 # @lab03 registro
@@ -249,10 +245,6 @@ L’assemblatore usa le sovrapposizioni tra molte reads per ricostruire sequenze
 ### Avviare SPAdes
 
 Passa a SPAdes la cartella appena creata. Indica con `-i` la cartella di fastp e con `-o` la nuova cartella degli assemblaggi. Per ogni isolato devono esserci entrambe le schede filtrate, per esempio `P01_R1.csv` e `P01_R2.csv`.
-
-~~~bash
-man spades.py
-~~~
 
 ~~~bash
 spades.py --help
@@ -343,7 +335,7 @@ quast.py -o results/lab03/quast results/lab03/assembly/*.fasta.gz
 cat results/lab03/quast/case_quast_summary.csv
 ~~~
 
-Nel CSV, ogni riga corrisponde a un isolato e ogni colonna a una metrica. Il file si può aprire anche con un foglio elettronico. Per rivedere il comando, consulta `man quast.py`.
+Nel CSV, ogni riga corrisponde a un isolato e ogni colonna a una metrica. Il file si può aprire anche con un foglio elettronico. Per rivedere il comando, consulta `quast.py --help`.
 In `contig_lengths_bp` trovi le lunghezze dei contig in ordine decrescente, separate da punto e virgola. Verifica che la somma coincida con la lunghezza totale.
 
 ### Calcolare l’N50 di E01
@@ -459,7 +451,7 @@ Quante specie trovi? La stessa specie può comprendere isolati diversi. Il nome 
 ### Come si assegna il tipo di sequenza con MLST?
 La MLST confronta le varianti (alleli) di un insieme definito di geni. Alla combinazione degli alleli corrisponde un tipo di sequenza (*sequence type*, ST). Due isolati con lo stesso ST possono differire altrove nel genoma.
 
-Usa gli stessi dieci assemblaggi e leggi la tabella dei profili allelici.
+Usa gli stessi dieci assemblaggi. Il report riassume il tipo di sequenza e il risultato per un solo gene, `recA`. Lo ST dipende dal profilo completo dei geni dello schema MLST.
 
 ~~~bash
 mlst -i results/lab03/assembly -o results/lab03/mlst
@@ -469,13 +461,21 @@ mlst -i results/lab03/assembly -o results/lab03/mlst
 cat results/lab03/mlst/case_mlst_summary.csv
 ~~~
 
-Torna allo script R e cerca eventuali tipi di sequenza non assegnati.
+**Come leggere il report MLST**
+
+| Colonna | P01 | C02 | Significato |
+|---|---|---|---|
+| `sample_id` | P01 | C02 | Identificativo nel registro dei campioni |
+| `sequence_type` | 11 | `-` | A P01 è assegnato ST11. Per C02 lo ST resta non assegnato. |
+| `recA_allele` | `recA(2)` | `recA(~2)` | In P01 la sequenza coincide con l’allele 2. In C02 il simbolo `~` indica una corrispondenza approssimativa. |
+
+In RStudio apri il CSV e conta gli isolati per ST. Nella tabella dei conteggi il trattino riunisce gli isolati senza assegnazione.
 
 ~~~r
 # @lab03 mlst
 ~~~
 
-Tutti gli isolati hanno uno ST assegnato? Cerca un trattino in `sequence_type`.
+Quanti isolati hanno ST11? Perché il risultato di `recA` da solo non basta ad assegnare lo stesso ST a C02?
 
 Abbina i due referti tramite `sample_id`. Leggi la specie nella legenda e il tipo di sequenza sull’asse orizzontale.
 
@@ -513,14 +513,14 @@ Il pannello comprende annotazioni associate alla virulenza, all’adesione e all
 
 #### Generare il report nel terminale
 
-Dalla cartella principale del corso, consulta l’aiuto e avvia `VF-Annotator`. Con `-i` indichi la cartella che contiene `vf_didattica.csv`. Con `-o` scegli dove salvare il riepilogo. Il programma legge soltanto la tabella del caso. Lascia aperto il terminale fino alla ricomparsa del prompt.
+Dalla cartella principale del corso, consulta l’aiuto e avvia `VF-Annotator`. Con `-i` indica la cartella degli assemblaggi prodotti da SPAdes. Il programma verifica i dieci identificativi e recupera le annotazioni associate al pannello. Con `-o` scegli dove salvare il riepilogo delle frequenze. Lascia aperto il terminale fino alla ricomparsa del prompt.
 
 ~~~bash
 VF-Annotator --help
 ~~~
 
 ~~~bash
-VF-Annotator -i materials/lab03 -o results/lab03/virulence
+VF-Annotator -i results/lab03/assembly -o results/lab03/virulence
 ~~~
 
 ~~~bash
@@ -539,7 +539,7 @@ Torna alla sezione 3B dello script. Importa il CSV prodotto nel terminale.
 
 Verifica che `dim(vf)` restituisca **10 righe e 14 colonne**. Puoi aprire la tabella completa anche nel pannello Environment facendo clic su `vf`.
 
-#### Dalla tabella alla mappa di calore
+#### Dalla tabella alla heatmap
 
 Nel nuovo file le prime quattro colonne descrivono il gene e le sue frequenze. Seleziona dalla quinta in poi per conservare soltanto gli 0 e gli 1. Con `rownames()` assegni un nome alle righe. Con `t()` scambi righe e colonne per ottenere un isolato per riga e un gene per colonna.
 
@@ -547,7 +547,7 @@ Nel nuovo file le prime quattro colonne descrivono il gene e le sue frequenze. S
 # @lab03 matrice_vf
 ~~~
 
-La matrice è quadrata. Controlla le etichette prima e dopo `t()` per capire che cosa è cambiato. `pheatmap()` colora le celle in base al valore. Disattiviamo il raggruppamento automatico per conservare l’ordine della tabella.
+Con `as.table()` e `as.data.frame()` ottieni una riga per ogni combinazione di isolato e gene. `geom_tile()` disegna una cella e `fill` ne indica l’esito con il colore.
 
 ~~~r
 # @lab03 heatmap
@@ -555,15 +555,23 @@ La matrice è quadrata. Controlla le etichette prima e dopo `t()` per capire che
 
 ![Ogni riga rappresenta un isolato. Segui una colonna dall’alto in basso per contare le segnalazioni dello stesso gene.](figures/lab03/teaching/vf_heatmap.png){fig-alt="Matrice delle segnalazioni per dieci isolati e dieci geni" width="760" fig-align="center"}
 
-#### Profilo circolare delle annotazioni di P01
+#### Riunire i risultati per isolato
 
-Leggi la riga di P01 nella mappa di calore. Quanti geni sono segnalati? Per ritrovare gli stessi dati nel report originale, seleziona la colonna di P01 con `vf[[isolato]]`. Ogni barra ha la stessa altezza. Con `coord_polar()` le barre formano un anello.
+Usa `sample_id` per collegare il registro dei campioni, i dati di trimming, le metriche QUAST, la classificazione tassonomica, la tipizzazione MLST e le annotazioni della heatmap. Ogni riga del file `results/lab03/profili_genomici.csv` descrive un isolato.
 
 ~~~r
-# @lab03 anello
+# @lab03 riepilogo_genomi
 ~~~
 
-![Ogni settore rappresenta un gene del pannello. I geni sono in ordine alfabetico. Il report contiene solo gli esiti, senza coordinate sul cromosoma.](figures/lab03/teaching/profilo_circolare.png){fig-alt="Profilo circolare di P01. Il verde indica i geni segnalati, il grigio quelli non segnalati." width="720" fig-align="center"}
+#### Profilo genomico circolare di P01
+
+Scegli un gene nella heatmap e cerca lo stesso nome nel grafico. La parte interna mostra l’esito di P01 (0 o 1). La lunghezza della barra arancione indica quanti isolati su dieci hanno una segnalazione. Confronta il numero esterno con la somma della colonna nella heatmap.
+
+~~~r
+# @lab03 profilo_circolare
+~~~
+
+![Profilo di P01 e frequenze nei dieci isolati. L’ordine dei geni è alfabetico. Il report riporta il GC medio dell’assemblaggio e non contiene coordinate cromosomiche.](figures/lab03/teaching/profilo_circolare.svg){fig-alt="Profilo di P01 con annotazioni per gene, frequenze nel pannello, metriche QUAST e tipizzazione MLST." width="1100" fig-align="center"}
 
 #### Confrontare le frequenze con ggplot2
 
@@ -573,14 +581,14 @@ Riprendi `geom_col()` dalla lezione 2. `reorder()` ordina i geni in base alla fr
 # @lab03 frequenze
 ~~~
 
-![Percentuale dei dieci isolati in cui ciascun gene è segnalato. Barre della stessa lunghezza possono corrispondere a colonne diverse nella mappa.](figures/lab03/teaching/vf_frequency.png){fig-alt="Frequenze percentuali dei geni nel pannello di dieci isolati" width="760" fig-align="center"}
+![Percentuale dei dieci isolati in cui ciascun gene è segnalato. Barre della stessa lunghezza possono corrispondere a colonne diverse nella heatmap.](figures/lab03/teaching/vf_frequency.png){fig-alt="Frequenze percentuali dei geni nel pannello di dieci isolati" width="760" fig-align="center"}
 
-**Prova tu.** Trova le due barre al 60%. Nella mappa di calore, quali righe distinguono le due colonne? Perché il grafico delle frequenze da solo non permette di rispondere?
+**Prova tu.** Trova le due barre al 60%. Nella heatmap, quali righe distinguono le due colonne? Perché il grafico delle frequenze da solo non permette di rispondere?
 
 <details class="lesson-solution">
 <summary>Confronta le due colonne</summary>
 
-`stx1` e `iha` hanno entrambi sei segnalazioni. Le colonne differiscono nelle righe E01 e C03. Il grafico a barre conserva il totale, mentre la mappa mostra anche a quali isolati appartengono le singole segnalazioni.
+`stx1` e `iha` hanno entrambi sei segnalazioni. Le colonne differiscono nelle righe E01 e C03. Il grafico a barre conserva il totale, mentre la heatmap mostra anche a quali isolati appartengono le singole segnalazioni.
 
 </details>
 
@@ -656,10 +664,10 @@ phylo-finder \
 ls results/lab03/tree
 ~~~
 
-Il primo comando crea la matrice che analizzerai in R. Il secondo salva i due alberi in formato Newick, che confronterai nella missione 6. Consulta <code>man snp-finder</code> e <code>man phylo-finder</code> per rivedere la sintassi dei comandi. **0 core-SNP significa zero differenze nelle posizioni confrontate**; non certifica che due genomi completi siano identici in ogni base o nel repertorio di geni.
+Il primo comando crea la matrice che analizzerai in R. Il secondo salva i due alberi in formato Newick, che confronterai nella missione 6. Consulta <code>snp-finder --help</code> e <code>phylo-finder --help</code> per rivedere la sintassi dei comandi. **0 core-SNP significa zero differenze nelle posizioni confrontate**; non certifica che due genomi completi siano identici in ogni base o nel repertorio di geni.
 
 ### Aprire la matrice in RStudio
-Riprendi la copia dello script salvata durante il confronto degli N50. Passa alla sezione 4 per aprire la matrice.
+Riprendi la copia dello script salvata durante il trimming. Passa alla sezione 4 per aprire la matrice.
 
 <p class="work-location">Script R in RStudio · progetto principale del corso</p>
 
@@ -686,21 +694,34 @@ Prima di guardare la figura, stampa tutta la riga di P01:
 
 Lo spazio vuoto dopo la virgola mantiene tutte le colonne. Escludi P01 stesso e indica i due isolati con la distanza più piccola. Scrivi gli ID prima di passare al dettaglio: adesso sei tu a scegliere che cosa confrontare.
 
-<figure>
-<img src="figures/lab03/teaching/distanze_snp_it.svg" alt="Matrice delle distanze SNP dei dieci isolati e dettaglio di P01, P02, F01 ed E01. P01 dista 2 da P02 e F01; P02 e F01 distano 0.">
-<figcaption>La figura deriva dalla matrice CSV del fascicolo. I due pannelli hanno scale cromatiche diverse, per rendere leggibili anche le differenze piccole. Leggi i numeri e la rispettiva legenda.</figcaption>
-</figure>
+### Costruire la heatmap delle distanze core-SNP
 
-Per riprodurre la figura, esegui il blocco `matrice_snp` della sezione 5. Trovi `distanze_snp.svg` e `distanze_snp.png` in `results/lab03/plots/`.
-
-<details class="lesson-hint">
-<summary>Codice R della figura a due pannelli</summary>
+Riprendi la sezione 5 dello script. Trasforma la matrice in una tabella con una riga per coppia di isolati. La colonna `SNP` conserva la distanza. `Colore` la divide per il massimo del pannello per ottenere valori da 0 a 1.
 
 ~~~r
 # @lab03 matrice_snp
 ~~~
 
-</details>
+### Ingrandire il confronto tra P01, P02, F01 ed E01
+
+Seleziona gli stessi quattro isolati sulle righe e sulle colonne. Nel dettaglio il massimo scende da 1.325 a 17. La distanza P01–E01 rimane 15. Come cambia il colore della cella?
+
+~~~r
+# @lab03 dettaglio_snp
+~~~
+
+### Affiancare e salvare le heatmap
+
+Unisci i dati con `rbind()`. `geom_tile()` colora le celle, `geom_text()` scrive la distanza e `facet_wrap()` affianca i due pannelli.
+
+~~~r
+# @lab03 salva_snp
+~~~
+
+<figure>
+<img src="figures/lab03/teaching/distanze_snp_it.svg" alt="Heatmap delle distanze core-SNP dei dieci isolati e dettaglio di P01, P02, F01 ed E01. P01 dista 2 da P02 e F01. P02 e F01 distano 0.">
+<figcaption>Il colore più intenso indica la distanza massima di ciascun pannello. Per confrontare i due pannelli leggi i numeri nelle celle.</figcaption>
+</figure>
 
 ### Una tabella con le distanze dai due pazienti
 
@@ -716,19 +737,41 @@ Riprendi i vettori e i data frame della lezione 2. Crea il vettore `ids_confront
 # @lab03 p01
 ~~~
 
-![Distanze da P01 per i cinque isolati del ristorante.](figures/lab03/case/distanze_p01.svg){fig-alt="Differenze core-SNP di cinque isolati rispetto a P01" width="650" fig-align="center"}
+![Distanze da P01 per i cinque isolati del ristorante.](figures/lab03/teaching/distanze_p01.png){fig-alt="Differenze core-SNP di cinque isolati rispetto a P01" width="650" fig-align="center"}
+
+<details class="lesson-hint">
+<summary>Salvare il grafico in PNG</summary>
+
+Salva il grafico di P01 con `ggsave()`.
+
+~~~r
+# @lab03 salva_p01
+~~~
+
+</details>
 
 Sostituisci `SNP_P01` con `SNP_P02` e cambia il titolo. Quale barra ha altezza zero?
 
 ### Distanze genomiche dagli isolati clinici
 
-Ora metti i due profili nello stesso grafico. `rbind()` dispone i due vettori su due righe. Con `beside = TRUE` le barre sono affiancate e con `horiz = TRUE` si sviluppano in orizzontale. `text()` aggiunge i valori esatti, compreso lo zero.
+Con `stack()` disponi le distanze dai due pazienti in una sola colonna. `geom_col()` disegna le barre e `position = "dodge"` le affianca. `geom_text()` mostra anche lo zero.
 
 ~~~r
 # @lab03 pazienti
 ~~~
 
-![Campioni alimentari e ambientali del ristorante. Ogni barra indica il numero di differenze core-SNP nella matrice originale rispetto a P01 o P02.](figures/lab03/case/distanze_pazienti.svg){fig-alt="Barre appaiate delle distanze di ogni isolato da P01 e P02" width="800" fig-align="center"}
+![Campioni alimentari e ambientali del ristorante. Ogni barra indica il numero di differenze core-SNP nella matrice originale rispetto a P01 o P02.](figures/lab03/teaching/distanze_pazienti.png){fig-alt="Barre appaiate delle distanze di ogni isolato da P01 e P02" width="800" fig-align="center"}
+
+<details class="lesson-hint">
+<summary>Salvare il grafico in PNG</summary>
+
+Salva il confronto tra i due pazienti prima di passare al grafico successivo.
+
+~~~r
+# @lab03 salva_pazienti
+~~~
+
+</details>
 
 Confronta E01 e F01 rispetto a ciascun paziente. Il numero di contig ti avrebbe permesso di ricavare queste distanze?
 
@@ -786,26 +829,6 @@ P01–P02: **2**; P01–F01: **2**; P02–F01: **0**; P01–E01: **15**; P01–E
 ```
 
 
-### Discutere una frase troppo forte
-Un collega scrive: “P02 e F01 hanno distanza zero, quindi il paziente ha certamente contratto l'infezione mangiando F01”.
-
-Riscrivete la frase conservando il risultato misurato e togliendo il passaggio che i dati non dimostrano. Poi proponete un'informazione indipendente che aiuterebbe a valutarla.
-
-
-```{=html}
-<div class="quiz-card" data-quiz>
-<fieldset>
-<legend>P02 e F01 distano 0 core-SNP. Quale frase descrive il risultato?</legend>
-<label><input type="radio" name="l3-zero" data-feedback-it="La matrice non confronta necessariamente tutte le basi e tutti i geni presenti nei genomi."> I due genomi sono identici in ogni posizione e in ogni gene.</label>
-<label><input type="radio" name="l3-zero" data-correct="true" data-feedback-it="Corretto. Il risultato riguarda le posizioni incluse nel confronto; i dati sui pasti e sui tempi servono per valutare la relazione epidemiologica."> Non sono state osservate differenze nelle posizioni incluse in questo confronto.</label>
-<label><input type="radio" name="l3-zero" data-feedback-it="Una distanza è simmetrica: non contiene una direzione di trasmissione."> La matrice dimostra una trasmissione da F01 a P02.</label>
-</fieldset>
-<button type="button" data-check-answer>Verifica</button><p data-quiz-feedback role="status"></p>
-</div>
-```
-
-
-
 ```{=html}
 </div>
 ```
@@ -832,27 +855,46 @@ Riscrivete la frase conservando il risultato misurato e togliendo il passaggio c
 ```
 
 
-### Leggere rami, gruppi e supporti
-La matrice riporta confronti a coppie. L’albero filogenetico riassume le relazioni evolutive ricostruite tra le sequenze. Le estremità sono gli isolati; i nodi collegano gruppi. L'ordine verticale dei nomi non è una scala di “pericolosità” o un ordine cronologico. L’albero non indica la direzione della trasmissione. REF è il riferimento del confronto. Un gruppo esterno, invece, è un gruppo distinto usato per orientare l’albero. Il nome REF non implica questa funzione.
+### Come leggere i due alberi
 
-Alcuni nodi dell’albero originale riportano il **supporto bootstrap**: indica quanto la procedura sostiene quel raggruppamento. Non è la probabilità che un alimento abbia causato i casi. Un ramo molto sostenuto non sostituisce le informazioni sui pasti. La matrice delle distanze non conserva le singole colonne dell’allineamento necessarie per ricampionare i siti o identificare regioni ricombinanti. Leggi i supporti forniti nel fascicolo.
+Nella matrice hai trovato **0 differenze core-SNP tra P02 e F01**. Ora cerca gli stessi due isolati nell’albero a sinistra. Parti dai nomi e segui i rami da destra verso sinistra.
 
 <figure>
-<img src="figures/lab03/teaching/alberi_confronto_it.svg" alt="Due alberi topologici dei dieci isolati e del riferimento REF, prima e dopo il filtro per ricombinazione. P01, P02 e F01 restano vicini.">
-<figcaption>Gli alberi sono rappresentazioni dei file Newick forniti nel fascicolo. La lunghezza grafica dei rami serve a rendere leggibile la figura e non misura distanze. I numeri di supporto sono mostrati solo per l'albero originale, che li contiene. <strong>REF</strong> è il riferimento analitico, non un undicesimo prelievo del ristorante.</figcaption>
+<img src="figures/lab03/teaching/alberi_confronto_it.svg" alt="Prima e dopo il filtro, P02 e F01 condividono un nodo e P01 si unisce al gruppo al nodo successivo.">
+<figcaption>A sinistra trovi l’albero originale. A destra trovi quello ottenuto dopo aver escluso le regioni attribuite alla ricombinazione. REF indica il genoma di riferimento.</figcaption>
 </figure>
 
-Gli alberi della figura si ridisegnano dai due file Newick forniti da `phylo-finder`. Il pacchetto R `ape` legge i file e disegna le due topologie. Il codice non usa le lunghezze dei rami, come nella figura.
+1. **Segui P02 e F01.** I due rami si incontrano in un punto chiamato **nodo**. Quel nodo rappresenta l’antenato comune più recente dei due isolati nell’albero.
+2. **Continua verso sinistra.** Al nodo successivo si unisce P01. I tre isolati formano un gruppo. Se ruoti i rami attorno a un nodo, l’ordine dei nomi può cambiare e il gruppo resta lo stesso.
+3. **Ripeti a destra.** Ritrovi prima la coppia P02–F01 e poi P01? Il confronto serve a capire se quel gruppo si conserva dopo il filtro.
+
+**Perché leggi 95 sull’albero e 0 nella matrice?** Il valore 95 è il supporto bootstrap della coppia P02–F01. Il gruppo ricompare nel 95% delle repliche di bootstrap. Lo zero della matrice conta invece le differenze osservate nelle posizioni confrontate. Il secondo file non riporta i supporti. Un valore assente non equivale a zero.
+
+In questi disegni la lunghezza dei rami serve a distanziare i nomi. Per leggere il numero di differenze usa la matrice. L’albero da solo non stabilisce chi abbia trasmesso il batterio a chi.
+
+### Aprire i due alberi in RStudio
+
+Nella sezione 10, `ape::read.tree()` legge i due file Newick. Controlla che tra i nomi alle estremità dei rami (`tip.label`) compaiano i dieci isolati e REF.
 
 ~~~r
 # @lab03 alberi
 ~~~
 
+### Preparare i rami
 
-### Perché ci sono due alberi?
-Una regione di DNA può essere acquisita tramite **ricombinazione**, portando molte differenze insieme. Un'analisi che vuole ricostruire la storia di discendenza può identificare regioni candidate e confrontare il risultato dopo averle escluse.
+Esegui il blocco intero. Il ciclo ripete lo stesso passaggio per i due alberi. Per ogni ramo registra le coordinate di partenza e di arrivo. Queste coordinate servono solo per il disegno.
 
-Nel fascicolo trovi un albero originale e uno ottenuto dopo questo filtraggio. Il confronto serve a vedere quali raggruppamenti restano e quali relazioni sono sensibili alle scelte analitiche. Non basta chiamare il secondo albero “corretto” per considerare ogni sua relazione certa.
+~~~r
+# @lab03 rami
+~~~
+
+### Disegnare gli alberi con ggplot2
+
+`geom_segment()` traccia i rami. `geom_text()` aggiunge i nomi degli isolati e `geom_label()` i supporti disponibili. Come per la heatmap, `facet_wrap()` affianca i due grafici. Apri **Zoom** nel pannello **Plots** per leggere i nodi.
+
+~~~r
+# @lab03 disegno_alberi
+~~~
 
 ### Lavorare sulla figura
 1. Trova P01, P02 e F01 in entrambi i pannelli. Il gruppo ravvicinato si conserva?

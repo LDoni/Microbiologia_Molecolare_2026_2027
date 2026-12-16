@@ -220,24 +220,14 @@ comunita[comunita$reads > 100, ]
 
 Il confronto con 100 restituisce `TRUE`, `FALSE`, `TRUE`. L’ultima riga conserva *Alteromonas* e *Prochlorococcus*. Lo spazio vuoto dopo la virgola indica che vuoi tutte le colonne.
 
-```r
-barplot(
-  comunita$percentuale,
-  names.arg = comunita$taxon,
-  ylab = "Abbondanza relativa (%)"
-)
-```
-
-Guarda il pannello **Plots**. L’altezza di ogni barra rappresenta una percentuale. `names.arg` scrive i nomi dei generi sotto le barre e `ylab` indica l’unità sull’asse verticale. A quale genere corrisponde la barra più alta?
-
 ### 1G. I pacchetti di R e il primo grafico con ggplot2
 
-Un **pacchetto** raccoglie funzioni e documentazione per uno scopo specifico. Quando avvii R, alcuni pacchetti sono già caricati. Per questo puoi usare subito `barplot()`. La funzione `ggplot()` appartiene invece al pacchetto `ggplot2`.
+Un **pacchetto** raccoglie funzioni e documentazione per uno scopo specifico. Quando avvii R, alcuni pacchetti sono già caricati. Per questo puoi usare subito `mean()`. La funzione `ggplot()` appartiene invece al pacchetto `ggplot2`.
 
 - **Installare** un pacchetto significa salvarlo sul computer per poterlo riutilizzare. I pacchetti del corso sono già installati nell’ambiente Conda.
 - **Caricare** un pacchetto con `library()` rende disponibili le sue funzioni nella sessione corrente. Dopo aver riavviato R, esegui di nuovo `library()` per i pacchetti che ti servono.
 
-Ricrea il grafico usando la stessa tabella. Seleziona insieme le due righe che iniziano con `ggplot` e `geom_col` e premi **Ctrl+Invio** dopo aver caricato il pacchetto.
+Costruisci il primo grafico con la tabella `comunita`. Seleziona insieme le due righe che iniziano con `ggplot` e `geom_col` e premi **Ctrl+Invio** dopo aver caricato il pacchetto.
 
 ```r
 library(ggplot2)
@@ -259,7 +249,7 @@ ggplot(comunita, aes(x = taxon, y = percentuale)) +
 
 Importiamo una tabella del dataset SEA4BLUE che contiene i metadati e il numero di sequenze di ciascun campione dopo il preprocessing.
 
-Lo script carica automaticamente da `supporto.R` le funzioni per i grafici, le matrici e le curve di rarefazione. Esegui la sezione **1A** una volta all’inizio della sessione. Imposta i percorsi, carica i pacchetti e prepara `mostra_grafico()`, che mostra ogni grafico e ne salva una copia PNG in `results/lab02/`.
+Esegui la sezione **1A** una volta all’inizio della sessione. Carica i pacchetti e le funzioni di supporto. Per ogni grafico, `print()` lo visualizza nel pannello **Plots** e `ggsave()` ne salva una copia PNG in `results/lab02/`.
 
 ```r
 # @lab02 avvio
@@ -320,7 +310,7 @@ Prima ogni barra rappresentava un genere nello stesso campione. Ora ogni barra r
 # @lab02 prime
 ```
 
-Il grafico compare nel pannello Plots. `names.arg` specifica i nomi delle barre, `ylab` l'etichetta dell'asse verticale e `col` il colore.
+Il grafico compare nel pannello Plots. `sample_id` identifica le barre, `reads` ne determina l’altezza e `fill` il colore.
 
 **Esercizio.** Seleziona le righe dalla quarta alla sesta della tabella `campioni` e crea un grafico a barre. Quale dei tre campioni ha il maggior numero di reads?
 

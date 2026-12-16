@@ -1,12 +1,3 @@
-# Questa funzione mostra il grafico e ne salva una copia PNG.
-# Le analisi e le istruzioni ggplot rimangono visibili nello script.
-mostra_grafico <- function(grafico, nome, larghezza = 9, altezza = 6) {
-  print(grafico)
-  ggsave(file.path(cartella_risultati, nome), plot = grafico,
-         width = larghezza, height = altezza, units = "in", dpi = 150)
-  invisible(grafico)
-}
-
 # Con Rscript, raccogliamo anche i grafici in un PDF, senza bisogno della GUI.
 if (!interactive()) {
   pdf(file.path(cartella_risultati, "grafici_lab02.pdf"), width = 11, height = 7)

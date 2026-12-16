@@ -3,14 +3,14 @@
 VF-Annotator \- prepara il riepilogo delle frequenze di LAB03
 .SH SINTASSI
 .B VF-Annotator
-\-i materials/lab03 \-o results/lab03/virulence
+\-i results/lab03/assembly \-o results/lab03/virulence
 .SH DESCRIZIONE
-Legge soltanto la tabella didattica vf_didattica.csv del corso.
+Verifica gli identificativi e riepiloga le annotazioni associate al pannello.
 Non elabora sequenze e non interroga VFDB.
 .SH OPZIONI
 .TP
-.B \-i, \-\-input-dir
-Cartella contenente la tabella del corso.
+.B \-i, \-\-input
+Cartella dei dieci assemblaggi prodotti da SPAdes.
 .TP
 .B \-o, \-\-output-dir
 Cartella di destinazione. Il file vf_results.csv non viene sovrascritto.

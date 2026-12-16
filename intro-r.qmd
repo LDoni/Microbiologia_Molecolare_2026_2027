@@ -149,22 +149,21 @@ Entrambi sono in ANE. I conteggi prima dei filtri sono `50.279` per sa4 e `53.09
 ## Un grafico, poi una modifica
 
 ```r
+library(ggplot2)
 primi_tre <- campioni[1:3, ]
-barplot(primi_tre$reads, names.arg = primi_tre$sample_id,
-        ylab = "Reads", col = "steelblue")
+grafico <- ggplot(primi_tre, aes(x = sample_id, y = reads)) +
+  geom_col(fill = "steelblue") +
+  labs(x = "Campione", y = "Reads")
+print(grafico)
 ```
 
-Il primo argomento fornisce le altezze; `names.arg` le etichette; `ylab` il nome dell'asse verticale; `col` il colore. Un cambio di colore non modifica la tabella. Una diversa selezione delle righe cambia i dati rappresentati.
+Ogni barra corrisponde a un campione. L’altezza indica il numero di reads. Cambia il colore con `fill` e osserva il risultato in **Plots**.
 
-Per salvare un grafico usa **Plots → Export**. Per salvarlo tramite codice, apri un dispositivo grafico, disegna e chiudilo:
+Per salvare una copia in PDF usa `ggsave()`.
 
 ```r
-pdf("results/lab02/primo_grafico.pdf", width = 7, height = 5)
-barplot(primi_tre$reads, names.arg = primi_tre$sample_id, ylab = "Reads")
-dev.off()
+ggsave("results/lab02/primo_grafico.pdf", plot = grafico, width = 7, height = 5)
 ```
-
-Mentre il dispositivo PDF è aperto il grafico va nel file; dopo `dev.off()` R torna al dispositivo precedente. Se vuoi soltanto guardare il grafico in RStudio, esegui solo `barplot()`.
 
 ## File, oggetti e pacchetti
 

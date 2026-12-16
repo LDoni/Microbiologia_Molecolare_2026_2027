@@ -6,9 +6,11 @@ mlst \- assign sequence types from multilocus allele profiles
 .BI -i " genome-directory"
 .BI -o " output-directory"
 .SH DESCRIPTION
-Reads a genome panel in FASTA format and reports the sequence type and allele profile
+Reads a genome panel in FASTA format and reports the sequence type and recA allele
 for each isolate. The output table is named
 .BR case_mlst_summary.csv .
+.SH REPORT
+A dash indicates an unassigned sequence type. recA(~2) indicates an approximate match to allele 2. The report shows only one locus of the full profile.
 .SH OPTIONS
 .TP
 .BI -i , " --input-dir " directory

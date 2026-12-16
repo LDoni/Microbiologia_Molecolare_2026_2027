@@ -26,3 +26,10 @@ stopifnot(setequal(list.files("results/lab03/assembly", pattern = "[.]fasta[.]gz
           all(trim$reads_in == trim$reads_removed + trim$reads_out),
           all(trim$bp_in == trim$bp_removed + trim$bp_out),
           sum(profili$tipo == "Non assegnato") == 1L)
+
+riepilogo_genomi <- read.csv("results/lab03/profili_genomici.csv")
+stopifnot(nrow(riepilogo_genomi) == 10L,
+          !anyDuplicated(riepilogo_genomi$sample_id),
+          all(riepilogo_genomi$GC_percent == qc$GC_percent[match(riepilogo_genomi$sample_id, qc$sample_id)]),
+          all(as.matrix(riepilogo_genomi[geni]) == vf_matrix[riepilogo_genomi$sample_id, geni]),
+          file.size("results/lab03/plots/profilo_circolare.svg") > 0)

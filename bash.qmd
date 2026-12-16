@@ -223,6 +223,6 @@ Per l'analisi segui i comandi in [LAB 01](lab-01-fastq-asv.html#qc) e la [scheda
 | <kbd>Ctrl</kbd> + <kbd>Shift</kbd> + <kbd>V</kbd> | Incolla in molti terminali Linux |
 | <kbd>Ctrl</kbd> + <kbd>C</kbd> | Interrompe un comando o annulla la riga incompleta |
 | <kbd>Ctrl</kbd> + <kbd>L</kbd> | Ripulisce lo schermo |
-| <kbd>q</kbd> | Esce da un visualizzatore come <code>less</code> o dal manuale <code>man</code>, se li apri |
+| <kbd>q</kbd> | Esce da un visualizzatore come <code>less</code> |
 
 Per consultare la documentazione completa: [Bash Reference Manual, GNU](https://www.gnu.org/software/bash/manual/html_node/index.html) e [GNU Coreutils](https://www.gnu.org/software/coreutils/manual/coreutils.html).

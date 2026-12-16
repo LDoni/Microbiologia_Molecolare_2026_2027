@@ -70,6 +70,26 @@ document.addEventListener("DOMContentLoaded", () => {
   revealSection(window.location.hash);
   window.addEventListener("hashchange", () => revealSection(window.location.hash));
 
+  // Keep the destination outside the code and the clipboard payload.
+  document.querySelectorAll("main pre.bash, main pre.r").forEach((pre, index) => {
+    const box = pre.closest(".code-copy-outer-scaffold") || pre;
+    const terminal = pre.classList.contains("bash");
+    const title = document.createElement("div");
+    title.className = "code-destination " + (terminal ? "terminal-title" : "rstudio-title");
+    title.id = "code-destination-" + index;
+    for (const [lang, text] of [
+      ["it", terminal ? "Esegui nel terminale Linux" : "Esegui in RStudio · Script R"],
+      ["en", terminal ? "Run in the Linux terminal" : "Run in RStudio · R script"]
+    ]) {
+      const label = document.createElement("span");
+      label.className = "lang-" + lang;
+      label.textContent = text;
+      title.append(label);
+    }
+    pre.setAttribute("aria-labelledby", title.id);
+    box.before(title);
+  });
+
   // Plain Pandoc output and hand-written examples also get a copy button.
   document.querySelectorAll("main pre").forEach(pre => {
     const codeBlock = pre.closest(".code-copy-outer-scaffold") || pre.closest(".sourceCode") || pre;

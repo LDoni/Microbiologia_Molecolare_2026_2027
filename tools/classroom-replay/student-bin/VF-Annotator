@@ -13,22 +13,31 @@ from classroom_replay.progress import show_snakemake
 
 parser = argparse.ArgumentParser(
     prog="VF-Annotator",
-    description="Riepiloga la tabella didattica di LAB03. Non analizza sequenze.",
-    epilog="Esempio: VF-Annotator -i materials/lab03 -o results/lab03/virulence",
+    description="Riepiloga le annotazioni associate ai dieci identificativi del pannello.",
+    epilog="Esempio: VF-Annotator -i results/lab03/assembly -o results/lab03/virulence",
 )
 parser.add_argument("--version", action="version", version="VF-Annotator 1.0 (LAB03)")
-parser.add_argument("-i", "--input-dir", required=True, type=Path, help="cartella del corso con vf_didattica.csv")
+parser.add_argument("-i", "--input", "--input-dir", dest="input_dir", required=True, type=Path, help="cartella dei dieci assemblaggi di SPAdes")
 parser.add_argument("-o", "--output-dir", required=True, type=Path, help="cartella in cui scrivere vf_results.csv")
 args = parser.parse_args()
 try:
-    source = args.input_dir / "vf_didattica.csv"
-    if source.resolve() != (base.parents[1] / "materials/lab03/vf_didattica.csv").resolve():
-        parser.error("Usa -i materials/lab03 dalla cartella principale del corso.")
+    root = base.parents[1]
+    source = root / "materials/lab03/vf_didattica.csv"
+    if args.input_dir.resolve() != (root / "results/lab03/assembly").resolve():
+        parser.error("Usa -i results/lab03/assembly dalla cartella principale del corso.")
     raw = source.read_bytes()
     if hashlib.sha256(raw).hexdigest() != "29862d0355c3636fa98ef01b86ce383a197060b40b34bfc45eaaf7e725cd4e24":
         parser.error("La tabella non corrisponde al materiale di LAB03.")
     reader = csv.reader(raw.decode("utf-8").splitlines())
     header = next(reader)
+    names = {sample + ".fasta.gz" for sample in header[2:]}
+    links = list(args.input_dir.glob("*.fasta.gz"))
+    if {p.name for p in links} != names or any(
+        not p.is_symlink() or not p.is_file() or
+        p.resolve() != (root / "materials/lab03/caso_ristorante/genomes" / p.name).resolve()
+        for p in links
+    ):
+        parser.error("Controlla i dieci collegamenti prodotti da SPAdes in results/lab03/assembly.")
     rows = []
     for gene, description, *values in reader:
         n = values.count("1")
