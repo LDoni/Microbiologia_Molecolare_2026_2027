@@ -296,7 +296,7 @@ def main(argv=None, command=None) -> int:
         return 2
     namespace = parser(command).parse_args(argv)
     try:
-        duration = float(os.environ.get("CLASSROOM_REPLAY_DURATION", "210"))
+        duration = float(os.environ.get("CLASSROOM_REPLAY_DURATION", "90"))
         run(command, namespace.input, namespace.outdir, duration)
         return 0
     except KeyboardInterrupt:

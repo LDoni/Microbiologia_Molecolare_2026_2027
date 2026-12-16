@@ -64,7 +64,7 @@ def main(argv=None):
             hashes[ref.name] = measured
         destination = ns.output.resolve()
         safe_output(destination)
-        duration = float(os.environ.get("CLASSROOM_REPLAY_DURATION", "210"))
+        duration = float(os.environ.get("CLASSROOM_REPLAY_DURATION", "90"))
         if not math.isfinite(duration) or duration < 0 or duration > 240:
             raise ValidationError("CLASSROOM_REPLAY_DURATION must be between 0 and 240 seconds.")
         rules = ("input_symlink", "dada2_asv_table", "dada2_assign_taxonomy", "track_reads", "reporter")
@@ -75,7 +75,7 @@ def main(argv=None):
         print(f"total                    {len(rules)}", flush=True)
         for job, rule in enumerate(rules, 1):
             print(f"\nrule {rule}:\n    jobid: {job}", flush=True)
-            time.sleep(duration / len(rules))
+            time.sleep(min(duration, 115) / len(rules))
             if job < len(rules):
                 print(f"{job} of {len(rules)} steps ({100 * job // len(rules)}%) done", flush=True)
         shutil.copytree(source, destination)

@@ -1,16 +1,10 @@
 .TH "SPADES.PY" 1
 .SH NOME
-spades.py \- assembla letture paired-end in contig
+spades.py \- assembla reads paired-end in contig
 .SH SINTASSI
 .nf
-spades.py -1 W01_R1.fastq -2 W01_R2.fastq -o DIRECTORY
+spades.py -i results/lab03/trim -o results/lab03/assembly
 .fi
 .SH RISULTATO
-Con la coppia W01 del corso restituisce i contig preparati nel file contigs.fasta.
-.SH AIUTO
-spades.py --help
-.SH PANNELLO LAB03
-spades.py --classe results/lab03/trim -o results/lab03/assembly
-.PP
-Verifica le venti schede e il riepilogo del fastp didattico.
-Crea collegamenti ai dieci assembly predisposti senza ricostruire sequenze.
+Verifica le venti schede e il riepilogo di fastp.
+Crea collegamenti ai dieci assembly del pannello.

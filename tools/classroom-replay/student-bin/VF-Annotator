@@ -38,7 +38,7 @@ try:
         parser.error(f"{target} esiste già. Usa un'altra cartella di destinazione.")
     args.output_dir.mkdir(parents=True, exist_ok=True)
     show_snakemake(["tabella_didattica", "frequenze", "riepilogo_csv"],
-                   float(os.environ.get("CLASSROOM_REPLAY_DURATION", "210")), "VF-Annotator")
+                   float(os.environ.get("CLASSROOM_REPLAY_DURATION", "90")), "VF-Annotator")
     with target.open("x", encoding="utf-8", newline="") as stream:
         writer = csv.writer(stream, lineterminator="\n")
         writer.writerow(header[:2] + ["frequency_n", "frequency_pct"] + header[2:])

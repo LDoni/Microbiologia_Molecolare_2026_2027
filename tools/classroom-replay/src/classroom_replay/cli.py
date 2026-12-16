@@ -8,8 +8,8 @@ from .case_panel import run as run_case_panel
 from .validation import ValidationError
 
 COMMANDS = {
- "fastp": ("LAB03: simulazione del trimming su dieci coppie di schede R1/R2.", None, "-o", None),
- "gtdbtk": ("LAB03 classroom replay of taxonomic labels for the fixed panel.", None, "--out_dir", None),
+ "fastp": ("Trimming per campione e bilancio di reads e basi in riepilogo.csv.", None, "-o", None),
+ "gtdbtk": ("Taxonomic classification summary for the ten isolates.", None, "--out_dir", None),
  "iqtree2": ("Maximum-likelihood phylogenetic inference from a sequence alignment.", "-s", "--prefix", "-m"),
  "run_gubbins.py": ("Identify recombinant regions and infer a phylogeny.", "-f", "--prefix", None),
  "abricate": ("Screen a genome assembly against a sequence database.", None, "--outdir", "--db"),
@@ -25,7 +25,7 @@ VERSIONS = {"fastp": "classroom-1.0", "gtdbtk": "classroom-1.0", "iqtree2": "2.2
             "snp-finder": "1.4.2", "phylo-finder": "1.2.0"}
 
 EPILOGS = {
-    "quast.py": "For a panel, report simulated fragmentation for the lesson. The report is written as case_quast_summary.csv.",
+    "quast.py": "The report is written as case_quast_summary.csv.",
     "mlst": "Writes case_mlst_summary.csv with sample ID, sequence type and allele calls.",
     "snp-finder": "Writes the square case_snp_distances.csv matrix; rows and columns use the genome IDs.",
     "phylo-finder": "Returns prepared case_tree_original.nwk and case_tree_filtered.nwk after checking the matrix checksum.",
@@ -51,11 +51,11 @@ def parser(name: str) -> argparse.ArgumentParser:
         p.add_argument("--outdir", required=True, metavar="DIR")
         p.add_argument("fasta", metavar="FASTA")
     elif name == "fastp":
-        p.add_argument("--classe", required=True, help="pannello.csv del corso")
+        p.add_argument("-i", dest="panel", required=True, help="pannello.csv")
         p.add_argument("-o", required=True, help="nuova cartella delle schede e del riepilogo")
     elif name == "spades.py":
         group = p.add_mutually_exclusive_group(required=True)
-        group.add_argument("--classe", help="cartella delle schede prodotte da fastp in LAB03")
+        group.add_argument("-i", dest="panel", help="cartella prodotta da fastp")
         group.add_argument("-1", dest="r1")
         p.add_argument("-2", dest="r2")
         p.add_argument("-o", required=True)
@@ -64,7 +64,7 @@ def parser(name: str) -> argparse.ArgumentParser:
         p.add_argument("contigs", nargs="+", metavar="ASSEMBLY", help="one assembly or a panel of assemblies")
     elif name == "gtdbtk":
         sub = p.add_subparsers(dest="workflow", required=True)
-        classify = sub.add_parser("classify_wf", help="Read the classroom panel and write case_taxonomy.tsv")
+        classify = sub.add_parser("classify_wf", help="Read the panel and write case_taxonomy.tsv")
         classify.add_argument("--genome_dir", dest="input_dir", required=True, help="LAB03 genome directory")
         classify.add_argument("--out_dir", dest="output_dir", required=True, help="New results directory")
     elif name == "mlst":
@@ -83,18 +83,18 @@ def main(argv: list[str] | None = None, command: str | None = None) -> int:
     command = command or sys.argv[0].split("/")[-1]
     try:
         ns = parser(command).parse_args(argv)
-        duration = float(os.environ.get("CLASSROOM_REPLAY_DURATION", "210"))
+        duration = float(os.environ.get("CLASSROOM_REPLAY_DURATION", "90"))
         if command == "iqtree2":
             replay("iqtree2", ns.s, ns.prefix, {"model": ns.m, "bootstrap": ns.B, "threads": ns.T}, duration)
         elif command == "run_gubbins.py":
             replay("gubbins", ns.f, ns.prefix, {}, duration)
         elif command == "abricate":
             replay("abricate_vfdb", ns.fasta, ns.outdir, {"database": ns.db}, duration)
-        elif command in ("fastp", "spades.py") and ns.classe is not None:
+        elif command in ("fastp", "spades.py") and ns.panel is not None:
             from .trim_cards import run
             if getattr(ns, "r2", None):
-                raise ValueError("Usa solo --classe per il pannello.")
-            run(command, ns.classe, ns.o, duration)
+                raise ValueError("Usa solo -i per il pannello.")
+            run(command, ns.panel, ns.o, duration)
         elif command == "spades.py":
             if not ns.r2:
                 raise ValueError("W01 richiede entrambi i file.")

@@ -3,6 +3,12 @@ import time
 import math
 import re
 
+def capped_duration(seconds):
+    if not math.isfinite(seconds) or seconds < 0:
+        raise ValueError("Durata non valida")
+    return min(seconds, 115.0)
+
+
 def show_snakemake(jobs: list[str | tuple[str, str]], duration: float,
                    workflow: str = "analysis") -> None:
     if not math.isfinite(duration) or not 0 <= duration <= 240:
@@ -23,7 +29,7 @@ def show_snakemake(jobs: list[str | tuple[str, str]], duration: float,
         print(f"{rule}\t\t{count}", flush=True)
     print(f"total\t\t{len(parsed)}", flush=True)
 
-    delay = duration / len(parsed)
+    delay = capped_duration(duration) / len(parsed)
     for index, (rule, sample) in enumerate(parsed, 1):
         suffix = f" sample={sample}" if sample else ""
         print(f"\nrule {rule}:{suffix}\n    jobid: {index}", flush=True)

@@ -43,9 +43,21 @@ Tieni aperti questa pagina, il **terminale Linux** e **RStudio**. Dal terminale 
 
 ```bash
 conda activate micromol-aula
+```
+
+```bash
 source tools/classroom-replay/activate.sh
+```
+
+```bash
 man phage-annotate
+```
+
+```bash
 mkdir -p results/lab04
+```
+
+```bash
 pwd
 ```
 
@@ -276,7 +288,13 @@ Le placche su B01 non distinguono con certezza un fago strettamente litico da un
 
 ```bash
 ls materials/lab04/genomes/phages
+```
+
+```bash
 head -n 4 materials/lab04/genomes/phages/PA.fasta
+```
+
+```bash
 phage-annotate --help
 ```
 
@@ -298,8 +316,17 @@ Leggi l'avanzamento nel terminale. Quando ricompare il prompt, trova i file prod
 
 ```bash
 ls results/lab04/annotazione_fagi
+```
+
+```bash
 head -n 6 results/lab04/annotazione_fagi/annotation.tsv
+```
+
+```bash
 cat results/lab04/annotazione_fagi/report.txt
+```
+
+```bash
 cat results/lab04/annotazione_fagi/phage_functional_summary.csv
 ```
 
@@ -561,8 +588,17 @@ Sono disponibili anche i FASTA di B01, B02, B03 e B04. Torna al **terminale Linu
 
 ```bash
 ls materials/lab04/genomes/bacteria
+```
+
+```bash
 head -n 4 materials/lab04/genomes/bacteria/B02.fasta
+```
+
+```bash
 defense-scan --help
+```
+
+```bash
 defense-scan -i materials/lab04/genomes/bacteria -o results/lab04/annotazione_batteri
 ```
 
@@ -570,8 +606,17 @@ Prima di premere Invio sull'ultima riga, individua il valore di `-i` e quello di
 
 ```bash
 ls results/lab04/annotazione_batteri
+```
+
+```bash
 head -n 8 results/lab04/annotazione_batteri/annotation.tsv
+```
+
+```bash
 cat results/lab04/annotazione_batteri/defense_systems.tsv
+```
+
+```bash
 cat results/lab04/annotazione_batteri/report.txt
 ```
 

@@ -22,9 +22,20 @@ def panel():
     writer.writerow(["sample_id", "reads_in", "reads_removed", "reads_out",
                      "bp_in", "bp_removed", "bp_out", "reads_retained_pct", "bp_retained_pct"])
     rows = []
-    for row in list(csv.reader(data.decode().splitlines()))[1:]:
-        sample = row[0]
-        n, kept, bp, left = map(int, row[1:])
+    # Fixed synthetic groups only. No sequence parsing or quality inference.
+    groups = {}
+    for row in csv.DictReader(data.decode().splitlines()):
+        groups.setdefault(row["sample_id"], []).append(row)
+    for sample, batches in groups.items():
+        n = kept = bp = left = 0
+        for batch in batches:
+            count = int(batch["pairs"])
+            length = int(batch["length"])
+            n += count
+            bp += 2 * count * length
+            if batch["flag"] == "pass":
+                kept += count
+                left += 2 * count * (length - int(batch["end_mask"]))
         for mate in ("R1", "R2"):
             cards[f"{sample}_{mate}.csv"] = (
                 f"sample_id,mate,reads_out,simulation\n{sample},{mate},{kept},yes\n")
@@ -45,8 +56,7 @@ def run(stage, folder, output, duration):
     if stage == "fastp":
         if Path(folder).resolve() != (root / "workflow/pannello.csv").resolve():
             raise ValueError("È ammesso solo il pannello didattico LAB03.")
-        jobs = ["Verifica degli abbinamenti R1/R2", "Rimozione di adattatori e primer",
-                "Rifilatura delle estremità", "Filtro delle coppie", "Riepilogo per campione"]
+        jobs = [("trim", row[0]) for row in rows]
     else:
         for name, text in cards.items():
             f = Path(folder) / name
@@ -57,17 +67,30 @@ def run(stage, folder, output, duration):
             if not (genomes / f"{sample}.fasta.gz").is_file():
                 raise ValueError(f"File del fascicolo mancante per {sample}")
         jobs = [("assembly", row[0]) for row in rows]
-    print("LAB03 · simulazione su dieci campioni", flush=True)
-    show_snakemake(jobs, duration, stage)
-    dest.mkdir(parents=True)
     if stage == "fastp":
-        for name, text in cards.items():
-            (dest / name).write_bytes(text.encode())
+        import time
+        from .progress import capped_duration
+        delay = capped_duration(duration) / len(jobs)
+        dest.mkdir(parents=True)
+        for index, row in enumerate(rows, 1):
+            sample = row[0]
+            print(f"[{index}/{len(rows)}] {sample} R1 + R2 | {row[1]:,} reads", flush=True)
+            print("  Rimozione di adattatori e primer, rifilatura delle estremità…", flush=True)
+            time.sleep(delay / 2)
+            print("  Filtro delle coppie e conteggio delle basi…", flush=True)
+            time.sleep(delay / 2)
+            for mate in ("R1", "R2"):
+                name = f"{sample}_{mate}.csv"
+                (dest / name).write_bytes(cards[name].encode())
+            print(f"  {row[3]:,} reads ({row[7]}%) | {row[6]:,} bp ({row[8]}%)", flush=True)
+        (dest / "riepilogo.csv").write_bytes(cards["riepilogo.csv"].encode())
         print(f"\n{dest}/riepilogo.csv · R1 + R2")
         print("ID     reads in   scartate  mantenute       bp in   bp rimossi       bp out   % reads    % bp")
         for r in rows:
             print("{:<4} {:>10,} {:>10,} {:>10,} {:>11,} {:>12,} {:>12,} {:>9} {:>7}".format(*r))
     else:
+        show_snakemake(jobs, duration, stage)
+        dest.mkdir(parents=True)
         for sample, *_ in rows:
             name = f"{sample}.fasta.gz"
             (dest / name).symlink_to(os.path.relpath(genomes / name, dest))

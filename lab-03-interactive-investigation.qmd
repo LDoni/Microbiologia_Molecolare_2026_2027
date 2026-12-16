@@ -74,7 +74,7 @@ Il pasto è il **giorno 0**. Le date del registro indicano quando sono stati pre
 | E01 | Banco di preparazione degli alimenti | Giorno 5 |
 | E02 | Maniglia della porta del bagno | Giorno 5 |
 | E03 | Scarico del lavello della cucina | Giorno 5 |
-| C01, C02, C03 | Isolati di confronto | — |
+| C01, C02, C03 | Isolati di confronto provenienti dall’archivio, esterni al caso del ristorante | — |
 
 Il registro completo è in <code>materials/lab03/registro_campioni.csv</code>.
 
@@ -96,7 +96,7 @@ Il registro completo è in <code>materials/lab03/registro_campioni.csv</code>.
 
 
 ```{=html}
-<summary>2. Dalle reads ai contig</summary>
+<summary>2A. Trimming delle reads con fastp</summary>
 ```
 
 
@@ -121,7 +121,7 @@ Le **reads** sono le sequenze di basi che il sequenziatore ricava dai frammenti 
 | FASTA | Sequenze, per esempio i contig ricostruiti | Un'intestazione che inizia con <code>&gt;</code>, seguita dalla sequenza |
 | Rapporto HTML o TSV | Statistiche dei file analizzati | Conteggi, lunghezze e indicatori di qualità |
 
-Usa W01 per riconoscere i record FASTQ e i contig. Il pannello del ristorante contiene invece dieci isolati, ciascuno rappresentato da una coppia di file R1 e R2.
+Usa W01 solo per riconoscere una coppia di record FASTQ. Il pannello del ristorante contiene invece dieci isolati, ciascuno rappresentato da una coppia di file R1 e R2.
 
 ### Preparare il terminale e controllare i file
 <p class="work-location">Terminale Linux · cartella principale del corso</p>
@@ -130,11 +130,25 @@ Apri il terminale dalla cartella del corso. Questi comandi attivano gli strument
 
 ~~~bash
 pwd
+~~~
+
+~~~bash
 conda activate micromol-aula
+~~~
+
+~~~bash
 source tools/classroom-replay/activate.sh
+~~~
+
+~~~bash
 man fastp
-man spades.py
+~~~
+
+~~~bash
 mkdir -p results/lab03
+~~~
+
+~~~bash
 ls materials/lab03/workflow
 ~~~
 
@@ -146,20 +160,48 @@ Leggi un record di R1 e il suo compagno R2:
 
 ~~~bash
 head -n 4 materials/lab03/workflow/W01_R1.fastq
+~~~
+
+~~~bash
 head -n 4 materials/lab03/workflow/W01_R2.fastq
 ~~~
 
 I nomi condividono la stessa parte identificativa e terminano con <code>/1</code> e <code>/2</code>. Qui i file non sono compressi: <code>head</code> può leggerli direttamente.
 
+```{=html}
+<div class="quiz-card" data-quiz>
+<fieldset>
+<legend>W01 contiene 180 reads in R1 e 180 in R2. Quale descrizione è corretta?</legend>
+<label><input type="radio" name="l3-pairs" data-correct="true" data-feedback-it="Corretto. I due file contengono le reads appaiate dello stesso campione: 180 coppie, 360 reads complessive."> Un campione, 180 coppie, 360 reads complessive.</label>
+<label><input type="radio" name="l3-pairs" data-feedback-it="R1 e R2 indicano le due estremità lette, non due campioni indipendenti."> Due campioni, ciascuno con 180 coppie.</label>
+<label><input type="radio" name="l3-pairs" data-feedback-it="Una coppia richiede una read R1 e la corrispondente R2: non sommare i mate per contare le coppie."> Un campione, 360 coppie.</label>
+</fieldset>
+<button type="button" data-check-answer>Verifica</button><p data-quiz-feedback role="status"></p>
+</div>
+```
+
+
 ### Dal trimming alle statistiche di fastp
 
-Apri il pannello dei dieci campioni. Ogni riga rappresenta una coppia di file R1 e R2. Il comando d’aula mostra le fasi del trimming e, alla fine, stampa il bilancio di ciascun campione.
+Apri il pannello dei dieci campioni. Ogni riga descrive un gruppo di coppie di reads dello stesso isolato. Con `-i` indica il pannello di partenza e con `-o` la cartella di destinazione. Segui il conteggio a schermo. Al termine confronta il numero di reads e di basi prima e dopo il trimming.
 
 ~~~bash
-head -n 3 materials/lab03/workflow/pannello.csv
+head -n 4 materials/lab03/workflow/pannello.csv
+~~~
+
+~~~bash
 fastp --help
-fastp --classe materials/lab03/workflow/pannello.csv -o results/lab03/trim
+~~~
+
+~~~bash
+fastp -i materials/lab03/workflow/pannello.csv -o results/lab03/trim
+~~~
+
+~~~bash
 ls results/lab03/trim
+~~~
+
+~~~bash
 cat results/lab03/trim/riepilogo.csv
 ~~~
 
@@ -177,20 +219,38 @@ P01 conserva 2.304.000 reads su 2.400.000 (96%) e 331.776.000 basi su 360.000.00
 
 </details>
 
-### Avviare SPAdes e leggere i contig
+```{=html}
+</div>
+</details>
+<details class="mission-card">
+<summary>2B. Assemblaggio con SPAdes</summary>
+<div class="mission-body">
+```
 
-Passa a SPAdes la cartella appena creata. L’opzione `--classe` identifica il pannello dell’esercizio. Per ogni isolato devono esserci entrambe le schede filtrate, per esempio `P01_R1.csv` e `P01_R2.csv`.
+### Dalle reads filtrate ai contig
+
+Passa a SPAdes la cartella appena creata. Indica con `-i` la cartella di fastp e con `-o` la nuova cartella degli assemblaggi. Per ogni isolato devono esserci entrambe le schede filtrate, per esempio `P01_R1.csv` e `P01_R2.csv`.
+
+~~~bash
+man spades.py
+~~~
 
 ~~~bash
 spades.py --help
-spades.py --classe results/lab03/trim -o results/lab03/assembly
+~~~
+
+~~~bash
+spades.py -i results/lab03/trim -o results/lab03/assembly
+~~~
+
+~~~bash
 ls results/lab03/assembly
 ~~~
 
-In `results/lab03/assembly` trovi i dieci assemblaggi in formato FASTA compresso. Confronta gli identificativi con quelli del registro. Per leggere un esempio breve, torna ai contig di W01.
+In `results/lab03/assembly` trovi i dieci assemblaggi in formato FASTA compresso. Confronta gli identificativi con quelli del registro. Osserva le prime cinque righe del FASTA di P01.
 
 ~~~bash
-head -n 5 materials/lab03/workflow/contigs.fasta
+gzip -dc results/lab03/assembly/P01.fasta.gz | head -n 5
 ~~~
 
 Individua il primo carattere dell’intestazione. Il file contiene ancora le righe con i valori di qualità? In che cosa differisce dal FASTQ?
@@ -215,19 +275,6 @@ Se `trim` o `assembly` esistono già, scegli un nuovo nome dopo `-o` e riportalo
 </details>
 ```
 
-
-
-```{=html}
-<div class="quiz-card" data-quiz>
-<fieldset>
-<legend>W01 contiene 180 reads in R1 e 180 in R2. Quale descrizione è corretta?</legend>
-<label><input type="radio" name="l3-pairs" data-correct="true" data-feedback-it="Corretto. I due file contengono le reads appaiate dello stesso campione: 180 coppie, 360 reads complessive."> Un campione, 180 coppie, 360 reads complessive.</label>
-<label><input type="radio" name="l3-pairs" data-feedback-it="R1 e R2 indicano le due estremità lette, non due campioni indipendenti."> Due campioni, ciascuno con 180 coppie.</label>
-<label><input type="radio" name="l3-pairs" data-feedback-it="Una coppia richiede una read R1 e la corrispondente R2: non sommare i mate per contare le coppie."> Un campione, 360 coppie.</label>
-</fieldset>
-<button type="button" data-check-answer>Verifica</button><p data-quiz-feedback role="status"></p>
-</div>
-```
 
 
 ### Prima di continuare
@@ -260,54 +307,41 @@ A turno, indica la cartella prodotta da fastp e quella prodotta da SPAdes. Perch
 ```
 
 
-### Valutare l’assemblaggio W01 con QUAST
-
-Numero di contig e N50 descrivono la continuità, la lunghezza totale indica quante basi sono rappresentate. Pochi contig non garantiscono completezza, accuratezza o assenza di contaminazioni.
+### Confrontare gli assemblaggi del fascicolo con QUAST
 <p class="work-location">Terminale Linux · cartella principale del corso</p>
 
-~~~bash
-quast.py -o results/lab03/workflow_quast materials/lab03/workflow/contigs.fasta
-cat results/lab03/workflow_quast/report.tsv
-~~~
-
-Apri anche <code>results/lab03/workflow_quast/report.html</code> nel browser. Il rapporto riassume l’assemblaggio W01 predisposto per l’esempio.
-
-| Metrica | Significato | Valore osservato |
-|---|---|---:|
-| Numero di contig | Sequenze continue rappresentate | 3 |
-| Lunghezza totale | Somma delle lunghezze dei contig | 2.600 bp |
-| Contig maggiore | La sequenza continua più lunga | 1.200 bp |
-| N50 | Lunghezza del contig che porta la somma ordinata ad almeno metà della lunghezza totale | 800 bp |
-| L50 | Numero di contig necessari per raggiungere quel punto | 2 |
-| GC | Percentuale di G e C nella sequenza | 49,85% |
-
-**Calcola N50.** I contig misurano 1.200, 800 e 600 bp, in ordine decrescente. Metà della lunghezza totale (2.600 bp) è 1.300 bp: il primo contig non basta, mentre i primi due sommano 2.000 bp. N50 è quindi **800 bp**: la lunghezza del contig che porta la somma oltre la metà del totale.
-
-
-```{=html}
-<div class="quiz-card" data-quiz>
-<fieldset>
-<legend>Un assemblaggio ha tre contig di 1.200, 800 e 600 bp. Perché il suo N50 è 800 bp?</legend>
-<label><input type="radio" name="l3-n50" data-feedback-it="N50 non è la media delle lunghezze: la media qui sarebbe circa 867 bp."> È la lunghezza media dei tre contig.</label>
-<label><input type="radio" name="l3-n50" data-feedback-it="La metà del totale è 1.300 bp: è la soglia da raggiungere sommando, non il valore N50."> È metà della lunghezza totale.</label>
-<label><input type="radio" name="l3-n50" data-correct="true" data-feedback-it="Corretto. Ordinati i contig, il secondo porta la somma oltre metà del totale; la sua lunghezza è 800 bp."> È la lunghezza del contig con cui la somma raggiunge almeno metà del totale.</label>
-</fieldset>
-<button type="button" data-check-answer>Verifica</button><p data-quiz-feedback role="status"></p>
-</div>
-```
-
-
-### Confrontare gli assemblaggi del fascicolo con QUAST
-Il fascicolo contiene dieci genomi in formato FASTA compresso (`.fasta.gz`). Apri il riepilogo delle metriche per isolato.
+Usa i dieci file prodotti da SPAdes. Confronta la lunghezza totale, il numero di contig e l’N50 per capire quanto è frammentato ciascun assemblaggio.
 
 ~~~bash
 ls results/lab03/assembly
+~~~
+
+~~~bash
 quast.py -o results/lab03/quast results/lab03/assembly/*.fasta.gz
+~~~
+
+~~~bash
 cat results/lab03/quast/case_quast_summary.csv
 ~~~
 
 Nel CSV, ogni riga corrisponde a un isolato e ogni colonna a una metrica. Il file si può aprire anche con un foglio elettronico. Per rivedere il comando, consulta `man quast.py`.
 In `simulated_lengths_bp` trovi le lunghezze dei contig in ordine decrescente, separate da punto e virgola. Verifica che la somma coincida con la lunghezza totale.
+
+### Calcolare l’N50 di E01
+
+Il report di E01 riporta cinque contig di 1.850.000, 1.450.000, 950.000, 750.000 e 528.136 bp. La lunghezza totale è 5.528.136 bp. Parti dal contig più lungo e somma le lunghezze fino a raggiungere almeno metà del totale.
+
+```{=html}
+<div class="quiz-card" data-quiz>
+<fieldset>
+<legend>Qual è l’N50 di E01?</legend>
+<label><input type="radio" name="l3-n50" data-feedback-it="È il contig più lungo. Da solo copre meno della metà del totale."> 1.850.000 bp</label>
+<label><input type="radio" name="l3-n50" data-feedback-it="È la soglia da raggiungere. Cerca la lunghezza del contig che permette di superarla."> 2.764.068 bp</label>
+<label><input type="radio" name="l3-n50" data-correct="true" data-feedback-it="Corretto. I primi due contig sommano 3.300.000 bp e superano la soglia di 2.764.068 bp. L’N50 è la lunghezza del secondo contig."> 1.450.000 bp</label>
+</fieldset>
+<button type="button" data-check-answer>Verifica</button><p data-quiz-feedback role="status"></p>
+</div>
+```
 
 ### Confrontare gli N50 in RStudio
 
@@ -393,6 +427,9 @@ GTDB (*Genome Taxonomy Database*) classifica batteri e archei sulla base dei gen
 
 ~~~bash
 gtdbtk classify_wf --genome_dir materials/lab03/caso_ristorante/genomes --out_dir results/lab03/taxonomy
+~~~
+
+~~~bash
 cat results/lab03/taxonomy/case_taxonomy.tsv
 ~~~
 
@@ -411,6 +448,9 @@ Esegui MLST separatamente da QUAST e leggi la tabella prodotta:
 
 ~~~bash
 mlst -i materials/lab03/caso_ristorante/genomes -o results/lab03/mlst
+~~~
+
+~~~bash
 cat results/lab03/mlst/case_mlst_summary.csv
 ~~~
 
@@ -462,7 +502,13 @@ Dalla cartella principale del corso, consulta l’aiuto e avvia `VF-Annotator`. 
 
 ~~~bash
 VF-Annotator --help
+~~~
+
+~~~bash
 VF-Annotator -i materials/lab03 -o results/lab03/virulence
+~~~
+
+~~~bash
 head -n 3 results/lab03/virulence/vf_results.csv
 ~~~
 
@@ -569,10 +615,19 @@ Il comando `snp-finder` fornisce la matrice di distanze **core-SNP**. Il “core
 snp-finder \
   -i materials/lab03/caso_ristorante/genomes \
   -o results/lab03/snp
+~~~
+
+~~~bash
 head -n 4 results/lab03/snp/case_snp_distances.csv
+~~~
+
+~~~bash
 phylo-finder \
   -i results/lab03/snp/case_snp_distances.csv \
   -o results/lab03/tree
+~~~
+
+~~~bash
 ls results/lab03/tree
 ~~~
 
@@ -911,7 +966,7 @@ Mostra alla persona accanto il file prodotto da un programma e una cella della m
 <details id="metodi-caso" class="lesson-hint">
 <summary>Materiali, metodi e fonti</summary>
 
-I conteggi di `pannello.csv` sono illustrativi. I FASTQ originali dei dieci isolati non sono disponibili. `fastp --classe` produce schede CSV, senza elaborare sequenze. `spades.py --classe` verifica le venti schede e il riepilogo, poi crea collegamenti agli assemblaggi predisposti. Le percentuali di trimming non sono misure di qualità di questi genomi.
+Il trimming è simulato su gruppi sintetici di coppie in `pannello.csv`. Il programma esclude i gruppi contrassegnati con `discard` e sottrae `end_mask` dalla lunghezza di ciascuna read mantenuta. I gruppi sono stati costruiti per riprodurre le percentuali dell’esercizio. I FASTQ originali dei dieci isolati non sono disponibili. `fastp -i` produce schede CSV, senza elaborare sequenze. `spades.py -i` verifica le venti schede e il riepilogo, poi crea collegamenti agli assemblaggi predisposti. Le percentuali di trimming non sono misure di qualità di questi genomi.
 
 W01 è un esempio separato dai dieci isolati. Il registro è in `materials/lab03/registro_campioni.csv`. Il riepilogo originale `downloads/lab03/case_quast_summary.csv` riporta un contig per genoma. Per confrontare gli N50, `case_quast_classroom.csv` introduce frammentazioni a lunghezza totale invariata. I FASTA restano intatti.
 

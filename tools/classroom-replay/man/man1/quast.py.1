@@ -3,11 +3,9 @@
 quast.py \- descrive la qualità di un assembly
 .SH SINTASSI
 .nf
-quast.py -o DIRECTORY contigs.fasta
-quast.py -o DIRECTORY materials/lab03/caso_ristorante/genomes/*.fasta.gz
+quast.py -o results/lab03/quast results/lab03/assembly/*.fasta.gz
 .fi
 .SH RISULTATO
-Per i contig W01 restituisce report.tsv e report.html con lunghezza, N50 e contenuto GC.
-Per il pannello restituisce case_quast_summary.csv con frammentazione simulata. I FASTA originali restano invariati.
+Per il pannello restituisce case_quast_summary.csv con le statistiche dei contig. I FASTA originali restano invariati.
 .SH AIUTO
 quast.py --help

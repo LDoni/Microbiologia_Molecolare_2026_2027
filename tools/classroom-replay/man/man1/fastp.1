@@ -1,11 +1,14 @@
 .TH FASTP 1
 .SH NOME
-fastp \- simulazione del trimming del pannello LAB03
+fastp \- trimming e riepilogo per campione
 .SH SINTASSI
-fastp --classe materials/lab03/workflow/pannello.csv -o results/lab03/trim
-.SH RISULTATI
-Il riepilogo somma R1 e R2. Le percentuali usano come denominatore le reads
-o le basi iniziali dello stesso campione. Le venti schede CSV servono
-a spades.py --classe. Statistiche illustrative, senza analisi di sequenze.
+fastp -i materials/lab03/workflow/pannello.csv -o results/lab03/trim
 .SH OPZIONI
---classe seleziona il pannello del corso. -o indica una nuova cartella.
+.B -i
+Pannello di gruppi di reads appaiate.
+.PP
+.B -o
+Nuova cartella di destinazione.
+.SH RISULTATO
+Due schede CSV per isolato (R1 e R2) e riepilogo.csv con reads e basi
+iniziali, eliminate e mantenute e percentuali di ritenzione.

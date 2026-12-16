@@ -16,7 +16,7 @@ const base = new URL(
 const lessons = [
   { id: '01', cards: 5, file: 'lab-01-fastq-asv.html' },
   { id: '02', cards: 2, file: 'lab-02-atlantic-microbiome.html' },
-  { id: '03', cards: 7, file: 'lab-03-interactive-investigation.html' },
+  { id: '03', cards: 8, file: 'lab-03-interactive-investigation.html' },
   { id: '04', cards: 6, file: 'lab-04-virtual-experiment.html' },
 ].filter(lab => !process.env.COURSE_LABS || process.env.COURSE_LABS.split(',').includes(lab.id));
 assert.ok(lessons.length, "COURSE_LABS must select at least one lab");

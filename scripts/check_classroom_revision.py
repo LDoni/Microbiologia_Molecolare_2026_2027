@@ -109,7 +109,7 @@ def main():
         old=ROOT/'tools/classroom-replay/fixtures/lab03/contigs.fasta'
         run('quast.py',['-o',out/'legacy',old],success=False)
         cards = out / 'trim'
-        args = ['--classe', workflow / 'pannello.csv', '-o', cards]
+        args = ['-i', workflow / 'pannello.csv', '-o', cards]
         log = run('fastp', args).stdout
         run('fastp', args, success=False)
         with (cards / 'riepilogo.csv').open() as f:
@@ -124,10 +124,10 @@ def main():
                 assert before == after + removed
                 assert row[key + '_retained_pct'] == f'{100*after/before:.2f}'
         panel = out / 'panel'
-        run('spades.py', ['--classe', cards, '-o', panel])
+        run('spades.py', ['-i', cards, '-o', panel])
         assert all((panel / (sample+'.fasta.gz')).is_file() for sample in samples)
         (cards / 'P01_R1.csv').write_text('altered')
-        run('spades.py', ['--classe', cards, '-o', out / 'invalid'], success=False)
+        run('spades.py', ['-i', cards, '-o', out / 'invalid'], success=False)
         assert not (out / 'invalid').exists()
     print('PASS: 10 classroom pairs, counts, retention, handoff and altered card rejection')
     print('PASS: AmpWrap and assembly/report handoffs, altered input and overwrite rejection')
