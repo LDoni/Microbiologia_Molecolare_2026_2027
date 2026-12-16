@@ -60,10 +60,10 @@ def _manifest(root: Path) -> dict:
 def _validate_genome_inputs(root: Path, inputs: list[Path], manifest: dict) -> None:
     genome_dir = root / CASE / "genomes"
     expected = {f"{sample}.fasta.gz" for sample in manifest["sample_ids"]}
-    resolved = {path.resolve() for path in inputs}
-    valid = {(genome_dir / name).resolve() for name in expected}
-    if resolved != valid or len(inputs) != len(expected):
-        raise ValidationError("Supply all ten FASTA files from materials/lab03/caso_ristorante/genomes.")
+    if (len(inputs) != len(expected) or {p.name for p in inputs} != expected
+            or any(p.resolve() != (genome_dir / p.name).resolve() for p in inputs)):
+        raise ValidationError("Controlla i dieci file in results/lab03/assembly.")
+
 
 
 def run(stage: str, inputs: list[Path], output: Path, duration: float) -> None:
@@ -82,11 +82,12 @@ def run(stage: str, inputs: list[Path], output: Path, duration: float) -> None:
                 ("retrieve_tree", "filtered")]
         outputs = ["case_tree_original.nwk", "case_tree_filtered.nwk"]
     else:
-        genome_dir = root / CASE / "genomes"
         if stage == "quast":
             _validate_genome_inputs(root, inputs, manifest)
-        elif len(inputs) != 1 or inputs[0].resolve() != genome_dir.resolve():
-            raise ValidationError(f"{stage} requires the genome directory {CASE / 'genomes'}.")
+        elif len(inputs) == 1 and inputs[0].is_dir():
+            _validate_genome_inputs(root, list(inputs[0].glob("*.fasta.gz")), manifest)
+        else:
+            raise ValidationError("Indica la cartella dei dieci assemblaggi.")
         rule = STAGES[stage][1]
         jobs = [(rule, sample) for sample in manifest["sample_ids"]]
         outputs = [STAGES[stage][0]]

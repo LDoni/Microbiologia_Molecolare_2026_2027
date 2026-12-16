@@ -9,6 +9,7 @@
 # @lab04 avvio
 # 01 - Caricamento dei pacchetti ----
 library(ggplot2)
+source("materials/lab04/grafici.R", local = TRUE)
 getwd()
 
 # @lab04 screening
@@ -64,23 +65,7 @@ round(percentuali, 1)
 colSums(percentuali)
 
 # @lab04 composizione
-disegna_composizione <- function() {
-  barplot(
-    percentuali,
-    col = rainbow(nrow(percentuali), s = 0.6, v = 0.85),
-    border = "white",
-    legend.text = rownames(percentuali),
-    args.legend = list(x = "topright", cex = 0.75, bty = "n"),
-    xlim = c(0, 7.5), ylim = c(0, 100),
-    ylab = "CDS (%)",
-    main = "Composizione funzionale dei genomi fagici"
-  )
-}
-if (interactive()) disegna_composizione()
-png(file.path(lab04_output, "composizione_funzionale.png"),
-    width = 10, height = 6, units = "in", res = 150)
-disegna_composizione()
-dev.off()
+composizione(percentuali)
 
 # @lab04 esiti
 # 05 - Analisi degli esiti delle piastre ----
@@ -113,7 +98,6 @@ mappa_esiti <- ggplot(placche_lunghe, aes(x = ind, y = Isolato)) +
   scale_y_discrete(limits = rev(rownames(esiti))) +
   labs(x = "Fago", y = "Isolato", fill = "Placche") +
   theme_minimal(base_size = 14)
-if (!interactive() && dev.cur() == 1) pdf(NULL)
 print(mappa_esiti)
 ggsave(file.path(lab04_output, "mappa_esiti.png"), plot = mappa_esiti,
        width = 7, height = 5, dpi = 150)
@@ -138,28 +122,13 @@ pannello <- cbind(esiti, difese)
 names(pannello) <- c("PA", "PB", "PC", "CRISPR-Cas", "R-M")
 dati <- stack(pannello)
 dati$Isolato <- rep(rownames(pannello), times = ncol(pannello))
-dati$Fonte <- ifelse(dati$ind %in% names(esiti), "Piastre", "Referto")
+dati$Fonte <- "Referto"
+dati$Fonte[dati$ind %in% names(esiti)] <- "Piastre"
 dati$Chiave <- paste(dati$Fonte, dati$values)
 head(dati)
 
 # @lab04 grafico
-colori <- c("Piastre 0" = "#E5F4F1", "Piastre 1" = "#63C6BB",
-            "Referto 0" = "#FFF2DB", "Referto 1" = "#F5AE52")
-
-grafico_referti <- ggplot(dati, aes(x = ind, y = Isolato)) +
-  geom_tile(aes(fill = Chiave), color = "white", linewidth = 1) +
-  geom_text(aes(label = values), size = 5) +
-  facet_grid(~Fonte, scales = "free_x", space = "free_x") +
-  scale_fill_manual(
-    values = colori, breaks = names(colori),
-    labels = c("0 · Placche non osservate", "1 · Placche osservate",
-               "0 · Sistema non segnalato", "1 · Sistema segnalato")
-  ) +
-  scale_y_discrete(limits = rev(rownames(pannello))) +
-  labs(x = NULL, y = "Isolato", fill = NULL) +
-  guides(fill = guide_legend(ncol = 2)) +
-  theme_minimal(base_size = 13) +
-  theme(legend.position = "bottom")
+grafico_referti <- confronta_referti(dati, pannello)
 print(grafico_referti)
 ggsave(file.path(lab04_output, "grafico_referti.png"), plot = grafico_referti,
        width = 10, height = 5, dpi = 150)

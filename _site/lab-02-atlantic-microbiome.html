@@ -498,7 +498,7 @@ Controlla il calcolo
 <p><strong>Prova tu.</strong> Sostituisci <code>y = percentuale</code> con <code>y = reads</code>. La barra di <em>Prochlorococcus</em> passa da circa 41,67 a 150. Perché resta la più alta?</p>
 <h3 id="h.-importazione-e-selezione-dei-dati" class="anchored">1H. Importazione e selezione dei dati</h3>
 <p>Importiamo una tabella del dataset SEA4BLUE che contiene i metadati e il numero di sequenze di ciascun campione dopo il preprocessing.</p>
-<p>Esegui la sezione <strong>1A</strong> una volta all’inizio della sessione. Imposta i percorsi, carica i pacchetti e prepara <code>mostra_grafico()</code>, che mostra ogni grafico e ne salva una copia PNG in <code>results/lab02/</code>.</p>
+<p>Lo script carica automaticamente da <code>supporto.R</code> le funzioni per i grafici, le matrici e le curve di rarefazione. Esegui la sezione <strong>1A</strong> una volta all’inizio della sessione. Imposta i percorsi, carica i pacchetti e prepara <code>mostra_grafico()</code>, che mostra ogni grafico e ne salva una copia PNG in <code>results/lab02/</code>.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1A. Preparazione della cartella dei risultati ----</span></span>
 <span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="fu">getwd</span>()</span>
@@ -521,19 +521,7 @@ Controlla il calcolo
 <span id="cb16-20"><a href="#cb16-20" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb16-21"><a href="#cb16-21" aria-hidden="true" tabindex="-1"></a>zone_colors <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="at">ANW =</span> <span class="st">"#4280fc"</span>, <span class="at">ANC =</span> <span class="st">"#ffb452"</span>, <span class="at">ANE =</span> <span class="st">"#f7170a"</span>)</span>
 <span id="cb16-22"><a href="#cb16-22" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-23"><a href="#cb16-23" aria-hidden="true" tabindex="-1"></a><span class="co"># Questa funzione mostra il grafico e ne salva una copia PNG.</span></span>
-<span id="cb16-24"><a href="#cb16-24" aria-hidden="true" tabindex="-1"></a><span class="co"># Le analisi e le istruzioni ggplot rimangono visibili nello script.</span></span>
-<span id="cb16-25"><a href="#cb16-25" aria-hidden="true" tabindex="-1"></a>mostra_grafico <span class="ot">&lt;-</span> <span class="cf">function</span>(grafico, nome, <span class="at">larghezza =</span> <span class="dv">9</span>, <span class="at">altezza =</span> <span class="dv">6</span>) {</span>
-<span id="cb16-26"><a href="#cb16-26" aria-hidden="true" tabindex="-1"></a>  <span class="fu">print</span>(grafico)</span>
-<span id="cb16-27"><a href="#cb16-27" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ggsave</span>(<span class="fu">file.path</span>(cartella_risultati, nome), <span class="at">plot =</span> grafico,</span>
-<span id="cb16-28"><a href="#cb16-28" aria-hidden="true" tabindex="-1"></a>         <span class="at">width =</span> larghezza, <span class="at">height =</span> altezza, <span class="at">units =</span> <span class="st">"in"</span>, <span class="at">dpi =</span> <span class="dv">150</span>)</span>
-<span id="cb16-29"><a href="#cb16-29" aria-hidden="true" tabindex="-1"></a>  <span class="fu">invisible</span>(grafico)</span>
-<span id="cb16-30"><a href="#cb16-30" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb16-31"><a href="#cb16-31" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-32"><a href="#cb16-32" aria-hidden="true" tabindex="-1"></a><span class="co"># Con Rscript, raccogliamo anche i grafici in un PDF, senza bisogno della GUI.</span></span>
-<span id="cb16-33"><a href="#cb16-33" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">interactive</span>()) {</span>
-<span id="cb16-34"><a href="#cb16-34" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pdf</span>(<span class="fu">file.path</span>(cartella_risultati, <span class="st">"grafici_lab02.pdf"</span>), <span class="at">width =</span> <span class="dv">11</span>, <span class="at">height =</span> <span class="dv">7</span>)</span>
-<span id="cb16-35"><a href="#cb16-35" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb16-23"><a href="#cb16-23" aria-hidden="true" tabindex="-1"></a><span class="fu">source</span>(<span class="st">"materials/lab02/supporto.R"</span>, <span class="at">local =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1B. Importazione e selezione dei dati ----</span></span>
 <span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="co"># Il CSV riporta i conteggi della tabella ASV e i metadati SEA4BLUE.</span></span>
 <span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a><span class="fu">file.exists</span>(file_campioni)</span>
@@ -694,13 +682,8 @@ Controlla il calcolo
 <span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a><span class="fu">taxa_are_rows</span>(ps)</span>
 <span id="cb24-4"><a href="#cb24-4" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb24-5"><a href="#cb24-5" aria-hidden="true" tabindex="-1"></a><span class="co"># Orientiamo la matrice: righe = campioni, colonne = ASV.</span></span>
-<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>matrice_campioni <span class="ot">&lt;-</span> <span class="cf">function</span>(oggetto) {</span>
-<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a>  m <span class="ot">&lt;-</span> <span class="fu">as</span>(<span class="fu">otu_table</span>(oggetto), <span class="st">"matrix"</span>)</span>
-<span id="cb24-8"><a href="#cb24-8" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> (<span class="fu">taxa_are_rows</span>(oggetto)) m <span class="ot">&lt;-</span> <span class="fu">t</span>(m)</span>
-<span id="cb24-9"><a href="#cb24-9" aria-hidden="true" tabindex="-1"></a>  m</span>
-<span id="cb24-10"><a href="#cb24-10" aria-hidden="true" tabindex="-1"></a>}</span>
-<span id="cb24-11"><a href="#cb24-11" aria-hidden="true" tabindex="-1"></a>m <span class="ot">&lt;-</span> <span class="fu">matrice_campioni</span>(ps)</span>
-<span id="cb24-12"><a href="#cb24-12" aria-hidden="true" tabindex="-1"></a><span class="fu">print</span>(m[<span class="fu">seq_len</span>(<span class="fu">min</span>(<span class="dv">6</span>, <span class="fu">nrow</span>(m))), <span class="fu">seq_len</span>(<span class="fu">min</span>(<span class="dv">6</span>, <span class="fu">ncol</span>(m))), <span class="at">drop =</span> <span class="cn">FALSE</span>])</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb24-6"><a href="#cb24-6" aria-hidden="true" tabindex="-1"></a>m <span class="ot">&lt;-</span> <span class="fu">matrice_campioni</span>(ps)</span>
+<span id="cb24-7"><a href="#cb24-7" aria-hidden="true" tabindex="-1"></a>m[<span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>, <span class="dv">1</span><span class="sc">:</span><span class="dv">6</span>]</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -820,36 +803,24 @@ Approfondimento · Riprodurre le curve di rarefazione
 <span id="cb30-4"><a href="#cb30-4" aria-hidden="true" tabindex="-1"></a>counts_alpha <span class="ot">&lt;-</span> <span class="fu">matrice_campioni</span>(ps_alpha)</span>
 <span id="cb30-5"><a href="#cb30-5" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb30-6"><a href="#cb30-6" aria-hidden="true" tabindex="-1"></a><span class="co"># Ogni curva termina alla profondità effettiva del campione.</span></span>
-<span id="cb30-7"><a href="#cb30-7" aria-hidden="true" tabindex="-1"></a>rarefazione <span class="ot">&lt;-</span> <span class="fu">do.call</span>(rbind, <span class="fu">lapply</span>(<span class="fu">rownames</span>(counts_alpha), <span class="cf">function</span>(id) {</span>
-<span id="cb30-8"><a href="#cb30-8" aria-hidden="true" tabindex="-1"></a>  x <span class="ot">&lt;-</span> counts_alpha[id, ]</span>
-<span id="cb30-9"><a href="#cb30-9" aria-hidden="true" tabindex="-1"></a>  x <span class="ot">&lt;-</span> x[x <span class="sc">&gt;</span> <span class="dv">0</span>]</span>
-<span id="cb30-10"><a href="#cb30-10" aria-hidden="true" tabindex="-1"></a>  <span class="co"># Manteniamo le profondita' mostrate nel grafico originale SEA4BLUE,</span></span>
-<span id="cb30-11"><a href="#cb30-11" aria-hidden="true" tabindex="-1"></a>  <span class="co"># aggiungendo la profondita' finale effettiva del campione.</span></span>
-<span id="cb30-12"><a href="#cb30-12" aria-hidden="true" tabindex="-1"></a>  profondita <span class="ot">&lt;-</span> <span class="fu">sort</span>(<span class="fu">unique</span>(<span class="fu">c</span>(<span class="dv">1</span>L, <span class="dv">10</span>L, <span class="dv">100</span>L, <span class="dv">1000</span>L,</span>
-<span id="cb30-13"><a href="#cb30-13" aria-hidden="true" tabindex="-1"></a>                              <span class="fu">seq</span>(<span class="dv">10000</span>L, <span class="dv">1000000</span>L, <span class="at">by =</span> <span class="dv">10000</span>L), <span class="fu">sum</span>(x))))</span>
-<span id="cb30-14"><a href="#cb30-14" aria-hidden="true" tabindex="-1"></a>  profondita <span class="ot">&lt;-</span> profondita[profondita <span class="sc">&lt;=</span> <span class="fu">sum</span>(x)]</span>
-<span id="cb30-15"><a href="#cb30-15" aria-hidden="true" tabindex="-1"></a>  attese <span class="ot">&lt;-</span> <span class="fu">vapply</span>(profondita, <span class="cf">function</span>(n) {</span>
-<span id="cb30-16"><a href="#cb30-16" aria-hidden="true" tabindex="-1"></a>    <span class="fu">sum</span>(<span class="sc">-</span><span class="fu">expm1</span>(<span class="fu">lchoose</span>(<span class="fu">sum</span>(x) <span class="sc">-</span> x, n) <span class="sc">-</span> <span class="fu">lchoose</span>(<span class="fu">sum</span>(x), n)))</span>
-<span id="cb30-17"><a href="#cb30-17" aria-hidden="true" tabindex="-1"></a>  }, <span class="fu">numeric</span>(<span class="dv">1</span>))</span>
-<span id="cb30-18"><a href="#cb30-18" aria-hidden="true" tabindex="-1"></a>  <span class="fu">data.frame</span>(<span class="at">Sample =</span> id, <span class="at">Depth =</span> profondita, <span class="at">Observed =</span> attese)</span>
-<span id="cb30-19"><a href="#cb30-19" aria-hidden="true" tabindex="-1"></a>}))</span>
-<span id="cb30-20"><a href="#cb30-20" aria-hidden="true" tabindex="-1"></a>rarefazione<span class="sc">$</span>Zone <span class="ot">&lt;-</span> samdf[rarefazione<span class="sc">$</span>Sample, <span class="st">"Zone"</span>]</span>
-<span id="cb30-21"><a href="#cb30-21" aria-hidden="true" tabindex="-1"></a>rarefazione<span class="sc">$</span>SampleName <span class="ot">&lt;-</span> samdf[rarefazione<span class="sc">$</span>Sample, <span class="st">"SampleName"</span>]</span>
-<span id="cb30-22"><a href="#cb30-22" aria-hidden="true" tabindex="-1"></a>fine_curve <span class="ot">&lt;-</span> rarefazione <span class="sc">|&gt;</span></span>
-<span id="cb30-23"><a href="#cb30-23" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(Sample) <span class="sc">|&gt;</span></span>
-<span id="cb30-24"><a href="#cb30-24" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice_max</span>(Depth, <span class="at">n =</span> <span class="dv">1</span>, <span class="at">with_ties =</span> <span class="cn">FALSE</span>) <span class="sc">|&gt;</span></span>
-<span id="cb30-25"><a href="#cb30-25" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ungroup</span>()</span>
-<span id="cb30-26"><a href="#cb30-26" aria-hidden="true" tabindex="-1"></a>p_rare <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(rarefazione, <span class="fu">aes</span>(Depth, Observed, <span class="at">group =</span> Sample, <span class="at">colour =</span> Zone)) <span class="sc">+</span></span>
-<span id="cb30-27"><a href="#cb30-27" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
-<span id="cb30-28"><a href="#cb30-28" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="fl">2.5</span>) <span class="sc">+</span></span>
-<span id="cb30-29"><a href="#cb30-29" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_label_repel</span>(<span class="at">data =</span> fine_curve, <span class="fu">aes</span>(<span class="at">label =</span> SampleName),</span>
-<span id="cb30-30"><a href="#cb30-30" aria-hidden="true" tabindex="-1"></a>                   <span class="at">colour =</span> <span class="st">"black"</span>, <span class="at">show.legend =</span> <span class="cn">FALSE</span>,</span>
-<span id="cb30-31"><a href="#cb30-31" aria-hidden="true" tabindex="-1"></a>                   <span class="at">max.overlaps =</span> <span class="cn">Inf</span>, <span class="at">seed =</span> <span class="dv">42</span>) <span class="sc">+</span></span>
-<span id="cb30-32"><a href="#cb30-32" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_colour_manual</span>(<span class="at">values =</span> zone_colors) <span class="sc">+</span></span>
-<span id="cb30-33"><a href="#cb30-33" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Depth"</span>, <span class="at">y =</span> <span class="st">"Expected observed ASVs"</span>,</span>
-<span id="cb30-34"><a href="#cb30-34" aria-hidden="true" tabindex="-1"></a>       <span class="at">title =</span> <span class="st">"Rarefaction Curves"</span>) <span class="sc">+</span> <span class="fu">theme_bw</span>()</span>
-<span id="cb30-35"><a href="#cb30-35" aria-hidden="true" tabindex="-1"></a><span class="fu">mostra_grafico</span>(p_rare, <span class="st">"03_rarefazione.png"</span>, <span class="dv">10</span>, <span class="dv">6</span>)</span>
-<span id="cb30-36"><a href="#cb30-36" aria-hidden="true" tabindex="-1"></a><span class="co"># Domanda: aumentando le reads, tutte le curve tendono a stabilizzarsi?</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb30-7"><a href="#cb30-7" aria-hidden="true" tabindex="-1"></a>rarefazione <span class="ot">&lt;-</span> <span class="fu">curve_attese</span>(counts_alpha)</span>
+<span id="cb30-8"><a href="#cb30-8" aria-hidden="true" tabindex="-1"></a>rarefazione<span class="sc">$</span>Zone <span class="ot">&lt;-</span> samdf[rarefazione<span class="sc">$</span>Sample, <span class="st">"Zone"</span>]</span>
+<span id="cb30-9"><a href="#cb30-9" aria-hidden="true" tabindex="-1"></a>rarefazione<span class="sc">$</span>SampleName <span class="ot">&lt;-</span> samdf[rarefazione<span class="sc">$</span>Sample, <span class="st">"SampleName"</span>]</span>
+<span id="cb30-10"><a href="#cb30-10" aria-hidden="true" tabindex="-1"></a>fine_curve <span class="ot">&lt;-</span> rarefazione <span class="sc">|&gt;</span></span>
+<span id="cb30-11"><a href="#cb30-11" aria-hidden="true" tabindex="-1"></a>  <span class="fu">group_by</span>(Sample) <span class="sc">|&gt;</span></span>
+<span id="cb30-12"><a href="#cb30-12" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice_max</span>(Depth, <span class="at">n =</span> <span class="dv">1</span>, <span class="at">with_ties =</span> <span class="cn">FALSE</span>) <span class="sc">|&gt;</span></span>
+<span id="cb30-13"><a href="#cb30-13" aria-hidden="true" tabindex="-1"></a>  <span class="fu">ungroup</span>()</span>
+<span id="cb30-14"><a href="#cb30-14" aria-hidden="true" tabindex="-1"></a>p_rare <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(rarefazione, <span class="fu">aes</span>(Depth, Observed, <span class="at">group =</span> Sample, <span class="at">colour =</span> Zone)) <span class="sc">+</span></span>
+<span id="cb30-15"><a href="#cb30-15" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>(<span class="at">linewidth =</span> <span class="dv">1</span>) <span class="sc">+</span></span>
+<span id="cb30-16"><a href="#cb30-16" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>(<span class="at">size =</span> <span class="fl">2.5</span>) <span class="sc">+</span></span>
+<span id="cb30-17"><a href="#cb30-17" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_label_repel</span>(<span class="at">data =</span> fine_curve, <span class="fu">aes</span>(<span class="at">label =</span> SampleName),</span>
+<span id="cb30-18"><a href="#cb30-18" aria-hidden="true" tabindex="-1"></a>                   <span class="at">colour =</span> <span class="st">"black"</span>, <span class="at">show.legend =</span> <span class="cn">FALSE</span>,</span>
+<span id="cb30-19"><a href="#cb30-19" aria-hidden="true" tabindex="-1"></a>                   <span class="at">max.overlaps =</span> <span class="cn">Inf</span>, <span class="at">seed =</span> <span class="dv">42</span>) <span class="sc">+</span></span>
+<span id="cb30-20"><a href="#cb30-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">scale_colour_manual</span>(<span class="at">values =</span> zone_colors) <span class="sc">+</span></span>
+<span id="cb30-21"><a href="#cb30-21" aria-hidden="true" tabindex="-1"></a>  <span class="fu">labs</span>(<span class="at">x =</span> <span class="st">"Depth"</span>, <span class="at">y =</span> <span class="st">"Expected observed ASVs"</span>,</span>
+<span id="cb30-22"><a href="#cb30-22" aria-hidden="true" tabindex="-1"></a>       <span class="at">title =</span> <span class="st">"Rarefaction Curves"</span>) <span class="sc">+</span> <span class="fu">theme_bw</span>()</span>
+<span id="cb30-23"><a href="#cb30-23" aria-hidden="true" tabindex="-1"></a><span class="fu">mostra_grafico</span>(p_rare, <span class="st">"03_rarefazione.png"</span>, <span class="dv">10</span>, <span class="dv">6</span>)</span>
+<span id="cb30-24"><a href="#cb30-24" aria-hidden="true" tabindex="-1"></a><span class="co"># Domanda: aumentando le reads, tutte le curve tendono a stabilizzarsi?</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -1178,7 +1149,7 @@ Approfondimento · Interpretare la RDA
 <h3 id="salvare-le-informazioni-sulla-sessione" class="anchored">Salvare le informazioni sulla sessione</h3>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb44"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 15. Salvataggio dei risultati ----</span></span>
 <span id="cb44-2"><a href="#cb44-2" aria-hidden="true" tabindex="-1"></a><span class="fu">writeLines</span>(<span class="fu">capture.output</span>(<span class="fu">sessionInfo</span>()), <span class="fu">file.path</span>(cartella_risultati, <span class="st">"sessione_R.txt"</span>))</span>
-<span id="cb44-3"><a href="#cb44-3" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> (<span class="sc">!</span><span class="fu">interactive</span>()) <span class="fu">dev.off</span>()</span>
+<span id="cb44-3"><a href="#cb44-3" aria-hidden="true" tabindex="-1"></a><span class="fu">chiudi_grafici</span>()</span>
 <span id="cb44-4"><a href="#cb44-4" aria-hidden="true" tabindex="-1"></a><span class="fu">message</span>(<span class="st">"Risultati LAB02 salvati in "</span>, cartella_risultati)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </details>

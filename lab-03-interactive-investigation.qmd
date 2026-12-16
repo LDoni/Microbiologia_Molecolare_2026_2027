@@ -12,25 +12,25 @@ title-block-style: none
 
 <p class="lesson-lead">Due persone si sono sentite male dopo aver mangiato nello stesso ristorante e si sono rivolte all’ospedale per disturbi gastrointestinali. I Carabinieri dei NAS hanno quindi ispezionato il ristorante e fatto prelevare campioni di alimenti e superfici. Il laboratorio ha isolato ceppi batterici sia dai campioni clinici sia da quelli del ristorante. Rispetto a un singolo marcatore del metabarcoding, il sequenziamento dell’intero genoma (WGS) permette di confrontare molte più posizioni. Quali ceppi del ristorante sono più simili a quelli dei pazienti? Il registro dei prelievi è coerente con questa somiglianza?</p>
 
-R elabora le tabelle locali. I programmi d’aula riproducono i passaggi del fascicolo con dati predisposti. [Materiali e metodi](#metodi-caso)
+[Materiali e metodi](#metodi-caso)
 
 ## Gli strumenti dell'indagine
 
 | Strumento o risultato | A che cosa serve |
 |---|---|
-| `fastp` | Mostra il trimming e riassume quante reads e basi vengono scartate o mantenute per isolato. |
-| `spades.py` | Riceve le coppie filtrate del pannello e rende disponibili gli assemblaggi del fascicolo. |
+| `fastp` | Rifila le estremità delle reads, rimuove gli adattatori e filtra le coppie in base alla qualità. Il report riassume quante reads e quante basi restano per isolato. |
+| `spades.py` | Assembla le reads filtrate in sequenze più lunghe, i contig, e le salva in formato FASTA. |
 | `quast.py` | Valuta l’assemblaggio contando i contig e misurandone lunghezze, N50 e percentuale di basi G e C. |
-| `gtdbtk` | Riporta il genere e la specie assegnati a ciascun isolato nel pannello didattico. |
+| `gtdbtk` | Riporta la classificazione tassonomica di ciascun isolato, inclusi genere e specie. |
 | `mlst` | Confronta gli alleli di un gruppo di geni e assegna un tipo di sequenza (*sequence type*, ST). |
-| `VF-Annotator` | Calcola le frequenze dalla tabella didattica e prepara il CSV per R. |
+| `VF-Annotator` | Calcola per ogni gene il numero e la percentuale di isolati in cui è segnalato. |
 | `snp-finder` | Fornisce la matrice delle distanze core-SNP del pannello. |
-| `phylo-finder` | Controlla la matrice in ingresso e restituisce i due alberi Newick predisposti per il fascicolo. |
+| `phylo-finder` | Verifica la matrice delle distanze e restituisce in formato Newick gli alberi da confrontare prima e dopo il filtraggio. |
 | Matrice core-SNP | Per ogni coppia di isolati indica in quante posizioni confrontabili del genoma comune le basi differiscono. |
 | Albero filogenetico | Rappresenta le relazioni di parentela stimate dai dati genomici. I punti in cui i rami si uniscono indicano antenati comuni stimati. |
 
 
-**Dove trovo i file da aprire in R?** Mantieni le cartelle di output indicate nei comandi. I programmi creano i report sotto `results/lab03/` quando li esegui. Per esempio, QUAST scrive `case_quast_summary.csv` nella cartella indicata da `-o results/lab03/quast`. Lo script R cerca il CSV proprio lì. Se il file manca, controlla che il programma abbia finito e che il percorso coincida. Il registro dei campioni è già disponibile in `materials/lab03/`.
+**Dove trovo i file da aprire in R?** Se hai già completato un passaggio, controlla i file presenti e riparti dal passaggio successivo. Mantieni le cartelle di output indicate nei comandi. I programmi creano i report sotto `results/lab03/` quando li esegui. Per esempio, QUAST scrive `case_quast_summary.csv` nella cartella indicata da `-o results/lab03/quast`. Lo script R cerca il CSV proprio lì. Se il file manca, controlla che il programma abbia finito e che il percorso coincida. Il registro dei campioni è già disponibile in `materials/lab03/`.
 
 Riprendiamo <code>pwd</code>, <code>ls</code>, <code>head</code> e i percorsi della lezione 1; in R useremo <code>read.csv()</code>, righe, colonne e piccoli vettori della lezione 2. Sono disponibili le [schede Linux](bash.qmd) e [R](intro-r.qmd) se non ricordi una sintassi.
 
@@ -105,23 +105,13 @@ Il registro completo è in <code>materials/lab03/registro_campioni.csv</code>.
 ```
 
 
-### Come si ricostruisce un genoma?
+### Riconoscere le reads R1 e R2
+
 Nella lezione 1 abbiamo analizzato le reads di un marcatore amplificato. Qui seguiamo il sequenziamento del genoma di un isolato.
 
-Le **reads** sono le sequenze di basi che il sequenziatore ricava dai frammenti di DNA. Nel sequenziamento **paired-end** si ottengono due reads per frammento, una per ciascuna estremità. I file R1 e R2 contengono le due reads di ogni coppia nello stesso ordine. L’assemblatore usa le sovrapposizioni tra molte reads per ricostruire sequenze più lunghe, i **contig**.
+Le **reads** sono le sequenze di basi che il sequenziatore ricava dai frammenti di DNA. Nel sequenziamento **paired-end** si ottengono due reads per frammento, una per ciascuna estremità. I file R1 e R2 contengono le due reads di ogni coppia nello stesso ordine.
 
-<figure>
-<img src="figures/lab03/teaching/reads_contig_semplice.svg" alt="Tre reads di otto basi, con sovrapposizioni di quattro basi, ricostruiscono una regione continua di sedici basi.">
-<figcaption>Uno schema essenziale dell'assemblaggio. Le lettere sono un esempio illustrativo. Nei dati reali le ripetizioni, la copertura e gli errori possono impedire di collegare tutte le regioni in un solo contig.</figcaption>
-</figure>
-
-| File | Che cosa contiene | Che cosa cercherai |
-|---|---|---|
-| FASTQ | Reads e qualità di ogni base | Un record di quattro righe |
-| FASTA | Sequenze, per esempio i contig ricostruiti | Un'intestazione che inizia con <code>&gt;</code>, seguita dalla sequenza |
-| Rapporto HTML o TSV | Statistiche dei file analizzati | Conteggi, lunghezze e indicatori di qualità |
-
-Usa W01 solo per riconoscere una coppia di record FASTQ. Il pannello del ristorante contiene invece dieci isolati, ciascuno rappresentato da una coppia di file R1 e R2.
+Ogni record FASTQ occupa quattro righe. Usa la coppia di file W01 per riconoscere l’identificativo, la sequenza, il separatore e i valori di qualità.
 
 ### Preparare il terminale e controllare i file
 <p class="work-location">Terminale Linux · cartella principale del corso</p>
@@ -181,7 +171,9 @@ I nomi condividono la stessa parte identificativa e terminano con <code>/1</code
 ```
 
 
-### Dal trimming alle statistiche di fastp
+### Quanto cambia il numero di reads e di basi dopo il trimming?
+
+Il **trimming** accorcia le reads. Il filtraggio può invece escludere una coppia intera. Nel file di partenza, `pairs` indica quante coppie appartengono al gruppo, `length` la lunghezza iniziale di ogni read e `end_mask` quante basi vengono tagliate da ciascuna read conservata. La colonna `flag` distingue le coppie mantenute (`pass`) da quelle scartate (`discard`).
 
 Apri il pannello dei dieci campioni. Ogni riga descrive un gruppo di coppie di reads dello stesso isolato. Con `-i` indica il pannello di partenza e con `-o` la cartella di destinazione. Segui il conteggio a schermo. Al termine confronta il numero di reads e di basi prima e dopo il trimming.
 
@@ -205,7 +197,7 @@ ls results/lab03/trim
 cat results/lab03/trim/riepilogo.csv
 ~~~
 
-Leggi la riga di P01. Le colonne delle **reads** sommano R1 e R2. Le colonne in **bp** contano le basi. Il numero di basi rimosse comprende sia quelle delle reads scartate sia quelle tagliate dalle reads mantenute.
+Per ogni isolato trovi due schede CSV, una per R1 e una per R2. Nel file `riepilogo.csv` leggi la riga di P01. Le colonne delle **reads** sommano R1 e R2. Le colonne in **bp** contano le basi. Il numero di basi rimosse comprende sia quelle delle reads scartate sia quelle tagliate dalle reads mantenute.
 
 - **% reads** = 100 × reads mantenute / reads iniziali.
 - **% bp** = 100 × basi mantenute / basi iniziali.
@@ -219,6 +211,24 @@ P01 conserva 2.304.000 reads su 2.400.000 (96%) e 331.776.000 basi su 360.000.00
 
 </details>
 
+### Reads e basi mantenute dopo il trimming
+
+Apri `Microbiologia_Molecolare.Rproj` dalla cartella del corso. Apri `materials/lab03/analisi_guidata.R` e salva una copia in `results/lab03/analisi_guidata.R`. Esegui la sezione 1 con **Ctrl+Invio**. Carica il registro una volta e mantieni aperta la sessione. Lo script carica automaticamente le funzioni di disegno da `grafici.R`. I grafici vengono salvati in `results/lab03/plots/`.
+
+~~~r
+# @lab03 registro
+~~~
+
+Leggi il riepilogo di fastp e costruisci il grafico. Ogni segmento collega le percentuali di basi e reads mantenute per lo stesso isolato. Ritrovi le differenze che hai annotato per P01 e P02?
+
+~~~r
+# @lab03 mantenute
+~~~
+
+![Percentuali di reads e basi mantenute dopo il trimming con fastp.](figures/lab03/teaching/ritenzione.png){fig-alt="Confronto fra reads e basi mantenute per i dieci isolati" width="720" fig-align="center"}
+
+Lascia aperta la sessione R e torna al terminale.
+
 ```{=html}
 </div>
 </details>
@@ -227,7 +237,16 @@ P01 conserva 2.304.000 reads su 2.400.000 (96%) e 331.776.000 basi su 360.000.00
 <div class="mission-body">
 ```
 
-### Dalle reads filtrate ai contig
+### Dalle reads ai contig
+
+L’assemblatore usa le sovrapposizioni tra molte reads per ricostruire sequenze più lunghe, i **contig**.
+
+<figure>
+<img src="figures/lab03/teaching/reads_contig_semplice.svg" alt="Tre reads di otto basi, con sovrapposizioni di quattro basi, ricostruiscono una regione continua di sedici basi.">
+<figcaption>Le sovrapposizioni tra tre reads permettono di ricostruire un contig. Nei dati reali le ripetizioni, la copertura e gli errori possono impedire di collegare tutte le regioni in un solo contig.</figcaption>
+</figure>
+
+### Avviare SPAdes
 
 Passa a SPAdes la cartella appena creata. Indica con `-i` la cartella di fastp e con `-o` la nuova cartella degli assemblaggi. Per ogni isolato devono esserci entrambe le schede filtrate, per esempio `P01_R1.csv` e `P01_R2.csv`.
 
@@ -268,7 +287,7 @@ Individua il primo carattere dell’intestazione. Il file contiene ancora le rig
 
 L'intestazione FASTA inizia con <code>&gt;</code>. La sequenza può continuare su più righe: cinque righe stampate da <code>head</code> non corrispondono necessariamente a cinque contig. Il FASTA non contiene la stringa di qualità di ogni read. Nel FASTQ quattro righe descrivono una read, nel FASTA un'intestazione introduce una sequenza.
 
-Se `trim` o `assembly` esistono già, scegli un nuovo nome dopo `-o` e riportalo anche nel comando successivo che legge quella cartella.
+
 
 
 ```{=html}
@@ -325,7 +344,7 @@ cat results/lab03/quast/case_quast_summary.csv
 ~~~
 
 Nel CSV, ogni riga corrisponde a un isolato e ogni colonna a una metrica. Il file si può aprire anche con un foglio elettronico. Per rivedere il comando, consulta `man quast.py`.
-In `simulated_lengths_bp` trovi le lunghezze dei contig in ordine decrescente, separate da punto e virgola. Verifica che la somma coincida con la lunghezza totale.
+In `contig_lengths_bp` trovi le lunghezze dei contig in ordine decrescente, separate da punto e virgola. Verifica che la somma coincida con la lunghezza totale.
 
 ### Calcolare l’N50 di E01
 
@@ -345,27 +364,23 @@ Il report di E01 riporta cinque contig di 1.850.000, 1.450.000, 950.000, 750.000
 
 ### Confrontare gli N50 in RStudio
 
-Apri `Microbiologia_Molecolare.Rproj` dalla cartella del corso. Apri `materials/lab03/analisi_guidata.R` e salva una copia in `results/lab03/analisi_guidata.R`. Esegui le sezioni 1 e 2 con **Ctrl+Invio**. Carica il registro una volta e mantieni aperta la sessione. I grafici vengono salvati in `results/lab03/plots/`.
-
-~~~r
-# @lab03 registro
-~~~
-
-Riprendi il riepilogo di fastp. Ogni segmento collega le percentuali di basi e reads mantenute per lo stesso isolato. Ritrovi le differenze che hai annotato per P01 e P02?
-
-~~~r
-# @lab03 mantenute
-~~~
-
-![Percentuali di reads e basi mantenute nel pannello didattico.](figures/lab03/teaching/ritenzione.png){fig-alt="Confronto fra reads e basi mantenute per i dieci isolati" width="720" fig-align="center"}
-
-`list.files()` elenca gli assemblaggi di SPAdes. `sub()` toglie il suffisso `.fasta.gz` dal nome di ciascun file. `merge()` abbina i dieci identificativi al report QUAST e al registro. `table()` conta quanti assemblaggi hanno lo stesso numero di contig. Dividiamo l’N50 per un milione per passare dalle basi alle megabasi (Mb). Con `reorder()` ordiniamo gli isolati per N50.
+Torna a RStudio ed esegui la sezione 2 dello script. Il report QUAST contiene una riga per isolato. Con `merge()` aggiungi la provenienza di ciascun isolato usando la colonna `sample_id`, comune al report e al registro. `table()` conta quanti assemblaggi hanno lo stesso numero di contig. Dividiamo l’N50 per un milione per passare dalle basi alle megabasi (Mb). Con `reorder()` ordiniamo gli isolati per N50.
 
 ~~~r
 # @lab03 quast
 ~~~
 
 ![N50 dei dieci isolati nel report del fascicolo. Il colore indica la provenienza.](figures/lab03/teaching/grafico_quast.png){fig-alt="N50 per isolato, in megabasi, raggruppato per provenienza" width="720" fig-align="center"}
+
+### Confrontare il numero di contig
+
+Usa `geom_col()` per rappresentare il numero di contig con la lunghezza di una barra. Mantieni gli isolati nello stesso ordine del grafico dell’N50 per confrontare le due misure riga per riga.
+
+~~~r
+# @lab03 contig
+~~~
+
+![Numero di contig per assemblaggio secondo il report QUAST.](figures/lab03/teaching/quast_contig.png){fig-alt="Numero di contig per isolato, nello stesso ordine del grafico N50. P01 e F01 hanno un contig, P02 due ed E01 cinque." width="720" fig-align="center"}
 
 Confronta P01, P02, F01 ed E01. Hanno la stessa lunghezza totale. Quale assemblaggio è più frammentato? Quale isolato del ristorante ha lo stesso N50 di P01?
 
@@ -426,7 +441,7 @@ E01 ha cinque contig. F01 e P01 ne hanno uno ciascuno e condividono lo stesso N5
 GTDB (*Genome Taxonomy Database*) classifica batteri e archei sulla base dei genomi. Verifica genere e specie dei dieci isolati nel referto di GTDB-Tk. La colonna `source` indica la provenienza dell’assegnazione.
 
 ~~~bash
-gtdbtk classify_wf --genome_dir materials/lab03/caso_ristorante/genomes --out_dir results/lab03/taxonomy
+gtdbtk classify_wf --genome_dir results/lab03/assembly --out_dir results/lab03/taxonomy
 ~~~
 
 ~~~bash
@@ -444,10 +459,10 @@ Quante specie trovi? La stessa specie può comprendere isolati diversi. Il nome 
 ### Come si assegna il tipo di sequenza con MLST?
 La MLST confronta le varianti (alleli) di un insieme definito di geni. Alla combinazione degli alleli corrisponde un tipo di sequenza (*sequence type*, ST). Due isolati con lo stesso ST possono differire altrove nel genoma.
 
-Esegui MLST separatamente da QUAST e leggi la tabella prodotta:
+Usa gli stessi dieci assemblaggi e leggi la tabella dei profili allelici.
 
 ~~~bash
-mlst -i materials/lab03/caso_ristorante/genomes -o results/lab03/mlst
+mlst -i results/lab03/assembly -o results/lab03/mlst
 ~~~
 
 ~~~bash
@@ -540,6 +555,16 @@ La matrice è quadrata. Controlla le etichette prima e dopo `t()` per capire che
 
 ![Ogni riga rappresenta un isolato. Segui una colonna dall’alto in basso per contare le segnalazioni dello stesso gene.](figures/lab03/teaching/vf_heatmap.png){fig-alt="Matrice delle segnalazioni per dieci isolati e dieci geni" width="760" fig-align="center"}
 
+#### Profilo circolare delle annotazioni di P01
+
+Leggi la riga di P01 nella mappa di calore. Quanti geni sono segnalati? Per ritrovare gli stessi dati nel report originale, seleziona la colonna di P01 con `vf[[isolato]]`. Ogni barra ha la stessa altezza. Con `coord_polar()` le barre formano un anello.
+
+~~~r
+# @lab03 anello
+~~~
+
+![Ogni settore rappresenta un gene del pannello. I geni sono in ordine alfabetico. Il report contiene solo gli esiti, senza coordinate sul cromosoma.](figures/lab03/teaching/profilo_circolare.png){fig-alt="Profilo circolare di P01. Il verde indica i geni segnalati, il grigio quelli non segnalati." width="720" fig-align="center"}
+
 #### Confrontare le frequenze con ggplot2
 
 Riprendi `geom_col()` dalla lezione 2. `reorder()` ordina i geni in base alla frequenza e `coord_flip()` dispone le barre in orizzontale.
@@ -613,7 +638,7 @@ Il comando `snp-finder` fornisce la matrice di distanze **core-SNP**. Il “core
 
 ~~~bash
 snp-finder \
-  -i materials/lab03/caso_ristorante/genomes \
+  -i results/lab03/assembly \
   -o results/lab03/snp
 ~~~
 
@@ -966,10 +991,6 @@ Mostra alla persona accanto il file prodotto da un programma e una cella della m
 <details id="metodi-caso" class="lesson-hint">
 <summary>Materiali, metodi e fonti</summary>
 
-Il trimming è simulato su gruppi sintetici di coppie in `pannello.csv`. Il programma esclude i gruppi contrassegnati con `discard` e sottrae `end_mask` dalla lunghezza di ciascuna read mantenuta. I gruppi sono stati costruiti per riprodurre le percentuali dell’esercizio. I FASTQ originali dei dieci isolati non sono disponibili. `fastp -i` produce schede CSV, senza elaborare sequenze. `spades.py -i` verifica le venti schede e il riepilogo, poi crea collegamenti agli assemblaggi predisposti. Le percentuali di trimming non sono misure di qualità di questi genomi.
-
-W01 è un esempio separato dai dieci isolati. Il registro è in `materials/lab03/registro_campioni.csv`. Il riepilogo originale `downloads/lab03/case_quast_summary.csv` riporta un contig per genoma. Per confrontare gli N50, `case_quast_classroom.csv` introduce frammentazioni a lunghezza totale invariata. I FASTA restano intatti.
-
-Le interfacce d’aula distribuiscono risultati predisposti per assemblaggio, qualità dell’assembly, tassonomia, MLST, distanze e alberi. `phylo-finder` non ricalcola bootstrap o filtraggio della ricombinazione. `VF-Annotator` calcola le frequenze da `materials/lab03/vf_didattica.csv`, un pannello assegnato per l’esercizio senza interrogare la banca dati VFDB.
+Il registro dei campioni è in `materials/lab03/registro_campioni.csv`. Per la provenienza dei dati, le differenze tra i FASTA originali e il report QUAST e i criteri di calcolo, consulta `materials/lab03/PROVENIENZA.md` nella cartella del corso.
 
 </details>

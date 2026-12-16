@@ -28,19 +28,7 @@ library(vegan)
 
 zone_colors <- c(ANW = "#4280fc", ANC = "#ffb452", ANE = "#f7170a")
 
-# Questa funzione mostra il grafico e ne salva una copia PNG.
-# Le analisi e le istruzioni ggplot rimangono visibili nello script.
-mostra_grafico <- function(grafico, nome, larghezza = 9, altezza = 6) {
-  print(grafico)
-  ggsave(file.path(cartella_risultati, nome), plot = grafico,
-         width = larghezza, height = altezza, units = "in", dpi = 150)
-  invisible(grafico)
-}
-
-# Con Rscript, raccogliamo anche i grafici in un PDF, senza bisogno della GUI.
-if (!interactive()) {
-  pdf(file.path(cartella_risultati, "grafici_lab02.pdf"), width = 11, height = 7)
-}
+source("materials/lab02/supporto.R", local = TRUE)
 
 # @lab02 csv
 # 1B. Importazione e selezione dei dati ----
@@ -92,13 +80,8 @@ head(tax_table(ps))
 taxa_are_rows(ps)
 
 # Orientiamo la matrice: righe = campioni, colonne = ASV.
-matrice_campioni <- function(oggetto) {
-  m <- as(otu_table(oggetto), "matrix")
-  if (taxa_are_rows(oggetto)) m <- t(m)
-  m
-}
 m <- matrice_campioni(ps)
-print(m[seq_len(min(6, nrow(m))), seq_len(min(6, ncol(m))), drop = FALSE])
+m[1:6, 1:6]
 # @lab02 casella
 m["sa1", "ASV1"]
 tax_table(ps)["ASV1", "Genus"]
@@ -170,19 +153,7 @@ ntaxa(ps_clean)
 counts_alpha <- matrice_campioni(ps_alpha)
 
 # Ogni curva termina alla profondità effettiva del campione.
-rarefazione <- do.call(rbind, lapply(rownames(counts_alpha), function(id) {
-  x <- counts_alpha[id, ]
-  x <- x[x > 0]
-  # Manteniamo le profondita' mostrate nel grafico originale SEA4BLUE,
-  # aggiungendo la profondita' finale effettiva del campione.
-  profondita <- sort(unique(c(1L, 10L, 100L, 1000L,
-                              seq(10000L, 1000000L, by = 10000L), sum(x))))
-  profondita <- profondita[profondita <= sum(x)]
-  attese <- vapply(profondita, function(n) {
-    sum(-expm1(lchoose(sum(x) - x, n) - lchoose(sum(x), n)))
-  }, numeric(1))
-  data.frame(Sample = id, Depth = profondita, Observed = attese)
-}))
+rarefazione <- curve_attese(counts_alpha)
 rarefazione$Zone <- samdf[rarefazione$Sample, "Zone"]
 rarefazione$SampleName <- samdf[rarefazione$Sample, "SampleName"]
 fine_curve <- rarefazione |>
@@ -413,5 +384,5 @@ mostra_grafico(p_rda, "09_rda.png", 10, 6)
 # @lab02 fine
 # 15. Salvataggio dei risultati ----
 writeLines(capture.output(sessionInfo()), file.path(cartella_risultati, "sessione_R.txt"))
-if (!interactive()) dev.off()
+chiudi_grafici()
 message("Risultati LAB02 salvati in ", cartella_risultati)

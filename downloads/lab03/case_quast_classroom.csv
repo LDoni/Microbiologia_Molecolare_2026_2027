@@ -1,4 +1,4 @@
-sample_id,total_length_bp,contigs,N50_bp,GC_percent,simulated_lengths_bp
+sample_id,total_length_bp,contigs,N50_bp,GC_percent,contig_lengths_bp
 P01,5528136,1,5528136,50.51,5528136
 P02,5528136,2,3200000,50.51,3200000;2328136
 F01,5528136,1,5528136,50.51,5528136

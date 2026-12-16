@@ -259,7 +259,7 @@ ggplot(comunita, aes(x = taxon, y = percentuale)) +
 
 Importiamo una tabella del dataset SEA4BLUE che contiene i metadati e il numero di sequenze di ciascun campione dopo il preprocessing.
 
-Esegui la sezione **1A** una volta all’inizio della sessione. Imposta i percorsi, carica i pacchetti e prepara `mostra_grafico()`, che mostra ogni grafico e ne salva una copia PNG in `results/lab02/`.
+Lo script carica automaticamente da `supporto.R` le funzioni per i grafici, le matrici e le curve di rarefazione. Esegui la sezione **1A** una volta all’inizio della sessione. Imposta i percorsi, carica i pacchetti e prepara `mostra_grafico()`, che mostra ogni grafico e ne salva una copia PNG in `results/lab02/`.
 
 ```r
 # @lab02 avvio

@@ -159,7 +159,7 @@ pwd
 
 <code>cd raw_fastqc</code> entra nella cartella dei dati; <code>cd ..</code> risale di un livello. Verifica lo spostamento con <code>pwd</code>.
 
-![Struttura gerarchica del filesystem Linux (fonte: AstroBioMike)](figures/lab01/file_system_structure.png){width=80% fig-align="center"}
+![Struttura gerarchica del filesystem Linux (fonte: AstroBioMike)](figures/lab01/file_system_structure.png){fig-alt="Albero delle cartelle Linux a partire dalla directory radice." width=80% fig-align="center"}
 
 | Notazione | Significato | Esempio |
 |---|---|---|

@@ -373,3 +373,37 @@ main pre code { overflow-wrap:normal; }
   pre { white-space:pre-wrap; }
   figure { break-inside:avoid; }
 }
+
+/* Indicare dove eseguire il codice senza modificare il testo copiato. */
+main .code-copy-outer-scaffold:has(pre.bash) {
+  --box-label: "Terminale Linux";
+  --box-bg: #eaf8f1;
+  --box-ink: #075d43;
+}
+html.lang-en main .code-copy-outer-scaffold:has(pre.bash) {
+  --box-label: "Linux terminal";
+}
+main .code-copy-outer-scaffold:has(pre.r) {
+  --box-label: "RStudio · R";
+  --box-bg: #edf4ff;
+  --box-ink: #174b92;
+}
+main .code-copy-outer-scaffold:has(pre:is(.bash,.r)) {
+  background: var(--box-bg);
+  border-inline-start: 4px solid var(--box-ink);
+  border-radius: .45rem;
+  margin-block: 1rem;
+}
+main .code-copy-outer-scaffold:has(pre:is(.bash,.r))::before {
+  content: var(--box-label);
+  display: block;
+  padding: .6rem 3rem .35rem .9rem;
+  color: var(--box-ink);
+  font-size: .86rem;
+  font-weight: 700;
+}
+main .code-copy-outer-scaffold:has(pre:is(.bash,.r)) :is(div,pre,code).sourceCode {
+  background-color: var(--box-bg);
+  margin: 0;
+  border: 0;
+}

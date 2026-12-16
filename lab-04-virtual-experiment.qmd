@@ -16,7 +16,7 @@ Il nostro laboratorio dispone di una collezione di **3.000 batteriofagi**. Quali
 
 Analizza il database in R e prepara il file dei candidati per il laboratorio. Confronterai gli esiti con le immagini delle piastre, poi esaminerai le annotazioni dei genomi fagici e le difese di altri isolati batterici.
 
-In aula lavorerai su un fascicolo predisposto. I calcoli in R e il salvataggio dei risultati avvengono sul tuo PC.
+I calcoli in R e il salvataggio dei risultati avvengono sul tuo PC.
 
 
 
@@ -65,7 +65,7 @@ Per leggere il manuale di un programma usa <code>man nome-programma</code>. Prem
 
 `conda activate` seleziona l'ambiente; `source` rende disponibili i comandi del corso; `mkdir -p` crea la cartella dei risultati, se manca. `pwd` deve indicare la cartella che contiene `materials`, `tools` e il progetto RStudio. Se apri un altro terminale, ripeti l'attivazione.
 
-In RStudio usa il progetto `Microbiologia_Molecolare.Rproj`. Se RStudio è chiuso, avvialo dal terminale con `bash scripts/start-rstudio.sh`. Apri `materials/lab04/lab04_guidato.R` e usa **File → Save As** per salvarne una copia come `results/lab04/lab04_appunti.R`. Apri anche `materials/lab04/scheda_caso.md` e salva una copia in `results/lab04/`: raccoglierà le decisioni del fascicolo.
+Lo script carica da `grafici.R` le funzioni per il grafico delle CDS e il confronto tra piastre e referti. In RStudio usa il progetto `Microbiologia_Molecolare.Rproj`. Se RStudio è chiuso, avvialo dal terminale con `bash scripts/start-rstudio.sh`. Apri `materials/lab04/lab04_guidato.R` e usa **File → Save As** per salvarne una copia come `results/lab04/lab04_appunti.R`. Apri anche `materials/lab04/scheda_caso.md` e salva una copia in `results/lab04/`: raccoglierà le decisioni del fascicolo.
 
 I blocchi **Bash** vanno nel terminale Linux; i blocchi **R** nello script di RStudio, eseguiti con **Ctrl+Invio**. **Mantieni i nomi delle cartelle di output indicati nei comandi.** Lo screening e i dati delle piastre sono già in `materials/lab04/`. I programmi scrivono invece i report nelle cartelle indicate da `-o`. Prima esegui il programma nel terminale, poi apri il CSV in R usando lo stesso percorso. Per esempio, `phage-annotate` crea `results/lab04/annotazione_fagi/` e R legge `referto_genomi.csv` da quella cartella.
 :::
@@ -157,7 +157,7 @@ Con `subset()` conserva le righe per cui la condizione è vera. Il doppio segno 
 # @lab04 richiesta
 ```
 
-Nel pannello **Files** apri `results/lab04/candidati.csv` e verifica che contenga i tre identificativi e le intestazioni corrette. Nella simulazione il salvataggio rappresenta la consegna della richiesta. Apri la seconda missione per ricevere le immagini, senza inviare il file all’esterno.
+Nel pannello **Files** apri `results/lab04/candidati.csv` e verifica che contenga i tre identificativi e le intestazioni corrette. Conserva il file sul PC e apri la seconda missione per esaminare le immagini delle piastre.
 
 ```{=html}
 </div>
@@ -330,7 +330,7 @@ cat results/lab04/annotazione_fagi/report.txt
 cat results/lab04/annotazione_fagi/phage_functional_summary.csv
 ```
 
-`annotation.tsv` contiene le annotazioni in colonne separate da tabulazioni; `report.txt` è un riepilogo leggibile. `referto_genomi.csv` raccoglie i risultati da importare in R. Il file FASTA di ingresso resta nella sua cartella: il programma scrive l'uscita in quella indicata con `-o`.
+`annotation.tsv` contiene le annotazioni in colonne separate da tabulazioni; `report.txt` è un riepilogo leggibile. `referto_genomi.csv` raccoglie i risultati da importare in R. I FASTA restano nella cartella di partenza. I risultati vengono salvati nella cartella indicata con `-o`.
 
 Nella scheda annota **la cartella di ingresso** e **il percorso del referto prodotto**. Nel report cerca PA e PB: quale informazione li distingue?
 
@@ -340,7 +340,7 @@ Nella scheda annota **la cartella di ingresso** e **il percorso del referto prod
 ```
 
 
-Se compare `command not found`, verifica di essere nella cartella del corso e ripeti `source tools/classroom-replay/activate.sh`. Se il programma segnala che l'output esiste già, apri prima i risultati presenti. Per ripetere l'attività scegli un nuovo nome dopo `-o`, per esempio `results/lab04/annotazione_fagi_2`, e usa lo stesso nome quando leggerai i file successivi. Non cancellare i risultati per tentativi.
+Se compare `command not found`, verifica di essere nella cartella del corso e ripeti `source tools/classroom-replay/activate.sh`. Se il programma segnala che l'output esiste già, apri prima i risultati presenti. Mantieni i nomi delle cartelle indicati nella guida. Lo script R cerca i report in quei percorsi.
 
 
 ```{=html}
@@ -388,7 +388,7 @@ Confronta PA e PB. Quale campo del referto modifica la tua valutazione rispetto 
 
 **Blocco 04 · Composizione funzionale dei genomi**
 
-Una **CDS** è una regione di DNA che codifica una proteina. Il file `phage_functional_summary.csv` contiene tre profili illustrativi indipendenti dalle piastre. **X, Y e Z non corrispondono a PA, PB e PC.** Usiamo questi profili per capire come confrontare genomi con numeri diversi di CDS. Calcola la quota di ciascuna categoria sul totale delle CDS del singolo genoma, comprese quelle a cui non è stato possibile attribuire una funzione.
+Una **CDS** è una regione di DNA che codifica una proteina. Il file `phage_functional_summary.csv` contiene tre profili indipendenti dalle piastre. **X, Y e Z non corrispondono a PA, PB e PC.** Usiamo questi profili per capire come confrontare genomi con numeri diversi di CDS. Calcola la quota di ciascuna categoria sul totale delle CDS del singolo genoma, comprese quelle a cui non è stato possibile attribuire una funzione.
 
 **1. Conta le CDS.** Ogni riga rappresenta una categoria funzionale e ogni colonna un fago. `row.names = 1` usa la prima colonna come etichetta delle righe. `check.names = FALSE` mantiene gli spazi nei nomi dei fagi.
 
@@ -412,7 +412,7 @@ Verifica che ogni colonna sommi a 100. `round()` mostra una sola cifra decimale 
 # @lab04 composizione
 ```
 
-![Ogni barra rappresenta il 100% delle CDS di un profilo illustrativo. L’altezza di ciascun segmento indica la quota assegnata alla categoria.](figures/lab04/composizione_funzionale.png){fig-alt="Composizione percentuale delle CDS dei profili X, Y e Z" width="800" fig-align="center"}
+![Ogni barra rappresenta il 100% delle CDS di un profilo. L’altezza di ciascun segmento indica la quota assegnata alla categoria.](figures/lab04/composizione_funzionale.png){fig-alt="Composizione percentuale delle CDS dei profili X, Y e Z" width="800" fig-align="center"}
 
 **Prova tu.** Confronta le CDS di funzione sconosciuta nei fagi X e Z. Quale ne ha di più in valore assoluto? In quale rappresentano una quota maggiore? Usa la tabella per verificare la differenza che vedi nel grafico.
 
@@ -598,11 +598,13 @@ head -n 4 materials/lab04/genomes/bacteria/B02.fasta
 defense-scan --help
 ```
 
+Prima di eseguire il comando, controlla che `-i` indichi la cartella dei genomi **batterici** e `-o` quella dei risultati.
+
 ```bash
 defense-scan -i materials/lab04/genomes/bacteria -o results/lab04/annotazione_batteri
 ```
 
-Prima di premere Invio sull'ultima riga, individua il valore di `-i` e quello di `-o`. Il comando deve leggere i file **batterici**, non quelli dei fagi. Al termine apri i risultati:
+Al termine, apri i risultati.
 
 ```bash
 ls results/lab04/annotazione_batteri

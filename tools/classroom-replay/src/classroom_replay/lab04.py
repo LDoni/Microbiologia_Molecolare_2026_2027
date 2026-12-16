@@ -28,7 +28,7 @@ VERSION = "1.0"
 COMMANDS = {
     "phage-annotate": {
         "kind": "phage",
-        "description": "Annotazione funzionale dei fagi del fascicolo LAB04. Include phage_functional_summary.csv con tre profili illustrativi indipendenti (X, Y, Z).",
+        "description": "Annotazione funzionale dei fagi del fascicolo LAB04. Include phage_functional_summary.csv con tre profili indipendenti (X, Y, Z).",
         "files": ("annotation.tsv", "referto_genomi.csv", "report.txt"),
         "stages": ("Verifica dei file FASTA", "Annotazione delle funzioni fagiche",
                    "Riepilogo dei moduli del genoma", "Scrittura dei referti"),

@@ -38,7 +38,7 @@ def panel():
                 left += 2 * count * (length - int(batch["end_mask"]))
         for mate in ("R1", "R2"):
             cards[f"{sample}_{mate}.csv"] = (
-                f"sample_id,mate,reads_out,simulation\n{sample},{mate},{kept},yes\n")
+                f"sample_id,mate,reads_out\n{sample},{mate},{kept}\n")
         values = (sample, 2*n, 2*(n-kept), 2*kept, bp, bp-left, left,
                   f"{100*kept/n:.2f}", f"{100*left/bp:.2f}")
         writer.writerow(values)
