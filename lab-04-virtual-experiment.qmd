@@ -194,21 +194,6 @@ Tutte e quattro le piastre contengono lo stesso isolato batterico, **B01**. Tre 
 <figcaption>Pannello di osservazione del fascicolo. I cerchi chiari rappresentano le placche; il fondo colorato rappresenta il tappeto batterico.</figcaption>
 </figure>
 
-Ingrandisci la figura. Quale dei tre candidati positivi allo screening non mostra placche su B01? Annota anche il suo identificativo originale. Nella scheda segna quali preparati mostrano placche e quali no. Per adesso conserva **tutti** i candidati con un esito positivo su B01.
-
-
-```{=html}
-<div class="formative-question" data-quiz>
-<fieldset><legend>Quali preparati passano alla lettura del referto genomico per B01?</legend>
-<label><input type="radio" name="lab04-prima-scelta" data-correct="false" data-feedback-it="PA mostra placche, ma anche PB ha un esito positivo. La figura non giustifica l'esclusione di PB."> Solo PA, perché vedo più placche</label><br>
-<label><input type="radio" name="lab04-prima-scelta" data-correct="true" data-feedback-it="PA e PB mostrano placche su B01. Il referto genomico aggiungerà un'informazione diversa per scegliere fra i candidati."> PA e PB</label><br>
-<label><input type="radio" name="lab04-prima-scelta" data-correct="false" data-feedback-it="Il preparato PC è attivo sul suo ospite di controllo, ma su B01 non sono state osservate placche."> Tutti e tre, perché i controlli dei preparati sono positivi</label>
-</fieldset>
-<button type="button" data-check-answer>Verifica</button><p role="status" aria-live="polite" data-quiz-feedback></p>
-</div>
-```
-
-
 ### Dai conteggi sulla piastra alla tabella
 
 **Blocco 02B · Importazione dei dati delle piastre**
@@ -515,7 +500,7 @@ I totali per fago coincidono? Un totale uguale implica placche sugli stessi isol
 
 ![Placche osservate (1) o non osservate (0) per le dodici combinazioni del fascicolo.](figures/lab04/mappa_esiti.png){fig-alt="Placche osservate e non osservate per quattro isolati e tre fagi" width="680" fig-align="center"}
 
-Lo script salva la heatmap in `results/lab04/mappa_esiti.png`. Quale riga mostra placche con PC e nessuna con PB? Trova poi due righe con lo stesso totale ma con esiti diversi.
+Lo script salva la heatmap in `results/lab04/mappa_esiti.png`. Trova poi due righe con lo stesso totale ma con esiti diversi.
 
 ```{=html}
 <div class="formative-question" data-quiz>
