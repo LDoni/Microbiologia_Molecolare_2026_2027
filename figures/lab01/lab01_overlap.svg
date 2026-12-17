@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1090" height="555" viewBox="0 0 1090 555" role="img" aria-labelledby="title desc">
+<title id="title">Sovrapposizione dei mate e taglio delle reads</title><desc id="desc">Regione di 400 basi. Due reads di 250 e 200 basi si sovrappongono per 50; due reads di 220 e 170 lasciano 10 basi non coperte.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto" markerUnits="strokeWidth"><path d="M0,0 L0,6 L6,3 z" fill="#64748b"/></marker></defs>
+<rect x="1" y="1" width="1088" height="553" rx="16" fill="#ffffff" stroke="#dce6ed" stroke-width="2"/><text x="35" y="45" text-anchor="start" font-family="Arial, sans-serif" font-size="25" fill="#1e293b" font-weight="bold">Qualità e lunghezza vanno considerate insieme</text>
+<text x="35" y="82" text-anchor="start" font-family="Arial, sans-serif" font-size="22" fill="#1e293b" font-weight="normal">Esempio: regione da ricostruire di 400 bp, dopo i primer</text>
+<text x="35" y="130" text-anchor="start" font-family="Arial, sans-serif" font-size="21" fill="#1e293b" font-weight="normal">Regione</text>
+<line x1="170" y1="123" x2="970" y2="123" stroke="#64748b" stroke-width="3"/>
+<text x="170" y="151" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#1e293b" font-weight="normal">0</text>
+<text x="970" y="151" text-anchor="middle" font-family="Arial, sans-serif" font-size="18" fill="#1e293b" font-weight="normal">400 bp</text>
+<text x="35" y="200" text-anchor="start" font-family="Arial, sans-serif" font-size="23" fill="#1e293b" font-weight="bold">Caso A</text>
+<rect x="570" y="166" width="100" height="124" rx="0" fill="#e1f3eb" stroke="#e1f3eb" stroke-width="2"/>
+<line x1="170" y1="187" x2="670" y2="187" stroke="#087e8b" stroke-width="3"/>
+<text x="182" y="180" text-anchor="start" font-family="Arial, sans-serif" font-size="20" fill="#1e293b" font-weight="normal">R1: 250 bp</text>
+<line x1="570" y1="244" x2="970" y2="244" stroke="#b86b16" stroke-width="3"/>
+<text x="740" y="236" text-anchor="start" font-family="Arial, sans-serif" font-size="20" fill="#1e293b" font-weight="normal">R2: 200 bp</text>
+<text x="620" y="279" text-anchor="middle" font-family="Arial, sans-serif" font-size="19" fill="#1e293b" font-weight="bold">50 bp in comune</text>
+<text x="170" y="320" text-anchor="start" font-family="Arial, sans-serif" font-size="22" fill="#1e293b" font-weight="normal">250 + 200 − 400 = 50 bp di sovrapposizione</text>
+<text x="35" y="371" text-anchor="start" font-family="Arial, sans-serif" font-size="23" fill="#1e293b" font-weight="bold">Caso B</text>
+<rect x="610" y="339" width="20" height="105" rx="0" fill="#fbe8e6" stroke="#fbe8e6" stroke-width="2"/>
+<line x1="170" y1="358" x2="610" y2="358" stroke="#087e8b" stroke-width="3"/>
+<text x="182" y="351" text-anchor="start" font-family="Arial, sans-serif" font-size="20" fill="#1e293b" font-weight="normal">R1: 220 bp</text>
+<line x1="630" y1="415" x2="970" y2="415" stroke="#b86b16" stroke-width="3"/>
+<text x="740" y="407" text-anchor="start" font-family="Arial, sans-serif" font-size="20" fill="#1e293b" font-weight="normal">R2: 170 bp</text>
+<text x="170" y="480" text-anchor="start" font-family="Arial, sans-serif" font-size="22" fill="#1e293b" font-weight="normal">220 + 170 − 400 = −10: manca un tratto di 10 bp</text>
+<text x="35" y="526" text-anchor="start" font-family="Arial, sans-serif" font-size="21" fill="#1e293b" font-weight="normal">Una sovrapposizione è necessaria; deve anche essere coerente nella sequenza.</text>
+</svg>
