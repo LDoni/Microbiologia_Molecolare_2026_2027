@@ -71,18 +71,18 @@ def main():
         body.append(plate(cx, cy, f"B01 + {item['fago']}", int(item["placche_B01"]), item['fago']))
     body.append(plate(*centers[3], "B01 senza fago", 0, "controllo"))
     body += [text(500, 741, "Zone chiare = placche     ·     Fondo colorato = tappeto batterico", 18, MUTED, "middle")]
-    outputs["caso_placche_B01.svg"] = document("Le piastre con B01", "Schema del fascicolo: PA 12 placche, PB 9, PC zero; controllo senza fago zero.", 1000, 780, body)
+    outputs["caso_placche_B01.svg"] = document("Le piastre con B01", "Schema del fascicolo: Fago A 12 placche, Fago B 9, Fago C zero; controllo senza fago zero.", 1000, 780, body)
 
     results = csv_rows("risposte_ospiti.csv")
-    body = [text(45, 50, "Il secondo pannello: fago PB", 30, weight="700"),
+    body = [text(45, 50, "Il secondo pannello: Fago B", 30, weight="700"),
             text(45, 85, "Stesso fago, quattro isolati della stessa specie", 19, MUTED)]
     for item, (cx, cy) in zip(results, centers):
         # Nine symbols mean a positive panel; only presence/absence is encoded
         # in the CSV. These are not four quantitative plaque counts.
-        n = 9 if int(item['PB']) else 0
-        body.append(plate(cx, cy, f"PB su {item['isolato']}", n, item['isolato']))
+        n = 9 if int(item['Fago B']) else 0
+        body.append(plate(cx, cy, f"Fago B su {item['isolato']}", n, item['isolato']))
     body.append(text(500, 741, "Registriamo presenza o assenza di placche per ciascuna coppia", 18, MUTED, "middle"))
-    outputs["caso_PB_ospiti.svg"] = document("PB su quattro isolati", "Schema del fascicolo: placche osservate su B01 e B04; nessuna osservata su B02 e B03. I simboli rappresentano esiti qualitativi.", 1000, 780, body)
+    outputs["caso_PB_ospiti.svg"] = document("Fago B su quattro isolati", "Schema del fascicolo: placche osservate su B01 e B04; nessuna osservata su B02 e B03. I simboli rappresentano esiti qualitativi.", 1000, 780, body)
 
     genome = csv_rows("referto_genomi.csv")
     body = [text(40, 50, "Che cosa segnala il referto genomico?", 29, weight="700"),
@@ -100,8 +100,8 @@ def main():
                              color if detected else "#c2cbd0", extra='' if detected else 'stroke-dasharray="5 5"'))
             body.append(text(x+100, y+60, label if detected else "Non rilevato", 21,
                              color if detected else MUTED, "middle", "600"))
-    body.append(text(40, 578, "La differenza da discutere è nel referto di PA.", 20, MUTED))
-    outputs["caso_genomi.svg"] = document("Confronto delle funzioni annotate", "Schemi funzionali didattici. PA include un modulo di lisogenia, non rilevato nei referti di PB e PC. Non sono mappe di sequenze reali.", 1100, 620, body)
+    body.append(text(40, 578, "La differenza da discutere è nel referto di Fago A.", 20, MUTED))
+    outputs["caso_genomi.svg"] = document("Confronto delle funzioni annotate", "Schemi funzionali didattici. Fago A include un modulo di lisogenia, non rilevato nei referti di Fago B e Fago C. Non sono mappe di sequenze reali.", 1100, 620, body)
 
     body = [text(40, 48, "Dove può cambiare l'esito dell'infezione?", 28, weight="700"),
             text(40, 82, "La coppia fago-batterio conta sia all'esterno sia all'interno della cellula", 18, MUTED),

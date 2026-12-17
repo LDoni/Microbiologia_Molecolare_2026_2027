@@ -160,10 +160,10 @@ def main():
         assert int(hosts['B01'][row['fago']])==int(int(row['placche_B01'])>0)
     candidates=[r['fago'] for r in plaques if int(r['placche_B01'])>0
                 and genomes[r['fago']]['modulo_lisogenia']=='non_rilevato']
-    assert candidates==['PB']
-    assert [r for r in hosts if int(hosts[r]['PB'])]==['B01','B04']
+    assert candidates==['Fago B']
+    assert [r for r in hosts if int(hosts[r]['Fago B'])]==['B01','B04']
     assert defenses['B02']['CRISPR_Cas']==defenses['B04']['CRISPR_Cas']=='1'
-    assert hosts['B02']['PB']!=hosts['B04']['PB']
+    assert hosts['B02']['Fago B']!=hosts['B04']['Fago B']
     assert 'B05' not in hosts
     ns={'s':'http://www.w3.org/2000/svg'}
     figure=ET.parse(ROOT/'figures/lab04/caso_placche_B01.svg')
@@ -175,7 +175,7 @@ def main():
     figure=ET.parse(ROOT/'figures/lab04/caso_PB_ospiti.svg')
     for group in figure.findall('.//s:g[@data-case]',ns):
         symbols=group.findall('s:circle[@class="plaque"]',ns)
-        assert bool(symbols)==bool(int(hosts[group.attrib['data-case']]['PB']))
+        assert bool(symbols)==bool(int(hosts[group.attrib['data-case']]['Fago B']))
     manifest=json.loads((case/'figure_manifest.json').read_text())
     for item in manifest['files']: assert sha(ROOT/item['path'])==item['sha256']
     print('PASS: integrated LAB04 dossier, figures and decisions agree across files')

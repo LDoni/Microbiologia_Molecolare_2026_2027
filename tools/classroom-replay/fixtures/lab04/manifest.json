@@ -6,7 +6,7 @@
   "source_tables": [
     {
       "path": "materials/lab04/caso/referto_genomi.csv",
-      "sha256": "44a295c5fc335bbcd8d32518512ecc6f595f4a11c9f9cc7d2643a812bff17823"
+      "sha256": "06c15f42a9e557da131435d2e3da6a7a696c5d6113798907f953acf17f296806"
     },
     {
       "path": "materials/lab04/caso/difese_ospiti.csv",
@@ -14,7 +14,7 @@
     },
     {
       "path": "materials/lab04/caso/phage_functional_summary.csv",
-      "sha256": "4a8548796b8b1538c8a4859249fb800442802ab2633d764038be09a438146bec"
+      "sha256": "d27a36309ed1891eba136ed9fe98e423f54b7aabb5f54ca8e7864af23f1d63f0"
     }
   ],
   "samples": [
@@ -22,36 +22,36 @@
       "sample_id": "PA",
       "kind": "phage",
       "input": "materials/lab04/genomes/phages/PA.fasta",
-      "input_sha256": "9c31f50599be321064175bab32fbbd2e90de08076b7cb79f0341974280e81dac",
+      "input_sha256": "8544fc484e583e9a02b6aa17d7bfa9612368627d17ca0a3b6b3e9cd888ad52fe",
       "prepared_dir": "tools/classroom-replay/fixtures/lab04/phages/PA",
       "prepared_files": {
-        "annotation.tsv": "05f7a5cd4548713396da7255405d12f81770c3f6f72588921712355f890ff898",
-        "referto_genomi.csv": "b00596625dddaab9954ba3f568902d43d4acde8f4d5c000a2200b6a6612e8bbe",
-        "report.txt": "26bf199d8e1bba899f4a126ecb917f6521ef63a45f238931c379b0ad50aac8b8"
+        "annotation.tsv": "297ba149712d8a779af47d0f3859758117857fccfa68ccbc63e75367217458f8",
+        "referto_genomi.csv": "0b6ddbf8456c48e8b0167a94aa61f7a56895beac25d59fd7c3a00cff7decfaef",
+        "report.txt": "32ce87fd3a882a77f0579c5289bc13145dbe490f1bacefcb123521f40fa3c236"
       }
     },
     {
       "sample_id": "PB",
       "kind": "phage",
       "input": "materials/lab04/genomes/phages/PB.fasta",
-      "input_sha256": "89107ef5bfa7c7316f86d5c437c284b24fd0b022116c48d6e1a3c7cfaa525dbc",
+      "input_sha256": "e6d405f86491f9e5eb873f5efaf9a762215ac5fb1ca3e8ef19394919514b9a11",
       "prepared_dir": "tools/classroom-replay/fixtures/lab04/phages/PB",
       "prepared_files": {
-        "annotation.tsv": "d21eb6362033c44560cc82e4043d01532a74e6626399c351c976121e370fd2b7",
-        "referto_genomi.csv": "577c506dfed5fada1392c203f027fd4d63c1835d40e2ea0f6ede2793a34363d6",
-        "report.txt": "547414f29b116780839f110919f45de629115ccd02b651bac0ddf037654f982d"
+        "annotation.tsv": "fb58ff475b43992e9c6ccacbe1e8792fbdeb4561d48480450272bc02858a66c8",
+        "referto_genomi.csv": "41588e71d2c187d2235c907b0f60121b06ecb18c91920b9bf686a6b05a05269a",
+        "report.txt": "d72ea7365d4630a8ecbaf4651da94f11964a9df5efa74bc115a7c7fe59fe595f"
       }
     },
     {
       "sample_id": "PC",
       "kind": "phage",
       "input": "materials/lab04/genomes/phages/PC.fasta",
-      "input_sha256": "11d83a7907dc9f9753169cdd5686747d302e7a048ae6f1c88fccf6572c245ae9",
+      "input_sha256": "d0c5e0d0c83457b374fefa7125f82b5dc7514337f735797c3a8bb753f472dc37",
       "prepared_dir": "tools/classroom-replay/fixtures/lab04/phages/PC",
       "prepared_files": {
-        "annotation.tsv": "04e3522976689ab94798bf7e2cebd2281a2486181847e65e76aaa82f24e5ac2d",
-        "referto_genomi.csv": "7fa026e63a09668b70e38b01e2b39bb49c80ff3ffdc00a11e9abd0a77e75846e",
-        "report.txt": "84286d3fb87891896e1ed2cd938bcd1b6d2b339aa699bac387d6f174a4e15e26"
+        "annotation.tsv": "82efe38ff6a21dda1bb1342d843d1fa5fbd0697011e2f493cf7bcf51e09c456c",
+        "referto_genomi.csv": "9aaff9bf5cfeaaa064a42ea009925eff898d3730f90543e36760d6cb3ea80eb4",
+        "report.txt": "8454e82aff40d864615b7cc2019095e8a266cf24bd298fe7e9332c9b9adc77ac"
       }
     },
     {

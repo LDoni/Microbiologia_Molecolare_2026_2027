@@ -50,7 +50,7 @@ genomi
 
 # @lab04 funzioni
 # 04 - Composizione funzionale dei genomi ----
-# I fagi PA, PB e PC sono indipendenti dai dati delle piastre.
+# I profili Fago A, Fago B e Fago C sono un confronto separato e non descrivono i preparati candidati del fascicolo.
 funzioni <- read.csv(
   file.path(lab04_output_phages, "phage_functional_summary.csv"),
   row.names = 1, check.names = FALSE
@@ -78,17 +78,17 @@ ggsave(file.path(lab04_output, "composizione_funzionale.png"),
 # @lab04 esiti
 # 05 - Analisi degli esiti delle piastre ----
 # 1 = placche osservate, 0 = nessuna placca osservata.
-esiti <- read.csv("materials/lab04/caso/risposte_ospiti.csv", row.names = 1)
+esiti <- read.csv("materials/lab04/caso/risposte_ospiti.csv", row.names = 1, check.names = FALSE)
 esiti
 dim(esiti)
 
 # @lab04 celle
-esiti["B01", "PB"]
-esiti["B02", "PB"]
-esiti$PB
+esiti["B01", "Fago B"]
+esiti["B02", "Fago B"]
+esiti[["Fago B"]]
 
 # @lab04 lettura_celle
-esiti["B04", "PB"]
+esiti["B04", "Fago B"]
 esiti["B03", ]
 
 # @lab04 totali
@@ -121,13 +121,13 @@ difese
 # @lab04 confronto
 difese["B02", ]
 difese["B04", ]
-esiti["B02", "PB"]
-esiti["B04", "PB"]
+esiti["B02", "Fago B"]
+esiti["B04", "Fago B"]
 
 # @lab04 pannello
 difese <- difese[rownames(esiti), ]
 pannello <- cbind(esiti, difese)
-names(pannello) <- c("PA", "PB", "PC", "CRISPR-Cas", "R-M")
+names(pannello) <- c("Fago A", "Fago B", "Fago C", "CRISPR-Cas", "R-M")
 dati <- stack(pannello)
 dati$Isolato <- rep(rownames(pannello), times = ncol(pannello))
 dati$Fonte <- "Referto"

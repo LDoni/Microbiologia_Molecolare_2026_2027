@@ -1,8 +1,7 @@
 # Provenienza del fascicolo LAB04
 
 Questo fascicolo è un caso didattico costruito per collegare lettura delle placche,
-valutazione di un referto genomico e confronto fra ospiti. PA, PB, PC e B01-B05
-sono identificativi fittizi. I CSV contengono valori scelti per l'esercizio;
+valutazione di un referto genomico e confronto fra ospiti. Fago A, Fago B, Fago C e B01-B05 sono i nomi mostrati nel fascicolo. I file FASTA mantengono i codici tecnici PA, PB e PC, associati rispettivamente a Fago A, Fago B e Fago C. I CSV contengono valori scelti per l'esercizio;
 non sono misure di laboratorio, output di DefenseFinder o annotazioni ricavate
 da sequenze di questi campioni. Non esiste un accession genomico associato.
 
@@ -11,7 +10,7 @@ da sequenze di questi campioni. Non esiste un accession genomico associato.
 I comandi d'aula `phage-annotate` e `defense-scan` usano gli input in
 `materials/lab04/genomes/` e consegnano i referti prestabiliti in
 `tools/classroom-replay/fixtures/lab04/`. I sette FASTA contengono sequenze
-artificiali compatte: 12.000 basi per PA/PB/PC e 24.000 per B01-B04. Servono a
+artificiali compatte: 12.000 basi per Fago A/Fago B/Fago C e 24.000 per B01-B04. Servono a
 riconoscere il formato FASTA e a specificare gli input del comando. Non sono
 genomi biologici completi e le annotazioni non sono inferite dalle loro basi.
 
@@ -52,11 +51,11 @@ sono l'origine dei valori del fascicolo:
   microbial pangenome*, Science (2018), https://doi.org/10.1126/science.aar4120.
   Diversità dei sistemi di difesa batterici.
 
-Decisioni dell'esercizio: PA e PB producono placche su B01; il referto di PA
-segnala un modulo di lisogenia, quindi nel criterio adottato dal caso resta PB
-come candidato da approfondire. Non si dichiara PB sicuro o clinicamente efficace.
-PB produce placche su B01 e B04; nessuna placca è osservata su B02 e B03 nei test
-riportati. PC resta candidato per B03; PB e PC restano entrambi candidati per B04,
+Decisioni dell'esercizio: Fago A e Fago B producono placche su B01; il referto di Fago A
+segnala un modulo di lisogenia, quindi nel criterio adottato dal caso resta Fago B
+come candidato da approfondire. Non si dichiara Fago B sicuro o clinicamente efficace.
+Fago B produce placche su B01 e B04; nessuna placca è osservata su B02 e B03 nei test
+riportati. Fago C resta candidato per B03; Fago B e Fago C restano entrambi candidati per B04,
 senza un dato che permetta di preferire uno dei due. CRISPR-Cas è annotato sia in B02 sia in B04. Questa scelta impedisce
 di insegnare una falsa equivalenza fra presenza di un sistema e resistenza a
 qualsiasi fago. La causa degli esiti non è determinata dai CSV.
@@ -72,4 +71,4 @@ PA/PB/PC o B01-B05 e non sono usati come prova di questo caso costruito.
 
 ## Screening e composizione funzionale
 
-Le 3.000 righe di `materials/lab04/phage_screening.csv` sono sintetiche. B01 è il contesto dello screening nel fascicolo. Il CSV riporta un esito qualitativo assegnato, senza protocollo o soglia. PH0572, PH1843 e PH2761 corrispondono rispettivamente a PA, PB e PC. La consegna salva un CSV locale. I profili dei fagi PA, PB e PC (90, 90 e 70 CDS) sono indipendenti dai tre candidati.
+Le 3.000 righe di `materials/lab04/phage_screening.csv` sono sintetiche. B01 è il contesto dello screening nel fascicolo. Il CSV riporta un esito qualitativo assegnato, senza protocollo o soglia. PH0572, PH1843 e PH2761 corrispondono rispettivamente a Fago A, Fago B e Fago C. La consegna salva un CSV locale. I profili dei fagi Fago A, Fago B e Fago C (90, 90 e 70 CDS) sono indipendenti dai tre candidati.

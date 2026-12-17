@@ -25,10 +25,11 @@ from .progress import show
 from .validation import ValidationError, digest
 
 VERSION = "1.0"
+PHAGE_DISPLAY = {"PA": "Fago A", "PB": "Fago B", "PC": "Fago C"}
 COMMANDS = {
     "phage-annotate": {
         "kind": "phage",
-        "description": "Annotazione funzionale dei fagi del fascicolo LAB04. Include phage_functional_summary.csv con tre profili indipendenti (X, Y, Z).",
+        "description": "Annotazione funzionale dei fagi LAB04. I file PA, PB e PC corrispondono a Fago A, Fago B e Fago C.",
         "files": ("annotation.tsv", "referto_genomi.csv", "report.txt"),
         "stages": ("Verifica dei file FASTA", "Annotazione delle funzioni fagiche",
                    "Riepilogo dei moduli del genoma", "Scrittura dei referti"),
@@ -45,17 +46,12 @@ COMMANDS = {
 
 def parser(command: str) -> argparse.ArgumentParser:
     config = COMMANDS[command]
-    result = argparse.ArgumentParser(
-        prog=command,
-        description=config["description"],
-        epilog=("Interfaccia del corso: consegna referti prestabiliti per i FASTA registrati. "
-                "Non esegue un'annotazione biologica. Non sostituisce software di ricerca."),
-    )
-    result.add_argument("--version", action="version", version=f"{command} {VERSION} (interfaccia del corso)")
+    result = argparse.ArgumentParser(prog=command, description=config["description"])
+    result.add_argument("--version", action="version", version=f"{command} {VERSION}")
     result.add_argument("-i", "--input", type=Path, required=True, metavar="FASTA_O_CARTELLA",
-                        help="Un FASTA del caso o una cartella contenente soltanto FASTA del pannello.")
+                        help="File FASTA Fago A (PA), Fago B (PB), Fago C (PC) o cartella dei FASTA.")
     result.add_argument("-o", "--outdir", "--output", type=Path, required=True, metavar="NUOVA_CARTELLA",
-                        help="Nuova cartella dei risultati; la cartella superiore deve esistere.")
+                        help="Nuova cartella per annotation.tsv, referto_genomi.csv, report.txt e phage_functional_summary.csv; la cartella superiore deve esistere.")
     return result
 
 
@@ -187,7 +183,8 @@ def _prepared_reports(root: Path, selected: list[tuple[dict, Path]], filenames: 
                 rows = list(csv.reader(io.StringIO(data.decode("utf-8")), delimiter=delimiter, strict=True))
                 if not rows or not rows[0] or any(len(row) != len(rows[0]) for row in rows):
                     raise ValidationError(f"Tabella non valida: {sample['sample_id']}/{name}.")
-                if any(row[0] != sample["sample_id"] for row in rows[1:]):
+                expected_id = PHAGE_DISPLAY.get(sample["sample_id"], sample["sample_id"])
+                if any(row[0] != expected_id for row in rows[1:]):
                     raise ValidationError(f"Identificativi inattesi nel referto {sample['sample_id']}/{name}.")
             chunks[name].append(data)
     result = {}
@@ -250,14 +247,14 @@ def run(command: str, input_path: Path, output_path: Path, duration: float) -> P
     destination = _destination(root, output_path, input_path)
     prepared = _prepared_reports(root, selected, config["files"])
     if command == "phage-annotate":
-        # Independent teaching example, never mapped to PA, PB or PC.
+        # Profili separati dai tre preparati identificati nei FASTA.
         summary = "phage_functional_summary.csv"
         prepared[summary] = (root / "materials/lab04/caso" / summary).read_bytes()
     stage = Path(tempfile.mkdtemp(prefix=f".{destination.name}.lab04-", dir=destination.parent))
     try:
         with (stage / "run.log").open("w", encoding="utf-8") as log:
             with contextlib.redirect_stdout(_Tee(sys.stdout, log)):
-                print(f"{command}: {len(selected)} file FASTA ({', '.join(s['sample_id'] for s, _ in selected)})", flush=True)
+                print(f"{command}: {len(selected)} file FASTA ({', '.join(PHAGE_DISPLAY.get(s['sample_id'], s['sample_id']) for s, _ in selected)})", flush=True)
                 show(list(config["stages"]), duration)
                 for name, data in prepared.items():
                     (stage / name).write_bytes(data)
@@ -278,7 +275,7 @@ def run(command: str, input_path: Path, output_path: Path, duration: float) -> P
         }
         if command == "phage-annotate":
             metadata["independent_example"] = {
-                "file": summary, "profiles": ["PA", "PB", "PC"], "derived_from_inputs": False
+                "file": summary, "profiles": ["Fago A", "Fago B", "Fago C"], "derived_from_inputs": False
             }
         (stage / "provenance.json").write_text(json.dumps(metadata, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         _publish(stage, destination)

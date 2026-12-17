@@ -4,15 +4,15 @@
   "files": [
     {
       "path": "figures/lab04/caso_placche_B01.svg",
-      "sha256": "faf615076756868a8a19aa009fab4d116c00f6b429d98c0ea58fc606f439ce56"
+      "sha256": "baac98aa7fea2fe73f18580e18ff4281240e2cde0d397d864ca79386eb15d0d6"
     },
     {
       "path": "figures/lab04/caso_PB_ospiti.svg",
-      "sha256": "991490d342174ded2bf49e420eae33030dbad2d009b7d8982d5fc1a862d5298c"
+      "sha256": "af8136facdf55ca770e8495bba7a9879e7ced325b0c9e9e47b15b2098e30df20"
     },
     {
       "path": "figures/lab04/caso_genomi.svg",
-      "sha256": "09cbb2ec4603f8f38cb547f3c238a62c3e294e98473d432c6542a22d095274c4"
+      "sha256": "7feab0911da19262fa4dde689d36627eb8e04aa9a67a862475e2dd1b59fa671e"
     },
     {
       "path": "figures/lab04/caso_difese.svg",

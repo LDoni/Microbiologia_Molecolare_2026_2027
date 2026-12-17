@@ -1,4 +1,4 @@
-Campione: PC
+Campione: Fago C
 Referto: annotazione funzionale del fago
 Funzioni riportate: struttura delle particelle; replicazione del DNA; lisi
 Modulo di lisogenia: non rilevato

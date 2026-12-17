@@ -1,16 +1,15 @@
 # LAB04: Alla ricerca di un batteriofago
 
 Lo screening sintetico di 3.000 fagi produce la richiesta locale `results/lab04/candidati.csv`. Il percorso prosegue con il fascicolo del laboratorio: osservazione delle placche su B01,
-annotazione dei file dei fagi dal terminale, confronto di PB su quattro isolati
-e annotazione dei file batterici per leggere i sistemi di difesa. PA, PB, PC
-e B01-B05 sono identificativi didattici.
+annotazione dei file dei fagi dal terminale, confronto di Fago B su quattro isolati
+e annotazione dei file batterici per leggere i sistemi di difesa. PA, PB e PC sono i codici tecnici dei file di Fago A, Fago B e Fago C.
 
 ## File di lavoro
 
 - `lab04_guidato.R`: traccia da aprire nel progetto principale e salvare come
   `results/lab04/lab04_appunti.R`. I sette blocchi usano R base e ggplot2.
 - `scheda_caso.md`: brevi campi per raccogliere osservazioni e decisioni.
-- `genomes/phages/`: file FASTA di PA, PB e PC, da passare a `phage-annotate`.
+- `genomes/phages/`: file FASTA con codici tecnici PA, PB e PC per Fago A, Fago B e Fago C, da passare a `phage-annotate`.
 - `genomes/bacteria/`: file FASTA di B01-B04, da passare a `defense-scan`.
 - `phage_screening.csv`: dati sintetici con tre esiti positivi prestabiliti (PH0572, PH1843, PH2761).
 - `caso/placche_B01.csv`: tabella collegata alla prima figura.

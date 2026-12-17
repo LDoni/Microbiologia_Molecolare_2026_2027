@@ -381,22 +381,22 @@ Verifica gli identificativi
 <tbody>
 <tr class="odd">
 <td>PH0572</td>
-<td>PA</td>
+<td>Fago A</td>
 </tr>
 <tr class="even">
 <td>PH1843</td>
-<td>PB</td>
+<td>Fago B</td>
 </tr>
 <tr class="odd">
 <td>PH2761</td>
-<td>PC</td>
+<td>Fago C</td>
 </tr>
 </tbody>
 </table>
 <h3 id="che-cosa-vediamo-su-b01" class="anchored">Che cosa vediamo su B01?</h3>
-<p>Tutte e quattro le piastre contengono lo stesso isolato batterico, <strong>B01</strong>. Tre mostrano i risultati per PA, PB e PC. La quarta è il controllo senza fago. I controlli dei tre preparati sui rispettivi ospiti di riferimento sono positivi: il laboratorio conferma che tutti e tre i preparati erano attivi. Confronta ogni immagine con il controllo senza fago. Ritrovi tutti i segnali dello screening?</p>
+<p>Tutte e quattro le piastre contengono lo stesso isolato batterico, <strong>B01</strong>. Tre mostrano i risultati per Fago A, Fago B e Fago C. La quarta è il controllo senza fago. I controlli dei tre preparati sui rispettivi ospiti di riferimento sono positivi: il laboratorio conferma che tutti e tre i preparati erano attivi. Confronta ogni immagine con il controllo senza fago. Ritrovi tutti i segnali dello screening?</p>
 <figure class="figure">
-<a href="figures/lab04/caso_placche_B01.svg"><img src="figures/lab04/caso_placche_B01.svg" alt="Pannello schematico di quattro piastre con B01: 12 placche per PA, 9 per PB, nessuna per PC e nessuna nel controllo senza fago." class="figure-img"></a>
+<a href="figures/lab04/caso_placche_B01.svg"><img src="figures/lab04/caso_placche_B01.svg" alt="Pannello schematico di quattro piastre con B01: 12 placche per Fago A, 9 per Fago B, nessuna per Fago C e nessuna nel controllo senza fago." class="figure-img"></a>
 <figcaption>
 Pannello di osservazione del fascicolo. I cerchi chiari rappresentano le placche; il fondo colorato rappresenta il tappeto batterico.
 </figcaption>
@@ -407,12 +407,12 @@ Pannello di osservazione del fascicolo. I cerchi chiari rappresentano le placche
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 02B - Importazione dei dati delle piastre ----</span></span>
 <span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>placche <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"materials/lab04/caso/placche_B01.csv"</span>)</span>
 <span id="cb10-3"><a href="#cb10-3" aria-hidden="true" tabindex="-1"></a>placche</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
-<p>La tabella deve avere tre righe, una per preparato. Il controllo senza fago è mostrato soltanto nella figura. Ritrova il valore osservato per PB. Qui il numero serve a controllare la lettura della figura: non lo useremo per calcolare una dose o per stabilire quale preparato sia più efficace.</p>
+<p>La tabella deve avere tre righe, una per preparato. Il controllo senza fago è mostrato soltanto nella figura. Ritrova il valore osservato per Fago B. Qui il numero serve a controllare la lettura della figura: non lo useremo per calcolare una dose o per stabilire quale preparato sia più efficace.</p>
 <details class="lesson-hint"><summary>R non trova il file?</summary>
 <p><code>getwd()</code> deve indicare la cartella principale del corso. Controlla di aver aperto il progetto <code>Microbiologia_Molecolare.Rproj</code>. Il percorso tra virgolette parte da quella cartella. Per richiamare la tabella basta scrivere <code>placche</code>: non serve importarla di nuovo.</p>
 </details>
 <details class="lesson-solution"><summary>Controlla la scheda delle piastre</summary>
-<p>PA presenta 12 placche, PB 9 e PC nessuna. PA e PB restano fra i candidati iniziali. Non abbiamo ancora usato informazioni sul ciclo del fago o sul suo genoma. Per PC le due osservazioni non concordano. Il fascicolo non permette di stabilirne la causa. Il conteggio delle placche da solo non misura l’efficacia comparativa.</p>
+<p>Fago A presenta 12 placche, Fago B 9 e Fago C nessuna. Fago A e Fago B restano fra i candidati iniziali. Non abbiamo ancora usato informazioni sul ciclo del fago o sul suo genoma. Per Fago C le due osservazioni non concordano. Il fascicolo non permette di stabilirne la causa. Il conteggio delle placche da solo non misura l’efficacia comparativa.</p>
 </details>
 </div>
 </details>
@@ -425,7 +425,7 @@ Pannello di osservazione del fascicolo. I cerchi chiari rappresentano le placche
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb11"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> materials/lab04/genomes/phages</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb12"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb12-1"><a href="#cb12-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span> <span class="at">-n</span> 4 materials/lab04/genomes/phages/PA.fasta</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="ex">phage-annotate</span> <span class="at">--help</span></span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Nell’elenco trovi <code>PA.fasta</code>, <code>PB.fasta</code> e <code>PC.fasta</code>. L’estensione <code>.fasta</code> indica il formato del file; il nome prima del punto collega il file al fago del fascicolo. <code>--help</code> mostra come chiamare il programma e quali opzioni accetta.</p>
+<p>Nell’elenco trovi <code>PA.fasta</code>, <code>PB.fasta</code> e <code>PC.fasta</code>, i nomi tecnici dei file di Fago A, Fago B e Fago C. L’estensione <code>.fasta</code> indica il formato del file. <code>--help</code> mostra come chiamare il programma e quali opzioni accetta.</p>
 <p>Lancia l’annotazione:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="ex">phage-annotate</span> <span class="at">-i</span> materials/lab04/genomes/phages <span class="at">-o</span> results/lab04/annotazione_fagi</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <table class="caption-top table">
@@ -460,14 +460,14 @@ Pannello di osservazione del fascicolo. I cerchi chiari rappresentano le placche
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> results/lab04/annotazione_fagi/report.txt</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> results/lab04/annotazione_fagi/phage_functional_summary.csv</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p><code>annotation.tsv</code> contiene le annotazioni in colonne separate da tabulazioni; <code>report.txt</code> è un riepilogo leggibile. <code>referto_genomi.csv</code> raccoglie i risultati da importare in R. I FASTA restano nella cartella di partenza. I risultati vengono salvati nella cartella indicata con <code>-o</code>.</p>
-<p>Nella scheda annota <strong>la cartella di ingresso</strong> e <strong>il percorso del referto prodotto</strong>. Nel report cerca PA e PB: quale informazione li distingue?</p>
+<p>Nella scheda annota <strong>la cartella di ingresso</strong> e <strong>il percorso del referto prodotto</strong>. Nel report cerca Fago A e Fago B: quale informazione li distingue?</p>
 <details class="lesson-hint"><summary>Il comando non parte o la cartella esiste già?</summary>
 <p>Se compare <code>command not found</code>, verifica di essere nella cartella del corso e ripeti <code>source tools/classroom-replay/activate.sh</code>. Se il programma segnala che l’output esiste già, apri prima i risultati presenti. Mantieni i nomi delle cartelle indicati nella guida. Lo script R cerca i report in quei percorsi.</p>
 </details>
 <h3 id="organizzazione-funzionale-del-genoma-fagico" class="anchored">Organizzazione funzionale del genoma fagico</h3>
 <p>Nella mappa, i blocchi raggruppano funzioni come costruzione delle particelle, replicazione del DNA e lisi della cellula. Cerca il blocco che compare soltanto in uno dei tre fagi e confrontalo con il referto appena aperto.</p>
 <figure class="figure">
-<a href="figures/lab04/caso_genomi.svg"><img src="figures/lab04/caso_genomi.svg" alt="Tre mappe funzionali schematiche dei fagi PA, PB e PC. Tutte mostrano struttura, replicazione e lisi; soltanto PA presenta anche un modulo di lisogenia." class="figure-img"></a>
+<a href="figures/lab04/caso_genomi.svg"><img src="figures/lab04/caso_genomi.svg" alt="Tre mappe funzionali schematiche dei fagi Fago A, Fago B e Fago C. Tutte mostrano struttura, replicazione e lisi; soltanto Fago A presenta anche un modulo di lisogenia." class="figure-img"></a>
 <figcaption>
 Mappe funzionali semplificate. I blocchi non rappresentano singoli geni in scala e non indicano coordinate nucleotidiche.
 </figcaption>
@@ -483,19 +483,19 @@ Mappe funzionali semplificate. I blocchi non rappresentano singoli geni in scala
 <p>La prima scelta viene ora aggiornata con due informazioni: il risultato su B01 e il referto. Compila le due righe della scheda relative al genoma.</p>
 <div class="formative-question" data-quiz="">
 <fieldset><legend>Quale candidato porti avanti per B01 secondo i criteri del fascicolo?</legend>
-<label><input type="radio" name="lab04-genoma-scelta" data-correct="false" data-feedback-it="PA produce placche, ma il suo referto segnala un modulo di lisogenia. Il criterio del caso richiede di considerare anche questa informazione."> PA, perché le placche erano più numerose</label><br>
-<label><input type="radio" name="lab04-genoma-scelta" data-correct="true" data-feedback-it="PB produce placche su B01 e il referto non segnala il modulo di lisogenia. È il candidato da approfondire nel fascicolo."> PB, che combina l'esito positivo su B01 con il referto richiesto</label><br>
-<label><input type="radio" name="lab04-genoma-scelta" data-correct="false" data-feedback-it="Il referto di PC non segnala il modulo, ma su B01 manca l'esito positivo. Un'informazione genomica non sostituisce il test sull'isolato."> PC, perché non presenta il modulo di lisogenia</label>
+<label><input type="radio" name="lab04-genoma-scelta" data-correct="false" data-feedback-it="Fago A produce placche, ma il suo referto segnala un modulo di lisogenia. Il criterio del caso richiede di considerare anche questa informazione."> Fago A, perché le placche erano più numerose</label><br>
+<label><input type="radio" name="lab04-genoma-scelta" data-correct="true" data-feedback-it="Fago B produce placche su B01 e il referto non segnala il modulo di lisogenia. È il candidato da approfondire nel fascicolo."> Fago B, che combina l'esito positivo su B01 con il referto richiesto</label><br>
+<label><input type="radio" name="lab04-genoma-scelta" data-correct="false" data-feedback-it="Il referto di Fago C non segnala il modulo, ma su B01 manca l'esito positivo. Un'informazione genomica non sostituisce il test sull'isolato."> Fago C, perché non presenta il modulo di lisogenia</label>
 </fieldset>
 <button type="button" data-check-answer="">Verifica</button><p role="status" aria-live="polite" data-quiz-feedback=""></p>
 </div>
-<p>Confronta PA e PB. Quale campo del referto modifica la tua valutazione rispetto alle sole piastre? Motiva la scelta nella scheda.</p>
+<p>Confronta Fago A e Fago B. Quale campo del referto modifica la tua valutazione rispetto alle sole piastre? Motiva la scelta nella scheda.</p>
 <h3 id="quante-cds-appartengono-a-ciascuna-categoria" class="anchored">Quante CDS appartengono a ciascuna categoria?</h3>
 <p><strong>Blocco 04 · Composizione funzionale dei genomi</strong></p>
-<p>Una <strong>CDS</strong> è una regione di DNA che codifica una proteina. Il file <code>phage_functional_summary.csv</code> contiene tre profili indipendenti dalle piastre. <strong>PA, PB e PC non corrispondono a PA, PB e PC.</strong> Usiamo questi profili per capire come confrontare genomi con numeri diversi di CDS. Calcola la quota di ciascuna categoria sul totale delle CDS del singolo genoma, comprese quelle a cui non è stato possibile attribuire una funzione.</p>
+<p>Una <strong>CDS</strong> è una regione di DNA che codifica una proteina. Il file <code>phage_functional_summary.csv</code> contiene tre profili indipendenti dalle piastre. <strong>Questi tre profili funzionali sono indipendenti dai candidati selezionati nello screening e non descrivono i preparati del fascicolo.</strong> Usiamo questi profili per capire come confrontare genomi con numeri diversi di CDS. Calcola la quota di ciascuna categoria sul totale delle CDS del singolo genoma, comprese quelle a cui non è stato possibile attribuire una funzione.</p>
 <p><strong>1. Conta le CDS.</strong> Ogni riga rappresenta una categoria funzionale e ogni colonna un fago. <code>row.names = 1</code> usa la prima colonna come etichetta delle righe. <code>check.names = FALSE</code> mantiene gli spazi nei nomi dei fagi.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 04 - Composizione funzionale dei genomi ----</span></span>
-<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="co"># I fagi PA, PB e PC sono indipendenti dai dati delle piastre.</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="co"># I profili Fago A, Fago B e Fago C sono un confronto separato e non descrivono i preparati candidati del fascicolo.</span></span>
 <span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>funzioni <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(</span>
 <span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">file.path</span>(lab04_output_phages, <span class="st">"phage_functional_summary.csv"</span>),</span>
 <span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">row.names =</span> <span class="dv">1</span>, <span class="at">check.names =</span> <span class="cn">FALSE</span></span>
@@ -521,17 +521,17 @@ Mappe funzionali semplificate. I blocchi non rappresentano singoli geni in scala
 <span id="cb22-10"><a href="#cb22-10" aria-hidden="true" tabindex="-1"></a>       <span class="at">plot =</span> grafico_cds, <span class="at">width =</span> <span class="dv">10</span>, <span class="at">height =</span> <span class="dv">6</span>, <span class="at">dpi =</span> <span class="dv">150</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="figures/lab04/composizione_funzionale.png" class="img-fluid figure-img" alt="Composizione percentuale delle CDS dei fagi PA, PB e PC" width="800"></p>
+<p><img src="figures/lab04/composizione_funzionale.png" class="img-fluid figure-img" alt="Composizione percentuale delle CDS dei fagi Fago A, Fago B e Fago C" width="800"></p>
 <figcaption>Ogni barra rappresenta il 100% delle CDS di un profilo. L’altezza di ciascun segmento indica la quota assegnata alla categoria.</figcaption>
 </figure>
 </div>
-<p><strong>Prova tu.</strong> Confronta le CDS di funzione sconosciuta nei fagi PA e PC. Quale ne ha di più in valore assoluto? In quale rappresentano una quota maggiore? Usa la tabella per verificare la differenza che vedi nel grafico.</p>
+<p><strong>Prova tu.</strong> Confronta le CDS di funzione sconosciuta nei fagi Fago A e Fago C. Quale ne ha di più in valore assoluto? In quale rappresentano una quota maggiore? Usa la tabella per verificare la differenza che vedi nel grafico.</p>
 <details class="lesson-solution">
 <summary>
 Controlla i calcoli
 </summary>
-<p>Per la lisi, 3 CDS su 90 rappresentano il <strong>3,3%</strong> in PA e PB. In Z, 3 su 70 rappresentano il <strong>4,3%</strong>.</p>
-<p>PA ha più CDS di funzione sconosciuta di PC (30 contro 24). In percentuale l’ordine si inverte. PA arriva al <strong>33,3%</strong> e PC al <strong>34,3%</strong>. La differenza dipende dal totale delle CDS usato come denominatore.</p>
+<p>Per la lisi, 3 CDS su 90 rappresentano il <strong>3,3%</strong> in Fago A e Fago B. Nel profilo Fago C, 3 su 70 rappresentano il <strong>4,3%</strong>.</p>
+<p>Fago A ha più CDS di funzione sconosciuta di Fago C (30 contro 24). In percentuale l’ordine si inverte. Fago A arriva al <strong>33,3%</strong> e Fago C al <strong>34,3%</strong>. La differenza dipende dal totale delle CDS usato come denominatore.</p>
 </details>
 </div>
 </details>
@@ -542,7 +542,7 @@ Controlla i calcoli
 <p><strong>Blocco 05 · Analisi degli esiti delle piastre</strong></p>
 <p>Lo <strong>spettro d’ospite</strong> (<em>host range</em>) descrive l’insieme degli ospiti con cui un fago può interagire nelle condizioni considerate. Il risultato su B01 vale anche per B02, B03 e B04, isolati della stessa specie? Confronta le dodici coppie fago-isolato nella heatmap.</p>
 <figure class="figure">
-<a href="figures/lab04/caso_PB_ospiti.svg"><img src="figures/lab04/caso_PB_ospiti.svg" alt="Pannello schematico con il fago PB: placche osservate su B01 e B04, nessuna placca osservata su B02 e B03." class="figure-img"></a>
+<a href="figures/lab04/caso_PB_ospiti.svg"><img src="figures/lab04/caso_PB_ospiti.svg" alt="Pannello schematico con il fago Fago B: placche osservate su B01 e B04, nessuna placca osservata su B02 e B03." class="figure-img"></a>
 <figcaption>
 Lo stesso preparato fagico su quattro isolati. Per ogni coppia registreremo se sono state osservate placche.
 </figcaption>
@@ -550,20 +550,20 @@ Lo stesso preparato fagico su quattro isolati. Per ogni coppia registreremo se s
 <p>Nella scheda scrivi <strong>1</strong> quando vedi placche e <strong>0</strong> quando non ne vedi. Lo zero descrive l’esito del test riportato. Ora importa la tabella <code>esiti</code> delle dodici coppie fago-isolato e controlla le sue dimensioni.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb23"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb23-1"><a href="#cb23-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 05 - Analisi degli esiti delle piastre ----</span></span>
 <span id="cb23-2"><a href="#cb23-2" aria-hidden="true" tabindex="-1"></a><span class="co"># 1 = placche osservate, 0 = nessuna placca osservata.</span></span>
-<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>esiti <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"materials/lab04/caso/risposte_ospiti.csv"</span>, <span class="at">row.names =</span> <span class="dv">1</span>)</span>
+<span id="cb23-3"><a href="#cb23-3" aria-hidden="true" tabindex="-1"></a>esiti <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"materials/lab04/caso/risposte_ospiti.csv"</span>, <span class="at">row.names =</span> <span class="dv">1</span>, <span class="at">check.names =</span> <span class="cn">FALSE</span>)</span>
 <span id="cb23-4"><a href="#cb23-4" aria-hidden="true" tabindex="-1"></a>esiti</span>
 <span id="cb23-5"><a href="#cb23-5" aria-hidden="true" tabindex="-1"></a><span class="fu">dim</span>(esiti)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p><code>row.names = 1</code> usa la prima colonna del CSV come nome delle righe. Le altre colonne contengono gli esiti dei tre fagi. <code>dim(esiti)</code> restituisce <strong>4 righe e 3 colonne</strong>. Abbiamo una tabella con un isolato per riga e un fago per colonna.</p>
 <h3 id="esplorazione-della-matrice-dei-risultati" class="anchored">Esplorazione della matrice dei risultati</h3>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>esiti[<span class="st">"B01"</span>, <span class="st">"PB"</span>]</span>
-<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>esiti[<span class="st">"B02"</span>, <span class="st">"PB"</span>]</span>
-<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>esiti<span class="sc">$</span>PB</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Nelle parentesi quadre l’ordine è <strong><code>[riga, colonna]</code></strong>. La prima riga legge l’esito di PB su B01; la seconda quello su B02. Con <code>$PB</code> prendiamo tutta la colonna di PB.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb24"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb24-1"><a href="#cb24-1" aria-hidden="true" tabindex="-1"></a>esiti[<span class="st">"B01"</span>, <span class="st">"Fago B"</span>]</span>
+<span id="cb24-2"><a href="#cb24-2" aria-hidden="true" tabindex="-1"></a>esiti[<span class="st">"B02"</span>, <span class="st">"Fago B"</span>]</span>
+<span id="cb24-3"><a href="#cb24-3" aria-hidden="true" tabindex="-1"></a>esiti[[<span class="st">"Fago B"</span>]]</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Nelle parentesi quadre l’ordine è <strong><code>[riga, colonna]</code></strong>. La prima riga legge l’esito di Fago B su B01; la seconda quello su B02. Con <code>[["Fago B"]]</code> prendiamo tutta la colonna di Fago B.</p>
 <p><strong>Prova tu.</strong> Modifica una delle prime due righe per leggere B04. Prima di eseguirla, prevedi la risposta guardando la figura. Poi cerca nella tabella un fago che dia un esito positivo su B03.</p>
 <details class="lesson-solution"><summary>Controlla i due risultati</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>esiti[<span class="st">"B04"</span>, <span class="st">"PB"</span>]</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb25"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb25-1"><a href="#cb25-1" aria-hidden="true" tabindex="-1"></a>esiti[<span class="st">"B04"</span>, <span class="st">"Fago B"</span>]</span>
 <span id="cb25-2"><a href="#cb25-2" aria-hidden="true" tabindex="-1"></a>esiti[<span class="st">"B03"</span>, ]</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
-<p>Il primo risultato è 1. Nella seconda riga abbiamo lasciato vuoto lo spazio delle colonne: R mostra tutti i fagi per B03. L’esito positivo è quello di PC. PC non era un candidato per B01, ma dà un risultato diverso su questo isolato.</p>
+<p>Il primo risultato è 1. Nella seconda riga abbiamo lasciato vuoto lo spazio delle colonne: R mostra tutti i fagi per B03. L’esito positivo è quello di Fago C. Fago C non era un candidato per B01, ma dà un risultato diverso su questo isolato.</p>
 </details>
 <h3 id="visualizzazione-degli-esiti-sperimentali" class="anchored">Visualizzazione degli esiti sperimentali</h3>
 <p>Come nella matrice della lezione 3, ogni cella contiene un risultato. Qui le righe sono isolati e le colonne sono fagi. Per prima cosa conta su quanti isolati sono state osservate placche per ciascun fago.</p>
@@ -593,9 +593,9 @@ Lo stesso preparato fagico su quattro isolati. Per ogni coppia registreremo se s
 <p>Lo script salva la heatmap in <code>results/lab04/mappa_esiti.png</code>. Trova poi due righe con lo stesso totale ma con esiti diversi.</p>
 <div class="formative-question" data-quiz="">
 <fieldset><legend>Quale risultato inserisci nel fascicolo?</legend>
-<label><input type="radio" name="lab04-ospiti-esito" data-correct="true" data-feedback-it="Le righe B01 e B04 valgono 1; B02 e B03 valgono 0. Il risultato riguarda i quattro isolati testati."> PB forma placche su B01 e B04</label><br>
-<label><input type="radio" name="lab04-ospiti-esito" data-correct="false" data-feedback-it="Il grafico riporta presenza o assenza di placche per isolato, non la frazione di cellule eliminate."> PB elimina il 50% delle cellule di ogni isolato</label><br>
-<label><input type="radio" name="lab04-ospiti-esito" data-correct="false" data-feedback-it="B02 e B03 appartengono alla stessa specie degli altri isolati, ma non mostrano placche con PB."> PB dà lo stesso esito su tutti i batteri della specie</label>
+<label><input type="radio" name="lab04-ospiti-esito" data-correct="true" data-feedback-it="Le righe B01 e B04 valgono 1; B02 e B03 valgono 0. Il risultato riguarda i quattro isolati testati."> Fago B forma placche su B01 e B04</label><br>
+<label><input type="radio" name="lab04-ospiti-esito" data-correct="false" data-feedback-it="Il grafico riporta presenza o assenza di placche per isolato, non la frazione di cellule eliminate."> Fago B elimina il 50% delle cellule di ogni isolato</label><br>
+<label><input type="radio" name="lab04-ospiti-esito" data-correct="false" data-feedback-it="B02 e B03 appartengono alla stessa specie degli altri isolati, ma non mostrano placche con Fago B."> Fago B dà lo stesso esito su tutti i batteri della specie</label>
 </fieldset>
 <button type="button" data-check-answer="">Verifica</button><p role="status" aria-live="polite" data-quiz-feedback=""></p>
 </div>
@@ -603,8 +603,8 @@ Lo stesso preparato fagico su quattro isolati. Per ogni coppia registreremo se s
 <summary>
 Confronta le righe
 </summary>
-<p>Ogni fago presenta placche su due isolati su quattro. B03 ha valore 1 nella colonna PC e 0 nella colonna PB.</p>
-<p>B01 e B04 hanno entrambi due esiti positivi. Condividono PB, ma solo B01 è positivo con PA e solo B04 con PC. Anche B02 e B03 hanno lo stesso totale, uno ciascuno, con fagi diversi.</p>
+<p>Ogni fago presenta placche su due isolati su quattro. B03 ha valore 1 nella colonna Fago C e 0 nella colonna Fago B.</p>
+<p>B01 e B04 hanno entrambi due esiti positivi. Condividono Fago B, ma solo B01 è positivo con Fago A e solo B04 con Fago C. Anche B02 e B03 hanno lo stesso totale, uno ciascuno, con fagi diversi.</p>
 </details>
 </div>
 </details>
@@ -646,8 +646,8 @@ Due livelli da distinguere: compatibilità con la superficie e difese nella cell
 <p>Leggi le due righe:</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb37"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb37-1"><a href="#cb37-1" aria-hidden="true" tabindex="-1"></a>difese[<span class="st">"B02"</span>, ]</span>
 <span id="cb37-2"><a href="#cb37-2" aria-hidden="true" tabindex="-1"></a>difese[<span class="st">"B04"</span>, ]</span>
-<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a>esiti[<span class="st">"B02"</span>, <span class="st">"PB"</span>]</span>
-<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a>esiti[<span class="st">"B04"</span>, <span class="st">"PB"</span>]</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb37-3"><a href="#cb37-3" aria-hidden="true" tabindex="-1"></a>esiti[<span class="st">"B02"</span>, <span class="st">"Fago B"</span>]</span>
+<span id="cb37-4"><a href="#cb37-4" aria-hidden="true" tabindex="-1"></a>esiti[<span class="st">"B04"</span>, <span class="st">"Fago B"</span>]</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <h4 id="due-fonti-due-significati" class="anchored">Due fonti, due significati</h4>
 <p>Nella heatmap delle piastre hai letto un <strong>fenotipo osservato</strong>. Nel referto leggi un’<strong>annotazione genomica</strong>. Uno stesso numero ha significati diversi nei due pannelli.</p>
 <table class="caption-top table">
@@ -675,7 +675,7 @@ Due livelli da distinguere: compatibilità con la superficie e difese nella cell
 <p>Allinea le righe per nome prima di affiancare le due tabelle con <code>cbind()</code>. Riprendi <code>stack()</code> dalla heatmap precedente. La nuova colonna <code>Fonte</code> distingue le tre colonne delle piastre dalle due del referto.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a>difese <span class="ot">&lt;-</span> difese[<span class="fu">rownames</span>(esiti), ]</span>
 <span id="cb38-2"><a href="#cb38-2" aria-hidden="true" tabindex="-1"></a>pannello <span class="ot">&lt;-</span> <span class="fu">cbind</span>(esiti, difese)</span>
-<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(pannello) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"PA"</span>, <span class="st">"PB"</span>, <span class="st">"PC"</span>, <span class="st">"CRISPR-Cas"</span>, <span class="st">"R-M"</span>)</span>
+<span id="cb38-3"><a href="#cb38-3" aria-hidden="true" tabindex="-1"></a><span class="fu">names</span>(pannello) <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"Fago A"</span>, <span class="st">"Fago B"</span>, <span class="st">"Fago C"</span>, <span class="st">"CRISPR-Cas"</span>, <span class="st">"R-M"</span>)</span>
 <span id="cb38-4"><a href="#cb38-4" aria-hidden="true" tabindex="-1"></a>dati <span class="ot">&lt;-</span> <span class="fu">stack</span>(pannello)</span>
 <span id="cb38-5"><a href="#cb38-5" aria-hidden="true" tabindex="-1"></a>dati<span class="sc">$</span>Isolato <span class="ot">&lt;-</span> <span class="fu">rep</span>(<span class="fu">rownames</span>(pannello), <span class="at">times =</span> <span class="fu">ncol</span>(pannello))</span>
 <span id="cb38-6"><a href="#cb38-6" aria-hidden="true" tabindex="-1"></a>dati<span class="sc">$</span>Fonte <span class="ot">&lt;-</span> <span class="st">"Referto"</span></span>
@@ -710,12 +710,12 @@ Due livelli da distinguere: compatibilità con la superficie e difese nella cell
 </figure>
 </div>
 <p>Apri <strong>Zoom</strong> per leggere la legenda. Lo script salva il pannello in <code>results/lab04/grafico_referti.png</code>.</p>
-<p>Completa la scheda delle difese. Confronta B02 e B04 nelle due colonne delle annotazioni e poi nella colonna PB delle piastre. Che cosa cambia?</p>
+<p>Completa la scheda delle difese. Confronta B02 e B04 nelle due colonne delle annotazioni e poi nella colonna Fago B delle piastre. Che cosa cambia?</p>
 <div class="formative-question" data-quiz="">
 <fieldset><legend>B02 e B04 hanno entrambi CRISPR-Cas. Come interpreti il loro confronto?</legend>
-<label><input type="radio" name="lab04-difese-confronto" data-correct="false" data-feedback-it="Questa conclusione è contraddetta da B04, che presenta sia il sistema nel referto sia placche con PB."> Tutti gli isolati con CRISPR-Cas sono resistenti a PB</label><br>
+<label><input type="radio" name="lab04-difese-confronto" data-correct="false" data-feedback-it="Questa conclusione è contraddetta da B04, che presenta sia il sistema nel referto sia placche con Fago B."> Tutti gli isolati con CRISPR-Cas sono resistenti a Fago B</label><br>
 <label><input type="radio" name="lab04-difese-confronto" data-correct="false" data-feedback-it="Una differenza fra gli esiti non dimostra che un referto sia sbagliato: il sistema può avere bersagli o attività differenti."> Il referto di B04 deve essere sbagliato</label><br>
-<label><input type="radio" name="lab04-difese-confronto" data-correct="true" data-feedback-it="La sola presenza del sistema non predice l'esito con PB. Il confronto non stabilisce quale meccanismo abbia prodotto l'assenza di placche in B02."> La presenza di CRISPR-Cas, da sola, non spiega l'esito con questo fago</label>
+<label><input type="radio" name="lab04-difese-confronto" data-correct="true" data-feedback-it="La sola presenza del sistema non predice l'esito con Fago B. Il confronto non stabilisce quale meccanismo abbia prodotto l'assenza di placche in B02."> La presenza di CRISPR-Cas, da sola, non spiega l'esito con questo fago</label>
 </fieldset>
 <button type="button" data-check-answer="">Verifica</button><p role="status" aria-live="polite" data-quiz-feedback=""></p>
 </div>
@@ -730,7 +730,7 @@ Due livelli da distinguere: compatibilità con la superficie e difese nella cell
 <thead>
 <tr class="header">
 <th>Isolato</th>
-<th>Placche con PB</th>
+<th>Placche con Fago B</th>
 <th>CRISPR-Cas rilevato</th>
 <th>Restrizione-modificazione rilevata</th>
 </tr>
@@ -762,7 +762,7 @@ Due livelli da distinguere: compatibilità con la superficie e difese nella cell
 </tr>
 </tbody>
 </table>
-<p>B02 e B04 hanno lo stesso profilo nelle due colonne mostrate, ma un esito diverso con PB. Il referto aiuta a formulare spiegazioni; non dimostra che CRISPR-Cas sia la causa dell’esito di B02. Anche per B03 la presenza del sistema di restrizione-modificazione è un indizio da approfondire, non una spiegazione già verificata.</p>
+<p>B02 e B04 hanno lo stesso profilo nelle due colonne mostrate, ma un esito diverso con Fago B. Il referto aiuta a formulare spiegazioni; non dimostra che CRISPR-Cas sia la causa dell’esito di B02. Anche per B03 la presenza del sistema di restrizione-modificazione è un indizio da approfondire, non una spiegazione già verificata.</p>
 </details>
 </div>
 </details>
@@ -777,9 +777,9 @@ Due livelli da distinguere: compatibilità con la superficie e difese nella cell
 <span id="cb40-3"><a href="#cb40-3" aria-hidden="true" tabindex="-1"></a>genomi</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="formative-question" data-quiz="">
 <fieldset><legend>Quale candidato approfondisci per B03?</legend>
-<label><input type="radio" name="lab04-secondo-incarico" data-correct="false" data-feedback-it="PB era il candidato per B01, ma l'esito della coppia PB-B03 è zero. La scelta va riferita all'isolato."> PB, mantenendo la scelta fatta per B01</label><br>
-<label><input type="radio" name="lab04-secondo-incarico" data-correct="true" data-feedback-it="PC ha un esito positivo su B03 e il suo referto non segnala il modulo di lisogenia considerato. È il candidato da approfondire per questo isolato."> PC, usando l'esito su B03 e il suo referto</label><br>
-<label><input type="radio" name="lab04-secondo-incarico" data-correct="false" data-feedback-it="PA non mostra placche su B03 e il suo referto segnala un modulo di lisogenia."> PA, perché mostrava più placche nella prima figura</label>
+<label><input type="radio" name="lab04-secondo-incarico" data-correct="false" data-feedback-it="Fago B era il candidato per B01, ma l'esito della coppia Fago B-B03 è zero. La scelta va riferita all'isolato."> Fago B, mantenendo la scelta fatta per B01</label><br>
+<label><input type="radio" name="lab04-secondo-incarico" data-correct="true" data-feedback-it="Fago C ha un esito positivo su B03 e il suo referto non segnala il modulo di lisogenia considerato. È il candidato da approfondire per questo isolato."> Fago C, usando l'esito su B03 e il suo referto</label><br>
+<label><input type="radio" name="lab04-secondo-incarico" data-correct="false" data-feedback-it="Fago A non mostra placche su B03 e il suo referto segnala un modulo di lisogenia."> Fago A, perché mostrava più placche nella prima figura</label>
 </fieldset>
 <button type="button" data-check-answer="">Verifica</button><p role="status" aria-live="polite" data-quiz-feedback=""></p>
 </div>
@@ -787,14 +787,14 @@ Due livelli da distinguere: compatibilità con la superficie e difese nella cell
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb41"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a>esiti[<span class="st">"B04"</span>, ]</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="formative-question" data-quiz="">
 <fieldset><legend>Per B04 i dati disponibili permettono di scegliere un solo candidato?</legend>
-<label><input type="radio" name="lab04-b04" data-correct="false" data-feedback-it="PC mostra anch'esso un esito positivo su B04 e soddisfa lo stesso criterio del referto."> Sì, soltanto PB</label><br>
-<label><input type="radio" name="lab04-b04" data-correct="false" data-feedback-it="PB mostra anch'esso un esito positivo su B04 e soddisfa lo stesso criterio del referto."> Sì, soltanto PC</label><br>
-<label><input type="radio" name="lab04-b04" data-correct="true" data-feedback-it="PB e PC restano entrambi candidati secondo i criteri del caso. Questi file non offrono un confronto che giustifichi la superiorità di uno dei due."> Restano PB e PC, senza elementi sufficienti per preferirne uno</label>
+<label><input type="radio" name="lab04-b04" data-correct="false" data-feedback-it="Fago C mostra anch'esso un esito positivo su B04 e soddisfa lo stesso criterio del referto."> Sì, soltanto Fago B</label><br>
+<label><input type="radio" name="lab04-b04" data-correct="false" data-feedback-it="Fago B mostra anch'esso un esito positivo su B04 e soddisfa lo stesso criterio del referto."> Sì, soltanto Fago C</label><br>
+<label><input type="radio" name="lab04-b04" data-correct="true" data-feedback-it="Fago B e Fago C restano entrambi candidati secondo i criteri del caso. Questi file non offrono un confronto che giustifichi la superiorità di uno dei due."> Restano Fago B e Fago C, senza elementi sufficienti per preferirne uno</label>
 </fieldset>
 <button type="button" data-check-answer="">Verifica</button><p role="status" aria-live="polite" data-quiz-feedback=""></p>
 </div>
 <details class="lesson-solution"><summary>Confronta le conclusioni</summary>
-<p><strong>PB</strong> è il candidato da approfondire per B01, <strong>PC</strong> per B03. Per <strong>B04</strong> entrambi soddisfano i criteri del caso. I dati disponibili non consentono di preferire uno dei due. Le decisioni combinano un esito sul batterio interessato e il referto del fago.</p>
+<p><strong>Fago B</strong> è il candidato da approfondire per B01, <strong>Fago C</strong> per B03. Per <strong>B04</strong> entrambi soddisfano i criteri del caso. I dati disponibili non consentono di preferire uno dei due. Le decisioni combinano un esito sul batterio interessato e il referto del fago.</p>
 </details>
 <p>Per <strong>B05</strong> mancano osservazioni. La sola appartenenza alla stessa specie non permette di concludere quale sarebbe l’esito.</p>
 <p>Salva lo script con <strong>Ctrl+S</strong> e controlla che <code>results/lab04/</code> contenga la scheda, <code>candidati.csv</code>, <code>composizione_funzionale.png</code>, <code>mappa_esiti.png</code> e <code>grafico_referti.png</code>. Ritrova nel tuo script le righe che hanno importato una tabella, letto una cella e prodotto un grafico.</p>
@@ -802,7 +802,6 @@ Due livelli da distinguere: compatibilità con la superficie e difese nella cell
 </details>
 </div>
 <details class="methods-note"><summary>Materiali, metodi e fonti</summary>
-<p>Il fascicolo usa identificativi e dati costruiti per l’esercizio. <code>phage-annotate</code> e <code>defense-scan</code> sono interfacce del corso: verificano gli input e scrivono referti prestabiliti nella cartella richiesta. I FASTA sono sequenze artificiali compatte usate per esercitarsi sui file e sui comandi; non sono genomi biologici né la sorgente di un’annotazione calcolata. Non viene eseguito DefenseFinder. Le immagini sono schemi originali; figure, CSV e soluzioni sono collegati agli stessi valori. La documentazione completa si trova nella copia locale in <code>materials/lab04/caso/PROVENIENZA.md</code>.</p>
 <p>Le fonti seguenti sostengono i concetti biologici, non i valori del fascicolo:</p>
 <ul>
 <li><a href="https://doi.org/10.1128/spectrum.03702-22">Characterization of Temperate LPS-Binding Bordetella avium Phages That Lack Superinfection Immunity</a>: placche e caratterizzazione del ciclo non sono informazioni equivalenti.</li>

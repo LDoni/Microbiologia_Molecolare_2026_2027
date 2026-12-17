@@ -1,13 +1,19 @@
 .TH "PHAGE-ANNOTATE" 1
 .SH NOME
-phage-annotate \- consulta le annotazioni dei genomi fagici
+phage-annotate \- prepara i referti del LAB04
+.SH DESCRIZIONE
+Legge i FASTA del pannello e scrive i referti usati nella lezione. I risultati mostrano Fago A, Fago B e Fago C; i file mantengono i codici tecnici PA, PB e PC. Produce anche tre profili funzionali indipendenti dai candidati dello screening.
 .SH SINTASSI
 .nf
-phage-annotate -i DIRECTORY_FASTA -o DIRECTORY
-.fi
-.SH RISULTATO
-Per i FASTA del caso restituisce annotation.tsv, report.txt e referto_genomi.csv.
-Il file phage_functional_summary.csv contiene sette categorie di CDS per tre
-profili dei fagi PA, PB e PC indipendenti dai FASTA e dalle piastre.
-.SH AIUTO
+phage-annotate -i DIRECTORY_FASTA -o NUOVA_CARTELLA
 phage-annotate --help
+.fi
+.SH ARGOMENTI
+.TP
+.B -i, --input
+Un FASTA di Fago A (PA), Fago B (PB) o Fago C (PC), oppure la cartella che contiene i FASTA.
+.TP
+.B -o, --outdir, --output
+Nuova cartella dei risultati; la cartella superiore deve esistere.
+.SH USCITA
+annotation.tsv, referto_genomi.csv, report.txt, phage_functional_summary.csv e run.log.

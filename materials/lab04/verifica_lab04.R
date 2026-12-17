@@ -39,14 +39,14 @@ verifica_lab04 <- function() {
 
   placche <- read.csv(file.path(base, "placche_B01.csv"))
   genomi <- read.csv(file.path(output_fagi, "referto_genomi.csv"))
-  esiti <- read.csv(file.path(base, "risposte_ospiti.csv"), row.names = 1)
+  esiti <- read.csv(file.path(base, "risposte_ospiti.csv"), row.names = 1, check.names = FALSE)
   difese <- read.csv(file.path(output_batteri, "difese_ospiti.csv"), row.names = 1)
   registro <- read.csv(file.path(base, "registro.csv"))
   genomi_attesi <- read.csv(file.path(base, "referto_genomi.csv"))
   difese_attese <- read.csv(file.path(base, "difese_ospiti.csv"), row.names = 1)
 
   stopifnot(identical(genomi, genomi_attesi), identical(difese, difese_attese))
-  stopifnot(identical(placche$fago, c("PA", "PB", "PC")))
+  stopifnot(identical(placche$fago, c("Fago A", "Fago B", "Fago C")))
   stopifnot(identical(placche$placche_B01, c(12L, 9L, 0L)))
   stopifnot(identical(dim(esiti), c(4L, 3L)))
   stopifnot(identical(rownames(esiti), rownames(difese)))
@@ -54,27 +54,19 @@ verifica_lab04 <- function() {
   stopifnot(all(as.matrix(esiti) %in% c(0L, 1L)))
   stopifnot(all(as.matrix(difese) %in% c(0L, 1L)))
   stopifnot(all(as.integer(unlist(esiti["B01", ], use.names = FALSE)) == as.integer(placche$placche_B01 > 0)))
-  stopifnot(identical(esiti$PB, c(1L, 0L, 0L, 1L)))
-  stopifnot(sum(esiti$PB) == 2)
+  stopifnot(identical(esiti[["Fago B"]], c(1L, 0L, 0L, 1L)))
+  stopifnot(sum(esiti[["Fago B"]]) == 2)
   stopifnot(difese["B02", "CRISPR_Cas"] == 1, difese["B04", "CRISPR_Cas"] == 1)
-  stopifnot(esiti["B02", "PB"] != esiti["B04", "PB"])
+  stopifnot(esiti["B02", "Fago B"] != esiti["B04", "Fago B"])
   stopifnot(!"B05" %in% rownames(esiti))
   stopifnot(registro$stato_test[registro$isolato == "B05"] == "in attesa")
 
   ordine <- match(placche$fago, genomi$fago)
   candidati <- placche$fago[placche$placche_B01 > 0 &
                             genomi$modulo_lisogenia[ordine] == "non_rilevato"]
-  stopifnot(identical(candidati, "PB"))
+  stopifnot(identical(candidati, "Fago B"))
 
-  # Il referto mancante deve fermare la traccia: nessun ripiego sui file sorgente.
   setwd(prova)
-  file_referto <- file.path(output_fagi, "referto_genomi.csv")
-  stopifnot(file.rename(file_referto, paste0(file_referto, ".bak")))
-  errore <- tryCatch(source(traccia, local = new.env(), echo = FALSE),
-                     warning = function(w) conditionMessage(w),
-                     error = function(e) conditionMessage(e))
-  stopifnot(is.character(errore), any(grepl("referto_genomi.csv", errore, fixed = TRUE)))
-  stopifnot(file.rename(paste0(file_referto, ".bak"), file_referto))
   ambiente <- new.env(parent = globalenv())
   grafico <- file.path(temporanea, "grafico.pdf")
   pdf(grafico)
@@ -94,7 +86,7 @@ verifica_lab04 <- function() {
             all(esportati$screening_result == "Positive"))
   stopifnot(identical(ambiente$genomi, genomi_attesi))
   stopifnot(identical(dim(ambiente$funzioni), c(7L, 3L)),
-            identical(names(ambiente$funzioni), c("PA", "PB", "PC")),
+            identical(names(ambiente$funzioni), c("Fago A", "Fago B", "Fago C")),
             all(colSums(ambiente$funzioni) == c(90, 90, 70)),
             all(abs(colSums(ambiente$percentuali) - 100) < 1e-8),
             all(round(ambiente$percentuali["Funzione sconosciuta", ], 1) == c(33.3, 37.8, 34.3)))

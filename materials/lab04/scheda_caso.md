@@ -10,9 +10,9 @@ File della richiesta: __________
 
 | Identificativo originale | Codice del laboratorio | Placche osservate su B01? |
 |---|---|---|
-| | PA | |
-| | PB | |
-| | PC | |
+| | Fago A | |
+| | Fago B | |
+| | Fago C | |
 
 Che cosa cambia tra screening preliminare e osservazione su B01? __________
 
@@ -20,9 +20,9 @@ Che cosa cambia tra screening preliminare e osservazione su B01? __________
 
 | Preparato su B01 | Placche che vedo | Lo tengo fra i candidati iniziali? |
 |---|---:|---|
-| PA | | |
-| PB | | |
-| PC | | |
+| Fago A | | |
+| Fago B | | |
+| Fago C | | |
 
 ## Annotazione dei genomi fagici
 
@@ -38,9 +38,9 @@ L'informazione del referto che ha cambiato la scelta: __________
 
 ## Variabilità delle interazioni fago-ospite
 
-Isolati su cui PB mostra placche: __________
+Isolati su cui Fago B mostra placche: __________
 
-Isolato su cui PC mostra placche e PB no: __________
+Isolato su cui Fago C mostra placche e Fago B no: __________
 
 ## Sistemi di difesa antivirale
 
@@ -52,7 +52,7 @@ Cartella dei risultati indicata con `-o`: __________
 
 File che elenca soltanto i sistemi segnalati: __________
 
-| Isolato | Esito con PB | CRISPR-Cas nel referto | Restrizione-modificazione nel referto |
+| Isolato | Esito con Fago B | CRISPR-Cas nel referto | Restrizione-modificazione nel referto |
 |---|---|---|---|
 | B01 | | | |
 | B02 | | | |
