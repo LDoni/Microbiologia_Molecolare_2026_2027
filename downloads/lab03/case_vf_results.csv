@@ -1,0 +1,11 @@
+gene,description,frequency_n,frequency_pct,P01,P02,F01,F02,E01,E02,E03,C01,C02,C03
+stx1,Shiga toxin 1,6,60,1,1,1,0,1,1,0,1,0,0
+stx2,Shiga toxin 2,2,20,0,0,0,1,0,0,0,0,0,1
+eae,Intimina,8,80,1,1,1,0,1,1,1,1,0,1
+ehxA,Enteroemolisina,5,50,1,1,1,0,1,0,0,1,0,0
+fimH,Adesina fimbriale,10,100,1,1,1,1,1,1,1,1,1,1
+csgA,Componente delle fibre curli,10,100,1,1,1,1,1,1,1,1,1,1
+fimA,Subunità fimbriale,10,100,1,1,1,1,1,1,1,1,1,1
+flu,Antigene 43,3,30,0,0,0,1,0,0,1,0,1,0
+bcsA,Cellulosa sintasi,10,100,1,1,1,1,1,1,1,1,1,1
+iha,Proteina associata all'adesione,6,60,1,1,1,0,0,1,0,1,0,1
