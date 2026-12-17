@@ -15,7 +15,7 @@ stopifnot(nrow(campioni) == 10L, identical(dim(distanze_snp), c(10L, 10L)),
           all(file.size(file.path("results/lab03/plots",
             c("ritenzione.png", "profili.png", "quast_n50.png", "quast_contig.png", "profilo_circolare.png", "vf_heatmap.png", "vf_frequency.png",
               "distanze_snp.svg", "distanze_snp.png", "distanze_p01.png",
-              "distanze_pazienti.png", "alberi_confronto.svg", "alberi_confronto.png"))) > 0))
+              "distanze_pazienti.png", "rete_core_snp.png", "alberi_confronto.svg", "alberi_confronto.png"))) > 0))
 
 for (tabella in list(trim, qc, quadro, tassonomia, mlst, profili)) {
   stopifnot(nrow(tabella) == 10L, setequal(tabella$sample_id, campioni$sample_id))

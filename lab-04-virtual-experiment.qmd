@@ -369,7 +369,7 @@ Confronta PA e PB. Quale campo del referto modifica la tua valutazione rispetto 
 
 **Blocco 04 · Composizione funzionale dei genomi**
 
-Una **CDS** è una regione di DNA che codifica una proteina. Il file `phage_functional_summary.csv` contiene tre profili indipendenti dalle piastre. **X, Y e Z non corrispondono a PA, PB e PC.** Usiamo questi profili per capire come confrontare genomi con numeri diversi di CDS. Calcola la quota di ciascuna categoria sul totale delle CDS del singolo genoma, comprese quelle a cui non è stato possibile attribuire una funzione.
+Una **CDS** è una regione di DNA che codifica una proteina. Il file `phage_functional_summary.csv` contiene tre profili indipendenti dalle piastre. **PA, PB e PC non corrispondono a PA, PB e PC.** Usiamo questi profili per capire come confrontare genomi con numeri diversi di CDS. Calcola la quota di ciascuna categoria sul totale delle CDS del singolo genoma, comprese quelle a cui non è stato possibile attribuire una funzione.
 
 **1. Conta le CDS.** Ogni riga rappresenta una categoria funzionale e ogni colonna un fago. `row.names = 1` usa la prima colonna come etichetta delle righe. `check.names = FALSE` mantiene gli spazi nei nomi dei fagi.
 
@@ -393,16 +393,16 @@ Verifica che ogni colonna sommi a 100. `round()` mostra una sola cifra decimale 
 # @lab04 composizione
 ```
 
-![Ogni barra rappresenta il 100% delle CDS di un profilo. L’altezza di ciascun segmento indica la quota assegnata alla categoria.](figures/lab04/composizione_funzionale.png){fig-alt="Composizione percentuale delle CDS dei profili X, Y e Z" width="800" fig-align="center"}
+![Ogni barra rappresenta il 100% delle CDS di un profilo. L’altezza di ciascun segmento indica la quota assegnata alla categoria.](figures/lab04/composizione_funzionale.png){fig-alt="Composizione percentuale delle CDS dei fagi PA, PB e PC" width="800" fig-align="center"}
 
-**Prova tu.** Confronta le CDS di funzione sconosciuta nei fagi X e Z. Quale ne ha di più in valore assoluto? In quale rappresentano una quota maggiore? Usa la tabella per verificare la differenza che vedi nel grafico.
+**Prova tu.** Confronta le CDS di funzione sconosciuta nei fagi PA e PC. Quale ne ha di più in valore assoluto? In quale rappresentano una quota maggiore? Usa la tabella per verificare la differenza che vedi nel grafico.
 
 <details class="lesson-solution">
 <summary>Controlla i calcoli</summary>
 
-Per la lisi, 3 CDS su 90 rappresentano il **3,3%** in X e Y. In Z, 3 su 70 rappresentano il **4,3%**.
+Per la lisi, 3 CDS su 90 rappresentano il **3,3%** in PA e PB. In Z, 3 su 70 rappresentano il **4,3%**.
 
-X ha più CDS di funzione sconosciuta di Z (30 contro 24). In percentuale l’ordine si inverte. X arriva al **33,3%** e Z al **34,3%**. La differenza dipende dal totale delle CDS usato come denominatore.
+PA ha più CDS di funzione sconosciuta di PC (30 contro 24). In percentuale l’ordine si inverte. PA arriva al **33,3%** e PC al **34,3%**. La differenza dipende dal totale delle CDS usato come denominatore.
 
 </details>
 

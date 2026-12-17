@@ -50,7 +50,7 @@ genomi
 
 # @lab04 funzioni
 # 04 - Composizione funzionale dei genomi ----
-# I profili X, Y e Z sono indipendenti dai dati delle piastre.
+# I fagi PA, PB e PC sono indipendenti dai dati delle piastre.
 funzioni <- read.csv(
   file.path(lab04_output_phages, "phage_functional_summary.csv"),
   row.names = 1, check.names = FALSE

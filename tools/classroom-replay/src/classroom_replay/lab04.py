@@ -278,7 +278,7 @@ def run(command: str, input_path: Path, output_path: Path, duration: float) -> P
         }
         if command == "phage-annotate":
             metadata["independent_example"] = {
-                "file": summary, "profiles": ["X", "Y", "Z"], "derived_from_inputs": False
+                "file": summary, "profiles": ["PA", "PB", "PC"], "derived_from_inputs": False
             }
         (stage / "provenance.json").write_text(json.dumps(metadata, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         _publish(stage, destination)

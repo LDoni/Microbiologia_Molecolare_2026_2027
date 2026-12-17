@@ -94,7 +94,7 @@ verifica_lab04 <- function() {
             all(esportati$screening_result == "Positive"))
   stopifnot(identical(ambiente$genomi, genomi_attesi))
   stopifnot(identical(dim(ambiente$funzioni), c(7L, 3L)),
-            identical(names(ambiente$funzioni), c("Fago X", "Fago Y", "Fago Z")),
+            identical(names(ambiente$funzioni), c("PA", "PB", "PC")),
             all(colSums(ambiente$funzioni) == c(90, 90, 70)),
             all(abs(colSums(ambiente$percentuali) - 100) < 1e-8),
             all(round(ambiente$percentuali["Funzione sconosciuta", ], 1) == c(33.3, 37.8, 34.3)))

@@ -752,6 +752,18 @@ Salva il grafico di P01 con `ggsave()`.
 
 Sostituisci `SNP_P01` con `SNP_P02` e cambia il titolo. Quale barra ha altezza zero?
 
+### Rete di somiglianza tra ceppi
+
+Il codice seguente collega le coppie con al massimo 20 differenze core-SNP. Ogni nodo rappresenta un isolato, il colore ne indica la provenienza e lo spessore del collegamento rappresenta il numero di differenze. Il limite serve a rendere leggibili i confronti più vicini.
+
+~~~r
+# @lab03 rete
+~~~
+
+![Rete degli isolati collegati da distanze core-SNP fino a 20.](figures/lab03/teaching/rete_core_snp.png){fig-alt="Nodi colorati per provenienza e collegamenti fra isolati con distanze core-SNP non superiori a 20." width="720" fig-align="center"}
+
+P01, P02 e F01 formano un gruppo di confronti ravvicinati. La rete mostra somiglianze pairwise. Non rappresenta una direzione di trasmissione né stabilisce la fonte dell’infezione.
+
 ### Distanze genomiche dagli isolati clinici
 
 Con `stack()` disponi le distanze dai due pazienti in una sola colonna. `geom_col()` disegna le barre e `position = "dodge"` le affianca. `geom_text()` mostra anche lo zero.

@@ -492,10 +492,10 @@ Mappe funzionali semplificate. I blocchi non rappresentano singoli geni in scala
 <p>Confronta PA e PB. Quale campo del referto modifica la tua valutazione rispetto alle sole piastre? Motiva la scelta nella scheda.</p>
 <h3 id="quante-cds-appartengono-a-ciascuna-categoria" class="anchored">Quante CDS appartengono a ciascuna categoria?</h3>
 <p><strong>Blocco 04 · Composizione funzionale dei genomi</strong></p>
-<p>Una <strong>CDS</strong> è una regione di DNA che codifica una proteina. Il file <code>phage_functional_summary.csv</code> contiene tre profili indipendenti dalle piastre. <strong>X, Y e Z non corrispondono a PA, PB e PC.</strong> Usiamo questi profili per capire come confrontare genomi con numeri diversi di CDS. Calcola la quota di ciascuna categoria sul totale delle CDS del singolo genoma, comprese quelle a cui non è stato possibile attribuire una funzione.</p>
+<p>Una <strong>CDS</strong> è una regione di DNA che codifica una proteina. Il file <code>phage_functional_summary.csv</code> contiene tre profili indipendenti dalle piastre. <strong>PA, PB e PC non corrispondono a PA, PB e PC.</strong> Usiamo questi profili per capire come confrontare genomi con numeri diversi di CDS. Calcola la quota di ciascuna categoria sul totale delle CDS del singolo genoma, comprese quelle a cui non è stato possibile attribuire una funzione.</p>
 <p><strong>1. Conta le CDS.</strong> Ogni riga rappresenta una categoria funzionale e ogni colonna un fago. <code>row.names = 1</code> usa la prima colonna come etichetta delle righe. <code>check.names = FALSE</code> mantiene gli spazi nei nomi dei fagi.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 04 - Composizione funzionale dei genomi ----</span></span>
-<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="co"># I profili X, Y e Z sono indipendenti dai dati delle piastre.</span></span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a><span class="co"># I fagi PA, PB e PC sono indipendenti dai dati delle piastre.</span></span>
 <span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>funzioni <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(</span>
 <span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>  <span class="fu">file.path</span>(lab04_output_phages, <span class="st">"phage_functional_summary.csv"</span>),</span>
 <span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">row.names =</span> <span class="dv">1</span>, <span class="at">check.names =</span> <span class="cn">FALSE</span></span>
@@ -521,17 +521,17 @@ Mappe funzionali semplificate. I blocchi non rappresentano singoli geni in scala
 <span id="cb22-10"><a href="#cb22-10" aria-hidden="true" tabindex="-1"></a>       <span class="at">plot =</span> grafico_cds, <span class="at">width =</span> <span class="dv">10</span>, <span class="at">height =</span> <span class="dv">6</span>, <span class="at">dpi =</span> <span class="dv">150</span>)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="figures/lab04/composizione_funzionale.png" class="img-fluid figure-img" alt="Composizione percentuale delle CDS dei profili X, Y e Z" width="800"></p>
+<p><img src="figures/lab04/composizione_funzionale.png" class="img-fluid figure-img" alt="Composizione percentuale delle CDS dei fagi PA, PB e PC" width="800"></p>
 <figcaption>Ogni barra rappresenta il 100% delle CDS di un profilo. L’altezza di ciascun segmento indica la quota assegnata alla categoria.</figcaption>
 </figure>
 </div>
-<p><strong>Prova tu.</strong> Confronta le CDS di funzione sconosciuta nei fagi X e Z. Quale ne ha di più in valore assoluto? In quale rappresentano una quota maggiore? Usa la tabella per verificare la differenza che vedi nel grafico.</p>
+<p><strong>Prova tu.</strong> Confronta le CDS di funzione sconosciuta nei fagi PA e PC. Quale ne ha di più in valore assoluto? In quale rappresentano una quota maggiore? Usa la tabella per verificare la differenza che vedi nel grafico.</p>
 <details class="lesson-solution">
 <summary>
 Controlla i calcoli
 </summary>
-<p>Per la lisi, 3 CDS su 90 rappresentano il <strong>3,3%</strong> in X e Y. In Z, 3 su 70 rappresentano il <strong>4,3%</strong>.</p>
-<p>X ha più CDS di funzione sconosciuta di Z (30 contro 24). In percentuale l’ordine si inverte. X arriva al <strong>33,3%</strong> e Z al <strong>34,3%</strong>. La differenza dipende dal totale delle CDS usato come denominatore.</p>
+<p>Per la lisi, 3 CDS su 90 rappresentano il <strong>3,3%</strong> in PA e PB. In Z, 3 su 70 rappresentano il <strong>4,3%</strong>.</p>
+<p>PA ha più CDS di funzione sconosciuta di PC (30 contro 24). In percentuale l’ordine si inverte. PA arriva al <strong>33,3%</strong> e PC al <strong>34,3%</strong>. La differenza dipende dal totale delle CDS usato come denominatore.</p>
 </details>
 </div>
 </details>

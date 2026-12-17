@@ -256,6 +256,35 @@ print(grafico_pazienti)
 ggsave("results/lab03/plots/distanze_pazienti.png", plot = grafico_pazienti,
        width = 9, height = 5, dpi = 150)
 
+# @lab03 rete
+# Rete delle distanze brevi tra isolati
+ids <- rownames(distanze_snp)
+coordinate <- data.frame(
+  sample_id = ids,
+  x = cos(seq(0, 2 * pi, length.out = length(ids) + 1)[-1]),
+  y = sin(seq(0, 2 * pi, length.out = length(ids) + 1)[-1])
+)
+colnames(coordinate)[1] <- "sample_id"
+archi <- as.data.frame(as.table(as.matrix(distanze_snp)))
+names(archi) <- c("da", "a", "SNP")
+archi <- archi[match(archi$da, rownames(distanze_snp)) < match(archi$a, rownames(distanze_snp)) & archi$SNP <= 20, ]
+archi <- merge(archi, coordinate, by.x = "da", by.y = "sample_id")
+archi <- merge(archi, coordinate, by.x = "a", by.y = "sample_id", suffixes = c("_da", "_a"))
+nodi <- merge(coordinate, campioni, by = "sample_id")
+rete <- ggplot() +
+  geom_segment(data = archi, aes(x = x_da, y = y_da, xend = x_a, yend = y_a, linewidth = SNP),
+               colour = "grey55", alpha = 0.75) +
+  geom_point(data = nodi, aes(x, y, colour = origine), size = 5) +
+  geom_text(data = nodi, aes(x, y, label = sample_id), nudge_y = 0.09, size = 3.5) +
+  scale_linewidth(range = c(1.3, 0.5), name = "Core-SNP") +
+  scale_colour_manual(values = c(alimento = "#B64B09", ambiente = "#007D73",
+                                 confronto = "#66548E", paziente = "#185599")) +
+  coord_equal() +
+  labs(title = "Isolati collegati da distanze core-SNP ≤ 20", colour = "Provenienza") +
+  theme_void(base_size = 13)
+ggsave("results/lab03/plots/rete_core_snp.png", plot = rete, width = 8, height = 7, dpi = 150)
+print(rete)
+
 # @lab03 riepilogo
 # 9. Controllare i numeri nella matrice e salvare il riepilogo ----
 gruppo <- c("P01", "P02", "F01", "E01")
