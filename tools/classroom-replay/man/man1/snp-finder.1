@@ -1,26 +1,18 @@
-.TH SNP-FINDER 1 "December 2026" "Molecular Microbiology classroom tools"
-.SH NAME
-snp-finder \- calculate pairwise core-SNP distances for a genome panel
-.SH SYNOPSIS
-.B snp-finder
-.BI -i " genome-directory"
-.BI -o " output-directory"
-.SH DESCRIPTION
-Compares the supplied genome panel across the shared callable core and writes a
-square pairwise distance matrix as
-.BR case_snp_distances.csv .
-The diagonal contains zeroes; off-diagonal cells count differing core positions.
-.SH OPTIONS
-.TP
-.BI -i , " --input-dir " directory
-Directory containing the ten LAB03 genome FASTA files.
-.TP
-.BI -o , " --output-dir " directory
-New or empty directory for the distance matrix.
-.SH EXAMPLE
+.TH SNP-FINDER 1
+.SH NOME
+snp-finder \- strumento del workflow LAB03
+.SH OPERAZIONE
+Consulta la matrice delle distanze core-SNP del pannello.
+.SH SINTASSI
 .nf
 snp-finder -i results/lab03/assembly -o results/lab03/snp
 .fi
-.SH SEE ALSO
-.BR mlst (1),
-.BR phylo-finder (1)
+.SH ARGOMENTI
+-i DIR: cartella dei FASTA.
+-o DIR: cartella di destinazione.
+.SH INPUT
+Input richiesto: cartella dei FASTA degli assemblaggi.
+.SH OUTPUT
+case_snp_distances.csv, matrice quadrata con gli isolati su righe e colonne.
+.SH AIUTO
+snp-finder --help

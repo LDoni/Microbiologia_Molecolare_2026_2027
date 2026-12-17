@@ -64,7 +64,7 @@ def main(argv=None):
             hashes[ref.name] = measured
         destination = ns.output.resolve()
         safe_output(destination)
-        duration = float(os.environ.get("CLASSROOM_REPLAY_DURATION", "90"))
+        duration = float(os.environ.get("CLASSROOM_REPLAY_DURATION", "35"))
         if not math.isfinite(duration) or duration < 0 or duration > 240:
             raise ValidationError("CLASSROOM_REPLAY_DURATION must be between 0 and 240 seconds.")
         rules = ("input_symlink", "dada2_asv_table", "dada2_assign_taxonomy", "track_reads", "reporter")

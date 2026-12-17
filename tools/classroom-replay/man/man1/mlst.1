@@ -1,27 +1,18 @@
-.TH MLST 1 "December 2026" "Molecular Microbiology classroom tools"
-.SH NAME
-mlst \- assign sequence types from multilocus allele profiles
-.SH SYNOPSIS
-.B mlst
-.BI -i " genome-directory"
-.BI -o " output-directory"
-.SH DESCRIPTION
-Reads a genome panel in FASTA format and reports the sequence type and recA allele
-for each isolate. The output table is named
-.BR case_mlst_summary.csv .
-.SH REPORT
-A dash indicates an unassigned sequence type. recA(~2) indicates an approximate match to allele 2. The report shows only one locus of the full profile.
-.SH OPTIONS
-.TP
-.BI -i , " --input-dir " directory
-Directory containing the ten LAB03 genome FASTA files.
-.TP
-.BI -o , " --output-dir " directory
-New or empty directory for the tabular report.
-.SH EXAMPLE
+.TH MLST 1
+.SH NOME
+mlst \- strumento del workflow LAB03
+.SH OPERAZIONE
+Consulta i risultati della tipizzazione multilocus del pannello.
+.SH SINTASSI
 .nf
 mlst -i results/lab03/assembly -o results/lab03/mlst
 .fi
-.SH SEE ALSO
-.BR quast.py (1),
-.BR snp-finder (1)
+.SH ARGOMENTI
+-i DIR: cartella con i FASTA.
+-o DIR: cartella di destinazione.
+.SH INPUT
+Input richiesto: cartella dei FASTA degli assemblaggi.
+.SH OUTPUT
+case_mlst_summary.csv con sample_id, sequence_type e allele recA riportato.
+.SH AIUTO
+mlst --help

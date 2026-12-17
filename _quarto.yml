@@ -19,6 +19,7 @@ project:
     - figures/lab02/*.svg
     - figures/lab03/case/*.svg
     - figures/lab03/teaching/*.svg
+    - materials/lab03/scheda_indagine.md
     - figures/lab04/*.svg
 
 website:

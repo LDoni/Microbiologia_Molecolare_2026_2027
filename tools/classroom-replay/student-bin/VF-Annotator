@@ -1,6 +1,14 @@
 #!/usr/bin/env python3
 """Generate the LAB03 classroom summary from the supplied teaching table."""
 import argparse
+argparse._ = lambda text: {
+    "usage: ": "sintassi: ",
+    "options": "argomenti",
+    "show this help message and exit": "mostra questo aiuto ed esce",
+    "show program's version number and exit": "mostra la versione ed esce",
+    "required": "obbligatorio",
+}.get(text, text)
+
 import csv
 import hashlib
 import os
@@ -14,11 +22,11 @@ from classroom_replay.progress import show_snakemake
 parser = argparse.ArgumentParser(
     prog="VF-Annotator",
     description="Riepiloga le annotazioni associate ai dieci identificativi del pannello.",
-    epilog="Esempio: VF-Annotator -i results/lab03/assembly -o results/lab03/virulence",
+    epilog="Input: cartella degli assemblaggi del pannello. Output: vf_results.csv con frequenze e colonne per isolato nella cartella -o. Esempio: VF-Annotator -i results/lab03/assembly -o results/lab03/virulence",
 )
 parser.add_argument("--version", action="version", version="VF-Annotator 1.0 (LAB03)")
-parser.add_argument("-i", "--input", "--input-dir", dest="input_dir", required=True, type=Path, help="cartella dei dieci assemblaggi di SPAdes")
-parser.add_argument("-o", "--output-dir", required=True, type=Path, help="cartella in cui scrivere vf_results.csv")
+parser.add_argument("-i", "--input", "--input-dir", dest="input_dir", required=True, type=Path, help="cartella contenente i FASTA degli assemblaggi")
+parser.add_argument("-o", "--output-dir", required=True, type=Path, help="cartella di output per vf_results.csv")
 args = parser.parse_args()
 try:
     root = base.parents[1]
@@ -47,7 +55,7 @@ try:
         parser.error(f"{target} esiste già. Usa un'altra cartella di destinazione.")
     args.output_dir.mkdir(parents=True, exist_ok=True)
     show_snakemake(["tabella_didattica", "frequenze", "riepilogo_csv"],
-                   float(os.environ.get("CLASSROOM_REPLAY_DURATION", "90")), "VF-Annotator")
+                   float(os.environ.get("CLASSROOM_REPLAY_DURATION", "35")), "VF-Annotator")
     with target.open("x", encoding="utf-8", newline="") as stream:
         writer = csv.writer(stream, lineterminator="\n")
         writer.writerow(header[:2] + ["frequency_n", "frequency_pct"] + header[2:])

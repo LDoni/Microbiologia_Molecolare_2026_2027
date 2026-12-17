@@ -197,7 +197,7 @@ tutti$Colore <- tutti$SNP / max(tutti$SNP)
 
 # @lab03 dettaglio_snp
 campioni_dettaglio <- c("P01", "P02", "F01", "E01")
-dettaglio <- subset(tutti, Riga %in% campioni_dettaglio & Colonna %in% campioni_dettaglio)
+dettaglio <- tutti[tutti$Riga %in% campioni_dettaglio & tutti$Colonna %in% campioni_dettaglio, ]
 dettaglio$Gruppo <- "2. Pazienti, F01 ed E01"
 dettaglio$Colore <- dettaglio$SNP / max(dettaglio$SNP)
 
@@ -318,8 +318,8 @@ for (nome in names(alberi)) {
 }
 
 # @lab03 disegno_alberi
-isolati <- subset(rami, foglia)
-supporti <- subset(rami, !foglia & !is.na(etichetta) & etichetta != "")
+isolati <- rami[rami$foglia, ]
+supporti <- rami[!rami$foglia & !is.na(rami$etichetta) & rami$etichetta != "", ]
 supporti$etichetta <- as.numeric(supporti$etichetta)
 grafico_alberi <- ggplot(rami) +
   geom_segment(aes(x = x, y = y, xend = x, yend = fine_y)) +

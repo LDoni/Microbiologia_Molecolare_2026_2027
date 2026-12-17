@@ -1,25 +1,18 @@
 .TH VF-ANNOTATOR 1
 .SH NOME
-VF-Annotator \- prepara il riepilogo delle frequenze di LAB03
+VF-Annotator \- strumento del workflow LAB03
+.SH OPERAZIONE
+Riepiloga le annotazioni associate ai geni del pannello LAB03.
 .SH SINTASSI
-.B VF-Annotator
-\-i results/lab03/assembly \-o results/lab03/virulence
-.SH DESCRIZIONE
-Verifica gli identificativi e riepiloga le annotazioni associate al pannello.
-Non elabora sequenze e non interroga VFDB.
-.SH OPZIONI
-.TP
-.B \-i, \-\-input
-Cartella dei dieci assemblaggi prodotti da SPAdes.
-.TP
-.B \-o, \-\-output-dir
-Cartella di destinazione. Il file vf_results.csv non viene sovrascritto.
-.TP
-.B \-\-help
-Mostra la guida.
-.TP
-.B \-\-version
-Mostra la versione.
-.SH RISULTATO
-vf_results.csv contiene gene, descrizione, frequenza assoluta e percentuale,
-seguite dalle dieci colonne degli isolati.
+.nf
+VF-Annotator -i results/lab03/assembly -o results/lab03/virulence
+.fi
+.SH ARGOMENTI
+-i DIR: cartella degli assemblaggi del pannello.
+-o DIR: cartella di destinazione.
+.SH INPUT
+Input richiesto: cartella dei FASTA del pannello.
+.SH OUTPUT
+vf_results.csv con gene, descrizione, frequenza assoluta e percentuale e una colonna per isolato.
+.SH AIUTO
+VF-Annotator --help

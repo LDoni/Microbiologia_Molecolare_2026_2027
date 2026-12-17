@@ -27,14 +27,14 @@ title-block-style: none
 | `snp-finder` | Fornisce la matrice delle distanze core-SNP del pannello. |
 | `phylo-finder` | Verifica la matrice delle distanze e restituisce in formato Newick gli alberi da confrontare prima e dopo il filtraggio. |
 | Matrice core-SNP | Per ogni coppia di isolati indica in quante posizioni confrontabili del genoma comune le basi differiscono. |
-| Albero filogenetico | Rappresenta le relazioni di parentela stimate dai dati genomici. I punti in cui i rami si uniscono indicano antenati comuni stimati. |
+| Alberi filogenetici | I due file Newick del fascicolo rappresentano le topologie prima e dopo il filtro di ricombinazione. I nodi riassumono raggruppamenti; supporto e distanze SNP sono misure diverse. |
 
 
-**Dove trovo i file da aprire in R?** Se hai già completato un passaggio, controlla i file presenti e riparti dal passaggio successivo. Mantieni le cartelle di output indicate nei comandi. I programmi creano i report sotto `results/lab03/` quando li esegui. Per esempio, QUAST scrive `case_quast_summary.csv` nella cartella indicata da `-o results/lab03/quast`. Lo script R cerca il CSV proprio lì. Se il file manca, controlla che il programma abbia finito e che il percorso coincida. Il registro dei campioni è già disponibile in `materials/lab03/`.
+**Dove trovo i file da aprire in R?** I programmi scrivono i risultati sotto `results/lab03/`. Mantieni le cartelle di output indicate nei comandi: per esempio, il report di QUAST viene salvato in `results/lab03/quast/` e da lì viene importato in R. Il registro dei campioni è già disponibile in `materials/lab03/`.
 
 Riprendiamo <code>pwd</code>, <code>ls</code>, <code>head</code> e i percorsi della lezione 1; in R useremo <code>read.csv()</code>, righe, colonne e piccoli vettori della lezione 2. Sono disponibili le [schede Linux](bash.qmd) e [R](intro-r.qmd) se non ricordi una sintassi.
 
-Apri <code>materials/lab03/scheda_indagine.md</code> in un editor di testo e salva una copia in <code>results/lab03/</code>, oppure usa un quaderno. Dopo la pausa, scambiatevi il turno alla tastiera.
+Apri il progetto RStudio del corso, crea un nuovo script R e copia progressivamente i blocchi di codice riportati nella pagina, mantenendo aperta la stessa sessione per tutta l’esercitazione. Usa la scheda di lavoro o un quaderno per annotare i risultati. Dopo la pausa, scambiatevi il turno alla tastiera.
 
 
 ```{=html}
@@ -209,7 +209,7 @@ P01 conserva 2.304.000 reads su 2.400.000 (96%) e 331.776.000 basi su 360.000.00
 
 ### Reads e basi mantenute dopo il trimming
 
-Apri `Microbiologia_Molecolare.Rproj` dalla cartella del corso. Apri `materials/lab03/analisi_guidata.R` e salva una copia in `results/lab03/analisi_guidata.R`. Esegui la sezione 1 con **Ctrl+Invio**. Carica il registro una volta e mantieni aperta la sessione. I grafici vengono salvati in `results/lab03/plots/`.
+In RStudio crea lo script di lavoro come indicato all’inizio della lezione. Se vuoi conservare le risposte, scarica la [scheda di lavoro LAB03](materials/lab03/scheda_indagine.md). Esegui il blocco seguente con **Ctrl+Invio**. Carica il registro una volta e mantieni aperta la sessione. I grafici vengono salvati in `results/lab03/plots/`.
 
 ~~~r
 # @lab03 registro
@@ -338,9 +338,9 @@ cat results/lab03/quast/case_quast_summary.csv
 Nel CSV, ogni riga corrisponde a un isolato e ogni colonna a una metrica. Il file si può aprire anche con un foglio elettronico. Per rivedere il comando, consulta `quast.py --help`.
 In `contig_lengths_bp` trovi le lunghezze dei contig in ordine decrescente, separate da punto e virgola. Verifica che la somma coincida con la lunghezza totale.
 
-### Calcolare l’N50 di E01
+### Calcolare N50 e L50 di E01
 
-Il report di E01 riporta cinque contig di 1.850.000, 1.450.000, 950.000, 750.000 e 528.136 bp. La lunghezza totale è 5.528.136 bp. Parti dal contig più lungo e somma le lunghezze fino a raggiungere almeno metà del totale.
+L’**N50** è la lunghezza del contig che porta la somma cumulativa delle lunghezze, ordinate dalla maggiore alla minore, ad almeno metà della lunghezza totale dell’assemblaggio. **L50** è il numero minimo di contig necessario per raggiungere quella metà. Il report di E01 riporta cinque contig di 1.850.000, 1.450.000, 950.000, 750.000 e 528.136 bp. La lunghezza totale è 5.528.136 bp. Parti dal contig più lungo e somma le lunghezze fino a raggiungere almeno metà del totale.
 
 ```{=html}
 <div class="quiz-card" data-quiz>
@@ -356,7 +356,7 @@ Il report di E01 riporta cinque contig di 1.850.000, 1.450.000, 950.000, 750.000
 
 ### Confrontare gli N50 in RStudio
 
-Torna a RStudio ed esegui la sezione 2 dello script. Il report QUAST contiene una riga per isolato. Con `merge()` aggiungi la provenienza di ciascun isolato usando la colonna `sample_id`, comune al report e al registro. `table()` conta quanti assemblaggi hanno lo stesso numero di contig. Dividiamo l’N50 per un milione per passare dalle basi alle megabasi (Mb). Con `reorder()` ordiniamo gli isolati per N50.
+Torna allo script di lavoro in RStudio ed esegui il blocco seguente. Il report QUAST contiene una riga per isolato. Con `merge()` aggiungi la provenienza di ciascun isolato usando la colonna `sample_id`, comune al report e al registro. `table()` conta quanti assemblaggi hanno lo stesso numero di contig. Dividiamo l’N50 per un milione per passare dalle basi alle megabasi (Mb). Con `reorder()` ordiniamo gli isolati per N50.
 
 ~~~r
 # @lab03 quast
@@ -449,7 +449,9 @@ cat results/lab03/taxonomy/case_taxonomy.tsv
 Quante specie trovi? La stessa specie può comprendere isolati diversi. Il nome da solo non dimostra patogenicità o un legame epidemiologico.
 
 ### Come si assegna il tipo di sequenza con MLST?
-La MLST confronta le varianti (alleli) di un insieme definito di geni. Alla combinazione degli alleli corrisponde un tipo di sequenza (*sequence type*, ST). Due isolati con lo stesso ST possono differire altrove nel genoma.
+La *Multilocus Sequence Typing* (MLST) tipizza gli isolati confrontando le sequenze di un insieme definito di geni housekeeping, spesso sette. Ogni variante di sequenza è identificata da un numero, chiamato allele; la combinazione degli alleli costituisce un profilo a cui viene associato uno *sequence type* (ST). I numeri degli alleli sono identificativi, non misure di distanza genetica. In origine le sequenze dei loci erano ottenute con PCR e sequenziamento; oggi i loci si possono cercare direttamente in un genoma assemblato.
+
+Il riepilogo di questa attività mostra lo ST e il risultato del locus `recA`, non il profilo completo. Due isolati con lo stesso ST possono differire in altre regioni del genoma; un allele `recA` simile, da solo, non assegna uno ST.
 
 Usa gli stessi dieci assemblaggi. Il report riassume il tipo di sequenza e il risultato per un solo gene, `recA`. Lo ST dipende dal profilo completo dei geni dello schema MLST.
 
@@ -531,7 +533,7 @@ La prima riga contiene i nomi delle colonne. Per ogni gene il programma conta gl
 
 #### Aprire il report in RStudio
 
-Torna alla sezione 3B dello script. Importa il CSV prodotto nel terminale.
+Torna allo script di lavoro in RStudio e importa il CSV prodotto nel terminale.
 
 ~~~r
 # @lab03 referto
@@ -642,7 +644,9 @@ A e C differiscono in due posizioni (3 e 6). B e C differiscono solo alla posizi
 
 </details>
 
-Il comando `snp-finder` fornisce la matrice di distanze **core-SNP**. Il “core confrontato” è l'insieme di posizioni utilizzabili nei genomi inclusi, dopo i filtri dell'analisi. La distanza conta le differenze in quell'insieme. Se cambia l'insieme dei campioni, il riferimento o il filtraggio, può cambiare anche la distanza riportata. Una distanza piccola indica maggiore somiglianza nelle posizioni confrontate. Da sola non prova identità genomica, trasmissione diretta o appartenenza allo stesso focolaio.
+Il comando `snp-finder` fornisce la matrice di distanze **core-SNP**. Per confrontare le basi bisogna prima individuare posizioni omologhe, cioè corrispondenti nella stessa regione genomica, e confrontabili in tutti gli isolati inclusi. Il core è l’insieme di queste posizioni dopo i filtri applicati; ogni cella conta quante basi differiscono in quel medesimo insieme.
+
+Il confronto dell’intero genoma può distinguere isolati che condividono lo stesso ST: questa maggiore risoluzione dipende però dal riferimento, dai campioni e dai filtri usati. Una distanza piccola indica maggiore somiglianza nelle posizioni confrontate, ma non prova identità dell’intero genoma, trasmissione diretta o appartenenza allo stesso focolaio.
 
 ~~~bash
 snp-finder \
@@ -667,7 +671,7 @@ ls results/lab03/tree
 Il primo comando crea la matrice che analizzerai in R. Il secondo salva i due alberi in formato Newick, che confronterai nella missione 6. Consulta <code>snp-finder --help</code> e <code>phylo-finder --help</code> per rivedere la sintassi dei comandi. **0 core-SNP significa zero differenze nelle posizioni confrontate**; non certifica che due genomi completi siano identici in ogni base o nel repertorio di geni.
 
 ### Aprire la matrice in RStudio
-Riprendi la copia dello script salvata durante il trimming. Passa alla sezione 4 per aprire la matrice.
+Nello stesso script di lavoro, importa la matrice prodotta dal comando `snp-finder`.
 
 <p class="work-location">Script R in RStudio · progetto principale del corso</p>
 
@@ -696,7 +700,7 @@ Lo spazio vuoto dopo la virgola mantiene tutte le colonne. Escludi P01 stesso e 
 
 ### Costruire la heatmap delle distanze core-SNP
 
-Riprendi la sezione 5 dello script. Trasforma la matrice in una tabella con una riga per coppia di isolati. La colonna `SNP` conserva la distanza. `Colore` la divide per il massimo del pannello per ottenere valori da 0 a 1.
+Trasforma la matrice in una tabella con una riga per coppia di isolati. La colonna `SNP` conserva la distanza. `Colore` la divide per il massimo del pannello per ottenere valori da 0 a 1.
 
 ~~~r
 # @lab03 matrice_snp
@@ -871,6 +875,10 @@ P01–P02: **2**; P01–F01: **2**; P02–F01: **0**; P01–E01: **15**; P01–E
 
 Nella matrice hai trovato **0 differenze core-SNP tra P02 e F01**. Ora cerca gli stessi due isolati nell’albero a sinistra. Parti dai nomi e segui i rami da destra verso sinistra.
 
+La ricombinazione trasferisce tratti di DNA tra linee batteriche e può far sì che una regione abbia una storia evolutiva diversa dal resto del genoma. Se queste regioni non vengono riconosciute e trattate, possono influenzare la topologia dell’albero. Per questo si confrontano alberi costruiti prima e dopo aver escluso le regioni candidate alla ricombinazione; una differenza tra le topologie segnala che l’inferenza è sensibile al filtro. Non dimostra da sola che il filtro sia corretto o che sia avvenuto un particolare evento di trasmissione.
+
+In questa attività `phylo-finder` controlla la matrice e restituisce due alberi Newick già predisposti per il fascicolo: non calcola gli alberi dai genomi né identifica o rimuove regioni ricombinanti durante la lezione. Il confronto serve a leggere l’effetto rappresentato nei due risultati e i limiti dell’inferenza.
+
 
 1. **Segui P02 e F01.** I due rami si incontrano in un punto chiamato **nodo**. Quel nodo rappresenta l’antenato comune più recente dei due isolati nell’albero.
 2. **Continua verso sinistra.** Al nodo successivo si unisce P01. I tre isolati formano un gruppo. Se ruoti i rami attorno a un nodo, l’ordine dei nomi può cambiare e il gruppo resta lo stesso.
@@ -878,7 +886,7 @@ Nella matrice hai trovato **0 differenze core-SNP tra P02 e F01**. Ora cerca gli
 
 **Perché leggi 95 sull’albero e 0 nella matrice?** Il valore 95 è il supporto bootstrap della coppia P02–F01. Il gruppo ricompare nel 95% delle repliche di bootstrap. Lo zero della matrice conta invece le differenze osservate nelle posizioni confrontate. Il secondo file non riporta i supporti. Un valore assente non equivale a zero.
 
-In questi disegni la lunghezza dei rami serve a distanziare i nomi. Per leggere il numero di differenze usa la matrice. L’albero da solo non stabilisce chi abbia trasmesso il batterio a chi.
+In questa figura la lunghezza dei rami serve a disporre i nomi, non rappresenta una scala di sostituzioni. La matrice e gli alberi riassumono aspetti diversi: le distanze contano differenze nelle posizioni confrontate, mentre l’albero mostra una topologia, cioè l’ordine dei raggruppamenti. La risoluzione filogenomica dipende dalle regioni informative e dai filtri; il raggruppamento non identifica la fonte né la direzione di trasmissione.
 
 ### Aprire i due alberi in RStudio
 
@@ -927,7 +935,7 @@ Esegui il blocco intero. Il ciclo ripete lo stesso passaggio per i due alberi. P
 ```
 
 
-Il gruppo P01/P02/F01 e il gruppo C01/C02/C03 restano riconoscibili. E01 resta vicino al primo gruppo, ma le distanze nella matrice non sono zero: 15 da P01, 17 da P02 e F01. La posizione relativa di E02 e F02 cambia. La matrice usata nella missione 5 riguarda il confronto originale; non abbiamo qui una nuova matrice filtrata da cui leggere le nuove distanze. Non si può trasferire automaticamente un numero dall'una all'altra analisi.
+Il gruppo P01/P02/F01 e il gruppo C01/C02/C03 restano riconoscibili nei due alberi. E01 resta vicino al primo gruppo, ma la matrice originale riporta distanze diverse da zero: 15 da P01 e 17 da P02 e F01. La posizione relativa di E02 e F02 cambia. Il secondo albero rappresenta un’analisi dopo il filtro di ricombinazione, ma qui non è fornita una nuova matrice filtrata: non trasferire quindi le distanze della matrice originale al secondo albero. La stabilità dei raggruppamenti va interpretata alla luce delle regioni e dei metodi usati.
 
 
 ```{=html}

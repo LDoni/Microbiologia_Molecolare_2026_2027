@@ -1,10 +1,19 @@
 .TH GTDBTK 1
-.SH NAME
-gtdbtk \- classificazione tassonomica del pannello LAB03
-.SH SYNOPSIS
-.B gtdbtk classify_wf
-\-\-genome_dir DIR \-\-out_dir DIR
-.SH DESCRIPTION
-Verifica gli identificativi e riporta la classificazione dei dieci isolati.
+.SH NOME
+gtdbtk \- strumento del workflow LAB03
+.SH OPERAZIONE
+Consulta la classificazione tassonomica associata agli assemblaggi LAB03.
+.SH SINTASSI
+.nf
+gtdbtk classify_wf --genome_dir results/lab03/assembly --out_dir results/lab03/taxonomy
+.fi
+.SH ARGOMENTI
+classify_wf: workflow di classificazione.
+--genome_dir DIR: cartella degli assemblaggi.
+--out_dir DIR: cartella del report.
+.SH INPUT
+Input richiesto: cartella con i FASTA degli assemblaggi.
 .SH OUTPUT
-case_taxonomy.tsv: identificativo, genere, specie e provenienza della classificazione.
+case_taxonomy.tsv con identificativo, genere, specie e provenienza della classificazione.
+.SH AIUTO
+gtdbtk --help

@@ -6,6 +6,14 @@ Only inputs registered by checksum in the case manifest are accepted.
 from __future__ import annotations
 
 import argparse
+argparse._ = lambda text: {
+    "usage: ": "sintassi: ",
+    "options": "argomenti",
+    "show this help message and exit": "mostra questo aiuto ed esce",
+    "show program's version number and exit": "mostra la versione ed esce",
+    "required": "obbligatorio",
+}.get(text, text)
+
 import contextlib
 import csv
 import ctypes
@@ -293,7 +301,7 @@ def main(argv=None, command=None) -> int:
         return 2
     namespace = parser(command).parse_args(argv)
     try:
-        duration = float(os.environ.get("CLASSROOM_REPLAY_DURATION", "90"))
+        duration = float(os.environ.get("CLASSROOM_REPLAY_DURATION", "35"))
         run(command, namespace.input, namespace.outdir, duration)
         return 0
     except KeyboardInterrupt:

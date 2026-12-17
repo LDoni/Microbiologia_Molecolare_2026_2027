@@ -1,11 +1,18 @@
-.TH "QUAST.PY" 1
+.TH QUAST.PY 1
 .SH NOME
-quast.py \- descrive la qualità di un assembly
+quast.py \- strumento del workflow LAB03
+.SH OPERAZIONE
+Riassume le metriche degli assemblaggi forniti in formato FASTA.
 .SH SINTASSI
 .nf
 quast.py -o results/lab03/quast results/lab03/assembly/*.fasta.gz
 .fi
-.SH RISULTATO
-Per il pannello restituisce case_quast_summary.csv con le statistiche dei contig. I FASTA originali restano invariati.
+.SH ARGOMENTI
+-o DIR: cartella del report.
+FASTA: uno o più file di contig da valutare.
+.SH INPUT
+Input richiesto: uno o più assemblaggi FASTA.
+.SH OUTPUT
+case_quast_summary.csv con lunghezza, numero di contig, N50, L50 e GC.
 .SH AIUTO
 quast.py --help

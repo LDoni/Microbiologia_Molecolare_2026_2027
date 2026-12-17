@@ -1,25 +1,18 @@
-.TH PHYLO-FINDER 1 "December 2026" "Molecular Microbiology classroom tools"
-.SH NAME
-phylo-finder \- retrieve prepared trees for the classroom case
-.SH SYNOPSIS
-.B phylo-finder
-.BI -i " distance-matrix.csv"
-.BI -o " output-directory"
-.SH DESCRIPTION
-Checks the checksum of the pairwise matrix produced by
-.BR snp-finder (1)
-and returns the two prepared Newick trees. No inference, recombination filtering or bootstrap is performed.
-.SH OPTIONS
-.TP
-.BI -i , " --input " file
-The case_snp_distances.csv matrix produced by snp-finder.
-.TP
-.BI -o , " --output-dir " directory
-New or empty directory for the two tree files.
-.SH EXAMPLE
+.TH PHYLO-FINDER 1
+.SH NOME
+phylo-finder \- strumento del workflow LAB03
+.SH OPERAZIONE
+Verifica la matrice core-SNP e restituisce i due alberi Newick del fascicolo.
+.SH SINTASSI
 .nf
 phylo-finder -i results/lab03/snp/case_snp_distances.csv -o results/lab03/tree
 .fi
-.SH SEE ALSO
-.BR snp-finder (1),
-.BR mlst (1)
+.SH ARGOMENTI
+-i FILE: case_snp_distances.csv prodotto da snp-finder.
+-o DIR: cartella di destinazione.
+.SH INPUT
+Input richiesto: matrice core-SNP prodotta nel passaggio precedente.
+.SH OUTPUT
+case_tree_original.nwk e case_tree_filtered.nwk. Il programma non inferisce alberi e non applica il filtro di ricombinazione.
+.SH AIUTO
+phylo-finder --help

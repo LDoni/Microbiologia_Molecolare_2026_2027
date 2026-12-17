@@ -256,14 +256,14 @@ Due persone si sono sentite male dopo aver mangiato nello stesso ristorante e si
 <td>Per ogni coppia di isolati indica in quante posizioni confrontabili del genoma comune le basi differiscono.</td>
 </tr>
 <tr class="even">
-<td>Albero filogenetico</td>
-<td>Rappresenta le relazioni di parentela stimate dai dati genomici. I punti in cui i rami si uniscono indicano antenati comuni stimati.</td>
+<td>Alberi filogenetici</td>
+<td>I due file Newick del fascicolo rappresentano le topologie prima e dopo il filtro di ricombinazione. I nodi riassumono raggruppamenti; supporto e distanze SNP sono misure diverse.</td>
 </tr>
 </tbody>
 </table>
-<p><strong>Dove trovo i file da aprire in R?</strong> Se hai già completato un passaggio, controlla i file presenti e riparti dal passaggio successivo. Mantieni le cartelle di output indicate nei comandi. I programmi creano i report sotto <code>results/lab03/</code> quando li esegui. Per esempio, QUAST scrive <code>case_quast_summary.csv</code> nella cartella indicata da <code>-o results/lab03/quast</code>. Lo script R cerca il CSV proprio lì. Se il file manca, controlla che il programma abbia finito e che il percorso coincida. Il registro dei campioni è già disponibile in <code>materials/lab03/</code>.</p>
+<p><strong>Dove trovo i file da aprire in R?</strong> I programmi scrivono i risultati sotto <code>results/lab03/</code>. Mantieni le cartelle di output indicate nei comandi: per esempio, il report di QUAST viene salvato in <code>results/lab03/quast/</code> e da lì viene importato in R. Il registro dei campioni è già disponibile in <code>materials/lab03/</code>.</p>
 <p>Riprendiamo <code>pwd</code>, <code>ls</code>, <code>head</code> e i percorsi della lezione 1; in R useremo <code>read.csv()</code>, righe, colonne e piccoli vettori della lezione 2. Sono disponibili le <a href="./bash.html">schede Linux</a> e <a href="./intro-r.html">R</a> se non ricordi una sintassi.</p>
-<p>Apri <code>materials/lab03/scheda_indagine.md</code> in un editor di testo e salva una copia in <code>results/lab03/</code>, oppure usa un quaderno. Dopo la pausa, scambiatevi il turno alla tastiera.</p>
+<p>Apri il progetto RStudio del corso, crea un nuovo script R e copia progressivamente i blocchi di codice riportati nella pagina, mantenendo aperta la stessa sessione per tutta l’esercitazione. Usa la scheda di lavoro o un quaderno per annotare i risultati. Dopo la pausa, scambiatevi il turno alla tastiera.</p>
 <div data-investigation="03">
 <details class="mission-card" open="">
 <summary>1. Aprire il fascicolo</summary>
@@ -384,7 +384,7 @@ Verifica i calcoli
 <p>P01 conserva 2.304.000 reads su 2.400.000 (96%) e 331.776.000 basi su 360.000.000 (92,16%). P02 mantiene il 96% delle reads e l’88,32% delle basi. A parità di percentuale di reads mantenute, il trimming ha rimosso in media più basi per read in P02 che in P01. E03 conserva l’83,41% delle basi, la quota più bassa del pannello.</p>
 </details>
 <h3 id="reads-e-basi-mantenute-dopo-il-trimming" class="anchored">Reads e basi mantenute dopo il trimming</h3>
-<p>Apri <code>Microbiologia_Molecolare.Rproj</code> dalla cartella del corso. Apri <code>materials/lab03/analisi_guidata.R</code> e salva una copia in <code>results/lab03/analisi_guidata.R</code>. Esegui la sezione 1 con <strong>Ctrl+Invio</strong>. Carica il registro una volta e mantieni aperta la sessione. I grafici vengono salvati in <code>results/lab03/plots/</code>.</p>
+<p>In RStudio crea lo script di lavoro come indicato all’inizio della lezione. Se vuoi conservare le risposte, scarica la <a href="materials/lab03/scheda_indagine.md">scheda di lavoro LAB03</a>. Esegui il blocco seguente con <strong>Ctrl+Invio</strong>. Carica il registro una volta e mantieni aperta la sessione. I grafici vengono salvati in <code>results/lab03/plots/</code>.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 1. fastp · Leggere il registro e confrontare reads e basi mantenute ----</span></span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a><span class="fu">getwd</span>()</span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>campioni <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"materials/lab03/registro_campioni.csv"</span>)</span>
@@ -454,8 +454,8 @@ Terminale Linux · cartella principale del corso
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a><span class="ex">quast.py</span> <span class="at">-o</span> results/lab03/quast results/lab03/assembly/<span class="pp">*</span>.fasta.gz</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb21"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb21-1"><a href="#cb21-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> results/lab03/quast/case_quast_summary.csv</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Nel CSV, ogni riga corrisponde a un isolato e ogni colonna a una metrica. Il file si può aprire anche con un foglio elettronico. Per rivedere il comando, consulta <code>quast.py --help</code>. In <code>contig_lengths_bp</code> trovi le lunghezze dei contig in ordine decrescente, separate da punto e virgola. Verifica che la somma coincida con la lunghezza totale.</p>
-<h3 id="calcolare-ln50-di-e01" class="anchored">Calcolare l’N50 di E01</h3>
-<p>Il report di E01 riporta cinque contig di 1.850.000, 1.450.000, 950.000, 750.000 e 528.136 bp. La lunghezza totale è 5.528.136 bp. Parti dal contig più lungo e somma le lunghezze fino a raggiungere almeno metà del totale.</p>
+<h3 id="calcolare-n50-e-l50-di-e01" class="anchored">Calcolare N50 e L50 di E01</h3>
+<p>L’<strong>N50</strong> è la lunghezza del contig che porta la somma cumulativa delle lunghezze, ordinate dalla maggiore alla minore, ad almeno metà della lunghezza totale dell’assemblaggio. <strong>L50</strong> è il numero minimo di contig necessario per raggiungere quella metà. Il report di E01 riporta cinque contig di 1.850.000, 1.450.000, 950.000, 750.000 e 528.136 bp. La lunghezza totale è 5.528.136 bp. Parti dal contig più lungo e somma le lunghezze fino a raggiungere almeno metà del totale.</p>
 <div class="quiz-card" data-quiz="">
 <fieldset>
 <legend>Qual è l’N50 di E01?</legend>
@@ -466,7 +466,7 @@ Terminale Linux · cartella principale del corso
 <button type="button" data-check-answer="">Verifica</button><p data-quiz-feedback="" role="status"></p>
 </div>
 <h3 id="confrontare-gli-n50-in-rstudio" class="anchored">Confrontare gli N50 in RStudio</h3>
-<p>Torna a RStudio ed esegui la sezione 2 dello script. Il report QUAST contiene una riga per isolato. Con <code>merge()</code> aggiungi la provenienza di ciascun isolato usando la colonna <code>sample_id</code>, comune al report e al registro. <code>table()</code> conta quanti assemblaggi hanno lo stesso numero di contig. Dividiamo l’N50 per un milione per passare dalle basi alle megabasi (Mb). Con <code>reorder()</code> ordiniamo gli isolati per N50.</p>
+<p>Torna allo script di lavoro in RStudio ed esegui il blocco seguente. Il report QUAST contiene una riga per isolato. Con <code>merge()</code> aggiungi la provenienza di ciascun isolato usando la colonna <code>sample_id</code>, comune al report e al registro. <code>table()</code> conta quanti assemblaggi hanno lo stesso numero di contig. Dividiamo l’N50 per un milione per passare dalle basi alle megabasi (Mb). Con <code>reorder()</code> ordiniamo gli isolati per N50.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 2. QUAST · Confrontare gli N50 degli assemblaggi ----</span></span>
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a>qc <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"results/lab03/quast/case_quast_summary.csv"</span>)</span>
 <span id="cb22-3"><a href="#cb22-3" aria-hidden="true" tabindex="-1"></a>quadro <span class="ot">&lt;-</span> <span class="fu">merge</span>(qc, campioni, <span class="at">by =</span> <span class="st">"sample_id"</span>)</span>
@@ -558,7 +558,8 @@ Terminale Linux · cartella principale del corso
 <span id="cb27-3"><a href="#cb27-3" aria-hidden="true" tabindex="-1"></a><span class="fu">table</span>(tassonomia<span class="sc">$</span>species)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Quante specie trovi? La stessa specie può comprendere isolati diversi. Il nome da solo non dimostra patogenicità o un legame epidemiologico.</p>
 <h3 id="come-si-assegna-il-tipo-di-sequenza-con-mlst" class="anchored">Come si assegna il tipo di sequenza con MLST?</h3>
-<p>La MLST confronta le varianti (alleli) di un insieme definito di geni. Alla combinazione degli alleli corrisponde un tipo di sequenza (<em>sequence type</em>, ST). Due isolati con lo stesso ST possono differire altrove nel genoma.</p>
+<p>La <em>Multilocus Sequence Typing</em> (MLST) tipizza gli isolati confrontando le sequenze di un insieme definito di geni housekeeping, spesso sette. Ogni variante di sequenza è identificata da un numero, chiamato allele; la combinazione degli alleli costituisce un profilo a cui viene associato uno <em>sequence type</em> (ST). I numeri degli alleli sono identificativi, non misure di distanza genetica. In origine le sequenze dei loci erano ottenute con PCR e sequenziamento; oggi i loci si possono cercare direttamente in un genoma assemblato.</p>
+<p>Il riepilogo di questa attività mostra lo ST e il risultato del locus <code>recA</code>, non il profilo completo. Due isolati con lo stesso ST possono differire in altre regioni del genoma; un allele <code>recA</code> simile, da solo, non assegna uno ST.</p>
 <p>Usa gli stessi dieci assemblaggi. Il report riassume il tipo di sequenza e il risultato per un solo gene, <code>recA</code>. Lo ST dipende dal profilo completo dei geni dello schema MLST.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb28"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb28-1"><a href="#cb28-1" aria-hidden="true" tabindex="-1"></a><span class="ex">mlst</span> <span class="at">-i</span> results/lab03/assembly <span class="at">-o</span> results/lab03/mlst</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb29"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb29-1"><a href="#cb29-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> results/lab03/mlst/case_mlst_summary.csv</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
@@ -637,7 +638,7 @@ Terminale Linux · cartella principale del corso
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb34"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb34-1"><a href="#cb34-1" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span> <span class="at">-n</span> 3 results/lab03/virulence/vf_results.csv</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p>La prima riga contiene i nomi delle colonne. Per ogni gene il programma conta gli 1 e divide il conteggio per il numero di isolati. Per esempio, sei segnalazioni su dieci corrispondono al 60%. In SEA4BLUE il denominatore era invece il totale delle reads di un campione.</p>
 <h4 id="aprire-il-report-in-rstudio" class="anchored">Aprire il report in RStudio</h4>
-<p>Torna alla sezione 3B dello script. Importa il CSV prodotto nel terminale.</p>
+<p>Torna allo script di lavoro in RStudio e importa il CSV prodotto nel terminale.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb35"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb35-1"><a href="#cb35-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 3B. Importare il riepilogo didattico prodotto nel terminale ----</span></span>
 <span id="cb35-2"><a href="#cb35-2" aria-hidden="true" tabindex="-1"></a>vf <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"results/lab03/virulence/vf_results.csv"</span>)</span>
 <span id="cb35-3"><a href="#cb35-3" aria-hidden="true" tabindex="-1"></a><span class="fu">head</span>(vf)</span>
@@ -814,7 +815,8 @@ Controlla i conteggi
 </summary>
 <p>A e C differiscono in due posizioni (3 e 6). B e C differiscono solo alla posizione 6. Se escludi la posizione 6, le distanze diventano 1 e 0. Uno zero riguarda soltanto le posizioni che hai confrontato.</p>
 </details>
-<p>Il comando <code>snp-finder</code> fornisce la matrice di distanze <strong>core-SNP</strong>. Il “core confrontato” è l’insieme di posizioni utilizzabili nei genomi inclusi, dopo i filtri dell’analisi. La distanza conta le differenze in quell’insieme. Se cambia l’insieme dei campioni, il riferimento o il filtraggio, può cambiare anche la distanza riportata. Una distanza piccola indica maggiore somiglianza nelle posizioni confrontate. Da sola non prova identità genomica, trasmissione diretta o appartenenza allo stesso focolaio.</p>
+<p>Il comando <code>snp-finder</code> fornisce la matrice di distanze <strong>core-SNP</strong>. Per confrontare le basi bisogna prima individuare posizioni omologhe, cioè corrispondenti nella stessa regione genomica, e confrontabili in tutti gli isolati inclusi. Il core è l’insieme di queste posizioni dopo i filtri applicati; ogni cella conta quante basi differiscono in quel medesimo insieme.</p>
+<p>Il confronto dell’intero genoma può distinguere isolati che condividono lo stesso ST: questa maggiore risoluzione dipende però dal riferimento, dai campioni e dai filtri usati. Una distanza piccola indica maggiore somiglianza nelle posizioni confrontate, ma non prova identità dell’intero genoma, trasmissione diretta o appartenenza allo stesso focolaio.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb41"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb41-1"><a href="#cb41-1" aria-hidden="true" tabindex="-1"></a><span class="ex">snp-finder</span> <span class="dt">\</span></span>
 <span id="cb41-2"><a href="#cb41-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">-i</span> results/lab03/assembly <span class="dt">\</span></span>
 <span id="cb41-3"><a href="#cb41-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">-o</span> results/lab03/snp</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
@@ -825,7 +827,7 @@ Controlla i conteggi
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb44"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a><span class="fu">ls</span> results/lab03/tree</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Il primo comando crea la matrice che analizzerai in R. Il secondo salva i due alberi in formato Newick, che confronterai nella missione 6. Consulta <code>snp-finder –help</code> e <code>phylo-finder –help</code> per rivedere la sintassi dei comandi. <strong>0 core-SNP significa zero differenze nelle posizioni confrontate</strong>; non certifica che due genomi completi siano identici in ogni base o nel repertorio di geni.</p>
 <h3 id="aprire-la-matrice-in-rstudio" class="anchored">Aprire la matrice in RStudio</h3>
-<p>Riprendi la copia dello script salvata durante il trimming. Passa alla sezione 4 per aprire la matrice.</p>
+<p>Nello stesso script di lavoro, importa la matrice prodotta dal comando <code>snp-finder</code>.</p>
 <p class="work-location">
 Script R in RStudio · progetto principale del corso
 </p>
@@ -846,7 +848,7 @@ Script R in RStudio · progetto principale del corso
 <span id="cb47-2"><a href="#cb47-2" aria-hidden="true" tabindex="-1"></a>distanze_snp[<span class="st">"P01"</span>, ]</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <p>Lo spazio vuoto dopo la virgola mantiene tutte le colonne. Escludi P01 stesso e indica i due isolati con la distanza più piccola. Scrivi gli ID prima di passare al dettaglio: adesso sei tu a scegliere che cosa confrontare.</p>
 <h3 id="costruire-la-heatmap-delle-distanze-core-snp" class="anchored">Costruire la heatmap delle distanze core-SNP</h3>
-<p>Riprendi la sezione 5 dello script. Trasforma la matrice in una tabella con una riga per coppia di isolati. La colonna <code>SNP</code> conserva la distanza. <code>Colore</code> la divide per il massimo del pannello per ottenere valori da 0 a 1.</p>
+<p>Trasforma la matrice in una tabella con una riga per coppia di isolati. La colonna <code>SNP</code> conserva la distanza. <code>Colore</code> la divide per il massimo del pannello per ottenere valori da 0 a 1.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb48"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb48-1"><a href="#cb48-1" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(ggplot2)</span>
 <span id="cb48-2"><a href="#cb48-2" aria-hidden="true" tabindex="-1"></a>matrice_snp <span class="ot">&lt;-</span> <span class="fu">as.matrix</span>(distanze_snp)</span>
 <span id="cb48-3"><a href="#cb48-3" aria-hidden="true" tabindex="-1"></a>tutti <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(<span class="fu">as.table</span>(matrice_snp))</span>
@@ -856,7 +858,7 @@ Script R in RStudio · progetto principale del corso
 <h3 id="ingrandire-il-confronto-tra-p01-p02-f01-ed-e01" class="anchored">Ingrandire il confronto tra P01, P02, F01 ed E01</h3>
 <p>Seleziona gli stessi quattro isolati sulle righe e sulle colonne. Nel dettaglio il massimo scende da 1.325 a 17. La distanza P01–E01 rimane 15. Come cambia il colore della cella?</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb49"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a>campioni_dettaglio <span class="ot">&lt;-</span> <span class="fu">c</span>(<span class="st">"P01"</span>, <span class="st">"P02"</span>, <span class="st">"F01"</span>, <span class="st">"E01"</span>)</span>
-<span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a>dettaglio <span class="ot">&lt;-</span> <span class="fu">subset</span>(tutti, Riga <span class="sc">%in%</span> campioni_dettaglio <span class="sc">&amp;</span> Colonna <span class="sc">%in%</span> campioni_dettaglio)</span>
+<span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a>dettaglio <span class="ot">&lt;-</span> tutti[tutti<span class="sc">$</span>Riga <span class="sc">%in%</span> campioni_dettaglio <span class="sc">&amp;</span> tutti<span class="sc">$</span>Colonna <span class="sc">%in%</span> campioni_dettaglio, ]</span>
 <span id="cb49-3"><a href="#cb49-3" aria-hidden="true" tabindex="-1"></a>dettaglio<span class="sc">$</span>Gruppo <span class="ot">&lt;-</span> <span class="st">"2. Pazienti, F01 ed E01"</span></span>
 <span id="cb49-4"><a href="#cb49-4" aria-hidden="true" tabindex="-1"></a>dettaglio<span class="sc">$</span>Colore <span class="ot">&lt;-</span> dettaglio<span class="sc">$</span>SNP <span class="sc">/</span> <span class="fu">max</span>(dettaglio<span class="sc">$</span>SNP)</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <h3 id="affiancare-e-salvare-le-heatmap" class="anchored">Affiancare e salvare le heatmap</h3>
@@ -1032,13 +1034,15 @@ Salvare il grafico in PNG
 <div class="mission-body">
 <h3 id="come-leggere-i-due-alberi" class="anchored">Come leggere i due alberi</h3>
 <p>Nella matrice hai trovato <strong>0 differenze core-SNP tra P02 e F01</strong>. Ora cerca gli stessi due isolati nell’albero a sinistra. Parti dai nomi e segui i rami da destra verso sinistra.</p>
+<p>La ricombinazione trasferisce tratti di DNA tra linee batteriche e può far sì che una regione abbia una storia evolutiva diversa dal resto del genoma. Se queste regioni non vengono riconosciute e trattate, possono influenzare la topologia dell’albero. Per questo si confrontano alberi costruiti prima e dopo aver escluso le regioni candidate alla ricombinazione; una differenza tra le topologie segnala che l’inferenza è sensibile al filtro. Non dimostra da sola che il filtro sia corretto o che sia avvenuto un particolare evento di trasmissione.</p>
+<p>In questa attività <code>phylo-finder</code> controlla la matrice e restituisce due alberi Newick già predisposti per il fascicolo: non calcola gli alberi dai genomi né identifica o rimuove regioni ricombinanti durante la lezione. Il confronto serve a leggere l’effetto rappresentato nei due risultati e i limiti dell’inferenza.</p>
 <ol type="1">
 <li><strong>Segui P02 e F01.</strong> I due rami si incontrano in un punto chiamato <strong>nodo</strong>. Quel nodo rappresenta l’antenato comune più recente dei due isolati nell’albero.</li>
 <li><strong>Continua verso sinistra.</strong> Al nodo successivo si unisce P01. I tre isolati formano un gruppo. Se ruoti i rami attorno a un nodo, l’ordine dei nomi può cambiare e il gruppo resta lo stesso.</li>
 <li><strong>Ripeti a destra.</strong> Ritrovi prima la coppia P02–F01 e poi P01? Il confronto serve a capire se quel gruppo si conserva dopo il filtro.</li>
 </ol>
 <p><strong>Perché leggi 95 sull’albero e 0 nella matrice?</strong> Il valore 95 è il supporto bootstrap della coppia P02–F01. Il gruppo ricompare nel 95% delle repliche di bootstrap. Lo zero della matrice conta invece le differenze osservate nelle posizioni confrontate. Il secondo file non riporta i supporti. Un valore assente non equivale a zero.</p>
-<p>In questi disegni la lunghezza dei rami serve a distanziare i nomi. Per leggere il numero di differenze usa la matrice. L’albero da solo non stabilisce chi abbia trasmesso il batterio a chi.</p>
+<p>In questa figura la lunghezza dei rami serve a disporre i nomi, non rappresenta una scala di sostituzioni. La matrice e gli alberi riassumono aspetti diversi: le distanze contano differenze nelle posizioni confrontate, mentre l’albero mostra una topologia, cioè l’ordine dei raggruppamenti. La risoluzione filogenomica dipende dalle regioni informative e dai filtri; il raggruppamento non identifica la fonte né la direzione di trasmissione.</p>
 <h3 id="aprire-i-due-alberi-in-rstudio" class="anchored">Aprire i due alberi in RStudio</h3>
 <p>Nella sezione 10, <code>ape::read.tree()</code> legge i due file Newick. Controlla che tra i nomi alle estremità dei rami (<code>tip.label</code>) compaiano i dieci isolati e REF.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb58"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb58-1"><a href="#cb58-1" aria-hidden="true" tabindex="-1"></a><span class="co"># 10. Disegnare le topologie dai file Newick forniti da phylo-finder ----</span></span>
@@ -1067,8 +1071,8 @@ Salvare il grafico in PNG
 <span id="cb59-17"><a href="#cb59-17" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copia negli appunti" class="code-copy-button"><i class="bi"></i></button></div>
 <h3 id="disegnare-gli-alberi-con-ggplot2" class="anchored">Disegnare gli alberi con ggplot2</h3>
 <p><code>geom_segment()</code> traccia i rami. <code>geom_text()</code> aggiunge i nomi degli isolati e <code>geom_label()</code> i supporti disponibili. Come per la heatmap, <code>facet_wrap()</code> affianca i due grafici. Apri <strong>Zoom</strong> nel pannello <strong>Plots</strong> per leggere i nodi.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb60"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb60-1"><a href="#cb60-1" aria-hidden="true" tabindex="-1"></a>isolati <span class="ot">&lt;-</span> <span class="fu">subset</span>(rami, foglia)</span>
-<span id="cb60-2"><a href="#cb60-2" aria-hidden="true" tabindex="-1"></a>supporti <span class="ot">&lt;-</span> <span class="fu">subset</span>(rami, <span class="sc">!</span>foglia <span class="sc">&amp;</span> <span class="sc">!</span><span class="fu">is.na</span>(etichetta) <span class="sc">&amp;</span> etichetta <span class="sc">!=</span> <span class="st">""</span>)</span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb60"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb60-1"><a href="#cb60-1" aria-hidden="true" tabindex="-1"></a>isolati <span class="ot">&lt;-</span> rami[rami<span class="sc">$</span>foglia, ]</span>
+<span id="cb60-2"><a href="#cb60-2" aria-hidden="true" tabindex="-1"></a>supporti <span class="ot">&lt;-</span> rami[<span class="sc">!</span>rami<span class="sc">$</span>foglia <span class="sc">&amp;</span> <span class="sc">!</span><span class="fu">is.na</span>(rami<span class="sc">$</span>etichetta) <span class="sc">&amp;</span> rami<span class="sc">$</span>etichetta <span class="sc">!=</span> <span class="st">""</span>, ]</span>
 <span id="cb60-3"><a href="#cb60-3" aria-hidden="true" tabindex="-1"></a>supporti<span class="sc">$</span>etichetta <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(supporti<span class="sc">$</span>etichetta)</span>
 <span id="cb60-4"><a href="#cb60-4" aria-hidden="true" tabindex="-1"></a>grafico_alberi <span class="ot">&lt;-</span> <span class="fu">ggplot</span>(rami) <span class="sc">+</span></span>
 <span id="cb60-5"><a href="#cb60-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_segment</span>(<span class="fu">aes</span>(<span class="at">x =</span> x, <span class="at">y =</span> y, <span class="at">xend =</span> x, <span class="at">yend =</span> fine_y)) <span class="sc">+</span></span>
@@ -1101,7 +1105,7 @@ A sinistra trovi l’albero originale. A destra trovi quello ottenuto dopo aver 
 </ol>
 <details class="lesson-solution">
 <summary>Verifica la risposta</summary>
-<p>Il gruppo P01/P02/F01 e il gruppo C01/C02/C03 restano riconoscibili. E01 resta vicino al primo gruppo, ma le distanze nella matrice non sono zero: 15 da P01, 17 da P02 e F01. La posizione relativa di E02 e F02 cambia. La matrice usata nella missione 5 riguarda il confronto originale; non abbiamo qui una nuova matrice filtrata da cui leggere le nuove distanze. Non si può trasferire automaticamente un numero dall’una all’altra analisi.</p>
+<p>Il gruppo P01/P02/F01 e il gruppo C01/C02/C03 restano riconoscibili nei due alberi. E01 resta vicino al primo gruppo, ma la matrice originale riporta distanze diverse da zero: 15 da P01 e 17 da P02 e F01. La posizione relativa di E02 e F02 cambia. Il secondo albero rappresenta un’analisi dopo il filtro di ricombinazione, ma qui non è fornita una nuova matrice filtrata: non trasferire quindi le distanze della matrice originale al secondo albero. La stabilità dei raggruppamenti va interpretata alla luce delle regioni e dei metodi usati.</p>
 </details>
 <div class="quiz-card" data-quiz="">
 <fieldset>
