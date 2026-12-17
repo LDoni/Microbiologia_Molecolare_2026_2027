@@ -646,7 +646,7 @@ A e C differiscono in due posizioni (3 e 6). B e C differiscono solo alla posizi
 
 Il comando `snp-finder` fornisce la matrice di distanze **core-SNP**. Per confrontare le basi bisogna prima individuare posizioni omologhe, cioè corrispondenti nella stessa regione genomica, e confrontabili in tutti gli isolati inclusi. Il core è l’insieme di queste posizioni dopo i filtri applicati; ogni cella conta quante basi differiscono in quel medesimo insieme.
 
-Il confronto dell’intero genoma può distinguere isolati che condividono lo stesso ST: questa maggiore risoluzione dipende però dal riferimento, dai campioni e dai filtri usati. Una distanza piccola indica maggiore somiglianza nelle posizioni confrontate, ma non prova identità dell’intero genoma, trasmissione diretta o appartenenza allo stesso focolaio.
+Il confronto dell’intero genoma può distinguere isolati che condividono lo stesso ST. La maggiore risoluzione delle analisi filogenomiche deriva dal confronto di un numero potenzialmente molto maggiore di posizioni genomiche informative rispetto ai sette loci della MLST, non dalla semplice costruzione di un albero filogenetico. Il risultato dipende comunque dal riferimento, dai campioni e dai filtri usati. Una distanza piccola indica maggiore somiglianza nelle posizioni confrontate, ma non prova identità dell’intero genoma, trasmissione diretta o appartenenza allo stesso focolaio.
 
 ~~~bash
 snp-finder \
@@ -890,7 +890,7 @@ In questa figura la lunghezza dei rami serve a disporre i nomi, non rappresenta 
 
 ### Aprire i due alberi in RStudio
 
-Nella sezione 10, `ape::read.tree()` legge i due file Newick. Controlla che tra i nomi alle estremità dei rami (`tip.label`) compaiano i dieci isolati e REF.
+Nella sezione 10, `ape::read.tree()` legge i due file Newick. Controlla che tra i nomi alle estremità dei rami (`tip.label`) compaiano i dieci isolati e REF. Qui `REF` identifica il genoma di riferimento analitico incluso nei file dell’albero; non è uno degli isolati del caso. Un **outgroup**, invece, è un taxon esterno scelto esplicitamente per orientare la radice dell’albero. I due ruoli non sono sinonimi: la presenza di REF tra le punte non lo rende automaticamente un outgroup. In questi alberi il fascicolo non dichiara un outgroup né una procedura di radicamento, quindi interpreta i raggruppamenti mostrati senza attribuire loro una direzione ancestrale.
 
 ~~~r
 # @lab03 alberi
@@ -914,7 +914,7 @@ Esegui il blocco intero. Il ciclo ripete lo stesso passaggio per i due alberi. P
 
 <figure>
 <img src="figures/lab03/teaching/alberi_confronto_it.svg" alt="Prima e dopo il filtro, P02 e F01 condividono un nodo e P01 si unisce al gruppo al nodo successivo.">
-<figcaption>A sinistra trovi l’albero originale. A destra trovi quello ottenuto dopo aver escluso le regioni attribuite alla ricombinazione. REF indica il genoma di riferimento.</figcaption>
+<figcaption>A sinistra trovi l’albero originale. A destra trovi quello ottenuto dopo aver escluso le regioni attribuite alla ricombinazione. REF indica il genoma di riferimento analitico; non è indicato come outgroup e non orienta da solo la radice dell’albero.</figcaption>
 </figure>
 
 ### Lavorare sulla figura
