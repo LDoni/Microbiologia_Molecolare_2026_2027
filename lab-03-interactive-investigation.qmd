@@ -871,10 +871,6 @@ P01–P02: **2**; P01–F01: **2**; P02–F01: **0**; P01–E01: **15**; P01–E
 
 Nella matrice hai trovato **0 differenze core-SNP tra P02 e F01**. Ora cerca gli stessi due isolati nell’albero a sinistra. Parti dai nomi e segui i rami da destra verso sinistra.
 
-<figure>
-<img src="figures/lab03/teaching/alberi_confronto_it.svg" alt="Prima e dopo il filtro, P02 e F01 condividono un nodo e P01 si unisce al gruppo al nodo successivo.">
-<figcaption>A sinistra trovi l’albero originale. A destra trovi quello ottenuto dopo aver escluso le regioni attribuite alla ricombinazione. REF indica il genoma di riferimento.</figcaption>
-</figure>
 
 1. **Segui P02 e F01.** I due rami si incontrano in un punto chiamato **nodo**. Quel nodo rappresenta l’antenato comune più recente dei due isolati nell’albero.
 2. **Continua verso sinistra.** Al nodo successivo si unisce P01. I tre isolati formano un gruppo. Se ruoti i rami attorno a un nodo, l’ordine dei nomi può cambiare e il gruppo resta lo stesso.
@@ -907,6 +903,11 @@ Esegui il blocco intero. Il ciclo ripete lo stesso passaggio per i due alberi. P
 ~~~r
 # @lab03 disegno_alberi
 ~~~
+
+<figure>
+<img src="figures/lab03/teaching/alberi_confronto_it.svg" alt="Prima e dopo il filtro, P02 e F01 condividono un nodo e P01 si unisce al gruppo al nodo successivo.">
+<figcaption>A sinistra trovi l’albero originale. A destra trovi quello ottenuto dopo aver escluso le regioni attribuite alla ricombinazione. REF indica il genoma di riferimento.</figcaption>
+</figure>
 
 ### Lavorare sulla figura
 1. Trova P01, P02 e F01 in entrambi i pannelli. Il gruppo ravvicinato si conserva?
