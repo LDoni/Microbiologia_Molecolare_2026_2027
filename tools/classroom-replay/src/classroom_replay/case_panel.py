@@ -99,8 +99,19 @@ def run(stage: str, inputs: list[Path], output: Path, duration: float) -> None:
         outputs = [STAGES[stage][0]]
 
     destination = output.resolve()
+    template = "case_quast_classroom.csv" if stage == "quast" else outputs[0]
+    source = root / REPORTS / template
     if destination.exists() and (not destination.is_dir() or any(destination.iterdir())):
-        raise ValidationError(f"Output directory is not empty: {destination}; choose a new directory.")
+        existing_report = destination / outputs[0]
+        same_verified_quast = (
+            stage == "quast"
+            and destination.is_dir()
+            and {path.name for path in destination.iterdir()} == {outputs[0]}
+            and existing_report.is_file()
+            and _sha256(existing_report) == _sha256(source)
+        )
+        if not same_verified_quast:
+            raise ValidationError(f"Output directory is not empty: {destination}; choose a new directory.")
     if not destination.parent.is_dir():
         raise ValidationError(f"Output parent directory does not exist: {destination.parent}")
 
@@ -109,8 +120,6 @@ def run(stage: str, inputs: list[Path], output: Path, duration: float) -> None:
     try:
         for name in outputs:
             # Keep the original single-contig measurements available for audit.
-            template = "case_quast_classroom.csv" if stage == "quast" else name
-            source = root / REPORTS / template
             shutil.copy2(source, destination / name)
     except Exception:
         shutil.rmtree(destination, ignore_errors=True)
