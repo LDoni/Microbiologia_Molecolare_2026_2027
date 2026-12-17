@@ -173,11 +173,14 @@ def assemble_one(r1_path: str, r2_path: str, output: Path, duration: float) -> N
     if output.name != sample or output.parent.name != "assembly":
         raise ValidationError(f"Salva l’assemblaggio nella cartella assembly/{sample}.")
     target = output / "contigs.fasta.gz"
+    source = root / CASE / "genomes" / f"{sample}.fasta.gz"
     if target.exists() or target.is_symlink():
-        raise ValidationError(f"{target} esiste già; scegli una cartella di output vuota.")
-    output.mkdir(parents=True, exist_ok=False)
+        if target.is_symlink() and target.resolve() == source.resolve():
+            print(f"SPAdes già completato per {sample}: {target}")
+            return
+        raise ValidationError(f"{target} esiste ma non corrisponde all’assemblaggio verificato.")
+    output.mkdir(parents=True, exist_ok=True)
     show_snakemake([("check_paired_reads", sample), ("assemble_genome", sample),
                     ("write_contigs", sample)], duration, "spades.py")
-    source = root / CASE / "genomes" / f"{sample}.fasta.gz"
     target.symlink_to(source)
     print(f"SPAdes completato per {sample}: {target}")
