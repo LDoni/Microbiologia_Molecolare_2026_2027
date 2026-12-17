@@ -20,9 +20,9 @@ stopifnot(nrow(campioni) == 10L, identical(dim(distanze_snp), c(10L, 10L)),
 for (tabella in list(trim, qc, quadro, tassonomia, mlst, profili)) {
   stopifnot(nrow(tabella) == 10L, setequal(tabella$sample_id, campioni$sample_id))
 }
-stopifnot(setequal(list.files("results/lab03/assembly", pattern = "[.]fasta[.]gz$"),
-                   paste0(qc$sample_id, ".fasta.gz")),
-          all(file.exists(file.path("results/lab03/assembly", paste0(qc$sample_id, ".fasta.gz")))),
+assembly_files <- list.files("results/lab03/assembly", pattern = "contigs[.]fasta[.]gz$", recursive = TRUE)
+stopifnot(setequal(dirname(assembly_files), qc$sample_id),
+          all(file.exists(file.path("results/lab03/assembly", qc$sample_id, "contigs.fasta.gz"))),
           all(trim$reads_in == trim$reads_removed + trim$reads_out),
           all(trim$bp_in == trim$bp_removed + trim$bp_out),
           sum(profili$tipo == "Non assegnato") == 1L)

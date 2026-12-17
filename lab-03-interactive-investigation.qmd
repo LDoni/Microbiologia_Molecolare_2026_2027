@@ -169,12 +169,20 @@ I nomi condividono la stessa parte identificativa e terminano con <code>/1</code
 
 ### Quanto cambia il numero di reads e di basi dopo il trimming?
 
-Il **trimming** rimuove le sequenze degli adattatori e le basi di bassa qualità alle estremità delle reads. Il **filtraggio** può eliminare una coppia di reads intera. Nel file di partenza, `pairs` indica quante coppie appartengono al gruppo, `length` la lunghezza iniziale di ogni read e `end_mask` il numero di basi rimosse da ciascuna read mantenuta. La colonna `flag` distingue le coppie mantenute (`pass`) da quelle scartate (`discard`).
+Il **trimming** rimuove adattatori e basi di bassa qualità dalle estremità delle reads; il **filtraggio** scarta una coppia quando una delle reads non supera i criteri impostati. Per ogni isolato trovi una coppia di file FASTQ: R1 e R2 contengono le due estremità lette dello stesso frammento. `fastp` legge direttamente questi FASTQ, mantiene appaiati i file e scrive i FASTQ filtrati insieme a un riepilogo.
 
-Apri il pannello dei dieci campioni. Ogni riga descrive un gruppo di coppie di reads dello stesso isolato. Con `-i` indica il pannello di partenza e con `-o` la cartella di destinazione. Segui il conteggio a schermo. Al termine confronta il numero di reads e di basi prima e dopo il trimming.
+Con `-i` indica la cartella contenente le coppie FASTQ e con `-o` la cartella dei risultati. Osserva i passaggi nel terminale; poi confronta reads e basi prima e dopo il trimming.
 
 ~~~bash
-head -n 4 materials/lab03/workflow/pannello.csv
+ls materials/lab03/workflow/raw_reads
+~~~
+
+~~~bash
+gzip -dc materials/lab03/workflow/raw_reads/P01_R1.fastq.gz | head -n 4
+~~~
+
+~~~bash
+gzip -dc materials/lab03/workflow/raw_reads/P01_R2.fastq.gz | head -n 4
 ~~~
 
 ~~~bash
@@ -182,7 +190,7 @@ fastp --help
 ~~~
 
 ~~~bash
-fastp -i materials/lab03/workflow/pannello.csv -o results/lab03/trim
+fastp -i materials/lab03/workflow/raw_reads -o results/lab03/trim
 ~~~
 
 ~~~bash
@@ -193,7 +201,7 @@ ls results/lab03/trim
 cat results/lab03/trim/riepilogo.csv
 ~~~
 
-Per ogni isolato trovi due schede CSV, una per R1 e una per R2. Nel file `riepilogo.csv` leggi la riga di P01. Il conteggio delle **reads** comprende sia R1 sia R2. Le colonne in **bp** riportano il numero di basi. In `bp_removed` rientrano tutte le basi delle reads scartate e quelle rimosse dalle estremità delle reads mantenute.
+Per ogni isolato trovi due FASTQ filtrati, `ID_R1.fastq.gz` e `ID_R2.fastq.gz`, oltre a `riepilogo.csv`. Il conteggio delle **reads** comprende R1 e R2. Le colonne in **bp** riportano il numero di basi effettivamente letto e mantenuto. In `bp_removed` rientrano le basi delle reads scartate e quelle rimosse dalle estremità delle reads mantenute.
 
 - **% reads** = 100 × reads mantenute / reads iniziali.
 - **% bp** = 100 × basi mantenute / basi iniziali.
@@ -203,7 +211,7 @@ Confronta P01 e P02. Se la percentuale di reads mantenute è uguale, deve coinci
 <details class="lesson-solution">
 <summary>Verifica i calcoli</summary>
 
-P01 conserva 2.304.000 reads su 2.400.000 (96%) e 331.776.000 basi su 360.000.000 (92,16%). P02 mantiene il 96% delle reads e l’88,32% delle basi. A parità di percentuale di reads mantenute, il trimming ha rimosso in media più basi per read in P02 che in P01. E03 conserva l’83,41% delle basi, la quota più bassa del pannello.
+P01 conserva 346 reads su 360 (96,11%) e 32.522 basi su 36.000 (90,34%). P02 mantiene la stessa percentuale di reads (96,11%), ma solo l’84,57% delle basi. A parità di reads mantenute, il trimming ha rimosso più basi per read in P02 che in P01. E02 conserva il 74,70% delle basi, la quota più bassa del pannello.
 
 </details>
 
@@ -244,24 +252,31 @@ L’assemblatore usa le sovrapposizioni tra molte reads per ricostruire sequenze
 
 ### Avviare SPAdes
 
-Passa a SPAdes la cartella appena creata. Indica con `-i` la cartella di fastp e con `-o` la nuova cartella degli assemblaggi. Per ogni isolato devono esserci entrambe le schede filtrate, per esempio `P01_R1.csv` e `P01_R2.csv`.
+SPAdes riceve la coppia R1/R2 filtrata per ciascun isolato. Il ciclo `for` ripete il comando sui dieci campioni; `-1` indica R1, `-2` indica R2 e `-o` crea una cartella separata per ogni assemblaggio.
 
 ~~~bash
 spades.py --help
 ~~~
 
 ~~~bash
-spades.py -i results/lab03/trim -o results/lab03/assembly
+mkdir -p results/lab03/assembly
+for sample in P01 P02 F01 F02 E01 E02 E03 C01 C02 C03
+do
+    spades.py \
+      -1 "results/lab03/trim/${sample}_R1.fastq.gz" \
+      -2 "results/lab03/trim/${sample}_R2.fastq.gz" \
+      -o "results/lab03/assembly/${sample}"
+done
 ~~~
 
 ~~~bash
-ls results/lab03/assembly
+ls results/lab03/assembly/*
 ~~~
 
 In `results/lab03/assembly` trovi i dieci assemblaggi in formato FASTA compresso. Confronta gli identificativi con quelli del registro. Osserva le prime cinque righe del FASTA di P01.
 
 ~~~bash
-gzip -dc results/lab03/assembly/P01.fasta.gz | head -n 5
+gzip -dc results/lab03/assembly/P01/contigs.fasta.gz | head -n 5
 ~~~
 
 Individua il primo carattere dell’intestazione. Il file contiene ancora le righe con i valori di qualità? In che cosa differisce dal FASTQ?
@@ -328,7 +343,7 @@ ls results/lab03/assembly
 ~~~
 
 ~~~bash
-quast.py -o results/lab03/quast results/lab03/assembly/*.fasta.gz
+quast.py -o results/lab03/quast results/lab03/assembly/*/contigs.fasta.gz
 ~~~
 
 ~~~bash

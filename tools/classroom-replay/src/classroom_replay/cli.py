@@ -21,7 +21,7 @@ COMMANDS = {
  "iqtree2": ("Analizza un allineamento e produce un albero filogenetico.", "-s", "--prefix", "-m"),
  "run_gubbins.py": ("Individua regioni candidate alla ricombinazione in un allineamento.", "-f", "--prefix", None),
  "abricate": ("Confronta un assemblaggio con il database indicato.", None, "--outdir", "--db"),
- "spades.py": ("Usa le reads paired-end filtrate per fornire gli assemblaggi del pannello.", None, "-o", None),
+ "spades.py": ("Assembla la coppia di reads filtrate R1/R2 di un isolato.", "-1 e -2", "-o", None),
  "quast.py": ("Riassume le metriche degli assemblaggi FASTA forniti.", None, "-o", None),
  "mlst": ("Consulta i risultati di tipizzazione MLST del pannello di genomi.", None, "-o", None),
  "snp-finder": ("Consulta la matrice delle distanze core-SNP del pannello.", None, "-o", None),
@@ -33,8 +33,8 @@ VERSIONS = {"fastp": "classroom-1.0", "gtdbtk": "classroom-1.0", "iqtree2": "2.2
             "snp-finder": "1.4.2", "phylo-finder": "1.2.0"}
 
 EPILOGS = {
-    "fastp": "Input: materials/lab03/workflow/pannello.csv, con coppie, lunghezze e conteggi del pannello. Output: schede per R1/R2 e riepilogo.csv nella cartella -o.",
-    "spades.py": "Input: cartella creata da fastp (-i) oppure due FASTQ paired-end (-1 e -2). Output: file FASTA degli assemblaggi e riepilogo nella cartella -o.",
+    "fastp": "Input: cartella paired FASTQ con una coppia R1/R2 per campione. Output: FASTQ filtrati R1/R2 e riepilogo.csv nella cartella -o.",
+    "spades.py": "Input: due FASTQ filtrati, R1 e R2, dello stesso isolato. Output: contigs.fasta.gz nella cartella dell’isolato indicata da -o.",
     "quast.py": "Input: uno o più file FASTA. Output: case_quast_summary.csv nella cartella -o, con metriche per isolato.",
     "gtdbtk": "Input: cartella degli assemblaggi indicata da --genome_dir. Output: case_taxonomy.tsv nella cartella --out_dir.",
     "mlst": "Input: cartella contenente i FASTA degli assemblaggi. Output: case_mlst_summary.csv nella cartella -o.",
@@ -62,14 +62,12 @@ def parser(name: str) -> argparse.ArgumentParser:
         p.add_argument("--outdir", required=True, metavar="DIR")
         p.add_argument("fasta", metavar="FASTA")
     elif name == "fastp":
-        p.add_argument("-i", dest="panel", required=True, help="pannello CSV con gruppi di reads e parametri di conteggio")
-        p.add_argument("-o", required=True, help="cartella di output per le schede R1/R2 e riepilogo.csv")
+        p.add_argument("-i", dest="panel", required=True, help="cartella con coppie FASTQ R1/R2 dei dieci campioni")
+        p.add_argument("-o", required=True, help="cartella di output per i FASTQ filtrati e riepilogo.csv")
     elif name == "spades.py":
-        group = p.add_mutually_exclusive_group(required=True)
-        group.add_argument("-i", dest="panel", help="cartella delle reads filtrate prodotta da fastp")
-        group.add_argument("-1", dest="r1")
-        p.add_argument("-2", dest="r2")
-        p.add_argument("-o", required=True)
+        p.add_argument("-1", dest="r1", required=True, help="FASTQ filtrato R1")
+        p.add_argument("-2", dest="r2", required=True, help="FASTQ filtrato R2 della stessa coppia")
+        p.add_argument("-o", required=True, help="cartella comune degli assemblaggi")
     elif name == "quast.py":
         p.add_argument("-o", "--output-dir", required=True, help="cartella in cui salvare case_quast_summary.csv")
         p.add_argument("contigs", nargs="+", metavar="ASSEMBLY", help="uno o più file FASTA di assemblaggio")
@@ -94,22 +92,23 @@ def main(argv: list[str] | None = None, command: str | None = None) -> int:
     command = command or sys.argv[0].split("/")[-1]
     try:
         ns = parser(command).parse_args(argv)
-        duration = float(os.environ.get("CLASSROOM_REPLAY_DURATION", "35"))
+        default_duration = "2" if command == "spades.py" else "35"
+        duration = float(os.environ.get("CLASSROOM_REPLAY_DURATION", default_duration))
         if command == "iqtree2":
             replay("iqtree2", ns.s, ns.prefix, {"model": ns.m, "bootstrap": ns.B, "threads": ns.T}, duration)
         elif command == "run_gubbins.py":
             replay("gubbins", ns.f, ns.prefix, {}, duration)
         elif command == "abricate":
             replay("abricate_vfdb", ns.fasta, ns.outdir, {"database": ns.db}, duration)
-        elif command in ("fastp", "spades.py") and ns.panel is not None:
+        elif command == "fastp":
             from .trim_cards import run
-            if getattr(ns, "r2", None):
-                raise ValueError("Usa solo -i per il pannello.")
             run(command, ns.panel, ns.o, duration)
         elif command == "spades.py":
-            if not ns.r2:
-                raise ValueError("W01 richiede entrambi i file.")
-            lab03_spades(ns.r1, ns.r2, ns.o, duration)
+            if Path(ns.r1).parent.name == "trim":
+                from .case_panel import assemble_one
+                assemble_one(ns.r1, ns.r2, Path(ns.o), duration)
+            else:
+                lab03_spades(ns.r1, ns.r2, ns.o, duration)
         elif command == "quast.py":
             if len(ns.contigs) == 1:
                 lab03_quast(ns.contigs[0], ns.output_dir, duration)

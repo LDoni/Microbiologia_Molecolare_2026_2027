@@ -2,18 +2,18 @@
 .SH NOME
 spades.py \- strumento del workflow LAB03
 .SH OPERAZIONE
-Assembla le reads paired-end filtrate in sequenze contigue e prepara i file del pannello.
+Assembla una coppia di reads paired-end filtrate per volta.
 .SH SINTASSI
 .nf
-spades.py -i results/lab03/trim -o results/lab03/assembly
+spades.py -1 results/lab03/trim/P01_R1.fastq.gz -2 results/lab03/trim/P01_R2.fastq.gz -o results/lab03/assembly/P01
 .fi
 .SH ARGOMENTI
--i DIR: cartella delle reads filtrate prodotte da fastp.
--1 FILE e -2 FILE: coppia FASTQ alternativa.
--o DIR: cartella di destinazione.
+-1 FILE: FASTQ filtrato R1.
+-2 FILE: FASTQ filtrato R2 dello stesso campione.
+-o DIR: cartella di output del singolo assemblaggio.
 .SH INPUT
-Input richiesto: cartella prodotta da fastp oppure due FASTQ R1/R2.
+Input richiesto: coppia di FASTQ filtrati R1/R2 prodotta da fastp.
 .SH OUTPUT
-File FASTA degli assemblaggi e riepilogo nella cartella -o.
+contigs.fasta.gz nella cartella -o.
 .SH AIUTO
 spades.py --help

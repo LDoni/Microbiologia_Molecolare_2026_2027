@@ -1,6 +1,8 @@
 # LAB03 · Provenienza dei dati e dei risultati
 
-Il trimming è simulato su gruppi sintetici di coppie in `pannello.csv`. Il programma esclude i gruppi contrassegnati con `discard` e sottrae `end_mask` dalla lunghezza di ciascuna read mantenuta. I gruppi sono stati costruiti per riprodurre le percentuali dell’esercizio. I FASTQ originali dei dieci isolati non sono disponibili. `fastp -i` produce schede CSV, senza elaborare sequenze. `spades.py -i` verifica le venti schede e il riepilogo, poi crea collegamenti agli assemblaggi predisposti. Le percentuali di trimming non sono misure di qualità di questi genomi.
+Il pannello LAB03 contiene dieci coppie di FASTQ didattici, 180 coppie per campione, nella cartella `workflow/raw_reads/`. Le sequenze derivano dal piccolo esempio W01 e sono associate a identificativi e profili di qualità predisposti per il corso; non sono reads originali dei dieci isolati. `fastp` legge i FASTQ, rimuove le basi terminali sotto la soglia Q20 e scarta le coppie con reads residue inferiori a 50 basi. Produce FASTQ filtrati R1/R2 e un riepilogo calcolato sui record processati.
+
+Il ciclo SPAdes riceve le coppie filtrate e verifica che siano complete e appaiate. Gli assembly del fascicolo sono risultati preparati: l'interfaccia d'aula li colloca nelle rispettive cartelle di output per permettere le attività successive senza una nuova analisi genomica. I report di trimming descrivono i FASTQ didattici, non la qualità o il trimming di reads originali degli isolati.
 
 W01 è un esempio separato dai dieci isolati. Il registro è in `materials/lab03/registro_campioni.csv`. Il riepilogo originale `downloads/lab03/case_quast_summary.csv` riporta un contig per genoma. Per confrontare gli N50, `case_quast_classroom.csv` introduce frammentazioni a lunghezza totale invariata. I FASTA restano intatti.
 

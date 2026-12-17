@@ -38,11 +38,11 @@ try:
         parser.error("La tabella non corrisponde al materiale di LAB03.")
     reader = csv.reader(raw.decode("utf-8").splitlines())
     header = next(reader)
-    names = {sample + ".fasta.gz" for sample in header[2:]}
-    links = list(args.input_dir.glob("*.fasta.gz"))
-    if {p.name for p in links} != names or any(
+    names = {sample for sample in header[2:]}
+    links = list(args.input_dir.glob("*/contigs.fasta.gz"))
+    if {p.parent.name for p in links} != names or any(
         not p.is_symlink() or not p.is_file() or
-        p.resolve() != (root / "materials/lab03/caso_ristorante/genomes" / p.name).resolve()
+        p.resolve() != (root / "materials/lab03/caso_ristorante/genomes" / f"{p.parent.name}.fasta.gz").resolve()
         for p in links
     ):
         parser.error("Controlla i dieci collegamenti prodotti da SPAdes in results/lab03/assembly.")

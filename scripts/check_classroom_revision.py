@@ -108,28 +108,33 @@ def main():
         run('quast.py',['-o',out/'quast',out/'assembly/contigs.fasta'],success=False)
         old=ROOT/'tools/classroom-replay/fixtures/lab03/contigs.fasta'
         run('quast.py',['-o',out/'legacy',old],success=False)
-        cards = out / 'trim'
-        args = ['-i', workflow / 'pannello.csv', '-o', cards]
-        log = run('fastp', args).stdout
-        run('fastp', args, success=False)
-        with (cards / 'riepilogo.csv').open() as f:
-            report = list(csv.DictReader(f))
-        with (ROOT / 'materials/lab03/registro_campioni.csv').open() as f:
-            samples = [row['sample_id'] for row in csv.DictReader(f)]
-        assert [row['sample_id'] for row in report] == samples
+        trimmed = out / 'trim'
+        log = run('fastp',['-i',workflow/'raw_reads','-o',trimmed]).stdout
+        run('fastp',['-i',workflow/'raw_reads','-o',trimmed],success=False)
+        with (trimmed/'riepilogo.csv').open() as f:
+            report=list(csv.DictReader(f))
+        with (ROOT/'materials/lab03/registro_campioni.csv').open() as f:
+            samples=[row['sample_id'] for row in csv.DictReader(f)]
+        assert [row['sample_id'] for row in report]==samples
         for row in report:
             assert row['sample_id'] in log
-            for key in ('reads', 'bp'):
-                before, after, removed = (int(row[key + suffix]) for suffix in ('_in', '_out', '_removed'))
-                assert before == after + removed
-                assert row[key + '_retained_pct'] == f'{100*after/before:.2f}'
-        panel = out / 'panel'
-        run('spades.py', ['-i', cards, '-o', panel])
-        assert all((panel / (sample+'.fasta.gz')).is_file() for sample in samples)
-        (cards / 'P01_R1.csv').write_text('altered')
-        run('spades.py', ['-i', cards, '-o', out / 'invalid'], success=False)
-        assert not (out / 'invalid').exists()
-    print('PASS: 10 classroom pairs, counts, retention, handoff and altered card rejection')
+            for mate in ('R1','R2'):
+                fastq=trimmed/f"{row['sample_id']}_{mate}.fastq.gz"
+                assert fastq.is_file()
+                with __import__('gzip').open(fastq,'rt') as handle:
+                    assert sum(1 for _ in handle)//4 == int(row['reads_out'])//2
+            for key in ('reads','bp'):
+                before,after,removed=(int(row[key+suffix]) for suffix in ('_in','_out','_removed'))
+                assert before==after+removed
+                assert row[key+'_retained_pct']==f'{100*after/before:.2f}'
+        panel=out/'data'/'assembly'
+        panel.parent.mkdir()
+        for sample in samples:
+            run('spades.py',['-1',trimmed/f'{sample}_R1.fastq.gz','-2',trimmed/f'{sample}_R2.fastq.gz','-o',panel/sample])
+            assert (panel/sample/'contigs.fasta.gz').is_file()
+        (trimmed/'P01_R1.fastq.gz').write_text('altered')
+        run('spades.py',['-1',trimmed/'P01_R1.fastq.gz','-2',trimmed/'P01_R2.fastq.gz','-o',out/'invalid'/'P01'],success=False)
+        assert not (out/'invalid'/'P01').exists()
     print('PASS: AmpWrap and assembly/report handoffs, altered input and overwrite rejection')
 
     with (ROOT/'downloads/lab03/case_snp_distances.csv').open() as f:

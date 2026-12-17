@@ -5,14 +5,14 @@ fastp \- strumento del workflow LAB03
 Calcola il riepilogo di trimming e filtraggio delle reads paired-end del pannello LAB03.
 .SH SINTASSI
 .nf
-fastp -i materials/lab03/workflow/pannello.csv -o results/lab03/trim
+fastp -i materials/lab03/workflow/raw_reads -o results/lab03/trim
 .fi
 .SH ARGOMENTI
--i FILE: pannello CSV con gruppi di reads, lunghezze e conteggi.
+-i FILE: cartella con una coppia FASTQ R1/R2 per campione.
 -o DIR: cartella in cui scrivere i risultati.
 .SH INPUT
-Input richiesto: materials/lab03/workflow/pannello.csv.
+Input richiesto: cartella materials/lab03/workflow/raw_reads con una coppia FASTQ per isolato.
 .SH OUTPUT
-Schede CSV per R1 e R2 e riepilogo.csv nella cartella -o.
+FASTQ filtrati R1/R2 e riepilogo.csv nella cartella -o.
 .SH AIUTO
 fastp --help

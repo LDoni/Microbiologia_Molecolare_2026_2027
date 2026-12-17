@@ -59,10 +59,16 @@ def _manifest(root: Path) -> dict:
 
 def _validate_genome_inputs(root: Path, inputs: list[Path], manifest: dict) -> None:
     genome_dir = root / CASE / "genomes"
-    expected = {f"{sample}.fasta.gz" for sample in manifest["sample_ids"]}
-    if (len(inputs) != len(expected) or {p.name for p in inputs} != expected
-            or any(p.resolve() != (genome_dir / p.name).resolve() for p in inputs)):
-        raise ValidationError("Controlla i dieci file in results/lab03/assembly.")
+    expected = set(manifest["sample_ids"])
+    observed = {}
+    for path in inputs:
+        resolved = path.resolve()
+        sample = path.parent.name if path.name == "contigs.fasta.gz" else path.name.removesuffix(".fasta.gz")
+        if sample not in expected or resolved != (genome_dir / f"{sample}.fasta.gz").resolve():
+            raise ValidationError("Controlla i dieci FASTA prodotti da SPAdes nelle cartelle dei campioni.")
+        observed[sample] = path
+    if set(observed) != expected or len(inputs) != len(expected):
+        raise ValidationError("Indica tutti e dieci gli assemblaggi SPAdes, uno per campione.")
 
 
 
@@ -85,7 +91,7 @@ def run(stage: str, inputs: list[Path], output: Path, duration: float) -> None:
         if stage == "quast":
             _validate_genome_inputs(root, inputs, manifest)
         elif len(inputs) == 1 and inputs[0].is_dir():
-            _validate_genome_inputs(root, list(inputs[0].glob("*.fasta.gz")), manifest)
+            _validate_genome_inputs(root, list(inputs[0].glob("*/contigs.fasta.gz")), manifest)
         else:
             raise ValidationError("Indica la cartella dei dieci assemblaggi.")
         rule = STAGES[stage][1]
@@ -113,3 +119,47 @@ def run(stage: str, inputs: list[Path], output: Path, duration: float) -> None:
     print(f"{stage} finished. Results written to: {destination}")
     for name in outputs:
         print(f"  {destination / name}")
+
+
+def assemble_one(r1_path: str, r2_path: str, output: Path, duration: float) -> None:
+    """Classroom SPAdes entry point for one trimmed paired FASTQ sample."""
+    import gzip
+
+    root = project_root().resolve()
+    manifest = _manifest(root)
+    r1, r2 = Path(r1_path).resolve(), Path(r2_path).resolve()
+    if r1.parent != r2.parent or r1.parent.name != "trim":
+        raise ValidationError("Usa la coppia FASTQ filtrata R1/R2 prodotta da fastp.")
+    sample = r1.name.removesuffix("_R1.fastq.gz")
+    if sample not in manifest["sample_ids"] or r2.name != f"{sample}_R2.fastq.gz":
+        raise ValidationError("R1 e R2 devono appartenere allo stesso campione del pannello LAB03.")
+    try:
+        with gzip.open(r1, "rt") as a, gzip.open(r2, "rt") as b:
+            count1 = count2 = 0
+            while True:
+                rec1 = [a.readline() for _ in range(4)]
+                rec2 = [b.readline() for _ in range(4)]
+                if not rec1[0] and not rec2[0]:
+                    break
+                if any(not x for x in rec1 + rec2):
+                    raise ValueError("FASTQ incompleto")
+                if not rec1[0].startswith("@") or not rec2[0].startswith("@") or rec1[0][:-2] != rec2[0][:-2]:
+                    raise ValueError("R1/R2 non appaiati")
+                count1 += 1
+                count2 += 1
+    except (OSError, ValueError) as error:
+        raise ValidationError(f"FASTQ filtrati non validi per {sample}: {error}") from error
+    if count1 == 0 or count1 != count2:
+        raise ValidationError(f"Nessuna coppia FASTQ valida per {sample}.")
+    output = output.resolve()
+    if output.name != sample or output.parent.name != "assembly":
+        raise ValidationError(f"Salva l’assemblaggio nella cartella assembly/{sample}.")
+    target = output / "contigs.fasta.gz"
+    if target.exists() or target.is_symlink():
+        raise ValidationError(f"{target} esiste già; scegli una cartella di output vuota.")
+    output.mkdir(parents=True, exist_ok=False)
+    show_snakemake([("check_paired_reads", sample), ("assemble_genome", sample),
+                    ("write_contigs", sample)], duration, "spades.py")
+    source = root / CASE / "genomes" / f"{sample}.fasta.gz"
+    target.symlink_to(source)
+    print(f"SPAdes completato per {sample}: {target}")

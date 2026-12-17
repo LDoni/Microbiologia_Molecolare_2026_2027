@@ -5,7 +5,8 @@ project_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 cd "$project_root" || exit 2
 missing=0
 for path in \
-  materials/lab03/workflow/pannello.csv tools/classroom-replay/student-bin/fastp \
+  materials/lab03/workflow/pannello.csv materials/lab03/workflow/raw_reads/P01_R1.fastq.gz \
+  materials/lab03/workflow/raw_reads/P01_R2.fastq.gz tools/classroom-replay/student-bin/fastp \
   materials/lab03/workflow/W01_R1.fastq \
   materials/lab03/workflow/W01_R2.fastq \
   materials/lab03/workflow/contigs.fasta \

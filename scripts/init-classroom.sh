@@ -119,6 +119,7 @@ for path in Microbiologia_Molecolare.Rproj scripts/start-rstudio.sh \
   tools/classroom-replay/student-bin/mlst tools/classroom-replay/student-bin/snp-finder \
   tools/classroom-replay/student-bin/phylo-finder \
   materials/lab03/workflow/W01_R1.fastq materials/lab03/workflow/W01_R2.fastq \
+  materials/lab03/workflow/raw_reads/P01_R1.fastq.gz materials/lab03/workflow/raw_reads/P01_R2.fastq.gz \
   materials/lab04/phage_screening.csv materials/lab04/lab04_guidato.R materials/lab04/verifica_lab04.R \
   materials/lab04/scheda_caso.md materials/lab04/caso/placche_B01.csv \
   materials/lab04/caso/phage_functional_summary.csv materials/lab04/caso/referto_genomi.csv materials/lab04/caso/risposte_ospiti.csv \

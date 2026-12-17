@@ -5,13 +5,13 @@ quast.py \- strumento del workflow LAB03
 Riassume le metriche degli assemblaggi forniti in formato FASTA.
 .SH SINTASSI
 .nf
-quast.py -o results/lab03/quast results/lab03/assembly/*.fasta.gz
+quast.py -o results/lab03/quast results/lab03/assembly/*/contigs.fasta.gz
 .fi
 .SH ARGOMENTI
 -o DIR: cartella del report.
 FASTA: uno o più file di contig da valutare.
 .SH INPUT
-Input richiesto: uno o più assemblaggi FASTA.
+Input richiesto: dieci file contigs.fasta.gz prodotti da SPAdes.
 .SH OUTPUT
 case_quast_summary.csv con lunghezza, numero di contig, N50, L50 e GC.
 .SH AIUTO
