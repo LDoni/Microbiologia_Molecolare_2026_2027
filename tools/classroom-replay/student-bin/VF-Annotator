@@ -25,25 +25,29 @@ parser = argparse.ArgumentParser(
     epilog="Input: cartella degli assemblaggi del pannello. Output: vf_results.csv con frequenze e colonne per isolato nella cartella -o. Esempio: VF-Annotator -i results/lab03/assembly -o results/lab03/virulence",
 )
 parser.add_argument("--version", action="version", version="VF-Annotator 1.0 (LAB03)")
-parser.add_argument("-i", "--input", "--input-dir", dest="input_dir", required=True, type=Path, help="cartella contenente i FASTA degli assemblaggi")
+parser.add_argument("-i", "--input", "--input-dir", dest="input_dir", required=True, type=Path, help="cartella degli assemblaggi prodotti da SPAdes")
 parser.add_argument("-o", "--output-dir", required=True, type=Path, help="cartella di output per vf_results.csv")
 args = parser.parse_args()
 try:
     root = base.parents[1]
     source = root / "materials/lab03/vf_didattica.csv"
-    if args.input_dir.resolve() != (root / "results/lab03/assembly").resolve():
-        parser.error("Usa -i results/lab03/assembly dalla cartella principale del corso.")
+    if not args.input_dir.is_dir():
+        parser.error("-i deve indicare una cartella con gli assemblaggi SPAdes.")
     raw = source.read_bytes()
     if hashlib.sha256(raw).hexdigest() != "29862d0355c3636fa98ef01b86ce383a197060b40b34bfc45eaaf7e725cd4e24":
         parser.error("La tabella non corrisponde al materiale di LAB03.")
     reader = csv.reader(raw.decode("utf-8").splitlines())
     header = next(reader)
     names = {sample for sample in header[2:]}
-    links = list(args.input_dir.glob("*/contigs.fasta.gz"))
-    if {p.parent.name for p in links} != names or any(
+    nested = list(args.input_dir.glob("*/contigs.fasta.gz"))
+    flat = list(args.input_dir.glob("*.fasta.gz"))
+    by_sample = {p.name.removesuffix(".fasta.gz"): p for p in flat}
+    by_sample.update({p.parent.name: p for p in nested})
+    links = list(by_sample.values())
+    if set(by_sample) != names or any(
         not p.is_symlink() or not p.is_file() or
-        p.resolve() != (root / "materials/lab03/caso_ristorante/genomes" / f"{p.parent.name}.fasta.gz").resolve()
-        for p in links
+        p.resolve() != (root / "materials/lab03/caso_ristorante/genomes" / f"{sample}.fasta.gz").resolve()
+        for sample, p in by_sample.items()
     ):
         parser.error("Controlla i dieci collegamenti prodotti da SPAdes in results/lab03/assembly.")
     rows = []

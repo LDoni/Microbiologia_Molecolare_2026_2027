@@ -343,7 +343,7 @@ ls results/lab03/assembly
 ~~~
 
 ~~~bash
-quast.py -o results/lab03/quast results/lab03/assembly/*/contigs.fasta.gz
+quast.py -o results/lab03/quast results/lab03/assembly
 ~~~
 
 ~~~bash

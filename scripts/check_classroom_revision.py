@@ -135,6 +135,21 @@ def main():
         (trimmed/'P01_R1.fastq.gz').write_text('altered')
         run('spades.py',['-1',trimmed/'P01_R1.fastq.gz','-2',trimmed/'P01_R2.fastq.gz','-o',out/'invalid'/'P01'],success=False)
         assert not (out/'invalid'/'P01').exists()
+
+        # Accept the previous flat SPAdes layout as well as sample subfolders.
+        flat = out/'legacy_assembly'
+        flat.mkdir()
+        for sample in samples:
+            (flat/f'{sample}.fasta.gz').symlink_to(ROOT/f'materials/lab03/caso_ristorante/genomes/{sample}.fasta.gz')
+        for name,args in [
+            ('quast.py',['-o',out/'legacy_quast',flat]),
+            ('gtdbtk',['classify_wf','--genome_dir',flat,'--out_dir',out/'legacy_taxonomy']),
+            ('mlst',['-i',flat,'-o',out/'legacy_mlst']),
+            ('VF-Annotator',['-i',flat,'-o',out/'legacy_vf']),
+            ('snp-finder',['-i',flat,'-o',out/'legacy_snp']),
+        ]:
+            run(name,args)
+        print('PASS: QUAST, GTDB-Tk, MLST, VF-Annotator and SNP-Finder accept the earlier flat layout')
     print('PASS: AmpWrap and assembly/report handoffs, altered input and overwrite rejection')
 
     with (ROOT/'downloads/lab03/case_snp_distances.csv').open() as f:

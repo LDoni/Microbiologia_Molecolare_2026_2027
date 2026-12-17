@@ -57,6 +57,15 @@ def _manifest(root: Path) -> dict:
     return manifest
 
 
+def _assembly_inputs(directory: Path) -> list[Path]:
+    """Find per-sample contigs from both supported SPAdes output layouts."""
+    nested = list(directory.glob("*/contigs.fasta.gz"))
+    flat = list(directory.glob("*.fasta.gz"))
+    selected = {path.stem: path for path in flat}
+    selected.update({path.parent.name: path for path in nested})
+    return list(selected.values())
+
+
 def _validate_genome_inputs(root: Path, inputs: list[Path], manifest: dict) -> None:
     genome_dir = root / CASE / "genomes"
     expected = set(manifest["sample_ids"])
@@ -68,7 +77,7 @@ def _validate_genome_inputs(root: Path, inputs: list[Path], manifest: dict) -> N
             raise ValidationError("Controlla i dieci FASTA prodotti da SPAdes nelle cartelle dei campioni.")
         observed[sample] = path
     if set(observed) != expected or len(inputs) != len(expected):
-        raise ValidationError("Indica tutti e dieci gli assemblaggi SPAdes, uno per campione.")
+        raise ValidationError("Indica tutti e dieci gli assemblaggi SPAdes.")
 
 
 
@@ -88,10 +97,10 @@ def run(stage: str, inputs: list[Path], output: Path, duration: float) -> None:
                 ("retrieve_tree", "filtered")]
         outputs = ["case_tree_original.nwk", "case_tree_filtered.nwk"]
     else:
-        if stage == "quast":
+        if len(inputs) == 1 and inputs[0].is_dir():
+            _validate_genome_inputs(root, _assembly_inputs(inputs[0]), manifest)
+        elif stage == "quast":
             _validate_genome_inputs(root, inputs, manifest)
-        elif len(inputs) == 1 and inputs[0].is_dir():
-            _validate_genome_inputs(root, list(inputs[0].glob("*/contigs.fasta.gz")), manifest)
         else:
             raise ValidationError("Indica la cartella dei dieci assemblaggi.")
         rule = STAGES[stage][1]

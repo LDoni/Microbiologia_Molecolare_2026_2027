@@ -110,7 +110,9 @@ def main(argv: list[str] | None = None, command: str | None = None) -> int:
             else:
                 lab03_spades(ns.r1, ns.r2, ns.o, duration)
         elif command == "quast.py":
-            if len(ns.contigs) == 1:
+            if len(ns.contigs) == 1 and Path(ns.contigs[0]).is_dir():
+                run_case_panel("quast", [Path(ns.contigs[0])], Path(ns.output_dir), duration)
+            elif len(ns.contigs) == 1:
                 lab03_quast(ns.contigs[0], ns.output_dir, duration)
             else:
                 run_case_panel("quast", [Path(p) for p in ns.contigs], Path(ns.output_dir), duration)
